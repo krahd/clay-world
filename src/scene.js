@@ -651,7 +651,7 @@ function makeKnotling(mark,restored=false){
  if(Math.abs(signed)>1e-5){cx=sumX/(3*signed);cz=sumZ/(3*signed)}
  else{cx=points.reduce((v,p)=>v+p[0],0)/points.length;cz=points.reduce((v,p)=>v+p[1],0)/points.length}
  if(!Number.isFinite(cx+cz)||Math.hypot(cx,cz)>7.6)return;
- const radius=Math.min(.64,Math.max(.24,Math.sqrt(area/Math.PI)*.49));
+ const radius=Math.min(.98,Math.max(.34,Math.sqrt(area/Math.PI)*.91));
  const parent=new T.Group();parent.name='Loop-grown ceramic knotling '+mark.id;
  parent.position.set(cx,.12,cz);
  const baseColor=new T.Color(mark.color),glaze=baseColor.clone().lerp(new T.Color(0xf0c995),.4),pale=new T.Color(0xe4d9c1);
@@ -710,9 +710,27 @@ function finishInk(keep=true){
  if(world.manual.index<0){const middle=p.points[Math.floor(p.points.length/2)];world.call(middle[0],middle[1]);}
  if($('sound').checked)note((Math.round(p.points.length/7)+(loop?4:0))%8);
 }
+function inspectLatestInk(){
+ if(inkPending)finishInk(true);
+ const m=inkMarks.at(-1);
+ if(!m)return false;
+ inkMode(false);
+ $('director').checked=false;
+ $('follow').checked=false;
+ const points=m.points,avg=points.reduce((a,p)=>[a[0]+p[0],a[1]+p[1]],[0,0]),x=avg[0]/points.length,z=avg[1]/points.length;
+ const target=m.knotling?m.knotling.position.clone().add(new T.Vector3(0,.45,0)):new T.Vector3(x,.16,z);
+ const direction=new T.Vector3(.63,.93,1).normalize();
+ // Preserve nearby scenery as scale; only the camera moves, never a simulation agent.
+ const distance=m.knotling?3.6:4.4;
+ controls.target.copy(target);camera.position.copy(target).addScaledVector(direction,distance);
+ camera.lookAt(target);camera.updateMatrixWorld(true);controls.update();
+ return true;
+}
 function undoInk(){if(inkPending)finishInk(false);const item=inkMarks.pop();if(!item)return;removeKnotling(item);inkGroup.remove(item.mesh);item.mesh.geometry.dispose();item.mesh.material.dispose();}
 function inkMode(value){if(!value)finishInk(true);inkActive=value;controls.enabled=!value;$('inkToggle').setAttribute('aria-pressed',String(value));$('inkToggle').textContent=value?'Drawing…':'Draw';$('stage').classList.toggle('ink-active',value);}
 $('inkToggle').onclick=()=>inkMode(!inkActive);
+$('inspectInk').onclick=()=>inspectLatestInk();
+
 $('undoInk').onclick=undoInk;$('clearInk').onclick=clearInk;
 renderer.domElement.addEventListener('pointerdown',e=>{
  if(!inkActive||e.button!==0)return;
@@ -781,7 +799,8 @@ function playInkMark(mesh){
 Object.defineProperty(window,'clayInkProbe',{value:Object.freeze({
  read:()=>({count:inkMarks.length,points:inkMarks.reduce((a,m)=>a+m.points.length,0),active:inkActive,loops:inkMarks.filter(m=>m.loop).length,sprouts:inkMarks.filter(m=>!!m.knotling).length,played:inkPlayed}),
  targets:()=>inkMarks.map(m=>{const p=m.points[Math.floor(m.points.length/2)],v=new T.Vector3(p[0],.085,p[1]).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};}),
- sproutSignature:()=>inkMarks.filter(m=>m.knotling).map(m=>[m.color,m.points.length,m.knotling.children.length,...[m.knotling.position.x,m.knotling.position.z].map(n=>Math.round(n*1000)/1000)])
+ sproutSignature:()=>inkMarks.filter(m=>m.knotling).map(m=>[m.color,m.points.length,m.knotling.children.length,...[m.knotling.position.x,m.knotling.position.z].map(n=>Math.round(n*1000)/1000)]),
+ inspectLatest:()=>inspectLatestInk()
 })});
 
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return}down=null;const r=renderer.domElement.getBoundingClientRect();groundRay.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const inkHit=groundRay.intersectObjects([...inkGroup.children,...knotlingGroup.children],true)[0];if(inkHit){let n=inkHit.object;while(n&&n.userData.inkId===undefined)n=n.parent;if(n&&playInkMark(n))return;}const petalHit=groundRay.intersectObjects(flowerPetalMeshes,false)[0];if(petalHit){const j=Number(petalHit.object.name.split(' ').at(-1));if(pluckFlowerPetal(j))return;}const resonator=groundRay.intersectObjects(resonatorMeshes.map(m=>m.root),true)[0];if(resonator){let node=resonator.object;while(node&&node.userData.piece===undefined)node=node.parent;if(node){if(world.manual.index<0||Math.hypot(world.pieces[node.userData.piece].x-world.agents[world.manual.index].x,world.pieces[node.userData.piece].z-world.agents[world.manual.index].z)<world.agents[world.manual.index].r+1)world.strike(node.userData.piece);return;}}const fossil=groundRay.intersectObjects([...fossilMeshes.values()].map(m=>m.root),true)[0];if(fossil){let node=fossil.object;while(node&&node.userData.fossil===undefined)node=node.parent;if(node){world.revoice(node.userData.fossil);return;}}if(groundRay.intersectObject(ballMesh,true).length){if(world.manual.index>=0)gesture();else world.kick(world.ball.x-.3,world.ball.z-.2);return}if(world.manual.index>=0)return;const p=groundRay.ray.intersectPlane(groundPlane,new T.Vector3());if(p&&Math.hypot(p.x,p.z)<8){if(Math.hypot(p.x-world.ball.x,p.z-world.ball.z)<.8)world.kick(p.x-.3,p.z-.2);else world.call(p.x,p.z);}});
@@ -795,7 +814,44 @@ const assemblyGroup=new T.Group();scene.add(assemblyGroup);const assemblyMeshes=
 const sharedShapes=[new T.TorusGeometry(.17,.065,16,32),new T.IcosahedronGeometry(.19,2),new T.CapsuleGeometry(.10,.22,8,16)];
 const workHalo=shape(new T.TorusGeometry(.95,.018,8,64),new T.MeshBasicMaterial({color:0xffd69a,transparent:true,opacity:.7}),0,.045,0);workHalo.rotation.x=-Math.PI/2;
 function updateAssembly(){const active=world.collective.active;workHalo.visible=!!active;if(active){workHalo.position.set(active.site.x,.045,active.site.z);workHalo.scale.setScalar(1+.08*Math.sin(world.time*3));}if(previousCollective!==world.collective){for(const o of assemblyMeshes.values()){o.material.dispose();assemblyGroup.remove(o)}assemblyMeshes.clear();previousCollective=world.collective;}const projects=[...world.collective.projects,...(world.collective.active?[world.collective.active]:[])];const live=new Set(projects.map(p=>String(p.id)));for(const [id,o] of assemblyMeshes){if(!live.has(id.split(':')[0])){o.material.dispose();assemblyGroup.remove(o);assemblyMeshes.delete(id);}}for(const p of projects){for(let i=0;i<p.parts.length;i++){const a=p.parts[i],id=p.id+':'+i;if(assemblyMeshes.has(id))continue;const o=shape(sharedShapes[a.form],material(a.color,.62),p.site.x+a.x,a.y,p.site.z+a.z,1,1,1,assemblyGroup);o.rotation.set(.3*Math.sin(a.angle),a.angle,.35*Math.cos(a.angle));assemblyMeshes.set(id,o)}}}
-let directorClock=0,directorIndex=-1;controls.addEventListener('start',()=>{$('director').checked=false;$('follow').checked=false;});function directCamera(dt){if(!$('director').checked||$('follow').checked)return;directorClock-=dt;if(directorClock<=0){directorClock=13;directorIndex=(directorIndex+1)%7;}const p=world.collective.active;const a=world.agents[directorIndex];const target=p&&directorIndex%3===0?new T.Vector3(p.site.x,.9,p.site.z):a?new T.Vector3(a.x,1.2,a.z):new T.Vector3(0,1,0);const f=1-Math.exp(-dt*.7);controls.target.lerp(target,f);const angle=world.time*.035;const distance=Math.max(12,11/Math.max(.35,camera.aspect));const desired=target.clone().add(new T.Vector3(Math.sin(angle)*distance,distance*.56,Math.cos(angle)*distance));camera.position.lerp(desired,f);}
+// The exhibition director alternates intimate three-quarter portraits with
+// a breathing wide tableau, honouring six individually sculpted protagonists.
+// It never changes their minds, actions or simulation state.
+let directorClock=0,directorIndex=-1,directorApplied=-2,directorShotName='overview';
+controls.addEventListener('start',()=>{$('director').checked=false;$('follow').checked=false;});
+function directCamera(dt){
+ if(!$('director').checked||$('follow').checked)return;
+ directorClock-=dt;
+ if(directorClock<=0){directorClock=12;directorIndex=(directorIndex+1)%8;}
+ const p=world.collective.active,idx=directorIndex,wide=idx>=6;
+ let target,angle,height,distance;
+ if(wide){
+  directorShotName=idx===6?'island tableau':'shared culture';
+  target=p&&idx===7?new T.Vector3(p.site.x,.9,p.site.z):new T.Vector3(0,1.0,0);
+  angle=world.time*.024+idx*.9;
+  height=.72;
+  distance=Math.max(24,29/Math.max(.70,camera.aspect));
+ }else{
+  const q=world.agents[idx],a=actors[idx],extent=a.restBounds.getSize(new T.Vector3()).multiplyScalar(a.visualScale);
+  directorShotName=q.name;
+  target=subjectCenter(idx);
+  angle=q.heading-(idx===0?Math.PI/2:0)+(idx===0?.24:.31)+.08*Math.sin(world.time*.21+idx);
+  height=idx===0?.24:idx===5?.27:.29;
+  const extentMax=Math.max(extent.x,extent.y,extent.z);
+  distance=Math.min(10.2,Math.max(3.8,(extentMax*2.15+.7)/Math.max(.73,Math.min(camera.aspect,1))));
+ }
+ const smooth=1-Math.exp(-Math.max(0,dt)*.56);
+ const desired=target.clone().add(new T.Vector3(Math.sin(angle)*distance,distance*height,Math.cos(angle)*distance));
+ if(directorApplied!==idx){controls.target.copy(target);camera.position.copy(desired);directorApplied=idx;}
+ else{controls.target.lerp(target,smooth);camera.position.lerp(desired,smooth);}
+ camera.lookAt(controls.target);
+}
+Object.defineProperty(window,'clayDirectorProbe',{value:Object.freeze({read:()=>({
+ shot:directorShotName,index:directorIndex,
+ distance:camera.position.distanceTo(controls.target),
+ profileOffset:directorIndex===0?Math.atan2(Math.sin(Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z)-actors[0].root.rotation.y),Math.cos(Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z)-actors[0].root.rotation.y)):null,
+ enabled:$('director').checked&&!$('follow').checked
+})})});
 
 const keys=new Set(),touch=new Map(),mapping={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
 function clearInput(){keys.clear();touch.clear();world.drive(0,0);}

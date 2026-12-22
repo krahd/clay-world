@@ -106,6 +106,12 @@ with sync_playwright() as p:
     page.wait_for_timeout(1300)
     capture("19-grown-listening-sculpture")
     menu(True)
+    page.locator("#inspectInk").click()
+    menu(False)
+    page.wait_for_timeout(300)
+    capture("22-close-looking-knotling")
+    page.locator("#reset").click()
+    menu(True)
     with page.expect_download(timeout=30000) as pending:
         page.locator("#saveHistory").click()
     garden=OUT/"living-ink-garden-history.json"
@@ -123,7 +129,7 @@ with sync_playwright() as p:
     menu(False)
     assert not errors,errors
     assert not network,network
-    (OUT/"ink-result.json").write_text(json.dumps({"status":"passed","probe":count(),"screens":["15-living-ink.png","16-living-ink-restored.png","18-resonant-ink.png","19-grown-listening-sculpture.png"],"network":network,"errors":errors},indent=2))
+    (OUT/"ink-result.json").write_text(json.dumps({"status":"passed","probe":count(),"screens":["15-living-ink.png","16-living-ink-restored.png","18-resonant-ink.png","19-grown-listening-sculpture.png","22-close-looking-knotling.png"],"network":network,"errors":errors},indent=2))
     context.close()
     browser.close()
 print("Living ink pointer-play and persistence: pass")
