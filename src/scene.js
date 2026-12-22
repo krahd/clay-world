@@ -803,7 +803,32 @@ Object.defineProperty(window,'clayInkProbe',{value:Object.freeze({
  inspectLatest:()=>inspectLatestInk()
 })});
 
-renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return}down=null;const r=renderer.domElement.getBoundingClientRect();groundRay.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const inkHit=groundRay.intersectObjects([...inkGroup.children,...knotlingGroup.children],true)[0];if(inkHit){let n=inkHit.object;while(n&&n.userData.inkId===undefined)n=n.parent;if(n&&playInkMark(n))return;}const petalHit=groundRay.intersectObjects(flowerPetalMeshes,false)[0];if(petalHit){const j=Number(petalHit.object.name.split(' ').at(-1));if(pluckFlowerPetal(j))return;}const resonator=groundRay.intersectObjects(resonatorMeshes.map(m=>m.root),true)[0];if(resonator){let node=resonator.object;while(node&&node.userData.piece===undefined)node=node.parent;if(node){if(world.manual.index<0||Math.hypot(world.pieces[node.userData.piece].x-world.agents[world.manual.index].x,world.pieces[node.userData.piece].z-world.agents[world.manual.index].z)<world.agents[world.manual.index].r+1)world.strike(node.userData.piece);return;}}const fossil=groundRay.intersectObjects([...fossilMeshes.values()].map(m=>m.root),true)[0];if(fossil){let node=fossil.object;while(node&&node.userData.fossil===undefined)node=node.parent;if(node){world.revoice(node.userData.fossil);return;}}if(groundRay.intersectObject(ballMesh,true).length){if(world.manual.index>=0)gesture();else world.kick(world.ball.x-.3,world.ball.z-.2);return}if(world.manual.index>=0)return;const p=groundRay.ray.intersectPlane(groundPlane,new T.Vector3());if(p&&Math.hypot(p.x,p.z)<8){if(Math.hypot(p.x-world.ball.x,p.z-world.ball.z)<.8)world.kick(p.x-.3,p.z-.2);else world.call(p.x,p.z);}});
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});// The figures are touchable protagonists, not decorative buttons.
+// One tap offers a portrait; a deliberate second tap inhabits that figure.
+// The cached second tap survives the camera cut after the first touch.
+const livingFigureMeshes=actors.flatMap((a,i)=>a.meshes.map(mesh=>{
+ mesh.userData.clayActorIndex=i;return mesh;
+}));
+let lastCreatureTap=null,creatureInspections=0,creatureInhabitations=0,creatureSelected=-1;
+function targetForCreature(i){
+ const p=subjectCenter(i).project(camera),r=renderer.domElement.getBoundingClientRect();
+ return {x:r.left+(p.x+1)*r.width/2,y:r.top+(1-p.y)*r.height/2};
+}
+Object.defineProperty(window,'clayCreatureProbe',{value:Object.freeze({
+ read:()=>({selected:creatureSelected,inspections:creatureInspections,inhabitations:creatureInhabitations}),
+ targets:()=>actors.map((a,i)=>targetForCreature(i))
+})});
+
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return}down=null;const now=performance.now();if(world.manual.index<0&&lastCreatureTap&&now-lastCreatureTap.at<650&&Math.hypot(e.clientX-lastCreatureTap.x,e.clientY-lastCreatureTap.y)<25){const n=lastCreatureTap.index;lastCreatureTap=null;creatureInhabitations++;inhabit(n);return;}const r=renderer.domElement.getBoundingClientRect();groundRay.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const inkHit=groundRay.intersectObjects([...inkGroup.children,...knotlingGroup.children],true)[0];if(inkHit){let n=inkHit.object;while(n&&n.userData.inkId===undefined)n=n.parent;if(n&&playInkMark(n))return;}const petalHit=groundRay.intersectObjects(flowerPetalMeshes,false)[0];if(petalHit){const j=Number(petalHit.object.name.split(' ').at(-1));if(pluckFlowerPetal(j))return;}const resonator=groundRay.intersectObjects(resonatorMeshes.map(m=>m.root),true)[0];if(resonator){let node=resonator.object;while(node&&node.userData.piece===undefined)node=node.parent;if(node){if(world.manual.index<0||Math.hypot(world.pieces[node.userData.piece].x-world.agents[world.manual.index].x,world.pieces[node.userData.piece].z-world.agents[world.manual.index].z)<world.agents[world.manual.index].r+1)world.strike(node.userData.piece);return;}}const fossil=groundRay.intersectObjects([...fossilMeshes.values()].map(m=>m.root),true)[0];if(fossil){let node=fossil.object;while(node&&node.userData.fossil===undefined)node=node.parent;if(node){world.revoice(node.userData.fossil);return;}}if(groundRay.intersectObject(ballMesh,true).length){if(world.manual.index>=0)gesture();else world.kick(world.ball.x-.3,world.ball.z-.2);return}if(world.manual.index>=0)return;
+const figureHit=groundRay.intersectObjects(livingFigureMeshes,false).find(hit=>hit.object.visible&&hit.object.userData.clayActorIndex!==undefined);
+if(figureHit){
+ const index=figureHit.object.userData.clayActorIndex;
+ creatureSelected=index;creatureInspections++;
+ lastCreatureTap={index,x:e.clientX,y:e.clientY,at:performance.now()};
+ $('focus').value=String(index);$('director').checked=false;$('follow').checked=false;fit();
+ return;
+}
+const p=groundRay.ray.intersectPlane(groundPlane,new T.Vector3());if(p&&Math.hypot(p.x,p.z)<8){if(Math.hypot(p.x-world.ball.x,p.z-world.ball.z)<.8)world.kick(p.x-.3,p.z-.2);else world.call(p.x,p.z);}});
 const artGroup=new T.Group();scene.add(artGroup);let artCount=0;
 function updateCulture(){if(artCount>world.culture.artifacts.length){for(const o of [...artGroup.children]){o.geometry.dispose();o.material.dispose();artGroup.remove(o);}artCount=0;}while(artCount<world.culture.artifacts.length){const a=world.culture.artifacts[artCount++];const g=a.form===0?new T.TorusGeometry(.16,.065,16,32):a.form===1?new T.IcosahedronGeometry(.19,1):new T.CapsuleGeometry(.09,.25,8,16);const o=shape(g,material(a.color,.65),a.x,a.height,a.z,1,1,1,artGroup);o.rotation.set(a.id*.43,a.id*.71,a.id*.31);} }
 $('saveHistory').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...world.snapshot(),clayInk:inkSnapshot()})],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='clay-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
