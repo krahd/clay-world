@@ -552,6 +552,63 @@ window.addEventListener('keydown',e=>{
 });
 
 let down=null;
+// The inhabitants leave faint, species-specific marks rather than generic
+// walking-game footprints. Traces decay and never become scores or collectibles.
+const trailShapes=[
+ [[-.18,.03],[-.09,.09],[.02,-.06],[.16,.04]],
+ [[-.09,-.07],[-.1,.03],[0,.11],[.10,.02],[.09,-.07]],
+ [[-.18,0],[-.11,.12],[-.04,-.11],[.04,.11],[.14,-.07],[.21,.02]],
+ [[-.15,-.01],[-.07,.07],[.03,.10],[.13,.03],[.17,-.03]],
+ [[-.14,-.09],[-.05,.08],[.02,-.05],[.13,.09]],
+ [[-.14,-.04],[-.07,.08],[0,-.04],[.08,.08],[.16,-.03]]
+];
+const trailColors=[0x745744,0x645c52,0x69516c,0x6b655c,0x925f36,0x536b54],trailMeshes=[],trailStates=[],trailDummy=new T.Object3D(),trailCapacity=36,trailLifespan=17;
+let trailSerial=0;
+for(let i=0;i<6;i++){
+ const curve=new T.CatmullRomCurve3(trailShapes[i].map(([x,z])=>new T.Vector3(x,.02,z)),false,'centripetal');
+ const geometry=new T.TubeGeometry(curve,24,.018,5,false);
+ const material=new T.MeshBasicMaterial({color:trailColors[i],transparent:true,opacity:.52,depthWrite:false});
+ // Flat pigment keeps the marks readable independently of directional light.
+ const mesh=new T.InstancedMesh(geometry,material,trailCapacity);
+ mesh.name='Fading handwriting of '+world.agents[i].name;
+ mesh.count=0;mesh.frustumCulled=false;mesh.renderOrder=1;
+ scene.add(mesh);trailMeshes.push(mesh);
+ trailStates.push({lastX:world.agents[i].x,lastZ:world.agents[i].z,lastT:world.time,marks:[]});
+}
+function stampTrace(i){
+ if(i<0||i>5||!$('traces').checked)return false;
+ const state=trailStates[i],q=world.agents[i];
+ state.marks.push({x:q.x,z:q.z,heading:q.heading,at:world.time,serial:++trailSerial});
+ if(state.marks.length>trailCapacity)state.marks.shift();
+ state.lastX=q.x;state.lastZ=q.z;state.lastT=world.time;
+ return true;
+}
+function trailFrame(t){
+ const visible=$('traces').checked;
+ for(let i=0;i<trailStates.length;i++){
+  const state=trailStates[i],q=world.agents[i],mesh=trailMeshes[i];
+  mesh.visible=visible;
+  state.marks=state.marks.filter(m=>t-m.at<trailLifespan);
+  if(visible&&i!==5&&t-state.lastT>.50&&Math.hypot(q.x-state.lastX,q.z-state.lastZ)>.30){
+   stampTrace(i);
+  }
+  if(!visible)continue;
+  for(let j=0;j<state.marks.length;j++){
+   const m=state.marks[j],age=t-m.at,fade=Math.max(0,Math.min(1,age*2,(trailLifespan-age)/3));
+   trailDummy.position.set(m.x,.019,m.z);
+   trailDummy.rotation.set(0,m.heading,0);
+   trailDummy.scale.setScalar(Math.max(.0001,fade*(.82+.16*Math.sin(m.serial*2.41))));
+   trailDummy.updateMatrix();mesh.setMatrixAt(j,trailDummy.matrix);
+  }
+  mesh.count=state.marks.length;
+  mesh.instanceMatrix.needsUpdate=true;
+ }
+}
+Object.defineProperty(window,'clayTrailProbe',{value:Object.freeze({read:()=>({
+ enabled:$('traces').checked,stamps:trailSerial,live:trailStates.reduce((n,s)=>n+s.marks.length,0),
+ perCharacter:trailStates.map(s=>s.marks.length),capacity:trailCapacity*trailStates.length
+})})});
+
 // Living ink: reversible, objective-free marks in actual island coordinates.
 // Marks are finite, local-only, and keep the artist's irregular drawn language.
 const inkGroup=new T.Group();inkGroup.name='Player-drawn clay marks';scene.add(inkGroup);
@@ -745,7 +802,7 @@ function clearInput(){keys.clear();touch.clear();world.drive(0,0);}
 function playerUI(){const i=world.manual.index,on=i>=0;$('inhabit').setAttribute('aria-pressed',String(on));$('inhabit').textContent=on?'Release':'Inhabit';$('playerControls').hidden=!on;$('playerHint').hidden=!on;if(on){$('playerHint').textContent=world.agents[i].name+(i===5?' · rooted in place · E or Gesture to greet':' · Move WASD · E gesture · F pick up / put down · R toss · Esc release');$('gesture').textContent=i===5?'Bloom / greet':'Gesture / roll';for(const b of document.querySelectorAll('[data-move]'))b.disabled=i===5;}}
 function inhabit(i){clearInput();world.possess(i);if(i>=0){$('focus').value=String(i);$('follow').checked=true;$('director').checked=false;$('roam').checked=true;fit();renderer.domElement.focus({preventScroll:true});}playerUI();}
 $('inhabit').onclick=()=>inhabit(world.manual.index>=0?-1:Math.max(0,+$('focus').value));
-function gesture(){if(run&&+$('speed').value>0&&$('roam').checked)world.act();}
+function gesture(){if(run&&+$('speed').value>0&&$('roam').checked){world.act();if(world.manual.index>=0)stampTrace(world.manual.index);}}
 $('gesture').onclick=()=>{gesture();renderer.domElement.focus({preventScroll:true})};function grip(){if(run&&+$('speed').value>0)world.grip();}function toss(){if(run&&+$('speed').value>0)world.toss();}$('grip').onclick=()=>{grip();renderer.domElement.focus({preventScroll:true})};$('toss').onclick=()=>{toss();renderer.domElement.focus({preventScroll:true})};
 window.addEventListener('keydown',e=>{if(world.manual.index<0||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target?.tagName))return;if(mapping[e.code]){keys.add(e.code);e.preventDefault();}else if(e.code==='KeyE'&&!e.repeat){gesture();e.preventDefault();}else if(e.code==='KeyF'&&!e.repeat){grip();e.preventDefault();}else if(e.code==='KeyR'&&!e.repeat){toss();e.preventDefault();}else if(e.code==='Escape'){inhabit(-1);e.preventDefault();}});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',clearInput);
@@ -806,7 +863,7 @@ function resolveClayFrame(){
   reader.readAsDataURL(blob);
  },'image/png');
 }
-let frameCount=0;Object.defineProperty(window,'clayWorldProbe',{value:Object.freeze({read:()=>({frame:frameCount,time:world.time,agents:world.agents.map(a=>({name:a.name,x:a.x,z:a.z,state:a.state})),ball:{...world.ball},pieces:world.pieces.map(p=>({...p})),strikes:world.strikes.slice(),fossils:world.fossils.map(f=>({...f,a:{...f.a},b:{...f.b},tones:f.tones.slice()})),voices:world.voices.slice(),listeningMemory:world.listeningMemory,acousticWaves:world.acousticWaves,listening:listeningVessels.map(v=>({x:v.x,z:v.z,...v.response,emissive:v.heartMat.emissiveIntensity,ringVisible:v.ring.visible})),audioState:audio?.state??'off',camera:{position:camera.position.toArray(),target:controls.target.toArray(),aspect:camera.aspect},manual:{...world.manual},beacon:world.beacon&&{...world.beacon},staticBatch:{...staticBatch},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,revision:T.REVISION}),screen:(x,y,z)=>{const v=new T.Vector3(x,y,z).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2}}})});let run=true,t=0,last=performance.now();$('play').onclick=()=>{run=!run;if(!run)clearInput();$('play').textContent=run?'Pause':'Play'};renderer.setAnimationLoop(now=>{if(window.clayFreezeFrames===true&&!clayFrameCapture){last=now;return;}const dt=window.clayFreezeFrames===true?0:run?Math.max(0,Math.min(.05,(now-last)/1000))*+$('speed').value:0;t+=dt;last=now;updateWorld(dt);inkFrame(world.time);bloomInstrumentFrame(t);weatherFrame(dt);atlasFrame(world.time);sculptureFrame(world.time);directCamera(dt);const focusIndex=+$('focus').value;if($('follow').checked&&focusIndex>=0){const a=world.agents[focusIndex],desired=subjectCenter(focusIndex),delta=desired.sub(controls.target).multiplyScalar(1-Math.exp(-3*dt));controls.target.add(delta);camera.position.add(delta)}const day=$('daylight').checked&&world.weather!=='rain';const solar=day?(.65+.35*Math.sin(world.time*.025+1.2)):0;lanterns.forEach(m=>m.emissiveIntensity=day?.15+(1-solar)*.6:1.5);key.intensity=T.MathUtils.lerp(key.intensity,day?1.55+1.45*solar:.72,.04);fill.intensity=T.MathUtils.lerp(fill.intensity,day?.58:.88,.04);scene.background.lerp(day?atlasDay:atlasNight,.04);scene.fog.color.copy(scene.background);rim.intensity=day?1.3:1.9;controls.update();for(const a of actors){a.helper.visible=$('rig').checked&&a.root.visible;const idx=actors.indexOf(a),agent=world.agents[idx],velocity=Math.hypot(agent.vx,agent.vz),walk=agent.phase;for(const b of a.bones){let n=b.name;b.rotation.set(0,0,0);if(a.m.name==='Dog'){if(n.startsWith('leg')){let i=+n[3],k=n.includes('_')?+n.split('_')[1]:0;b.rotation.z=(k===1?.12:.20)*Math.sin(walk+([0,1,1,0][i]||0)*Math.PI+k*.7)*Math.min(1,velocity/.65)}if(n.startsWith('tail'))b.rotation.y=.18*Math.sin(t*8);if(n==='jaw')b.rotation.z=-.08*(1-Math.cos(t*3))}if(a.m.name==='Orange figure'&&n.startsWith('arm')){const k=n.includes('_')?+n.split('_')[1]:0,expressive=agent.state==='greet'||agent.state==='festival'||agent.state==='answer';b.rotation.z=(expressive?[.34,.18,.09]:[.13,.08,.04])[k]*Math.sin(t*3+(n.includes('-')?0:2)+k*.6);}if(a.m.name==='Monster'&&/^(ear|spike)/.test(n))b.rotation.z=.045*Math.sin(t*3+n.length);if(a.m.name==='Flower'&&n.startsWith('stem'))b.rotation.z=.055*Math.sin(t*2);if(a.m.name==='Flower'&&n.startsWith('petal')){const j=+n.slice(5),rhythm=['greet','answer'].includes(agent.state)?3.8:1.4;b.rotation.y=.075*Math.sin(t*rhythm+j*.87)+.42*Math.exp(-3.2*Math.max(0,t-petalStrikes[j]))*Math.sin(22*Math.max(0,t-petalStrikes[j]));b.rotation.z=.035*Math.sin(t*rhythm+j*1.31);}if(n==='head'||n==='body')b.rotation.y=.06*Math.sin(t*2);if(agent.state==='build'&&a.m.name==='Orange figure'&&n.startsWith('arm')){const k=n.includes('_')?+n.split('_')[1]:0;b.rotation.z=[.32,.22,.10][k]*Math.sin(t*5+(n.includes('-')?0:Math.PI)+k*.65);}if(agent.state==='fetch'&&a.m.name==='Dog'&&n==='head')b.rotation.z=-.12+.07*Math.sin(t*4);if(agent.state==='recover'&&n==='head')b.rotation.z=-.09;}const phase=agent.phase,roam=$('roam').checked;
+let frameCount=0;Object.defineProperty(window,'clayWorldProbe',{value:Object.freeze({read:()=>({frame:frameCount,time:world.time,agents:world.agents.map(a=>({name:a.name,x:a.x,z:a.z,state:a.state})),ball:{...world.ball},pieces:world.pieces.map(p=>({...p})),strikes:world.strikes.slice(),fossils:world.fossils.map(f=>({...f,a:{...f.a},b:{...f.b},tones:f.tones.slice()})),voices:world.voices.slice(),listeningMemory:world.listeningMemory,acousticWaves:world.acousticWaves,listening:listeningVessels.map(v=>({x:v.x,z:v.z,...v.response,emissive:v.heartMat.emissiveIntensity,ringVisible:v.ring.visible})),audioState:audio?.state??'off',camera:{position:camera.position.toArray(),target:controls.target.toArray(),aspect:camera.aspect},manual:{...world.manual},beacon:world.beacon&&{...world.beacon},staticBatch:{...staticBatch},drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,revision:T.REVISION}),screen:(x,y,z)=>{const v=new T.Vector3(x,y,z).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2}}})});let run=true,t=0,last=performance.now();$('play').onclick=()=>{run=!run;if(!run)clearInput();$('play').textContent=run?'Pause':'Play'};renderer.setAnimationLoop(now=>{if(window.clayFreezeFrames===true&&!clayFrameCapture){last=now;return;}const dt=window.clayFreezeFrames===true?0:run?Math.max(0,Math.min(.05,(now-last)/1000))*+$('speed').value:0;t+=dt;last=now;updateWorld(dt);inkFrame(world.time);trailFrame(world.time);bloomInstrumentFrame(t);weatherFrame(dt);atlasFrame(world.time);sculptureFrame(world.time);directCamera(dt);const focusIndex=+$('focus').value;if($('follow').checked&&focusIndex>=0){const a=world.agents[focusIndex],desired=subjectCenter(focusIndex),delta=desired.sub(controls.target).multiplyScalar(1-Math.exp(-3*dt));controls.target.add(delta);camera.position.add(delta)}const day=$('daylight').checked&&world.weather!=='rain';const solar=day?(.65+.35*Math.sin(world.time*.025+1.2)):0;lanterns.forEach(m=>m.emissiveIntensity=day?.15+(1-solar)*.6:1.5);key.intensity=T.MathUtils.lerp(key.intensity,day?1.55+1.45*solar:.72,.04);fill.intensity=T.MathUtils.lerp(fill.intensity,day?.58:.88,.04);scene.background.lerp(day?atlasDay:atlasNight,.04);scene.fog.color.copy(scene.background);rim.intensity=day?1.3:1.9;controls.update();for(const a of actors){a.helper.visible=$('rig').checked&&a.root.visible;const idx=actors.indexOf(a),agent=world.agents[idx],velocity=Math.hypot(agent.vx,agent.vz),walk=agent.phase;for(const b of a.bones){let n=b.name;b.rotation.set(0,0,0);if(a.m.name==='Dog'){if(n.startsWith('leg')){let i=+n[3],k=n.includes('_')?+n.split('_')[1]:0;b.rotation.z=(k===1?.12:.20)*Math.sin(walk+([0,1,1,0][i]||0)*Math.PI+k*.7)*Math.min(1,velocity/.65)}if(n.startsWith('tail'))b.rotation.y=.18*Math.sin(t*8);if(n==='jaw')b.rotation.z=-.08*(1-Math.cos(t*3))}if(a.m.name==='Orange figure'&&n.startsWith('arm')){const k=n.includes('_')?+n.split('_')[1]:0,expressive=agent.state==='greet'||agent.state==='festival'||agent.state==='answer';b.rotation.z=(expressive?[.34,.18,.09]:[.13,.08,.04])[k]*Math.sin(t*3+(n.includes('-')?0:2)+k*.6);}if(a.m.name==='Monster'&&/^(ear|spike)/.test(n))b.rotation.z=.045*Math.sin(t*3+n.length);if(a.m.name==='Flower'&&n.startsWith('stem'))b.rotation.z=.055*Math.sin(t*2);if(a.m.name==='Flower'&&n.startsWith('petal')){const j=+n.slice(5),rhythm=['greet','answer'].includes(agent.state)?3.8:1.4;b.rotation.y=.075*Math.sin(t*rhythm+j*.87)+.42*Math.exp(-3.2*Math.max(0,t-petalStrikes[j]))*Math.sin(22*Math.max(0,t-petalStrikes[j]));b.rotation.z=.035*Math.sin(t*rhythm+j*1.31);}if(n==='head'||n==='body')b.rotation.y=.06*Math.sin(t*2);if(agent.state==='build'&&a.m.name==='Orange figure'&&n.startsWith('arm')){const k=n.includes('_')?+n.split('_')[1]:0;b.rotation.z=[.32,.22,.10][k]*Math.sin(t*5+(n.includes('-')?0:Math.PI)+k*.65);}if(agent.state==='fetch'&&a.m.name==='Dog'&&n==='head')b.rotation.z=-.12+.07*Math.sin(t*4);if(agent.state==='recover'&&n==='head')b.rotation.z=-.09;}const phase=agent.phase,roam=$('roam').checked;
 a.root.position.set(agent.x,a.m.name==='Floating head'?1.55:-a.restBottom*a.visualScale,agent.z);
 const facing=agent.heading-(a.m.name==='Dog'?Math.PI/2:0);const desiredYaw=roam?facing:(a.m.name==='Dog'?-.45:0);a.root.rotation.y+=Math.atan2(Math.sin(desiredYaw-a.root.rotation.y),Math.cos(desiredYaw-a.root.rotation.y))*(1-Math.exp(-8*dt));
 if(a.m.name==='Dog')a.root.position.y+=.045*Math.min(1,velocity)*(1-Math.cos(phase*2));
