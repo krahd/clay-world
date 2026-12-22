@@ -69,31 +69,28 @@ jobs:
           if-no-files-found: warn
   stage-pages:
     needs: qualify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       actions: read
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: clay-world-qualification-world
           path: qualified
-      - name: Stage only the qualified game
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, os, pathlib, shutil
-          src = pathlib.Path('qualified/dist/clay-world.html')
-          data = src.read_bytes()
-          assert len(data) > 100000 and (b'<html' in data.lower() or b'<!doctype html>' in data.lower())
-          assert b'@@MODULE@@' not in data and b'@@IMPORTMAP@@' not in data
-          dest = pathlib.Path('site')
-          dest.mkdir()
-          shutil.copyfile(src, dest / 'index.html')
-          (dest / '.nojekyll').touch()
-          (dest / 'build.json').write_text(json.dumps(dict(source_sha=os.environ['GITHUB_SHA'], qualification_run=os.environ['GITHUB_RUN_ID'], sha256=hashlib.sha256(data).hexdigest()), indent=2) + '\n')
-          PY
+      - name: Stage qualified release and reviewed studio archive
+        run: python tools/stage_gallery.py qualified site "$GITHUB_SHA" "$GITHUB_RUN_ID"
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
   deploy:

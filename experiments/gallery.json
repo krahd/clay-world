@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "the-clay-remembers-20261222",
+    "title": "The Clay Remembers",
+    "date": "2026-12-22",
+    "description": "Three inhabitants and a pearl share a deformable clay floor. Encounters leave impressions that affect later motion.",
+    "qualification": "Experimental preview. Source tests passed; archived desktop and touch browser tests passed in the flat presentation. Native WebGL and human playtesting remain unverified.",
+    "sha256": "768cdef0950c90c09e57fb649d743c7e77174084ce9cb2e47c62c06da46bbadb"
+  }
+]

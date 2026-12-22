@@ -1,0 +1,82 @@
+"""Stage only explicitly registered, reviewed previews and exact historical builds."""
+import argparse
+import hashlib
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = 'https://github.com/krahd/clay-world'
+ARCHIVES = {
+    'workshop': ('Workshop', 'a75a1e06b422ce6e4b7aa42788b622981f5858310312ab7403dc2b1a89d6a1a4'),
+    'island': ('Island', 'dd9c7280dd607439e72c6b4f22c25fb754500258213c9d90a4e16ce64f847749'),
+    'pavilion': ('Pavilion', '01d91722a54eb9db63401c6b65d95a20f8ed5f19bdc99f7c88f88fb730b200d6'),
+}
+
+def checked_copy(src, dest, expected):
+    data = src.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == expected, f'Hash mismatch: {src}'
+    assert re.search(rb'<(?:!doctype\s+html|html)\b', data, re.I), f'Not HTML: {src}'
+    dest.parent.mkdir(parents=True, exist_ok=False)
+    dest.write_bytes(data)
+
+
+def stage(qualified, site, sha, run):
+    assert re.fullmatch(r'[0-9a-f]{40}', sha)
+    current = (qualified / 'dist/clay-world.html').read_bytes()
+    assert len(current) > 100000 and re.search(rb'<(?:!doctype\s+html|html)\b', current, re.I)
+    assert b'@@MODULE@@' not in current and b'@@IMPORTMAP@@' not in current
+    site.mkdir()
+    (site / 'index.html').write_bytes(current)
+    (site / '.nojekyll').touch()
+    (site / 'build.json').write_text(json.dumps(dict(source_sha=sha, qualification_run=run, sha256=hashlib.sha256(current).hexdigest()), indent=2)+'\n')
+    gallery = site / 'gallery'
+    gallery.mkdir()
+    entries = []
+    for slug, (title, digest) in ARCHIVES.items():
+        checked_copy(qualified / 'browser-results' / (slug+'.html'), gallery / slug / 'index.html', digest)
+        entries.append(dict(slug=slug, title=title, date='Historical', description='Exact historical reconstruction.', qualification='Archive: not a current qualified release.', source='archive/'+slug, sha256=digest))
+    previews = json.loads((ROOT / 'experiments/gallery.json').read_text())
+    assert isinstance(previews, list)
+    used = set(ARCHIVES)
+    vendor = ROOT / 'vendor/three'
+    for entry in previews:
+        slug = entry['slug']
+        assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) and slug not in used
+        used.add(slug)
+        source = ROOT / 'experiments' / slug
+        assert source.is_dir() and not source.is_symlink()
+        assert not any(p.is_symlink() for p in source.rglob('*'))
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory) / 'source'
+            shutil.copytree(source, work)
+            # Use the exact canonical runtime instead of duplicating 692 KB per preview.
+            (work / 'vendor').mkdir(exist_ok=True)
+            (work / 'vendor/three.module.min.js').write_bytes(b''.join(p.read_bytes() for p in sorted(vendor.glob('three.module.min-*.txt'))))
+            shutil.copyfile(vendor / 'LICENSE', work / 'vendor/LICENSE')
+            for test in sorted((work / 'tests').glob('*.mjs')):
+                subprocess.run(['node', str(test)], cwd=work, check=True)
+            output = Path(directory) / 'preview.html'
+            subprocess.run([sys.executable, str(work / 'tools/build.py'), str(output)], cwd=work, check=True)
+            checked_copy(output, gallery / slug / 'index.html', entry['sha256'])
+        entries.append(dict(entry, source='experiments/'+slug))
+    (gallery / 'manifest.json').write_text(json.dumps(dict(source_sha=sha, entries=entries), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    def esc(x): return html.escape(str(x), quote=True)
+    def card(e):
+        return f'<article><div class="meta">{esc(e["date"])}</div><h2><a href="{esc(e["slug"])}/">{esc(e["title"])}</a></h2><p>{esc(e["description"])}</p><p class="meta">{esc(e["qualification"])}</p><a href="{REPO}/tree/{sha}/{esc(e["source"])}">Source at this revision</a></article>'
+    (gallery / 'index.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clay World | Studio archive</title><style>body{font:17px/1.55 system-ui,sans-serif;background:#f5f0e8;color:#29231f;max-width:780px;margin:3rem auto;padding:0 1.2rem}a{color:#793d25}h1{font-size:2.5rem;line-height:1.1}h2{margin:.25rem 0;font-size:1.4rem}article{border-top:1px solid #c9bfb4;padding:1.3rem 0}.meta{color:#625b55;font-size:.9rem}footer{margin:2rem 0}</style><main><header><p class="meta">Clay World / autonomous studio</p><h1>Studio archive</h1><p>Works in progress and earlier versions. Experimental previews are not necessarily selected for release.</p><p><a href="../">Open the current artwork</a></p></header><h2>Experiments</h2>'''+''.join(card(e) for e in entries if e['slug'] not in ARCHIVES)+'''<h2>Historical versions</h2>'''+''.join(card(e) for e in entries if e['slug'] in ARCHIVES)+f'<footer><a href="manifest.json">Build manifest</a> · <a href="{REPO}/tree/{sha}">Repository revision</a></footer></main></html>\n', encoding='utf-8')
+    assert all((gallery / e['slug'] / 'index.html').is_file() for e in entries)
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('qualified', type=Path)
+    p.add_argument('site', type=Path)
+    p.add_argument('sha')
+    p.add_argument('run')
+    a = p.parse_args()
+    stage(a.qualified, a.site, a.sha, a.run)

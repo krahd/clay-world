@@ -2,7 +2,7 @@
 
 An interactive artwork and artificial-life playground by Tomas Laurenzo. A work in progress, with no required goals or scoring.
 
-**Play:** https://krahd.github.io/clay-world/ (available after successful Pages deployment).
+**Play:** https://krahd.github.io/clay-world/.
 
 ## Build and test
 
@@ -18,4 +18,8 @@ The former twenty-phase roadmap is historical, not a constraint. The aim is imag
 
 The public repository contains Clay World source, project assets and tests. Public visibility does not itself grant an open-source licence to the artwork or original assets. The vendored Three.js licence is retained.
 
-GitHub Actions qualifies each build; on main, a successful run publishes only the generated game and build provenance to Pages.
+GitHub Actions qualifies each build; on main, a successful run publishes the generated artwork, build provenance and reviewed studio archive to Pages.
+
+## Studio archive
+
+Browse earlier works and independent experiments at https://krahd.github.io/clay-world/gallery/ after the gallery deployment passes. The root URL remains the current artwork; previews are not artistic selections or production releases. Each registered entry has a permanent slug, source link, date, explicit qualification limits and content hash. `experiments/gallery.json` is the allowlist. Each preview lives at `experiments/<slug>/` with its original source, `tools/build.py <output.html>`, and `.mjs` tests. The gallery builder reconstructs the canonical Three.js vendor in a temporary directory. Register only audited project material and a reproducible build; use a new slug for materially different versions. Keep failed or non-browseable work in Git with accurate provenance rather than mislabelling it as playable.
