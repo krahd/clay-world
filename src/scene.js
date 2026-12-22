@@ -474,21 +474,62 @@ function fossilFrame(){
   const age=world.time-f.lastPlayed,glow=age>=0&&age<1?Math.exp(-age*4):0;m.surface.emissive.setHex(0xe6a75a);m.surface.emissiveIntensity=glow*1.2;m.root.scale.setScalar(1+.08*Math.log2(f.visits));
  }
  const reply=world.listeningMemory.responses.at(-1),age=reply?world.time-reply.time:2,listener=reply&&world.agents[reply.listener];replyHalo.visible=!!listener&&age>=0&&age<1.2;if(replyHalo.visible){replyHalo.position.set(listener.x,.035,listener.z);replyHalo.scale.setScalar(listener.r+.14+age*.75);replyHalo.material.opacity=.85*(1-age/1.2);}
- for(const hit of world.voices){if(hit.serial<=lastVoiceSerial)continue;lastVoiceSerial=hit.serial;resonantNote(hit);}
+ for(const hit of world.voices){if(hit.serial<=lastVoiceSerial)continue;lastVoiceSerial=hit.serial;queueResonance(hit);}
 }
 function resonatorFrame(){
  echoFrame();listeningFrame();fossilFrame();
  for(const p of world.pieces){const {root,pulse}=resonatorMeshes[p.id];root.position.set(p.x,p.y,p.z);root.rotation.set(p.angle*.32,p.angle,p.angle*.57);const age=world.time-p.lastStrike;pulse.visible=age>=0&&age<1.1;pulse.position.set(p.x,.028,p.z);pulse.scale.setScalar(p.r+.9*Math.max(0,age));pulse.material.opacity=Math.max(0,.7*(1-age/1.1));}
- for(const hit of world.strikes){if(hit.serial<=lastStrikeSerial)continue;lastStrikeSerial=hit.serial;resonantNote(hit);}
+ for(const hit of world.strikes){if(hit.serial<=lastStrikeSerial)continue;lastStrikeSerial=hit.serial;queueResonance(hit);}flushResonances();
  const i=world.manual.index,a=world.agents[i];selectionRing.visible=!!a;if(a){selectionRing.position.set(a.x,.024,a.z);selectionRing.scale.setScalar(a.r+.08);}
  const held=world.pieces.find(p=>p.holder===i&&i>=0),near=a&&a.speed&&world.pieces.filter(p=>p.holder<0&&p.y<1.5&&Math.hypot(p.x-a.x,p.z-a.z)<a.r+.8).sort((p,q)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(q.x-a.x,q.z-a.z)||p.id-q.id)[0];
  $('grip').textContent=held?'Put down':near?'Pick up':'Move nearer';$('grip').disabled=i===5||(!held&&!near);$('grip').title=near?'Pick up the highlighted resonator':held?'Put the resonator down':'Approach a ceramic resonator';$('toss').disabled=!held;
  for(const p of world.pieces){const m=resonatorMeshes[p.id].root;m.traverse(o=>{if(o.isMesh&&o.material.emissive){o.material.emissive.setHex(p===near?0x9b6425:0);o.material.emissiveIntensity=p===near?.16:0;}});}
 
 }
-let audio=null,lastNote=-10;function note(i){if(!$('sound').checked)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=[261.63,329.63,392,440,523.25][i%5];g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.52)}catch(e){$('sound').checked=false;}}
-function resonantNote(hit){if(!$('sound').checked||!audio||audio.state!=='running')return;const at=audio.currentTime,base=[196,246.94,293.66,369.99,440][hit.tone],v=new T.Vector3(hit.x,hit.y,hit.z).sub(camera.position),right=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),pan=Math.max(-1,Math.min(1,v.dot(right)/8)),gain=.095*hit.energy/(1+.028*v.length());const mix=audio.createGain(),stereo=audio.createStereoPanner();stereo.pan.value=pan;mix.connect(stereo).connect(audio.destination);let remain=4;for(const [k,ratio] of [1,1.995,2.76,4.08].entries()){const osc=audio.createOscillator(),env=audio.createGain(),decay=[.8,.49,.28,.17][k];osc.type='sine';osc.frequency.value=base*ratio;env.gain.setValueAtTime(.0001,at);env.gain.exponentialRampToValueAtTime(Math.max(.0002,gain/[1,3,5,9][k]),at+.008);env.gain.exponentialRampToValueAtTime(.0001,at+decay);osc.connect(env).connect(mix);osc.start(at);osc.stop(at+decay+.02);osc.onended=()=>{osc.disconnect();env.disconnect();if(--remain===0){mix.disconnect();stereo.disconnect();}}}}
-$('sound').onchange=()=>{if($('sound').checked){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{$('sound').checked=false})}catch(e){$('sound').checked=false}}};
+// Native Web Audio: headroom for dense frame batches, soft emergency ceiling,
+// and retired output buses so muted or replaced worlds cannot sound later.
+function claySoundOutput(ctx) {
+ const headroom=ctx.createGain(),ceiling=ctx.createWaveShaper();
+ headroom.gain.value=1/16;
+ const curve=new Float32Array(8193);
+ for(let i=0;i<curve.length;i++){
+  const x=16*(2*i/(curve.length-1)-1),a=Math.abs(x);
+  curve[i]=Math.sign(x)*(a<=.78?a:.78+.17*Math.tanh((a-.78)/.17));
+ }
+ ceiling.curve=curve;headroom.connect(ceiling).connect(ctx.destination);
+ let bus=null;
+ return {
+  input(){if(!bus){bus=ctx.createGain();bus.connect(headroom);}return bus;},
+  silence(){
+   if(!bus)return;
+   const retired=bus;bus=null;const at=ctx.currentTime;
+   // Retire, rather than reopen, this bus so old tails cannot reappear.
+   retired.gain.setValueAtTime(1,at);
+   retired.gain.linearRampToValueAtTime(0,at+.025);
+   const clock=ctx.createConstantSource();clock.offset.value=0;
+   clock.connect(retired);clock.onended=()=>{clock.disconnect();retired.disconnect();};
+   clock.start(at);clock.stop(at+.026);
+  }
+ };
+}
+let soundOutput=null,soundToggleGeneration=0;
+function soundInput(){return (soundOutput ||= claySoundOutput(audio)).input();}
+const queuedResonances=[];
+function silenceSound(){queuedResonances.length=0;soundOutput?.silence();}
+function queueResonance(hit){if($('sound').checked&&audio?.state==='running')queuedResonances.push(hit);}
+function flushResonances(){
+ if(!queuedResonances.length)return;
+ const hits=queuedResonances.splice(0);
+ // Conservative peak bound before panning and distance attenuation. Every
+ // hit in a dense frame is attenuated equally, not dropped or reordered.
+ const bound=hits.reduce((sum,hit)=>sum+.095*hit.energy*(1+1/3+1/5+1/9)+.0008,0);
+ const scale=Math.min(1,.8/bound);
+ for(const hit of hits)resonantNote(hit,scale);
+}
+
+let audio=null,lastNote=-10;function note(i){if(!$('sound').checked)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=[261.63,329.63,392,440,523.25][i%5];g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);o.connect(g).connect(soundInput());o.onended=()=>{o.disconnect();g.disconnect();};o.start();o.stop(audio.currentTime+.52)}catch(e){$('sound').checked=false;silenceSound();}}
+function resonantNote(hit,scale=1){if(!$('sound').checked||!audio||audio.state!=='running')return;const at=audio.currentTime,base=[196,246.94,293.66,369.99,440][hit.tone],v=new T.Vector3(hit.x,hit.y,hit.z).sub(camera.position),right=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),pan=Math.max(-1,Math.min(1,v.dot(right)/8)),gain=.095*hit.energy/(1+.028*v.length());const mix=audio.createGain(),stereo=audio.createStereoPanner();stereo.pan.value=pan;mix.gain.value=scale;mix.connect(stereo).connect(soundInput());let remain=4;for(const [k,ratio] of [1,1.995,2.76,4.08].entries()){const osc=audio.createOscillator(),env=audio.createGain(),decay=[.8,.49,.28,.17][k];osc.type='sine';osc.frequency.value=base*ratio;env.gain.setValueAtTime(.0001,at);env.gain.exponentialRampToValueAtTime(Math.max(.0002,gain/[1,3,5,9][k]),at+.008);env.gain.exponentialRampToValueAtTime(.0001,at+decay);osc.connect(env).connect(mix);osc.start(at);osc.stop(at+decay+.02);osc.onended=()=>{osc.disconnect();env.disconnect();if(--remain===0){mix.disconnect();stereo.disconnect();}}}}
+$('sound').onchange=()=>{const generation=++soundToggleGeneration;if(!$('sound').checked){silenceSound();return;}try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const ctx=audio;ctx.resume().catch(()=>{if(generation===soundToggleGeneration&&audio===ctx&&ctx.state!=='running'){$('sound').checked=false;silenceSound();}})}catch(e){$('sound').checked=false;silenceSound();}};
 // The unmarked flower is also an instrument: ten deliberately uneven petals
 // are independent tactile voices. No predetermined melody or puzzle solution.
 const flowerInstrument=actors.find(a=>a.m.name==='Flower');
@@ -520,7 +561,7 @@ function pluckFlowerPetal(index){
     env.gain.setValueAtTime(.0001,at);
     env.gain.exponentialRampToValueAtTime(.11,at+.014);
     env.gain.exponentialRampToValueAtTime(.0001,at+.86);
-    osc.connect(env);overtone.connect(mix).connect(env);env.connect(filter).connect(stereo).connect(audio.destination);
+    osc.connect(env);overtone.connect(mix).connect(env);env.connect(filter).connect(stereo).connect(soundInput());
     osc.start(at);overtone.start(at);osc.stop(at+.88);overtone.stop(at+.88);
     osc.onended=()=>{osc.disconnect();overtone.disconnect();mix.disconnect();env.disconnect();filter.disconnect();stereo.disconnect();};
    }
@@ -731,7 +772,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY
 const artGroup=new T.Group();scene.add(artGroup);let artCount=0;
 function updateCulture(){if(artCount>world.culture.artifacts.length){for(const o of [...artGroup.children]){o.geometry.dispose();o.material.dispose();artGroup.remove(o);}artCount=0;}while(artCount<world.culture.artifacts.length){const a=world.culture.artifacts[artCount++];const g=a.form===0?new T.TorusGeometry(.16,.065,16,32):a.form===1?new T.IcosahedronGeometry(.19,1):new T.CapsuleGeometry(.09,.25,8,16);const o=shape(g,material(a.color,.65),a.x,a.height,a.z,1,1,1,artGroup);o.rotation.set(a.id*.43,a.id*.71,a.id*.31);} }
 $('saveHistory').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...world.snapshot(),clayInk:inkSnapshot()})],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='clay-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('loadHistory').onclick=()=>$('historyFile').click();$('historyFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)return;const saved=JSON.parse(await f.text()),inkSaved=validateInk(saved.clayInk);const next=makeCollective(2026);next.restore(saved);world=next;restoreInk(inkSaved);lastStrikeSerial=world.strikes.at(-1)?.serial??0;clearInput();if(world.manual.index>=0){$('focus').value=String(world.manual.index);$('follow').checked=true;$('director').checked=false;fit();}playerUI();simAccumulator=0;artCount=Infinity;lastNote=world.time;}catch(err){alert(err.message)}e.target.value=''};
+$('loadHistory').onclick=()=>$('historyFile').click();$('historyFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)return;const saved=JSON.parse(await f.text()),inkSaved=validateInk(saved.clayInk);const next=makeCollective(2026);next.restore(saved);silenceSound();world=next;restoreInk(inkSaved);lastStrikeSerial=world.strikes.at(-1)?.serial??0;clearInput();if(world.manual.index>=0){$('focus').value=String(world.manual.index);$('follow').checked=true;$('director').checked=false;fit();}playerUI();simAccumulator=0;artCount=Infinity;lastNote=world.time;}catch(err){alert(err.message)}e.target.value=''};
 
 
 const assemblyGroup=new T.Group();scene.add(assemblyGroup);const assemblyMeshes=new Map();let previousCollective=world.collective;
