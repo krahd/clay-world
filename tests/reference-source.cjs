@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const crypto=require('node:crypto');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const parts=[1,2,3].map(i=>fs.readFileSync(path.join(root,`assets/original-six-characters.png.b64.part-${String(i).padStart(2,'0')}`),'ascii'));
+assert.equal(parts[0].length,400000);assert.equal(parts[1].length,400000);assert.equal(parts[2].length,319708);
+const bytes=Buffer.from(parts.join(''),'base64');
+assert.equal(bytes.length,839780);
+assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'a9d15c156fdc474275d99327c68e602018add369e9a6f8b9fe73e0442af3edaa');
+assert.equal(bytes.subarray(1,4).toString('ascii'),'PNG');
+assert.equal(bytes.readUInt32BE(16),2732);assert.equal(bytes.readUInt32BE(20),2048);
+console.log('Original six-character drawing: byte exact');

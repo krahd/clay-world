@@ -1,0 +1,7 @@
+# Acoustic constellations — experimental vertical slice
+
+12 December 2026. Nearby ceramic pieces now respond to one another through delayed, attenuated, bounded acoustic waves. Rearranging the physical objects creates an instrument with no imposed objective. Spontaneous strikes from inhabitants and ordinary player actions can both initiate the same propagation. No LLM or network is used.
+
+The local native simulation equivalent passed a controlled three-piece chain (arrivals .35 and .70 s, energy .2675 and .1100 after .65 source strike), disconnection before arrival, eight seeds of ordinary player approach/carry/place/strike with exact replay, and a 3,600-tick dense strike stress test. Each root visits a piece at most once, at most eight simultaneous waves, four pending arrivals per wave and 48 historical strikes. Dropping an object beyond coupling distance cancels the pending response. Source and arrival positions drive a short visual string between pieces.
+
+Art decisions: coupling radius 2.65 world units, deliberately audible (not physically literal) delays, finite resonant chain; no quest, score, unlock or prescribed arrangement. The visual strings and combined browser interactions still require qualification. This isolated branch is not automatically run by the current workflow and must not be promoted until its parent physical/dog/static candidate passes. Run the exact successor CI with tests/acoustics.cjs and add an actual browser arrangement test before merging. Do not infer artistic quality from local simulation success.

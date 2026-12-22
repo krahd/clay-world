@@ -1,0 +1,5 @@
+# Clay World — standalone migration checkpoint
+
+The initial standalone source snapshot is transferred from the previous private project owner, including all 75 unchanged implementation, test, archive, asset and vendor blobs. Their Git blob hashes were compared against the source tree. The README and status are rewritten for the standalone public project. The old generated dist is intentionally not copied; it is reproducible by build.py. Historical operational notes, original private Git history and unresolved branch/PR work remain preserved in the old owner pending a reviewed migration of project-only deltas. Do not claim complete history migration.
+
+Current state: baseline imported; new standalone qualification and Pages deployment must pass. No claim of live Pages or actual Safari qualification until verified. Prior native Chromium release demonstrated functional operation, but substantial artistic development remains. Project owner cutover and central registry updates must be verified before superseding the previous canonical owner.
