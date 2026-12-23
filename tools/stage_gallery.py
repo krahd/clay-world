@@ -59,7 +59,7 @@ def stage(qualified, site, sha, run):
             (work / 'vendor').mkdir(exist_ok=True)
             (work / 'vendor/three.module.min.js').write_bytes(b''.join(p.read_bytes() for p in sorted(vendor.glob('three.module.min-*.txt'))))
             shutil.copyfile(vendor / 'LICENSE', work / 'vendor/LICENSE')
-            for test in sorted((work / 'tests').glob('*.mjs')):
+            for test in sorted([*(work / 'tests').glob('*.mjs'), *(work / 'tests').glob('*.cjs')]):
                 subprocess.run(['node', str(test)], cwd=work, check=True)
             output = Path(directory) / 'preview.html'
             subprocess.run([sys.executable, str(work / 'tools/build.py'), str(output)], cwd=work, check=True)

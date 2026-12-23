@@ -6,5 +6,21 @@
     "description": "Three inhabitants and a pearl share a deformable clay floor. Encounters leave impressions that affect later motion.",
     "qualification": "Experimental preview. Source tests passed; archived desktop and touch browser tests passed in the flat presentation. Native WebGL and human playtesting remain unverified.",
     "sha256": "768cdef0950c90c09e57fb649d743c7e77174084ce9cb2e47c62c06da46bbadb"
+  },
+  {
+    "slug": "the-table-is-already-downstairs-20261223",
+    "title": "The table is already downstairs",
+    "date": "2026-12-23",
+    "description": "A fictional conversation in four parts. Two speakers occupy separate positions on the page; distance and silence articulate their disagreement about a room and its contents.",
+    "qualification": "Exact original build reproduced; 34 utterances and four parts passed model checks. Offline Chromium desktop and two touch-emulated widths: exact text order, distinct speaker positions, no overlap or overflow, return link, no requests or page errors. No timed playback by design. No direct-file or live serving, native Safari, actual mobile device, assistive technology or human reading verified.",
+    "sha256": "245beedcc5a9ba20a1026a283d7b79155e0f35ab304535fded7b91a2e70d2320"
+  },
+  {
+    "slug": "one-end-of-the-line-20261223",
+    "title": "One end of the line",
+    "date": "2026-12-23",
+    "description": "Rejected Laboratory comparative study of the same dialogue: each selectable reading preserves one speaker and replaces the other with silence marks. Not an independent narrative or selected artwork.",
+    "qualification": "Exact original build reproduced; model checks passed. Offline Chromium desktop keyboard and two touch-emulated widths: both editions and return, exact retained text and complementary omissions, pressed state, no overflow, requests or page errors. Score is byte-identical to Artist original. No direct-file or live serving, native Safari, actual mobile device, assistive technology or human reading verified.",
+    "sha256": "af72957daf468bd4acbd02efd003012833c1663d92b130e9838058918c73fe96"
   }
 ]

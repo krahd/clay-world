@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const s=require('../score.json');const r=s.movements.flat();assert.equal(r.length,34);const a=r.filter(x=>x[0]==='a'),b=r.filter(x=>x[0]==='b');assert.equal(a.length+b.length,34);assert.equal(new Set(r.map(x=>x[1])).size,34);assert.equal(s.movements.length,4);console.log({room:a.length,telephone:b.length,utterances:r.length});

@@ -1,0 +1,187 @@
+{
+  "title": "The table is already downstairs",
+  "speakers": {
+    "a": "In the room",
+    "b": "On the telephone"
+  },
+  "movements": [
+    [
+      [
+        "a",
+        "They've taken the table. I'm on the windowsill.",
+        0
+      ],
+      [
+        "b",
+        "Have they taken the glass off it?",
+        1
+      ],
+      [
+        "a",
+        "There wasn't any glass.",
+        0
+      ],
+      [
+        "b",
+        "Under the cloth. A piece of glass with a chip in the corner. We used to put the photographs underneath.",
+        0
+      ],
+      [
+        "a",
+        "That was the other table.",
+        1
+      ],
+      [
+        "b",
+        "Oh.",
+        2
+      ],
+      [
+        "a",
+        "There's a very pale square on the floor where this one stood.",
+        1
+      ],
+      [
+        "b",
+        "Don't send me a photograph of that.",
+        0
+      ]
+    ],
+    [
+      [
+        "a",
+        "One of the men came back up. He thinks a screw fell out of it.",
+        0
+      ],
+      [
+        "b",
+        "How big?",
+        0
+      ],
+      [
+        "a",
+        "Very small. It's got paint on the thread.",
+        0
+      ],
+      [
+        "b",
+        "Give it to him anyway.",
+        1
+      ],
+      [
+        "a",
+        "He says it won't go through his kitchen door.",
+        1
+      ],
+      [
+        "b",
+        "Tell him to take the legs off. The drawer comes out first. You have to lift it right at the end or it catches.",
+        0
+      ],
+      [
+        "a",
+        "He's not here any more.",
+        2
+      ],
+      [
+        "a",
+        "I've put it on the windowsill.",
+        0
+      ],
+      [
+        "b",
+        "I thought he was waiting.",
+        0
+      ]
+    ],
+    [
+      [
+        "a",
+        "Do you remember the envelope under the short leg?",
+        0
+      ],
+      [
+        "b",
+        "I folded it. It was the bill for the floor.",
+        0
+      ],
+      [
+        "a",
+        "I thought it was a letter.",
+        0
+      ],
+      [
+        "b",
+        "It might have been. I kept the envelopes.",
+        1
+      ],
+      [
+        "a",
+        "I pulled it out once and you made me lift the table while you pushed it back in.",
+        1
+      ],
+      [
+        "b",
+        "There was a saucepan on the table.",
+        0
+      ],
+      [
+        "a",
+        "It was empty.",
+        1
+      ],
+      [
+        "a",
+        "I remember lifting it.",
+        1
+      ],
+      [
+        "b",
+        "I don't remember, love.",
+        2
+      ]
+    ],
+    [
+      [
+        "a",
+        "The man has sent a message. He's got it in.",
+        0
+      ],
+      [
+        "b",
+        "With the legs off?",
+        0
+      ],
+      [
+        "a",
+        "He's sent a picture. There's a little boy standing on a chair, putting something on the table.",
+        0
+      ],
+      [
+        "b",
+        "Is it level?",
+        1
+      ],
+      [
+        "a",
+        "I can't tell from a picture.",
+        0
+      ],
+      [
+        "b",
+        "No. Of course not.",
+        1
+      ],
+      [
+        "a",
+        "Would you like to see it?",
+        2
+      ],
+      [
+        "b",
+        "Leave the telephone on a minute. While you're there.",
+        1
+      ]
+    ]
+  ]
+}
