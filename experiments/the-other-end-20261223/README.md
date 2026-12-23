@@ -1,0 +1,5 @@
+# The other end
+
+Independent Clay World Laboratory experiment, 23 December 2026. Two rooms, one rigid table, two separate traces of movement. Take either end and pull; use the end selectors and arrows (or focus the drawing, use arrows and Space) as an alternative. No score, success screen or compulsory destination. All vector graphics and code are original; no personal information, network dependencies, storage or external assets. The table and floor motifs are conceptually related to A table in two houses, but no source or images are copied. This is an experimental comparator, not a proposed replacement or evidence of human playtesting.
+
+Build: `python3 tools/build.py OUT.html`. Model: `node tests/model.cjs`. Browser: `python3 tests/browser.py OUT.html EVIDENCE` (Python Playwright, Chromium executable `/usr/bin/chromium`, offline context, set_content of local reviewed HTML, no-sandbox in this environment). Direct file navigation was blocked by container browser policy; not qualified. Reproducible HTML SHA256: `42d784c77c74aa1a3bd6173d0d53636e031371dfe46e7878ad90ac365d79d154`.

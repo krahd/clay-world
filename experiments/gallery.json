@@ -117,7 +117,11 @@
     "date": "2026-12-22",
     "description": "A comparative study of a ceramic relief physically worn by light. The altered geometry changes subsequent illumination.",
     "qualification": "Offline actual Chromium desktop mouse/keyboard and touch controls; Canvas2D, accelerated comparison and numerical replay. No human playtesting. Rejected as root replacement; optional archive only.",
-    "sha256": "b4c8225e5e110ec8d78f06032d19bd66f048d352e7a1198957570a77df8616d0"
+    "sha256": "b4c8225e5e110ec8d78f06032d19bd66f048d352e7a1198957570a77df8616d0",
+    "test_dependencies": [
+      "night-work-20261222",
+      "light-wear-soft-20261222"
+    ]
   },
   {
     "slug": "light-wear-soft-20261222",
@@ -125,7 +129,10 @@
     "date": "2026-12-22",
     "description": "A comparative study of a ceramic relief physically worn by light. The altered geometry changes subsequent illumination.",
     "qualification": "Offline actual Chromium desktop mouse/keyboard and touch controls; Canvas2D, accelerated comparison and numerical replay. No human playtesting. Rejected as root replacement; optional archive only.",
-    "sha256": "bb23da5180c219e3192691033d23b7befa73f1cc3b8d543192ab0723751bb348"
+    "sha256": "bb23da5180c219e3192691033d23b7befa73f1cc3b8d543192ab0723751bb348",
+    "test_dependencies": [
+      "night-work-20261222"
+    ]
   },
   {
     "slug": "a-single-edition-20261222",
@@ -454,5 +461,13 @@
     "description": "A finite 46-second original stereo composition: two groups of coastal windows answer each other and fall dark.",
     "qualification": "Byte-identical standalone build and CJS score checks passed; independent offline desktop/portrait Chromium sampled five rendered states, keyboard/touch, short playback, pause/restart. Uninterrupted ordinary-time desktop playback observed 25.16 seconds before tool timeout, not the full 46 seconds. No native Safari, direct-file, public hosting, assistive-technology or human listening qualification.",
     "sha256": "a3d59dd65ec0fd0e76d2f676941f35144557269bb67c3ef9fd935fb27b2ec8db"
+  },
+  {
+    "slug": "the-other-end-20261223",
+    "title": "The other end",
+    "date": "2026-12-23",
+    "description": "A rejected spatial counterproposal to A table in two houses: guide either end of a rigid table across a threshold; two sampled paths remain. No required destination.",
+    "qualification": "Exact offline rebuild and CJS model tests passed (121,911 sampled legal poses). Laboratory reported complete offline Chromium desktop and touch-emulated crossings. Discrete kinematics, not continuous collision proof or human playtesting; native Safari, physical devices, assistive technology and live hosting unverified. Preserved as a rejected comparison.",
+    "sha256": "42d784c77c74aa1a3bd6173d0d53636e031371dfe46e7878ad90ac365d79d154"
   }
 ]

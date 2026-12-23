@@ -54,9 +54,24 @@ def stage(qualified, site, sha, run):
         assert source.is_dir() and not source.is_symlink()
         assert not any(p.is_symlink() for p in source.rglob('*'))
         with tempfile.TemporaryDirectory() as directory:
-            work = Path(directory) / 'source'
+            # Comparative tests may explicitly declare reviewed sibling inputs.
+            # Preserve their original relative import layout in each isolated run.
+            workspace = Path(directory) / 'experiments'
+            work = workspace / slug
             shutil.copytree(source, work)
             restore_assets(work, ROOT / 'experiments' / 'asset-packs')
+            dependencies = entry.get('test_dependencies', [])
+            assert isinstance(dependencies, list) and len(dependencies) == len(set(dependencies))
+            registered = {item['slug'] for item in previews}
+            for dependency in dependencies:
+                assert isinstance(dependency, str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', dependency)
+                assert dependency != slug and dependency in registered
+                dependency_source = ROOT / 'experiments' / dependency
+                assert dependency_source.is_dir() and not dependency_source.is_symlink()
+                assert not any(p.is_symlink() for p in dependency_source.rglob('*'))
+                dependency_work = workspace / dependency
+                shutil.copytree(dependency_source, dependency_work)
+                restore_assets(dependency_work, ROOT / 'experiments' / 'asset-packs')
             # Use the exact canonical runtime instead of duplicating 692 KB per preview.
             (work / 'vendor').mkdir(exist_ok=True)
             (work / 'vendor/three.module.min.js').write_bytes(b''.join(p.read_bytes() for p in sorted(vendor.glob('three.module.min-*.txt'))))
