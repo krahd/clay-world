@@ -1,0 +1,57 @@
+"""Regression test: a broken historical preview cannot suppress a qualified release."""
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import stage_gallery as gallery
+
+class StagingTest(unittest.TestCase):
+    def test_independent_previews(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            qualified = root / 'qualified'
+            (qualified / 'dist').mkdir(parents=True)
+            current = b'<!doctype html>' + b'x' * 100001
+            (qualified / 'dist/clay-world.html').write_bytes(current)
+            vendor = root / 'vendor/three'
+            vendor.mkdir(parents=True)
+            (vendor / 'LICENSE').write_text('test')
+            experiments = root / 'experiments'
+            experiments.mkdir()
+            preview = b'<!doctype html><p>test</p>'
+            digest = hashlib.sha256(preview).hexdigest()
+            entries = []
+            for slug in ['good', 'failed-test', 'wrong-hash', 'the-weight-of-a-trace-20261222', 'after-failure']:
+                work = experiments / slug
+                (work / 'tools').mkdir(parents=True)
+                (work / 'tests').mkdir()
+                (work / 'tools/build.py').write_text(
+                    'import sys; from pathlib import Path; Path(sys.argv[1]).write_bytes(' + repr(preview) + ')')
+                if slug == 'failed-test':
+                    (work / 'tests/model.cjs').write_text('process.exit(1)')
+                if slug == 'the-weight-of-a-trace-20261222':
+                    (work / 'tests/render.cjs').write_text(
+                        "require('fs').mkdirSync(process.argv[2], {recursive:true})")
+                entries.append(dict(slug=slug, title=slug, date='test', description='test',
+                                    qualification='test', sha256='0'*64 if slug=='wrong-hash' else digest))
+            (experiments / 'gallery.json').write_text(json.dumps(entries))
+            site = root / 'site'
+            with patch.object(gallery, 'ROOT', root), patch.object(gallery, 'ARCHIVES',
+                {'missing-archive': ('Missing', digest)}), patch.object(gallery, 'restore_assets'):
+                gallery.stage(qualified, site, 'a'*40, 'test')
+            self.assertEqual((site/'index.html').read_bytes(), current)
+            records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
+            for slug in ['good', 'the-weight-of-a-trace-20261222', 'after-failure']:
+                self.assertEqual(records[slug]['publication'], 'available')
+                self.assertEqual((site/'gallery'/slug/'index.html').read_bytes(), preview)
+            for slug in ['missing-archive', 'failed-test', 'wrong-hash']:
+                self.assertEqual(records[slug]['publication'], 'unavailable')
+                self.assertFalse((site/'gallery'/slug/'index.html').exists())
+            index = (site/'gallery/index.html').read_text()
+            self.assertIn('failed-test — preview unavailable', index)
+            self.assertNotIn('href="failed-test/"', index)
+
+if __name__ == '__main__':
+    unittest.main()

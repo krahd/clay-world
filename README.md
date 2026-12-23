@@ -27,3 +27,7 @@ Browse earlier works and independent experiments at https://krahd.github.io/clay
 ### Restoring asset-heavy historical experiments
 
 Some recovered artworks preserve exact binary assets in deduplicated, immutable ZIP packs under `experiments/asset-packs/`. The original text source is directly browseable, and each experiment's `asset-pack.json` records original paths and cryptographic hashes. `python3 tools/restore_assets.py experiments/<slug> /tmp/<slug>` creates a fresh source copy and restores the exact assets; the gallery builder does this automatically before tests and builds. See [recovery provenance](experiments/RECOVERY-20261223.md). This packaging does not alter the artworks or their build hashes.
+
+### Preview failure isolation
+
+The independently qualified current artwork is staged unchanged. Every archive entry remains listed with its source link and a machine-readable `publication` status; failed tests, missing assets or a hash mismatch prevent that individual preview from being served, not the current release or other valid previews. The qualification text records the original test limits; `publication=available` does not imply artistic selection or additional browser qualification. See `gallery/manifest.json` for the release-specific status and `tools/test_stage_gallery.py` for regression coverage.
