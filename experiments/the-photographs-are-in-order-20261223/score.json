@@ -1,0 +1,10 @@
+{
+  "title": "The photographs are in order",
+  "subtitle": "A fiction in four photographs",
+  "plates": [
+    {"file":"01-doorway.jpg","alt":"An empty tiled room glimpsed from the landing, through a half-open wooden door. A bright window faces the doorway.","text":"There is a box on the form for each room. I have been told to stand in the doorway, so that the photograph includes as much of the room as possible."},
+    {"file":"02-floor.jpg","alt":"A small screw lies on a worn tiled floor in the light from the window.","text":"The man who has taken the table downstairs comes back for a screw. He cannot remember whether it came from his table. He asks me to photograph where it was."},
+    {"file":"03-key.jpg","alt":"Close view of a key with an oval bow protruding from the lock on the inside face of the wooden door.","text":"There is a key in the lock, on the inside. It belongs to the woman downstairs. The man tells me she is coming back for it. He has her telephone number on a piece of newspaper."},
+    {"file":"04-landing.jpg","alt":"The door seen from the landing, almost closed. The key is no longer visible.","text":"I pull the door towards me without letting the latch catch. I send the four photographs. The reply says that the photographs are in order, and asks for the other three rooms."}
+  ]
+}

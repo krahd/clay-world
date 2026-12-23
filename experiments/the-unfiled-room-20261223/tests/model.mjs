@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import m from '../model.cjs';let cases=0;
+for(let x=0;x<=420;x+=7)for(let y=0;y<=280;y+=7){const a=m.rectangles([x,y],'kept'),b=m.rectangles([x,y],'omitted'),r=[...a,...b];assert.equal(a.reduce((s,q)=>s+q[2]*q[3],0),117600);assert.equal(r.reduce((s,q)=>s+q[2]*q[3],0),840*560);for(let i=0;i<r.length;i++){const [X,Y,w,h]=r[i];assert(X>=0&&Y>=0&&X+w<=840&&Y+h<=560);for(let j=0;j<i;j++){const [u,v,k,l]=r[j];assert(Math.min(X+w,u+k)<=Math.max(X,u)||Math.min(Y+h,v+l)<=Math.max(Y,v));}}cases++;}
+assert.deepEqual(m.aperture(-20,900),[0,280]);assert.deepEqual(m.move([420,280],99,99),[420,280]);console.log(`${cases} complementary partitions passed`)

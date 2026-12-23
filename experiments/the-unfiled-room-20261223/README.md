@@ -1,0 +1,9 @@
+# The unfiled room
+
+Independent Laboratory study, 23 December 2026. Four fictional photographs occupy a contact sheet. Select a rectangular fragment in each; switch between the intact sheet, the retained fragments and everything excluded. No network, persistent storage, personal data, external fonts or scoring. Keyboard arrows move the fragment; click or tap places it. Reset returns to the initial state. The two exposures partition the photographs rather than synthesising missing content.
+
+Four unmodified JPEGs originate in the Artist's *The photographs are in order*, 23 December 2026, source archive `clay-world-the-photographs-are-in-order-2026-12-23.zip`, SHA256 `4c60b4d3f139f1804fec23bf09395ac5a9429e2c426cda43ebdf6703a001d044`, directory `public-port/experiments/the-photographs-are-in-order-20261223/assets/`. The procedural originals and renderer are preserved in that exact parent archive; all JPEG bytes required for this build are included here. No historical or remote Git ancestry is implied. The photographs depict a fictional room, not documentary material.
+
+Build from this directory: `python3 tools/build.py /tmp/unfiled.html`; output is standalone and deterministic. `node tests/model.mjs` verifies geometry; `python3 tests/browser.py /tmp/unfiled.html /tmp/unfiled-evidence` uses Python Playwright and `/usr/bin/chromium` (headless, no-sandbox, reviewed local content). Browser test uses offline in-memory loading, not live serving or file navigation. Browser test covers click, touch emulation, arrows, reset, exact decoded-image partition, horizontal overflow, requests and page errors. No assistive-technology or human evaluation. Public source only; raw test records and rejected responsive study are not part of the preview.
+
+Archive entry, not selected principal artwork. Development owns publication. Suggested stable slug `the-unfiled-room-20261223`.

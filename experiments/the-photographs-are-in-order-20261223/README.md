@@ -1,0 +1,7 @@
+# The photographs are in order
+
+A fiction in four photographs. All four views depict the same invented interior. Original text and procedural images; no actual location, record or person is represented. No analytics, network access, external assets or runtime dependencies.
+
+From this directory build the standalone page: `python tools/build.py OUT.html`. The four exact JPEGs are included and are the authoritative publication assets. `node tests/model.cjs` checks the plate sequence and assets. `python tests/browser.py OUT.html EVIDENCE` tests offline content rendering with Playwright and Chromium. The test injects the exact HTML into a browser page rather than navigating to a file or served URL; actual deployment and direct-file navigation need separate qualification. Do not run Chromium without its sandbox against untrusted content; the local container test ran without it against this reviewed self-contained source only.
+
+To regenerate the original images, install `requirements-render.txt` in a Python 3.13 environment and run `OPENBLAS_NUM_THREADS=1 python tools/render.py assets`. Rendering uses a custom approximate ray tracer, procedural shading and seeded grain. The final assets are provided so building does not require regenerating or installing rendering packages. The renderer's output can vary by numerical/JPEG library or platform; exact cross-platform JPEG regeneration has not been verified. All four assets are 840 by 560 pixels.

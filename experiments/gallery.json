@@ -190,5 +190,109 @@
     "description": "A carried clay moon changes shape, holds notes and passes through folding thresholds between three rooms.",
     "qualification": "Historical experimental preview, with held-clay repairs. Five source suites and desktop keyboard/touch-portrait flat browser journeys passed; native WebGL, Safari and human playtesting unverified.",
     "sha256": "b12cfb15b86cc95b30c024cadeadcdb8e80f580a8a4d20788b61d35a4b9be391"
+  },
+  {
+    "slug": "loose-floor-20261222",
+    "title": "The Loose Floor",
+    "date": "2026-12-22",
+    "description": "A shared deformable floor, a rolling pearl and three inhabitants. Ordered impression descriptions remain legible in still and flowing modes.",
+    "qualification": "Historical experimental preview, before The Clay Remembers. Two source suites and desktop keyboard/touch-portrait flat browser journeys passed; native WebGL, Safari and human playtesting unverified.",
+    "sha256": "1abc7eca2795ae1dbac83fa87dff05d6cd20a0277eaf99f597007907bae5c288"
+  },
+  {
+    "slug": "underclay-20261222",
+    "title": "Underclay",
+    "date": "2026-12-22",
+    "description": "A living ceramic relief: three moving forms and the visitor inscribe the same clay.",
+    "qualification": "Experimental preview. Source tests and independent desktop and portrait touch browser journeys passed in the full shaded software renderer. Native WebGL, Safari and human playtesting unverified.",
+    "sha256": "6689368840d6a0dbdf515b521fd3e196b6f6ea7f0157ba5f1085962407afddd7"
+  },
+  {
+    "slug": "turning-clay-20261222",
+    "title": "Turning Clay",
+    "date": "2026-12-22",
+    "description": "A rotating clay vessel which remembers gestures around its circumference.",
+    "qualification": "Canvas2D archival study, ordinary mode of the matched Countercast comparison. Source tests and independent desktop and portrait touch inscription, rotation and reset passed. No native Three.js, Safari or human playtesting.",
+    "sha256": "95462eb4ee0a3396380f82f567ab17a88d1b22d78bbc77d0403b99dbf2b9f941"
+  },
+  {
+    "slug": "countercast-20261222",
+    "title": "Countercast",
+    "date": "2026-12-22",
+    "description": "Each incision creates an opposite raised mark, revealed by rotation.",
+    "qualification": "Canvas2D archival study. Source tests and independent desktop and portrait touch inscription, rotation and reset passed; original comparative reverse-view and hold/cancel evidence archived. No native Three.js, Safari or human playtesting.",
+    "sha256": "04558638adf65d9caffab2df4a392b02de8444cb400f6b45ba6ba34e54d564e8"
+  },
+  {
+    "slug": "the-unoccupied-body-20261222",
+    "title": "The unoccupied body",
+    "date": "2026-12-22",
+    "description": "A field of 589 small clay-like figures redistributes itself, making a larger absent body visible for a time, then closes the vacancy. A silent 96-second autonomous moving image with optional timeline.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, timeline, keyboard, play/pause/replay passed; 385 model states and 385 controlled-time rendered states passed, endpoint canvas identical. Full ordinary-time journey unverified (original run interrupted). Safari, assistive technology, human experience and public serving unverified.",
+    "sha256": "da1434c693bb4ecf5187d411ea572359e15f88f89430743d78fff1a465dd0c3b"
+  },
+  {
+    "slug": "attention-field-20261222",
+    "title": "What everyone sees",
+    "date": "2026-12-22",
+    "description": "Stationary ceramic figures turn towards a held point; their neighbours respond through local directional coupling.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, pointer release, pause and exact reset passed; model comparison with uncoupled control passed. No Safari, assistive technology, human experience, physical or social fidelity, sustained performance or public serving qualification. Independent Laboratory comparison, not principal artwork.",
+    "sha256": "2de151648d67556bd6786e30d4709ec1feeb73d2449079d8f972a349364e425c"
+  },
+  {
+    "slug": "a-gap-in-common-20261222",
+    "title": "A gap in common",
+    "date": "2026-12-22",
+    "description": "Two clay-like fragments share a spectrum. The gap between their facing edges changes the splitting of six partials. Independent laboratory study.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, reset, six near-state spectral peak comparisons and silence passed. Human listening, physical calibration, direct file, Safari and public serving unqualified.",
+    "sha256": "7c08b97be306b73d8c9ed23fee99f8d292dc2e75dc6c8806195617d9d91fc898"
+  },
+  {
+    "slug": "what-returns-20261222",
+    "title": "What returns",
+    "date": "2026-12-22",
+    "description": "Independent Laboratory sound study: a short locally played phrase returns from a second opening in temporal retrograde and pitch inversion.",
+    "qualification": "Byte-identical standalone build and CJS model checks passed. Independent offline Chromium portrait touch-emulated full three-note input and response completed with six ended sources, nonzero analyser RMS for both phrases and no remaining voices. Original desktop full-cycle and portrait cancellation receipts preserved in parent archive. No native Safari, direct-file, public hosting, assistive-technology or human listening qualification.",
+    "sha256": "4cf863b71fbc1a8dd77edbdcee6e87e43303700d50d6014d4b756798ba128219"
+  },
+  {
+    "slug": "four-rooms-at-once-20261222",
+    "title": "Four rooms at once",
+    "date": "2026-12-22",
+    "description": "Four fictional voices share a building whose movable contents gradually disappear. Choose one room; other voices advance on the same clock. An untimed transcript remains available.",
+    "qualification": "Byte-identical build and CJS model passed. Independent offline Chromium desktop and portrait touch tests passed 64 controlled samples total, short actual playback, room selection, pause, return and transcript. Separate uninterrupted ordinary-time run observed 32.10 seconds of 96 before execution timeout; not full-duration qualification. No native Safari, direct-file, public hosting, physical-device, assistive-technology or human reading qualification.",
+    "sha256": "45d5215e627215cde4b60b61ad3c46e7152183ac4500223c6d38635bfe6ffb9a"
+  },
+  {
+    "slug": "the-carbon-copy-20261222",
+    "title": "The carbon copy",
+    "date": "2026-12-22",
+    "description": "Independent Laboratory typographic study: turn one fictional sheet between two accounts; five shared words retain their positions. Both complete accounts are available untimed.",
+    "qualification": "Byte-identical build and CJS model passed. Independent offline Chromium desktop, portrait and 320-pixel touch-emulated tests passed complete reversible flip, ten transcript statements, zero anchor displacement, no horizontal overflow or network/page errors. No native Safari, direct-file, public hosting, physical-device, assistive-technology or human reading qualification.",
+    "sha256": "eeed9a94d54730fae21404c3d27a4bcac77294d8604c4618bbbc387ba28e5179"
+  },
+  {
+    "slug": "a-table-in-two-houses-20261223",
+    "title": "A table in two houses",
+    "date": "2026-12-23",
+    "description": "Four digital prints follow a fictional table from an emptied room to ordinary use in another home. Wordless, untimed, original SVG drawings.",
+    "qualification": "Exact offline rebuild and Python model passed; Artist reported desktop and two mobile-emulated Chromium layouts passed. Native Safari, actual device, assistive technology, live hosting and human evaluation not independently verified.",
+    "sha256": "94c66ee63bb2549dda5a61ef6c82bfb08748fe3b93e4ba8ff4adda36d93f0a2a"
+  },
+  {
+    "slug": "the-photographs-are-in-order-20261223",
+    "title": "The photographs are in order",
+    "date": "2026-12-23",
+    "description": "Four untimed fictional photographs and captions from an institutional photographer in a single invented room.",
+    "qualification": "Exact original HTML reproduced; model tests passed. Independent offline Chromium desktop, portrait and narrow touch-emulated tests: all four images decoded, captions and dimensions match, return link works, no horizontal overflow, requests or page errors. Actual local HTTP browser navigation blocked by administrator policy (Photographs attempted; Unfiled not reached). No live hosting, native Safari, direct-file, physical-device, assistive-technology or human evaluation qualification.",
+    "sha256": "c51bbb8c700017047373e4c33252f447b22424fcfb69bfe2a71347e78e5261c9"
+  },
+  {
+    "slug": "the-unfiled-room-20261223",
+    "title": "The unfiled room",
+    "date": "2026-12-23",
+    "description": "Independent Laboratory comparison using the same four exact fictional photographs. Move apertures and switch between intact, retained and excluded exposures.",
+    "qualification": "Exact original HTML reproduced; model tests passed. Independent offline Chromium desktop, portrait and narrow touch-emulated tests: click/touch, keyboard, reset and 1,881,600 decoded pixel positions per profile with zero partition discrepancies; no horizontal overflow, requests or page errors. Actual local HTTP browser navigation blocked by administrator policy (Photographs attempted; Unfiled not reached). No live hosting, native Safari, direct-file, physical-device, assistive-technology or human evaluation qualification.",
+    "sha256": "a0212ee53b332019bab846eab9a47b71e2d9ad4906841c52ecda26a0b8ba971a"
   }
 ]

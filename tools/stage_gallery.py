@@ -61,6 +61,9 @@ def stage(qualified, site, sha, run):
             shutil.copyfile(vendor / 'LICENSE', work / 'vendor/LICENSE')
             for test in sorted([*(work / 'tests').glob('*.mjs'), *(work / 'tests').glob('*.cjs')]):
                 subprocess.run(['node', str(test)], cwd=work, check=True)
+            model_test = work / 'tests/model.py'
+            if model_test.is_file():
+                subprocess.run([sys.executable, str(model_test)], cwd=work, check=True)
             output = Path(directory) / 'preview.html'
             subprocess.run([sys.executable, str(work / 'tools/build.py'), str(output)], cwd=work, check=True)
             checked_copy(output, gallery / slug / 'index.html', entry['sha256'])
