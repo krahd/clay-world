@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Landscape in orbit</title><style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#181916;color:#b9b8af;font:12px/1.4 system-ui,sans-serif}body{min-height:100dvh;display:grid;place-items:center;padding:20px}main{width:min(100%, calc((100dvh - 100px)*1.535), 1320px)}canvas{width:100%;height:auto;display:block;box-shadow:0 10px 45px #0009;background:#e5e0d3}footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}h1{font:400 12px/1.4 system-ui,sans-serif;letter-spacing:.09em;margin:0}nav{display:flex;gap:6px;align-items:center}button{font:inherit;color:inherit;background:none;border:1px solid #55564f;border-radius:0;padding:7px 12px;cursor:pointer}button:hover,button:focus-visible{color:white;border-color:#ddd}button:disabled{opacity:.35;cursor:default}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:520px){body{padding:12px}main{width:100%}footer{flex-wrap:wrap}}
+</style><main><canvas width="1320" height="860" id="art" role="img" aria-label="A landscape of mountains and water appears through a continuous outward spiral of ink. Its earlier portions disappear as new portions are drawn."></canvas><footer><h1>Landscape in orbit</h1><nav><button id="play" disabled>Begin</button><button id="restart" disabled>Restart</button></nav></footer><p id="status" aria-live="polite">Loading</p></main><script>/*MODEL*/</script><script>
+'use strict';
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:false}),play=document.getElementById('play'),restart=document.getElementById('restart'),status=document.getElementById('status');
+const W=1320,H=860,M=Transit,margin=65, upper=57, lower=803, step=(lower-upper)/M.rows, N=630;
+let ink,paper,paths=[],strips=[],distances=[],offsets=[0],total=0,seconds=0,last=0,playing=false,ready=false,raf=0;
+const load=(url)=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});
+function makePaths(){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const p=c.getContext('2d');p.drawImage(ink,0,0);const v=p.getImageData(0,0,W,H).data;
+ const density=(x,y)=>v[(Math.min(H-1,Math.max(0,Math.round(y)))*W+Math.min(W-1,Math.max(0,Math.round(x))))*4]/255;
+ // The source density field is unchanged. The path is an expanding superelliptic spiral.
+ const turns=M.rows/4, angle0=-Math.PI/2, exponent=2/3.3;
+ function point(t){
+  const a=angle0+t*2*Math.PI, r=(t+.08)/(turns+.08), co=Math.cos(a), si=Math.sin(a);
+  const x=W/2+594*r*Math.sign(co)*Math.pow(Math.abs(co),exponent);
+  const y=H/2+372*r*Math.sign(si)*Math.pow(Math.abs(si),exponent);
+  const d=density(x,y); return [x,y,.24+4.9*Math.pow(d,1.12)];
+ }
+ for(let r=0;r<M.rows;r++){
+  const path=[];
+  // 180 samples per quarter turn; endpoints are exactly shared.
+  for(let j=0;j<=180;j++)path.push(point((r+j/180)/4));
+  const ds=[0]; for(let i=1;i<path.length;i++)ds.push(ds.at(-1)+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+  paths.push(path); distances.push(ds);total+=ds.at(-1);offsets.push(total);
+ }
+}
+function sample(p,k){const i=Math.min(p.length-2,Math.floor(k)),f=k-i;return p[i].map((v,j)=>v+(p[i+1][j]-v)*f);}
+function indexAt(ds,d){let lo=0,hi=ds.length-1;if(d<=0)return 0;if(d>=ds[hi])return hi;while(hi-lo>1){const m=(hi+lo)>>1;if(ds[m]>d)hi=m;else lo=m;}return lo+(d-ds[lo])/(ds[hi]-ds[lo]);}
+function drawSegment(p,ds,a,b,g=ctx){
+ const start=indexAt(ds,a),end=indexAt(ds,b); if(end-start<.00001)return;
+ const points=[sample(p,start)]; for(let i=Math.floor(start)+1;i<end;i++)points.push(p[i]);points.push(sample(p,end));
+ // Join a single variable-width ribbon; centreline geometry remains one open path.
+ const sides=[[],[]];
+ for(let i=0;i<points.length;i++){
+  const q=points[i],u=points[Math.max(0,i-1)],v=points[Math.min(points.length-1,i+1)];
+  const l=Math.hypot(v[0]-u[0],v[1]-u[1])||1, nx=-(v[1]-u[1])/l,ny=(v[0]-u[0])/l;
+  sides[0].push([q[0]+nx*q[2]/2,q[1]+ny*q[2]/2]);sides[1].push([q[0]-nx*q[2]/2,q[1]-ny*q[2]/2]);
+ }
+ g.beginPath();g.moveTo(...sides[0][0]);for(const q of sides[0].slice(1))g.lineTo(...q);for(const q of sides[1].reverse())g.lineTo(...q);g.closePath();g.fill();
+ for(const q of [points[0],points.at(-1)]){g.beginPath();g.arc(q[0],q[1],q[2]/2,0,Math.PI*2);g.fill();}
+}
+function cacheStrips(){for(let r=0;r<M.rows;r++){const p=paths[r],ys=p.map(q=>q[1]),xs=p.map(q=>q[0]);const y=Math.floor(Math.min(...ys))-4,x=Math.floor(Math.min(...xs))-4;const strip=document.createElement("canvas");strip.width=Math.ceil(Math.max(...xs))-x+5;strip.height=Math.ceil(Math.max(...ys))-y+5;const g=strip.getContext("2d");g.translate(-x,-y);g.fillStyle="#292b28";drawSegment(p,distances[r],0,distances[r].at(-1),g);strips.push({strip,x,y});}}
+function draw(){if(!ready)return;ctx.drawImage(paper,0,0);ctx.fillStyle='#292b28';const {head,tail}=M.state(seconds,total);for(let r=0;r<M.rows;r++){const s=M.segment(offsets[r],offsets[r+1],head,tail);if(s){if(head>=offsets[r+1]&&tail<=offsets[r]){const q=strips[r];ctx.drawImage(q.strip,q.x,q.y);}else drawSegment(paths[r],distances[r],...s);}}}
+function stop(){playing=false;cancelAnimationFrame(raf);play.textContent=seconds>=M.duration?'Replay':seconds===0?'Begin':'Resume';status.textContent=seconds>=M.duration?'Finished':'Paused';}
+function tick(t){if(!playing)return;if(last)seconds=Math.min(M.duration,seconds+(t-last)/1000);last=t;draw();if(seconds>=M.duration)stop();else raf=requestAnimationFrame(tick);}
+function start(){if(!ready)return;if(seconds>=M.duration)seconds=0;playing=true;last=0;play.textContent='Pause';status.textContent='Playing';raf=requestAnimationFrame(tick);}
+play.addEventListener('click',()=>playing?stop():start());restart.addEventListener('click',()=>{stop();seconds=0;draw();start()});
+Promise.all([load('data:image/png;base64,/*INK*/'),load('data:image/jpeg;base64,/*PAPER*/')]).then(([i,p])=>{ink=i;paper=p;makePaths();cacheStrips();ready=true;draw();play.disabled=false;restart.disabled=false;status.textContent='Ready';}).catch(()=>{status.textContent='Artwork could not load';});
+// Deterministic sampling for local validation, not a visible timeline or full image view.
+window.transitTest={seek(t){stop();seconds=Math.max(0,Math.min(M.duration,t));draw();},state(){return {...M.state(seconds,total),seconds,playing,ready,total}},lengths(){return distances.map(d=>d.at(-1))},continuity(){return paths.slice(0,-1).map((p,i)=>Math.hypot(p.at(-1)[0]-paths[i+1][0][0],p.at(-1)[1]-paths[i+1][0][1]));}};
+</script></html>

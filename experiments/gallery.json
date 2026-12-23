@@ -294,5 +294,165 @@
     "description": "Independent Laboratory comparison using the same four exact fictional photographs. Move apertures and switch between intact, retained and excluded exposures.",
     "qualification": "Exact original HTML reproduced; model tests passed. Independent offline Chromium desktop, portrait and narrow touch-emulated tests: click/touch, keyboard, reset and 1,881,600 decoded pixel positions per profile with zero partition discrepancies; no horizontal overflow, requests or page errors. Actual local HTTP browser navigation blocked by administrator policy (Photographs attempted; Unfiled not reached). No live hosting, native Safari, direct-file, physical-device, assistive-technology or human evaluation qualification.",
     "sha256": "a0212ee53b332019bab846eab9a47b71e2d9ad4906841c52ecda26a0b8ba971a"
+  },
+  {
+    "slug": "a-passage-for-nobody-20261222",
+    "title": "A passage for nobody",
+    "date": "2026-12-22",
+    "description": "A clay body becomes a passage through its own negative space. Approach, enter, emerge, and turn to see the other side of the unchanged sculpture.",
+    "qualification": "Actual offline sandbox-enabled Chromium desktop pointer/keyboard, portrait touch, reduced motion, pause/resume and full 97-view playback passed; CPU-rendered stations reprojected in Canvas2D, not continuous free locomotion or live WebGL. Canonical serving pending.",
+    "sha256": "ef8424b9effc34056f10080991741de925d8583958eff7d40ee57fe4c9211292"
+  },
+  {
+    "slug": "cast-of-a-crease-20261222",
+    "title": "Cast of a crease",
+    "date": "2026-12-22",
+    "description": "A folded negative volume, compared with the inherited channel cast from matched views. Independent comparative study, not principal artwork.",
+    "qualification": "Independent offline Chromium desktop and portrait touch: mode selection, rotation, reset, desktop keyboard and all 96 views decoded per viewport. Matched exterior geometry; pre-rendered frames, not live 3D or physical casting. Safari and remote serving pending.",
+    "sha256": "9f5e64e979c0b0c903438dec2815e8bfb22d46b1efa4d8b74e9e5958101c437e"
+  },
+  {
+    "slug": "two-witnesses-20261222",
+    "title": "Two witnesses",
+    "date": "2026-12-22",
+    "description": "One ceramic body casts two different human profiles. Turn it and watch the projected witnesses meet, separate and turn away.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, reduced motion and normal playback (all 180 frame indices) passed; CPU geometry and sampled projection tests passed. No native WebGL needed; Safari and publication pending.",
+    "sha256": "f51a6bbbbd84921c92c8b6d8e7e92e8be7dce5ea3f9f67267e95e15948717b7e"
+  },
+  {
+    "slug": "absent-witness-20261222",
+    "title": "A witness arriving late",
+    "date": "2026-12-22",
+    "description": "Two projected profiles share a field; rotate the source to make one shadow lag behind the other, or synchronise the pair. Laboratory comparison, not the principal artwork.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, delayed catch-up, synchronise and reset passed; all 8,100 mask pairs checked. Canvas2D from precomputed projection atlases; Safari and publication pending.",
+    "sha256": "0436e8f140e79b99a8867897a40d8bd0a9125fcbc875074ca06963765c085441"
+  },
+  {
+    "slug": "anatomy-of-an-absence-20261222",
+    "title": "Anatomy of an absence",
+    "date": "2026-12-22",
+    "description": "A terracotta body recedes as a pale cast of its hollow spaces takes shape. The visitor controls the passage between them.",
+    "qualification": "Independent offline Chromium desktop pointer/keyboard and portrait touch passed; geometry partition and all 81 section endpoints verified. Pre-rendered frames, not live WebGL. Safari and remote serving pending.",
+    "sha256": "e1b357507da49418f6714d312b050e36d6c5241bdef723da5de5c7892c7ba2dc"
+  },
+  {
+    "slug": "absence-in-time-20261222",
+    "title": "Absence in time (temporal comparison)",
+    "date": "2026-12-22",
+    "description": "The same clay and cast sequence unfolds at composed speed, with pause and replay rather than depth selection. Comparative study, not independent artistic selection.",
+    "qualification": "Independent offline Chromium desktop uniform and portrait weighted full real-time playback, pause/resume and replay passed. Uniform timing is the immutable preview; weighted control retained in source. Safari and remote serving pending.",
+    "sha256": "b25761313d0a394b61bc7a740d9943b4d5829db86a220f3b9bbc842ce6b9d513"
+  },
+  {
+    "slug": "an-object-in-five-voices-20261222",
+    "title": "An object in five voices",
+    "date": "2026-12-22",
+    "description": "A fixed ceramic-like relief becomes an audible score. A moving reader traverses 46 cuts on five rings; choose a radius or reverse direction to hear a different reading.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, Web Audio signal, reverse, pause and post-pause silence passed. Complete ordinary-time in-memory revolution passed; direct local-file navigation blocked by administrator policy. Human listening, Safari, assistive technology and public serving unverified.",
+    "sha256": "00871f44d9ddb8f6976d25f931e85aecf1561708f614538c3922b5d5c03010f9"
+  },
+  {
+    "slug": "a-single-resonator-20261222",
+    "title": "A single resonator",
+    "date": "2026-12-22",
+    "description": "A comparative study of the Artist’s five-ring relief: its 46 incisions excite shared resonant modes rather than ring-specific pitches.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, Web Audio signal, reverse, pause and post-pause silence passed. Complete ordinary-time in-memory revolution passed; direct local-file navigation blocked by administrator policy. Human listening, Safari, assistive technology and public serving unverified.",
+    "sha256": "0cbc0910258573bbc5a6eddeba8793e5ad20e76f630cde13556aee9e55f4798a"
+  },
+  {
+    "slug": "a-body-held-quiet-20261222",
+    "title": "A body held quiet",
+    "date": "2026-12-22",
+    "description": "A sounding clay-like body whose local resonances are attenuated by contact. Its powder-like surface reveals changing nodal patterns.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, damping, restoration, mute, pause and post-pause silence passed; original internal audio capture and model cycle evidence preserved. Full ordinary-time cycle, direct file, Safari, subjective listening and public serving unqualified.",
+    "sha256": "44e6b848949b4f01577de3e3d5c0c01c45a6e137f9086589d73513243fe616f2"
+  },
+  {
+    "slug": "the-present-is-not-a-surface-20261222",
+    "title": "The present is not a surface",
+    "date": "2026-12-22",
+    "description": "An evolving moving image whose local time can be held back by contact. Released regions move again but remain out of phase.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop mouse, portrait touch, keyboard, pause, reset, reduced motion and local-time model checks passed. Full ordinary-time cycle, direct file, Safari, assistive technology, human interpretation and public serving unqualified.",
+    "sha256": "93ec0ed9f4b35e61f52aa62f8e82c35dada5f20d242e0e759695260537851edb"
+  },
+  {
+    "slug": "borrowed-seconds-20261222",
+    "title": "Borrowed seconds",
+    "date": "2026-12-22",
+    "description": "Transfer local elapsed time between two regions of a moving image. Independent laboratory comparison using the same frames.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop mouse and portrait touch, source retention, destination acceleration, conserved signed offsets, Space, pause and reset passed. Keyboard spatial feedback incomplete; full ordinary-time cycle, reduced motion, direct file, Safari, assistive technology and public serving unqualified.",
+    "sha256": "395d583cfe7c0dce5963f20a6034a79f92f17cd38af3acd66788954675970427"
+  },
+  {
+    "slug": "after-the-motion-20261222",
+    "title": "After the motion",
+    "date": "2026-12-22",
+    "description": "A suspended body comes to rest while its shadow continues moving through its earlier poses.",
+    "qualification": "Rebuilt byte-identically; 441-state model and sampled desktop/portrait interaction passed (Artist and Overseer). Laboratory independently recorded complete ordinary-time desktop Chromium playback, endpoint hold, replay and reset. Development independently rebuilt and reran model checks. Fresh portrait full-playback attempt interrupted before final receipt. Safari, assistive technology and human viewing unqualified.",
+    "sha256": "7af798430bef08a04bf031fde88f8e45462c9deb4457f9dc587372895f337271"
+  },
+  {
+    "slug": "before-the-motion-20261222",
+    "title": "Before the motion",
+    "date": "2026-12-22",
+    "description": "The same suspended body and shadow with their time histories exchanged. Independent Laboratory comparator.",
+    "qualification": "Rebuilt byte-identically; 441-state model and 4,401-state role-exchange comparison passed. Laboratory recorded full ordinary-time desktop Chromium playback, endpoint hold, replay and reset. Development independently rebuilt and reran model checks. Fresh portrait full-playback attempt interrupted before final receipt. Safari, assistive technology and human viewing unqualified.",
+    "sha256": "9ac3154a0c88e8654e11c1313c3642eb827c13cb7ce9b259f08d5cee7c71660a"
+  },
+  {
+    "slug": "room-for-one-more-20261222",
+    "title": "Room for one more",
+    "date": "2026-12-22",
+    "description": "A ceramic inscription repeats until readable language becomes texture.",
+    "qualification": "Byte-identical build; 68,001 model times, 144 ordered states and all 144 frame assets verified. Independent desktop Chromium in-memory reduced-motion, seek, restart, pause and keyboard tests passed. No complete ordinary-time, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "87a723f054ebe41cd0b7a2fd6d30be3225c72c11246b08742e70ce936ad22ce2"
+  },
+  {
+    "slug": "room-made-by-erasure-20261222",
+    "title": "Room made by erasure",
+    "date": "2026-12-22",
+    "description": "Seven inscription sites are repeatedly scraped and rewritten, leaving traces. Independent Laboratory comparison.",
+    "qualification": "Byte-identical build; 68,001 model times, 144 ordered states and all 144 frame assets verified. Independent portrait Chromium in-memory reduced-motion, seek, restart, pause and keyboard tests passed. No complete ordinary-time, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "4dbe2d8e49446947eba7de0ae82d7ab6a1c3c1a780f2ba62c528ef147c629747"
+  },
+  {
+    "slug": "landscape-in-transit-20261222",
+    "title": "Landscape in transit",
+    "date": "2026-12-22",
+    "description": "A continuous line traces an imagined landscape; only a moving fraction of its length is visible.",
+    "qualification": "Byte-identical standalone build; 94,001 model times; independent desktop and portrait touch-emulated Chromium sampled frames, short playback, pause, restart, keyboard/touch and reduced-motion tests passed. No external requests or page errors. No complete ordinary-time playback, direct-file, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "d71149133cc3b78eb1f0bbb3fa21913783d001ff7458068809ba99093b0cce18"
+  },
+  {
+    "slug": "landscape-in-orbit-20261222",
+    "title": "Landscape in orbit",
+    "date": "2026-12-22",
+    "description": "Rejected Laboratory comparison: a spiral traverses the same ink field. Preserved as a study, not a replacement.",
+    "qualification": "Byte-identical standalone build; 94,001 model times; independent desktop and portrait touch-emulated Chromium sampled frames, short playback, pause, restart, keyboard/touch and reduced-motion tests passed. No external requests or page errors. No complete ordinary-time playback, direct-file, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "e8784166bd9ce64369ff6334876d6f5329b3068f72dc64b3e22abc32a29a3378"
+  },
+  {
+    "slug": "the-distance-of-the-shore-20261222",
+    "title": "The distance of the shore",
+    "date": "2026-12-22",
+    "description": "A finite drawing in which individual marks migrate between two coastal landscapes.",
+    "qualification": "Byte-identical standalone build; sampled model tests and independent offline desktop and portrait touch-emulated Chromium tests passed, including five rendered states, matched canvas digests, keyboard/touch, short playback, pause/restart. No external requests or page errors in those tests. Fresh uninterrupted playback attempt observed 20 seconds before execution termination; not full-duration, direct-file, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "df3b524ac9aba826b289499fb35f26368c381f49cfc3a75d6a3e77a13727cabd"
+  },
+  {
+    "slug": "a-crossing-without-a-shore-20261222",
+    "title": "A crossing without a shore",
+    "date": "2026-12-22",
+    "description": "Rejected Laboratory comparison: a drawing accumulates sampled trajectories from the coastal work. Preserved as a study, not a replacement.",
+    "qualification": "Byte-identical standalone build; sampled model tests and independent offline desktop and portrait touch-emulated Chromium tests passed, including five rendered states, matched canvas digests, keyboard/touch, short playback, pause/restart. No external requests or page errors in those tests. Fresh uninterrupted playback attempt observed 20 seconds before execution termination; not full-duration, direct-file, native Safari, assistive technology or human viewing qualification.",
+    "sha256": "489cf56f3d2ba6bef1f75fca1554d7afcdeb94129a587032f1a1f2995e7aecd5"
+  },
+  {
+    "slug": "the-lights-across-the-water-20261222",
+    "title": "The lights across the water",
+    "date": "2026-12-22",
+    "description": "A finite 46-second original stereo composition: two groups of coastal windows answer each other and fall dark.",
+    "qualification": "Byte-identical standalone build and CJS score checks passed; independent offline desktop/portrait Chromium sampled five rendered states, keyboard/touch, short playback, pause/restart. Uninterrupted ordinary-time desktop playback observed 25.16 seconds before tool timeout, not the full 46 seconds. No native Safari, direct-file, public hosting, assistive-technology or human listening qualification.",
+    "sha256": "a3d59dd65ec0fd0e76d2f676941f35144557269bb67c3ef9fd935fb27b2ec8db"
   }
 ]

@@ -1,0 +1,5 @@
+# Anatomy of an absence
+
+A single, reversible sculptural passage: the ceramic body recedes and its enclosed negative space becomes a pale cast. Drag horizontally across the sculpture or use the native depth slider. Keyboard: arrows, Home, End. No score, progress persistence, audio, network, or external resources. The work uses 81 pre-rendered 704 × 704 sections of one authored scalar field, not live WebGL or a physical simulation.
+
+Build the offline HTML from the checked-in exact render frames using `python tools/build.py OUTPUT.html`. Python standard library only. To regenerate the frames, `python tools/render.py src/frames --frames 81 --size 704` (NumPy, Numba, Pillow; CPU; version pins in requirements-render.txt). JPEG bytes can differ across library/compiler versions; use the archived frames for an exact HTML build. `python tests/geometry.py` checks volume partition and endpoints. `python tests/browser.py OUTPUT.html EVIDENCE_DIR` uses Playwright and installed Chromium; offline page content, sandbox enabled, desktop and mobile input. No live serving, Safari, actual local-file navigation, assistive-tech or human experience claim.

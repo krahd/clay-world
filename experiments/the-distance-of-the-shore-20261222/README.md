@@ -1,0 +1,7 @@
+# The distance of the shore
+
+Artist study, 22 December 2026. A silent 78-second, manually started drawing. 12,500 individual ink-like marks travel from one shore to the other. The mark count is constant, not the total ink area: stroke length, width and direction vary. No automatic loop, audio, network or persistent visitor data. The artwork ends in stillness. Pause/resume and restart controls are available. The canvas fits portrait screens, but a larger landscape display is preferable.
+
+Build offline with Python 3: `python tools/build.py index.html`. The generated HTML is self-contained. `node tests/model.cjs` tests sampled bounds, endpoints and persistent mark count. Install the pinned Playwright test dependency and system Chromium, then as a non-root user with Chromium sandbox support run `python tests/browser.py index.html evidence` (sampled frames and short playback; not a full-duration test).
+
+`assets/marks.json` is original procedural geometry. Regenerate with NumPy 2.3.5 and `python tools/render.py`. `assets/paper.jpg` is the exact procedural paper from Landscape in transit, included as a complete local asset. Its generator is in the exact prior handoff `clay-world-landscape-in-transit-2026-12-22.zip` (SHA256 7569a05cd80d4f7984505729c9c98a46aba98c9e9fd3d30c57dd9a1a72e587cc), under `public-port/experiments/landscape-in-transit-20261222/tools/render.py`. No external imagery or private records. Paper SHA256 634843343c3d3f87326a311f5913f37bb09059a5fb876c25a6b01ff6fd3b58f7.

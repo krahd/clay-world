@@ -23,3 +23,7 @@ GitHub Actions qualifies each build; on main, a successful run publishes the gen
 ## Studio archive
 
 Browse earlier works and independent experiments at https://krahd.github.io/clay-world/gallery/ after the gallery deployment passes. The root URL remains the current artwork; previews are not artistic selections or production releases. Each registered entry has a permanent slug, source link, date, explicit qualification limits and content hash. `experiments/gallery.json` is the allowlist. Each preview lives at `experiments/<slug>/` with its original source, `tools/build.py <output.html>`, and `.mjs` tests. The gallery builder reconstructs the canonical Three.js vendor in a temporary directory. Register only audited project material and a reproducible build; use a new slug for materially different versions. Keep failed or non-browseable work in Git with accurate provenance rather than mislabelling it as playable.
+
+### Restoring asset-heavy historical experiments
+
+Some recovered artworks preserve exact binary assets in deduplicated, immutable ZIP packs under `experiments/asset-packs/`. The original text source is directly browseable, and each experiment's `asset-pack.json` records original paths and cryptographic hashes. `python3 tools/restore_assets.py experiments/<slug> /tmp/<slug>` creates a fresh source copy and restores the exact assets; the gallery builder does this automatically before tests and builds. See [recovery provenance](experiments/RECOVERY-20261223.md). This packaging does not alter the artworks or their build hashes.

@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),M=require('../model.js');
+const s=M.create(160,100);const sum=()=>s.offset.reduce((a,b)=>a+b,0);const at=(x,y)=>s.offset[y*s.w+x];
+for(let i=0;i<40;i++)M.advance(s,.1,{from:{x:.25,y:.5},to:{x:.75,y:.5}});
+assert(Math.abs(sum())<1e-8);assert(Math.abs(at(40,50)+4)<1e-9);assert(Math.abs(at(120,50)-4)<1e-9);assert.equal(at(80,0),0);
+assert(Math.abs(M.phase(s,50*160+40))<1e-8);assert(Math.abs(M.phase(s,50*160+120)-16)<1e-8);
+const prev=s.offset.slice();M.advance(s,.1);assert.deepEqual(prev,s.offset);
+for(let i=0;i<400;i++)M.advance(s,.1,{from:{x:0,y:0},to:{x:.65,y:.8}});assert(Math.abs(sum())<1e-7);assert(s.offset.every(Number.isFinite));
+const old=s.offset.slice();M.advance(s,.1,{from:{x:.5,y:.5},to:{x:.5,y:.5}});assert.deepEqual(old,s.offset);
+assert.throws(()=>M.advance(s,-.1));console.log('PASS conservation, local counterflow, clipped boundary normalization, persistent offsets, coincident endpoints, wrap');
+const alias=M.create(160,100);for(let i=0;i<360;i++)M.advance(alias,.1,{from:{x:.25,y:.5},to:{x:.75,y:.5}});assert(Math.abs(alias.offset[50*160+40]+36)<1e-7);assert(Math.abs(alias.offset[50*160+120]-36)<1e-7);const distance=(a,b)=>Math.abs((a-b+108)%72-36);assert(distance(M.phase(alias,50*160+40),M.phase(alias,0))<1e-7);assert(distance(M.phase(alias,50*160+120),M.phase(alias,0))<1e-7);console.log('Counterexample: equal one-cycle transfer leaves centre phases visually indistinguishable from untouched region; shoulders may still differ.');

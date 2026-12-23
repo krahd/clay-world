@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The distance of the shore</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#20211e;color:#c8c5b9;font:12px/1.5 system-ui,sans-serif}body{min-height:100dvh;display:grid;place-items:center;padding:18px}main{width:min(100%,calc((100dvh - 84px)*1.535),1320px)}canvas{width:100%;height:auto;display:block;background:#e5dfd1;box-shadow:0 12px 50px #0007}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:9px}h1{font-size:12px;font-weight:400;letter-spacing:.09em;margin:0}nav{display:flex;gap:8px}button{font:inherit;color:inherit;background:none;border:1px solid #66675f;padding:7px 12px;cursor:pointer}button:focus-visible{outline:2px solid white}button:disabled{opacity:.4}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:600px){body{padding:10px}footer{flex-wrap:wrap}}
+</style></head><body><main><canvas id="art" width="1320" height="860" role="img" aria-label="A drawing of a coast gradually gives its individual ink marks to a second shore. Every mark travels between the two drawings without disappearing."></canvas><footer><h1>The distance of the shore</h1><nav><button id="play" disabled>Begin</button><button id="restart" disabled>Restart</button></nav></footer><p id="status" aria-live="polite">Loading</p></main><script>/*MODEL*/</script><script>
+const rows=/*MARKS*/;const canvas=document.querySelector('canvas'),g=canvas.getContext('2d',{alpha:false}),play=document.querySelector('#play'),restart=document.querySelector('#restart'),status=document.querySelector('#status');let ready=false,t=0,active=false,last=0,raf=0;
+const paper=new Image();paper.src='data:image/jpeg;base64,/*PAPER*/';
+function draw(){if(!ready)return;g.drawImage(paper,0,0,1320,860);g.lineCap='round';
+ // Group brush widths, retaining the same marks from one scene to the other.
+ const batches=Array.from({length:4},()=>new Path2D());
+ for(let i=0;i<rows.length;i++){let [x,y,a,l,w,q]=Shore.mark(t,i,rows[i],rows.length);const p=batches[Math.min(3,Math.max(0,Math.floor((w-.30)/.25)))];const dx=Math.cos(a)*l*.5,dy=Math.sin(a)*l*.5;p.moveTo(x-dx,y-dy);p.quadraticCurveTo(x-dy*.10,y+dx*.10,x+dx,y+dy);}
+ for(let j=0;j<4;j++){g.strokeStyle=['#655b4c','#4a4035','#342b24','#251f19'][j];g.lineWidth=.44+j*.24;g.stroke(batches[j]);}
+}
+function pause(){active=false;cancelAnimationFrame(raf);play.textContent=t>=Shore.duration?'Replay':t===0?'Begin':'Resume';status.textContent=t>=Shore.duration?'Finished':'Paused';}
+function frame(now){if(!active)return;if(last)t=Math.min(Shore.duration,t+(now-last)/1000);last=now;draw();if(t>=Shore.duration)pause();else raf=requestAnimationFrame(frame);}
+function start(){if(!ready)return;if(t>=Shore.duration)t=0;active=true;last=0;play.textContent='Pause';status.textContent='Playing';raf=requestAnimationFrame(frame);}
+play.onclick=()=>active?pause():start();restart.onclick=()=>{pause();t=0;draw();start()};paper.onload=()=>{ready=true;draw();play.disabled=false;restart.disabled=false;status.textContent='Ready';};paper.onerror=()=>status.textContent='Artwork could not load';
+window.shoreTest={seek(v){pause();t=Math.max(0,Math.min(Shore.duration,v));draw()},state(){return {t,active,ready,count:rows.length}},counts(){const c=[0,0,0];for(let i=0;i<rows.length;i++){const q=Shore.state(t,i,rows.length);c[q===0?0:q===1?2:1]++}return c;}};
+</script></body></html>

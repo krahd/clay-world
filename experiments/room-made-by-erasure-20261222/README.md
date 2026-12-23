@@ -1,0 +1,7 @@
+# Room made by erasure
+
+Silent 68-second comparative moving image. The same sentence occupies seven fixed inscription sites. Once filled, a site is scraped before the next inscription; earlier impressions leave wear. There are 75 inscription events and 68 erasures, rather than the original's 144 compressed statements. The 144-frame timing and ceramic material are inherited from Room for one more; the change is explicitly an artistic model rather than a claim about physical clay. There is no viewer task or automatic loop.
+
+Build: `python tools/build.py /tmp/room-made-by-erasure.html` (stdlib, exact supplied JPEGs). Tests: `node tests/model.cjs`; `python tests/assets.py` (Pillow); `python tests/browser.py /tmp/room-made-by-erasure.html /tmp/evidence desktop` (or `portrait`/`full`, sandbox-enabled Chromium as non-root). Regenerate images with `python tools/render.py`, using `requirements-render.txt` and installed DejaVu Serif as described in the original material renderer. No font is distributed. Exact supplied asset bytes are the build authority. No external connections, data collection, or third-party downloaded imagery.
+
+Source relationship: derived from reviewed public-port source in clay-world-room-for-one-more-2026-12-22.zip (SHA256 f374e5eb3d4c95370f247427b323959cd69e2db93205af029431dd92a5fa424e), not a verified remote parent commit. The laboratory's source is isolated; no principal artwork selection implied.

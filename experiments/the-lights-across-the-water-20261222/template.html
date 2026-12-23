@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The lights across the water</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d13;color:#c6c9cb;font:14px Georgia,serif;min-height:100dvh;display:grid;place-items:center}main{width:min(100%,1260px);padding:clamp(12px,3vw,40px)}figure{margin:0;position:relative;box-shadow:0 15px 65px #0008}canvas{width:100%;display:block;aspect-ratio:8/5;background:#101923}nav{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:10px}button{border:1px solid #626970;border-radius:2px;background:transparent;color:inherit;padding:9px 15px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #ebd19d;outline-offset:3px}small{font:12px Georgia,serif;letter-spacing:.045em;color:#a4a9ac}h1{font:normal 14px Georgia,serif;letter-spacing:.04em;margin:0}#controls{display:flex;gap:8px;align-items:center}#status{min-height:1em;margin:10px 0 0} @media(max-width:450px){nav{flex-wrap:wrap}h1{font-size:13px}}
+</style><main><figure><canvas id="image" width="1440" height="900" aria-label="A dark coastal landscape; distant windows answer one another with brief lights and music."></canvas></figure><nav><h1>The lights across the water</h1><div id="controls"><button id="play" disabled>Begin</button><button id="reset" disabled>Restart</button></div><small>46 seconds · stereo</small></nav><p id="status" role="status"></p><audio id="sound" preload="auto" src="data:audio/mpeg;base64,@@AUDIO@@"></audio></main>
+<script>
+const score=@@SCORE@@;
+const pic=new Image();pic.src='data:image/jpeg;base64,@@IMAGE@@';
+const c=document.getElementById('image'),ctx=c.getContext('2d'),a=document.getElementById('sound'),play=document.getElementById('play'),reset=document.getElementById('reset'),status=document.getElementById('status');
+let ready=false,raf=0;const W=c.width,H=c.height;
+// The windows have their own luminous persistence: they are not waveform meters.
+function render(t){if(!ready)return;ctx.drawImage(pic,0,0);for(const e of score.events){const age=t-e.t;if(age<0||age>3.5)continue;const w=score.windows[e.i],x=w.x*W,y=w.y*H;const env=(1-Math.exp(-age*38))*Math.exp(-age/(e.side?.9:1.1))*e.v;
+ const radius=e.side?12:20;const g=ctx.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,`rgba(244,174,94,${env*.7})`);g.addColorStop(1,'rgba(244,174,94,0)');ctx.fillStyle=g;ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+ ctx.fillStyle=`rgba(255,220,155,${Math.min(1,env*1.7)})`;ctx.fillRect(x-w.w/2,y-w.h/2,w.w,w.h);
+ const start=w.water*H;for(let k=0;k<15;k++){const yy=start+k*3.8,shift=Math.sin(k*2.3+e.i*3.5+age*.7)*5,span=(1+k*.36)*(e.side?.64:1);ctx.fillStyle=`rgba(224,153,83,${env*(1-k/16)*.24})`;ctx.fillRect(x+shift-span/2,yy,span,1);}
+}}
+function frame(){render(a.currentTime);if(!a.paused&&!a.ended)raf=requestAnimationFrame(frame)}
+function refresh(){play.textContent=a.ended?'Begin again':a.paused?(a.currentTime>0?'Resume':'Begin'):'Pause';reset.disabled=!ready;}
+async function toggle(){if(!ready)return;try{if(a.paused||a.ended){if(a.ended)a.currentTime=0;await a.play()}else a.pause();status.textContent=''}catch(err){status.textContent='Playback unavailable. Try again.'}}
+play.onclick=toggle;reset.onclick=()=>{a.pause();a.currentTime=0;render(0);refresh()};
+a.onplay=()=>{cancelAnimationFrame(raf);frame();refresh()};a.onpause=()=>{cancelAnimationFrame(raf);render(a.currentTime);refresh()};a.onended=()=>{cancelAnimationFrame(raf);render(score.duration);refresh()};a.onseeked=()=>render(a.currentTime);a.onerror=()=>{status.textContent='Audio could not be decoded.';};
+pic.onload=()=>{ready=true;render(0);play.disabled=false;reset.disabled=false;refresh()};if(pic.complete&&pic.naturalWidth)pic.onload();
+// Explicitly sampled by browser qualification; playback itself follows the media clock.
+window.art={render,score};
+</script></html>

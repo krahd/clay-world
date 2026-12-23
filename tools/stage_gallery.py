@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from restore_assets import restore_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/krahd/clay-world'
@@ -55,6 +56,7 @@ def stage(qualified, site, sha, run):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory) / 'source'
             shutil.copytree(source, work)
+            restore_assets(work, ROOT / 'experiments' / 'asset-packs')
             # Use the exact canonical runtime instead of duplicating 692 KB per preview.
             (work / 'vendor').mkdir(exist_ok=True)
             (work / 'vendor/three.module.min.js').write_bytes(b''.join(p.read_bytes() for p in sorted(vendor.glob('three.module.min-*.txt'))))

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "archive_sha256": "d0aa7940a7b53b63d731f0a419e97a8cd888226423c7befb810a533ad92aee6c",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "d0aa7940a7b53b63d731f0a419e97a8cd888226423c7befb810a533ad92aee6c",
+      "bytes": 585953
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/axis0.png",
+      "sha256": "c82733cc507c5fb0122f0559ec99745d026e026da16140b6d188dff47ef41330",
+      "git_blob": "ac9eee2230e4046509f40d00726abfa451925728",
+      "bytes": 303086
+    },
+    {
+      "path": "assets/axis1.png",
+      "sha256": "22cca762b88afeca433980b5dae17e2021cbf4b7aec5b5a587441bb3922abb81",
+      "git_blob": "27f182fb87e7d4925402af124d2ec800ff4a80b2",
+      "bytes": 302103
+    }
+  ]
+}

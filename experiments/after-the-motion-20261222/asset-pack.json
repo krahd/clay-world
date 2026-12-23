@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "archive_sha256": "97c7695eb19740723015d699abe9c0daaba362092cb91ba0c082d73ec6dc8c99",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "97c7695eb19740723015d699abe9c0daaba362092cb91ba0c082d73ec6dc8c99",
+      "bytes": 756793
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/shadow.png",
+      "sha256": "d17eb8ad8a5e75d924c8f95a232c267d8716e66eb13a54d0561e0c4665503923",
+      "git_blob": "e82adf0fa9b34d8a4d301bdb7954610b7141669b",
+      "bytes": 22485
+    },
+    {
+      "path": "assets/wall.jpg",
+      "sha256": "71ef4abcca9e1367d9dbc726a734ebd7d689436a0ff72f62b53abebdfa626677",
+      "git_blob": "f81c7b1ab809815acad2d621466017194129f466",
+      "bytes": 306322
+    },
+    {
+      "path": "assets/weight.png",
+      "sha256": "98adf4f2dd4e0a62f4ff22d31ed25ce7c373ba8f4215576b2454bf723b854ee2",
+      "git_blob": "dcbe140497aa69c9fa51bb731b2e8176f42f97f6",
+      "bytes": 432913
+    }
+  ]
+}

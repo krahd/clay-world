@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "archive_sha256": "620be513534991c79452f05eb6ea6da57b276a83fb9144403eda9c52856f160b",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "620be513534991c79452f05eb6ea6da57b276a83fb9144403eda9c52856f160b",
+      "bytes": 1249441
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/field.bin",
+      "sha256": "3fbb0cb01a44d22222af811839e41387d8792f61984fc7eb1aa7adca2230f075",
+      "git_blob": "dfe6a3908aa45201d697d2b3d8dc3b0307e9e65f",
+      "bytes": 2080000
+    }
+  ]
+}

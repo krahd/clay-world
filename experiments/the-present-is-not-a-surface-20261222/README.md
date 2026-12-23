@@ -1,0 +1,5 @@
+# The present is not a surface
+
+An interactive moving image. Hold a place in a continually moving image to retain its current local time. After release that region moves again, but remains out of phase with its surroundings. The visible field is an original procedural rendering, not a simulation of physical clay. A 36-second loop is sampled into 72 frames; the compositor interpolates adjacent frames at each pixel's local time.
+
+Build with Python 3: `python tools/build.py /path/to/index.html`. All 72 required JPEG frames are included; no network or runtime dependency. Optional asset regeneration: `python -m pip install -r requirements-render.txt`, then `python tools/render.py`. Verify with `node tests/model.cjs`. Optional browser validation: Python Playwright and installed Chromium, run as a non-root user: `python tests/browser.py /path/to/index.html /path/to/evidence`. Use the supplied standalone HTML or serve it statically. No remote storage or telemetry. Space holds time at the keyboard contact position, arrows reposition it; Pause/Continue and Begin again are available. Reduced-motion preference starts paused.

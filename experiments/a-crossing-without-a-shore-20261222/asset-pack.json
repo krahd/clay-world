@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "archive_sha256": "3af33d7d3d2c3cabeacf0d55aae9f0dc80ac571a506b3c1ebaa0a171f88d2f27",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "3af33d7d3d2c3cabeacf0d55aae9f0dc80ac571a506b3c1ebaa0a171f88d2f27",
+      "bytes": 129434
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/paper.jpg",
+      "sha256": "634843343c3d3f87326a311f5913f37bb09059a5fb876c25a6b01ff6fd3b58f7",
+      "git_blob": "440a4b3add0160579e74d0ede398a2aebfe3ebe5",
+      "bytes": 132358
+    }
+  ]
+}

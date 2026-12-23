@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),V=require('../model.js'),score=require('../score.json');
+let count=score.rings.reduce((s,r)=>s+r.events.length,0),forward=V.crossings(score,0,1),back=V.crossings(score,1,0);
+assert.equal(forward.length,count);assert.deepEqual(back,forward.slice().reverse());
+for(let dir of [-1,1]){let all=V.crossings(score,.013,.013+dir*3),pieces=[];for(let j=0;j<300;j++)pieces.push(...V.crossings(score,.013+dir*j/100,.013+dir*(j+1)/100));assert.deepEqual(pieces,all)}
+for(let p=0;p<1;p+=.013)for(let i=0;i<5;i++){let w=V.weights(score,V.ringRadius(score.rings[i],p),p);assert.equal(w[i],1);assert.ok(w.every(x=>x>=0&&x<=1));assert.ok(w.reduce((a,b)=>a+b,0)<1.12)}
+const sr=24000,voices=score.rings.map((r,i)=>V.voice(r,i,sr));const samples=new Float32Array(sr*28),events=V.crossings(score,0,2);
+let stats=[];voices.forEach((v,i)=>{let peak=0,energy=0;for(let x of v){assert.ok(Number.isFinite(x));peak=Math.max(peak,Math.abs(x));energy+=x*x}assert.ok(peak>.2&&peak<1);assert.equal(v[0],0);assert.ok(Math.abs(v.at(-1))<.001);assert.deepEqual(v,V.voice(score.rings[i],i,sr));stats.push({ring:i,peak,rms:Math.sqrt(energy/v.length)})});
+for(let e of events){let r=.26+.58*e.at/2,amp=e.amp*V.weights(score,r,e.at)[e.i]*.48*.55,at=Math.round(e.at*score.period*sr),v=voices[e.i];for(let n=0;n<v.length&&at+n<samples.length;n++)samples[at+n]+=v[n]*amp;}
+let peak=samples.reduce((a,x)=>Math.max(a,Math.abs(x)),0);assert.ok(peak>.04&&peak<.5);console.log(JSON.stringify({cuts:count,directionReversal:true,chunkInvariance:true,voices:stats,renderPeak:peak},null,2));
+if(process.argv[2]){let out=Buffer.alloc(44+samples.length*2);out.write('RIFF');out.writeUInt32LE(out.length-8,4);out.write('WAVEfmt ',8);out.writeUInt32LE(16,16);out.writeUInt16LE(1,20);out.writeUInt16LE(1,22);out.writeUInt32LE(sr,24);out.writeUInt32LE(sr*2,28);out.writeUInt16LE(2,32);out.writeUInt16LE(16,34);out.write('data',36);out.writeUInt32LE(samples.length*2,40);samples.forEach((x,i)=>out.writeInt16LE(Math.round(x*32767),44+i*2));require('fs').writeFileSync(process.argv[2],out)}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "archive_sha256": "b92f22949501590cd7c94daa8a9abe2ee36b168cbbab49ae1379be3c7d56c815",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "b92f22949501590cd7c94daa8a9abe2ee36b168cbbab49ae1379be3c7d56c815",
+      "bytes": 1715607
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/plate.png",
+      "sha256": "69d58c2123dc56a072b49238f7fef56d1997d5245f9b386b2546c18eea911b02",
+      "git_blob": "ea0b55d516eb40e6ebb0041774e8828fc2aa63a7",
+      "bytes": 1714909
+    }
+  ]
+}

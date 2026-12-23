@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "archive_sha256": "8c1b6a6a817e36cdd6ebb210626a8dfbe94cca21ef734515a2eb91458561c0c4",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "8c1b6a6a817e36cdd6ebb210626a8dfbe94cca21ef734515a2eb91458561c0c4",
+      "bytes": 1042503
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/night.jpg",
+      "sha256": "4f0d1564d72a03132676feaa5b62d4df17efc0274f9dc2be654bcebe7d517810",
+      "git_blob": "cf0f99bf9721194ba0a573883a27274785b66f23",
+      "bytes": 193713
+    },
+    {
+      "path": "assets/score.mp3",
+      "sha256": "91ea23eae8de94ae4806bdbc9686af43013e9a2357f950ef5bf988cf942ac142",
+      "git_blob": "2ee73c920622388de8ca95f325f98b5640d2aab4",
+      "bytes": 921121
+    }
+  ]
+}

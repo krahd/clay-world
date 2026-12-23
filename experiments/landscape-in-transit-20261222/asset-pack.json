@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "archive_sha256": "55e5368fa71a5ce5f30e14361853597cc5e840c7e7642af68cbaa679dec6f128",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "sha256": "55e5368fa71a5ce5f30e14361853597cc5e840c7e7642af68cbaa679dec6f128",
+      "bytes": 365112
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/ink.png",
+      "sha256": "a0d475c62f05e5e72c8f14899dadb21ea9e3314ff1c0a145577eb5f0d41cb4e2",
+      "git_blob": "f33552708d5a0ff1fd69aafb35127b1ded7d9dde",
+      "bytes": 235447
+    },
+    {
+      "path": "assets/paper.jpg",
+      "sha256": "634843343c3d3f87326a311f5913f37bb09059a5fb876c25a6b01ff6fd3b58f7",
+      "git_blob": "440a4b3add0160579e74d0ede398a2aebfe3ebe5",
+      "bytes": 132358
+    }
+  ]
+}
