@@ -1,0 +1,13 @@
+# The loose floor — Clay World / Play Design
+
+Independent comparative prototype, not a release or a replacement for Borrowed Moon. All three inhabitants share one deformable clay room. Drag up/down on a fingerprint region to lift or lower the floor; a tap makes a shallow hollow. The pearl rolls on the resulting continuous surface and the inhabitants can exchange it. Dog noses it onward, Flower redirects it according to the terrain or the last speaker, Monster sends it back. Their finite replies leave shaped impressions. The next gesture starts a new exchange; there is no requirement that every character participate. The trail is material memory rendered on the surface, not a force affecting motion. Undo restores the previous clay height configuration, not time or pearl position.
+
+Sound is off by default. Motion can be set to still (discrete 1.8s settling steps), and ordinary buttons provide equivalent regional shaping and rolling. The latest actual contact impressions are described in encounter order in both native and flat views, including multi-reply still steps; a polite live region changes only when the marks change. No WebGL: flat room and controls remain usable. No accounts, external resources, purchases, scores, timers, storage or data collection.
+
+## Run offline
+
+`python tools/build.py loose-floor.html` (Python 3 standard library). Open the generated HTML in a browser. It embeds the pinned, previously recovered Three.js r170 and its MIT licence. No CDN. Build script verifies the vendor SHA-256. This isolated prototype duplicates the runtime provisionally; canonical Development should deduplicate against existing vetted vendor bytes on integration, rather than change the established baseline.
+
+`node tests/play.mjs` and `node tests/ui.mjs` (Node 22). The former exercises deterministic model, actual Three CPU geometry and raycasting, bounds, finite exchanges and material marks. The latter exercises authored event handlers with API doubles, not a native browser. Optional software projections: `node tools/project.mjs <geometry-dir>` then `python tools/illustrate.py <geometry-dir> <image-dir>` (NumPy, Pillow, Numba). These are static illustrations from actual scene geometry, not WebGL frames. Native GPU render, actual pointer/keyboard/touch, accessibility, audio and playtesting remain release gates.
+
+Design limitation: three overlapping shape regions rather than unconstrained clay sculpting; a pearl can settle in a hollow, and characters are bounded by local regions. Character shapes are new simple hand-modelled interpretations, not a replacement of existing artwork. No claim of actual enjoyment. Compare with Borrowed Moon and Echo Theatre before selecting a release.

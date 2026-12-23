@@ -22,5 +22,173 @@
     "description": "Rejected Laboratory comparative study of the same dialogue: each selectable reading preserves one speaker and replaces the other with silence marks. Not an independent narrative or selected artwork.",
     "qualification": "Exact original build reproduced; model checks passed. Offline Chromium desktop keyboard and two touch-emulated widths: both editions and return, exact retained text and complementary omissions, pressed state, no overflow, requests or page errors. Score is byte-identical to Artist original. No direct-file or live serving, native Safari, actual mobile device, assistive technology or human reading verified.",
     "sha256": "af72957daf468bd4acbd02efd003012833c1663d92b130e9838058918c73fe96"
+  },
+  {
+    "slug": "the-distance-between-20261222",
+    "title": "The distance between",
+    "date": "2026-12-22",
+    "description": "A suspended ceramic surface fractures as it dries, transforming its cast shadow. Touch the clay, not its projection.",
+    "qualification": "Actual offline desktop and touch fixed-step software-rendered browser journeys and CPU shadow tests. Native WebGL and human experience unverified. Archive candidate, not release selection.",
+    "sha256": "c2cf2de4dd1edfa0f0e62325c98133d9e995ce86233aee1ddd2b80d4543c9141"
+  },
+  {
+    "slug": "transmission-small-apertures-20261222",
+    "title": "Transmission: small apertures",
+    "date": "2026-12-22",
+    "description": "Turn one of two perforated ceramic plates; light passes through both. First study.",
+    "qualification": "Actual offline desktop and touch browser journeys; CPU Three.js geometry and depth rasterisation. Native WebGL and human experience unverified. Archive candidate, not principal artwork.",
+    "sha256": "12f39dd85cea7312e6ea6387fa6cfce1ba80f3b4db3bd9a787d7039c7bc3c09b"
+  },
+  {
+    "slug": "transmission-curved-apertures-20261222",
+    "title": "Transmission: curved apertures",
+    "date": "2026-12-22",
+    "description": "Two perforated ceramic bodies produce an independent composition of transmitted light as they turn.",
+    "qualification": "Offline desktop/touch browser journeys, actual CPU depth rendering of Three.js geometry, 36-pose comparison and clearance/ray tests. Native WebGL and human experience unverified. Archive candidate, not principal artwork.",
+    "sha256": "c4282652a81b0ed2596f30bf23a4286eac42f66d895f51d8fcae6452c33b9885"
+  },
+  {
+    "slug": "what-is-left-20261222",
+    "title": "What is left",
+    "date": "2026-12-22",
+    "description": "An irreversible ceramic transformation: damp material contracts into disconnected three-dimensional fragments; water changes the path of their separation.",
+    "qualification": "Offline actual desktop and portrait touch journeys in software rasterisation of the same Three.js geometry; accelerated matched captures and CPU mesh/rays. Native WebGL, Safari, assistive technology and human experience unverified. Independent archive candidate, not release selection. Independently replayed by Development: original model and desktop/portrait browser tests passed.",
+    "sha256": "b6f0be91e38bf17f87a633c28821e759f3bf8e343d4ce8ae989214bdde40e493"
+  },
+  {
+    "slug": "while-it-dries-20261222",
+    "title": "While it dries",
+    "date": "2026-12-22",
+    "description": "A ceramic sheet contracts and fractures. Water evaporates, leaving the irreversible consequences of a temporary gesture.",
+    "qualification": "Offline desktop mouse/keyboard and portrait touch in software shading; matched accelerated browser captures and three paired model seeds. Native WebGL, Safari, assistive technology and human experience unverified. Independent archive candidate, not release selection. Independently replayed by Development: original model and desktop/portrait browser tests passed.",
+    "sha256": "85ac5c4f43bd2984e50584cc439f81dedf8f1d5a5ea95ce0a98599346115391e"
+  },
+  {
+    "slug": "after-the-fracture-20261222",
+    "title": "After the fracture",
+    "date": "2026-12-22",
+    "description": "A ceramic relief whose travelling folds respond to incisions and outlast their closure.",
+    "qualification": "Offline desktop mouse/keyboard and portrait touch browser journeys passed in shaded software view; matched accelerated 60-second browser sequences. Native WebGL, Safari, assistive technology and human playtesting unverified. Independent artwork candidate, not release selection.",
+    "sha256": "a7edaee27e182653955952c9f7c9f4026f80d85a0f4e4c507dd92283d376a20c"
+  },
+  {
+    "slug": "unstruck-20261222",
+    "title": "Unstruck",
+    "date": "2026-12-22",
+    "description": "Two hollow ceramic bodies exchange modal energy. Hold one and listen to what remains.",
+    "qualification": "Offline desktop pointer/keyboard and portrait multitouch/cancellation passed in software rasterisation of Three.js meshes; actual offline browser audio renders. Native WebGL, human listening, assistive technology and Safari unverified. Independent gallery study only.",
+    "sha256": "0e483410a1e48e025f5b9c7123589e8164b047a1301d9a96f625c3bd3452eff4"
+  },
+  {
+    "slug": "hollow-first-study-20261222",
+    "title": "Hollow — first study",
+    "date": "2026-12-22",
+    "description": "A ceramic object with an independently moving interior, revealed by holding a temporary aperture open.",
+    "qualification": "Offline desktop pointer, portrait touch, keyboard, cancellation and deterministic tests; rendered software-projected 3D Canvas2D. Not selected for release, native WebGL and human play unverified.",
+    "sha256": "7532121fc5eba2f9ac2c3597ab4e0a20158234d92463bfe44b2db6af5228b6b5"
+  },
+  {
+    "slug": "hollow-reverberation-20261222",
+    "title": "Hollow: Reverberation",
+    "date": "2026-12-22",
+    "description": "A ceramic body hides its changing interior. Holding opens a temporary aperture, while a faint indirect light moves through the closed skin.",
+    "qualification": "Actual offline desktop and touch-portrait interaction, keyboard and cancellation, matched browser-rendered images and model tests. Software-projected 3D Canvas2D; native WebGL and human play unverified. Independent archive candidate, not root selection.",
+    "sha256": "b7c0acec4ceb985cd6a034ea062dcabcecfe59a1d307d96adb2c7fef19dcdf6d"
+  },
+  {
+    "slug": "living-seam-20261222",
+    "title": "Living Seam",
+    "date": "2026-12-22",
+    "description": "A travelling fold finds and transforms incisions in a living ceramic relief.",
+    "qualification": "Actual offline desktop and touch-portrait browser journeys passed in shaded software view; accelerated five-minute browser sequence. Native WebGL, Safari and human playtesting unverified. Independent artwork candidate, not release selection.",
+    "sha256": "2fd40de8b6455937430cb84b890a8f8812d62d02dffdc30621e43930c81c033d"
+  },
+  {
+    "slug": "night-work-20261222",
+    "title": "Night work",
+    "date": "2026-12-22",
+    "description": "A dark ceramic relief changes permanently in the light used to see it. Move the light and extinguish it to reveal the accumulated exposure.",
+    "qualification": "Actual offline desktop mouse/keyboard and portrait touch Canvas2D browser tests; accelerated exposure and real-time sample. Human experience and target hardware unverified. Archive candidate, not root selection.",
+    "sha256": "c9c796b9dd8a96b4161defe99e8f595b2152cd26e09c648af55f064b1d5d8dc0"
+  },
+  {
+    "slug": "light-wear-20261222",
+    "title": "Light wear",
+    "date": "2026-12-22",
+    "description": "A comparative study of a ceramic relief physically worn by light. The altered geometry changes subsequent illumination.",
+    "qualification": "Offline actual Chromium desktop mouse/keyboard and touch controls; Canvas2D, accelerated comparison and numerical replay. No human playtesting. Rejected as root replacement; optional archive only.",
+    "sha256": "b4c8225e5e110ec8d78f06032d19bd66f048d352e7a1198957570a77df8616d0"
+  },
+  {
+    "slug": "light-wear-soft-20261222",
+    "title": "Light wear II",
+    "date": "2026-12-22",
+    "description": "A comparative study of a ceramic relief physically worn by light. The altered geometry changes subsequent illumination.",
+    "qualification": "Offline actual Chromium desktop mouse/keyboard and touch controls; Canvas2D, accelerated comparison and numerical replay. No human playtesting. Rejected as root replacement; optional archive only.",
+    "sha256": "bb23da5180c219e3192691033d23b7befa73f1cc3b8d543192ab0723751bb348"
+  },
+  {
+    "slug": "a-single-edition-20261222",
+    "title": "A single edition",
+    "date": "2026-12-22",
+    "description": "A ceramic matrix wears down as rotated and displaced contact impressions accumulate on one sheet. No two impressions are quite the same.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop pointer/keyboard and portrait touch journeys passed, model conservation and reset passed. Canvas2D; Safari and remote publication pending.",
+    "sha256": "e27866898f7039c1e9103b76bac39a0210eea453f4b71b7c1b5f191d9d13d200"
+  },
+  {
+    "slug": "silt-register-20261222",
+    "title": "Silt register",
+    "date": "2026-12-22",
+    "description": "A moving sheet receives clay dust through a suspended ceramic screen. Its openings gradually clog, recording motion and elapsed time as fading negative marks.",
+    "qualification": "Offline Chromium desktop and portrait touch, pause/reset and accelerated complete render passed. Archived full real-time journey records row 384, reset and conservation; a fresh independent full journey timed out after row 120. Exact archived build and evidence integrity verified, but execution-to-build binding not independently established. Real-time performance not fully qualified; Safari and publication pending.",
+    "sha256": "f58caafe87c7d61031bd67f339ccefa9c89a2edac4f2ecd3b5500d243a6827ad"
+  },
+  {
+    "slug": "the-weight-of-a-trace-20261222",
+    "title": "The weight of a trace",
+    "date": "2026-12-22",
+    "description": "Rubbing a finite ceramic relief transfers its substance into a reversed impression on paper. The original wears down as the counterimage grows.",
+    "qualification": "Independent offline Chromium desktop pointer/keyboard and portrait touch, deterministic conservation and renderer-adapter tests passed. Original immutable version. Canvas2D; Safari and publication pending.",
+    "sha256": "91833e294b963777a357d947c40dab60652deb16de3aa2561e028d09651d4560"
+  },
+  {
+    "slug": "trace-arc-sampling-20261222",
+    "title": "The weight of a trace — fixed-distance control",
+    "date": "2026-12-22",
+    "description": "Laboratory comparator of the same conserved material transfer with event-density-independent sampled strokes.",
+    "qualification": "Artist-approved fixed-distance interaction correction to The weight of a trace, preserved as a distinct dated version, not a new artwork. Independent offline Chromium desktop pointer/keyboard and portrait touch and 20-case sampling comparison passed. Canvas2D; Safari and publication pending.",
+    "sha256": "cf902f16c33935459c7a24c3fb06cb1ce7e9dc6d50e62175a41b121013a3524e"
+  },
+  {
+    "slug": "the-survey-remains-20261222",
+    "title": "The survey remains",
+    "date": "2026-12-22",
+    "description": "An imagined clay landscape deforms and divides over eighty-four seconds, while the survey describing its original ownership stays in place. An autonomous moving image with optional playback control.",
+    "qualification": "Independent offline sandbox-enabled Chromium desktop and portrait touch, keyboard, timeline, play/pause/replay passed; 101 model states checked. Controlled 250 ms animation timestamps completed all 337 sampled states, final hold and replay. Ordinary-time run terminated after 32 seconds at runner limit; full real-time, Safari, assistive technology and public serving unverified.",
+    "sha256": "d422d485e1cf90cf90f238eba2aaad346020f899eb5308d5617ff08fe4cf82fe"
+  },
+  {
+    "slug": "echo-theatre-20261221",
+    "title": "Echo Theatre: Finite Conversation",
+    "date": "2026-12-21",
+    "description": "An independent laboratory study in recorded gesture and finite responses, with looping and copying controls.",
+    "qualification": "Archived Canvas2D experiment; not selected for the current artwork. Source tests and desktop pointer/keyboard and portrait touch journeys passed. No native Three.js, Safari or human playtesting claim.",
+    "sha256": "a481843bed138aeae641ddcf46c6e757f6b28b86730aabad80ce85e502906549"
+  },
+  {
+    "slug": "shadow-commons-20261222",
+    "title": "Shadow Commons: The Witness",
+    "date": "2026-12-22",
+    "description": "Separate inhabitants meet through their projected shadows; a bystander can change subsequent relationships.",
+    "qualification": "Archived Canvas2D experiment; rejected as a world replacement. Source tests and desktop/portrait witness smoke tests passed. Full comparative browser replay timed out. No Safari, human playtesting or audio listening claim.",
+    "sha256": "8dfee647f7c70465dc8da87ae108197941571d43522bce730a442aff17cf494c"
+  },
+  {
+    "slug": "folding-threshold-20261221",
+    "title": "The Borrowed Moon: Folding Threshold",
+    "date": "2026-12-21",
+    "description": "A carried clay moon changes shape, holds notes and passes through folding thresholds between three rooms.",
+    "qualification": "Historical experimental preview, with held-clay repairs. Five source suites and desktop keyboard/touch-portrait flat browser journeys passed; native WebGL, Safari and human playtesting unverified.",
+    "sha256": "b12cfb15b86cc95b30c024cadeadcdb8e80f580a8a4d20788b61d35a4b9be391"
   }
 ]

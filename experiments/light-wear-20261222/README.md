@@ -1,0 +1,7 @@
+# Light wear — Laboratory comparison
+
+A source-derived, independent comparison against the Artist's Night work, not a replacement for it. Light removes height instead of bleaching material. The changed geometry affects subsequent illumination. Move the lamp using a pointer or arrow keys; toggle with Enter/Space or the lamp button. New clay resets the object. No external runtime dependencies, network, storage, sound, or data collection. Canvas2D heightfield rendering, not a physically predictive model or native Three.js implementation.
+
+Build: `python tools/build.py output.html`. Local model qualification: `node tests/model.cjs`. Desktop/touch browser qualification: `python tests/browser.py output.html evidence` (ordinary non-root sandboxed Chromium and Python Playwright). Model-time acceleration is used for screenshots. Browser controls are real browser events. `tests/order.cjs` additionally requires the exact sibling `night-work-20261222/src/model.js` from the Artist's original handoff. `tests/compare.py` accepts a directory containing `baseline.html`, `light-wear.html`, and optionally `light-wear-soft.html`, and an output directory. The timestep comparison in the first variant requires both sibling variants. See accompanying private handoff for original source digest and evidence. Do not transfer synthetic history to main.
+
+First variant: hard four-tap shadow thresholds and unsmoothed erosion. Preserved as a rejected control.

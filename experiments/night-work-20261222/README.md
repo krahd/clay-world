@@ -1,0 +1,5 @@
+# Night work
+
+An interactive ceramic relief. Move the light across its surface and leave it in place. The act of illuminating the material permanently alters its colour. Extinguish the light to see the accumulated exposure in the remaining ambient light. New clay starts again. No network, storage, audio, external assets, or dependencies at runtime.
+
+Build from this directory: `python tools/build.py night-work.html`. Tests: `node tests/model.cjs`; `python tests/browser.py night-work.html evidence`; `python tests/elapsed.py night-work.html evidence`. Browser tests use Python Playwright and system Chromium with the ordinary non-root browser sandbox. The browser test advances model time for the exposure captures; elapsed.py uses real elapsed time. Rendered with Canvas 2D from a deterministic heightfield, normal vectors, and approximate relief self-shadow; not a photochemical or physical clay simulation. Keyboard arrows move the light, Shift for fine increments, Enter or Space extinguishes/relights. Touch/drag also move it. No collection of user data.

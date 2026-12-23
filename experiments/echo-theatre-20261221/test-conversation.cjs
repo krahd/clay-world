@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),{create,begin,move,end,step}=require('./model.js');
+function test(mode,d){let s=create(mode);begin(s,0,0);for(let j=0;j<d;j++){move(s,.8*Math.sin(j/d*6.28),.8*Math.sin(j/d*12.56));step(s);}assert(end(s));let frames=[];for(let j=0;j<1100;j++){step(s);frames.push(s.poses.map(p=>p.slice()));}return frames;}
+const durations=[20,40,60,90,120,180,240,360,480],results=[];for(let d of durations){let a=test('conversation',d),b=test('reply',d);assert.deepEqual(a,test('conversation',d));let last=0;for(let j=0;j<a.length;j++)if(a[j].some(p=>Math.hypot(...p)>.04))last=j+1;assert(last<Math.ceil(d*2+100));assert(b.slice(-120).some(p=>p.some(q=>Math.hypot(...q)>.2)));results.push({gestureTicks:d,finiteActiveTicks:last});}
+console.log(JSON.stringify({durationCases:durations.length,results},null,2));

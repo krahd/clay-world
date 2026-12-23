@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const {W,H,K,create,step,permeability}=require('../src/model.js');
+const run=(clog,move)=>{const m=create(clog);for(let y=0;y<H;y++){m.x=move?.5+.27*Math.sin(y/43):.5;assert(step(m));}assert(!step(m));assert(Math.abs(m.source-m.printed-m.retained)<1e-5);assert(Math.abs(m.sheet.reduce((a,b)=>a+b,0)+m.caught.reduce((a,b)=>a+b,0)-m.source)/m.source<1e-7);return m;};
+const a=run(true,true),b=run(true,true),c=run(false,true),d=run(true,false);assert.deepEqual(a.sheet,b.sheet);assert.deepEqual(a.caught,b.caught);assert.notDeepEqual(a.sheet,c.sheet);assert.notDeepEqual(a.sheet,d.sheet);assert(Math.max(...Array.from({length:K},(_,j)=>permeability(a,j)))<.97);
+let diff=0;for(let i=0;i<a.sheet.length;i++)diff+=Math.abs(a.sheet[i]-c.sheet[i]);
+console.log(JSON.stringify({rows:H,cellSamples:W*H,cloggedPrinted:a.printed/a.source,openPrinted:c.printed/c.source,meanClogDifference:diff/a.sheet.length,stationaryPrinted:d.printed/d.source,maximumRemainingPermeability:Math.max(...Array.from({length:K},(_,j)=>permeability(a,j)))}));

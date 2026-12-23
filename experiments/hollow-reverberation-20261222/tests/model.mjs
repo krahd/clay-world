@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import {create,point,tick,aperture,ribbons} from '../src/model.mjs';
+const a=create(),b=create();for(let i=0;i<7200;i++){if(i%91===0){for(const s of [a,b])point(s,Math.sin(i*.071)*2,Math.cos(i*.052)*2,i%182===0);}for(const s of [a,b]){tick(s);assert(Math.hypot(s.x,s.y)<=.7400001);assert(s.opening>=0&&s.opening<=1);}assert.deepEqual(a,b);}point(a,0,0,true);for(let i=0;i<120;i++)tick(a);assert(a.opening>.99);assert(aperture(a,0,0)<-.3);point(a,0,0,false);for(let i=0;i<420;i++)tick(a);assert.equal(a.opening,0);a.still=true;const time=a.time;point(a,0,0,true);for(let i=0;i<120;i++)tick(a);assert.equal(a.time,time);assert(a.opening>.99);assert.equal(point(a,NaN,0),false);for(let t=0;t<900;t+=.25)for(const pts of ribbons(t))for(const p of pts)assert(Math.hypot(p.x,p.y,p.z)<.94);console.log('7200 matched steps; bounded aperture; close; frozen interior; 1954800 3D point bounds');
+// At full opening, even the soft bevel stays inside the outer silhouette.
+let edgeChecks=0;
+for(let r=0;r<=.74001;r+=.02)for(let angle=0;angle<2*Math.PI;angle+=Math.PI/24){const s=create();s.x=r*Math.cos(angle);s.y=r*Math.sin(angle);s.opening=1;for(let th=0;th<2*Math.PI;th+=Math.PI/24){const x=.974*Math.cos(th),y=.974*Math.sin(th);assert(aperture(s,x,y)>.022);edgeChecks++;}}
+console.log(`${edgeChecks} rim constraints`);

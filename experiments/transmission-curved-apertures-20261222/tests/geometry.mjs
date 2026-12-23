@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {aperturePolygons,polygonContains,outline,holes} from '../src/model.mjs';
+import {plate} from '../src/visual.mjs';
+const THREE=await import('data:text/javascript;base64,'+fs.readFileSync(new URL('../vendor/three.module.min.js',import.meta.url)).toString('base64'));
+function distance(a,b,c){const dx=c[0]-b[0],dy=c[1]-b[1],u=Math.max(0,Math.min(1,((a[0]-b[0])*dx+(a[1]-b[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(a[0]-b[0]-dx*u,a[1]-b[1]-dy*u);}
+function orientation(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);}
+function clearance(p,q){let min=Infinity;for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++){const a=p[i],b=p[(i+1)%p.length],c=q[j],d=q[(j+1)%q.length];assert(!(orientation(a,b,c)*orientation(a,b,d)<0&&orientation(c,d,a)*orientation(c,d,b)<0),'crossing contours');min=Math.min(min,distance(a,c,d),distance(c,a,b));}return min;}
+let counts=[],minClearance=Infinity;for(let l=0;l<2;l++){const polys=aperturePolygons[l],g=plate(THREE,l),m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide})),ray=new THREE.Raycaster();m.updateMatrixWorld(true);for(let i=0;i<polys.length;i++){const p=polys[i],h=holes(l)[i],x=h.r*Math.cos(h.t),y=h.r*Math.sin(h.t);assert(polygonContains(p,x,y),'centre inside');ray.set(new THREE.Vector3(x,y,2),new THREE.Vector3(0,0,-1));assert.equal(ray.intersectObject(m).length,0,'centre should transmit through full thickness');for(let j=i+1;j<polys.length;j++){const q=polys[j];assert(!p.some(v=>polygonContains(q,...v))&&!q.some(v=>polygonContains(p,...v)),'overlapping apertures');minClearance=Math.min(minClearance,clearance(p,q));}for(let v of p)assert(Math.hypot(...v)<outline(l,Math.atan2(v[1],v[0]))-.018,'edge clearance');}counts.push(polys.length);}assert(minClearance>.018,'bevel clearance');console.log(JSON.stringify({counts,minClearance,centreRays:counts.reduce((a,b)=>a+b,0)}));

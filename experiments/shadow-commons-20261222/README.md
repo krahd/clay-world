@@ -1,0 +1,3 @@
+# Shadow Commons — 22 December 2026
+
+An isolated laboratory study of social relationships through light and shadow. It is a Canvas2D experiment, not a proposed renderer or current artwork. The witness mode permits additional encounters but reduces repeatability and creates visually crowded settled states; retained as an archive, not selected for release. Build with `python tools/build.py preview.html`; model tests: `node tests/archive.mjs`. The parity fixture is the exact model.js from local experimental parent 564a911608a6338a7e05c44ef3d5fdf77ed63da5, SHA256 01db6ccc2bb05574232d8ced2f0bcde4122396cc10817496d3f79a35d2c46ed3. No network or external assets.

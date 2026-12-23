@@ -1,0 +1,61 @@
+{
+  "secondsPerScene": 12,
+  "rooms": [
+    {
+      "name": "Upstairs, left",
+      "object": "A table",
+      "lines": [
+        "I have left the table where it is. The pale square underneath it is the only clean part of the floor.",
+        "The men said to take everything that belonged to me. I asked about the floor.",
+        "I used to hear a chair being dragged at six in the morning. I imagined a large family.",
+        "There was only one woman downstairs. She told me she set the table for two because it looked wrong otherwise.",
+        "I found a screw where the table stood. It has no corresponding hole that I can find.",
+        "I put it on the windowsill. The room is suddenly very large.",
+        "Someone has called up from the street. I don't think they are calling me.",
+        ""
+      ]
+    },
+    {
+      "name": "Upstairs, right",
+      "object": "A basin",
+      "lines": [
+        "The tap has been disconnected. I keep turning it.",
+        "I have wrapped the cups in the newspaper. The news is four years old.",
+        "On the other side of this wall a man has begun moving something heavy.",
+        "The woman from downstairs gave me her spare key. She said she would collect it when she got back.",
+        "It is in my pocket. I could give it to the man with the clipboard.",
+        "I leave it in the lock, on the inside. I can hear the man coming up the stairs.",
+        "He looks at the key. He does not take it.",
+        ""
+      ]
+    },
+    {
+      "name": "Downstairs, left",
+      "object": "Two chairs",
+      "lines": [
+        "The chair beside the door has a shorter leg. I know the sound it makes on these tiles.",
+        "My daughter says we can get a new one. She has sent a photograph of her kitchen.",
+        "I can see a chair exactly like mine in the photograph. I haven't told her.",
+        "I put both chairs outside. The second one has always faced the window.",
+        "A man has taken one. He asked whether the other was free as well.",
+        "I said no. I am sitting on it now.",
+        "He comes back and carries it to the van with me still holding the back.",
+        ""
+      ]
+    },
+    {
+      "name": "Downstairs, right",
+      "object": "A doorway",
+      "lines": [
+        "There are four addresses on this form. The building has only one number.",
+        "The instructions say to photograph each room after it is cleared. I have a box for each photograph.",
+        "I wait outside the first room while they carry out the table.",
+        "The woman with the chairs asks if I am taking pictures for the people who used to live here.",
+        "I say no. I say they are for the file.",
+        "I have photographed three rooms. In the fourth there is a key on the inside of the door.",
+        "I close the form. There is no box for that.",
+        ""
+      ]
+    }
+  ]
+}

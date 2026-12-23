@@ -1,0 +1,7 @@
+# The unoccupied body (22 December 2026)
+
+A silent, 96-second autonomous moving image. A field of 589 small clay-like figures changes its distribution; the unoccupied space briefly takes the form of a larger body, then closes. All figures remain present and the final image is identical to the opening. The timeline is optional. Playback stops at the end. Reduced-motion preference starts the film paused.
+
+All imagery is procedural, based on original Canvas2D paths, deterministic textures and an invented choreography. No network, external assets, user data, geographic information or third-party imagery. The figures are stylised and non-identifying. The geometry is choreographed, not a physical crowd simulation.
+
+Build from this directory with Python 3: `python tools/build.py OUTPUT.html`. Runtime is a single self-contained HTML file. Model test: `node tests/model.cjs`. Offline browser test (Python Playwright with system Chromium and working native sandbox, ordinary non-root user): `python tests/browser.py OUTPUT.html EVIDENCE_DIRECTORY`. Full real-time qualification: `python tests/playback.py OUTPUT.html EVIDENCE_DIRECTORY` (allow at least 120 seconds). The browser test loads HTML in memory and deliberately uses reduced motion before testing keyboard, pointer, portrait touch, playback and replay; no claim about actual served delivery, Safari, accessibility technology or human evaluation.
