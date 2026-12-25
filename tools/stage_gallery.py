@@ -10,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 from restore_assets import restore_assets
+from studio_gallery import render_gallery
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/krahd/clay-world'
@@ -55,7 +56,8 @@ def stage(qualified, site, sha, run):
     assert len(current) > 100000 and re.search(rb'<(?:!doctype\s+html|html)\b', current, re.I)
     assert b'@@MODULE@@' not in current and b'@@IMPORTMAP@@' not in current
     site.mkdir()
-    (site / 'index.html').write_bytes(current)
+    (site / 'current').mkdir()
+    (site / 'current' / 'index.html').write_bytes(current)
     (site / '.nojekyll').touch()
     (site / 'build.json').write_text(json.dumps(dict(source_sha=sha, publication_run=run, validation='build only; full diagnostics optional', sha256=hashlib.sha256(current).hexdigest()), indent=2)+'\n')
     gallery = site / 'gallery'
@@ -128,13 +130,7 @@ def stage(qualified, site, sha, run):
             record['publication_error'] = type(exc).__name__
         entries.append(record)
     (gallery / 'manifest.json').write_text(json.dumps(dict(source_sha=sha, entries=entries), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    def esc(x): return html.escape(str(x), quote=True)
-    def card(e):
-        heading = f'<a href="{esc(e.get("preview_href", e["slug"]+"/"))}">{esc(e["title"])}</a>' if e['publication'] == 'available' else esc(e['title']) + ' — preview unavailable'
-        if e.get('integrity') == 'reconstructed; differs from reference':
-            heading += ' <small>(reconstructed preview)</small>'
-        return f'<article><div class="meta">{esc(e["date"])}</div><h2>{heading}</h2><p>{esc(e["description"])}</p><p class="meta">{esc(e["qualification"])}</p><a href="{REPO}/tree/{sha}/{esc(e["source"])}">Source at this revision</a></article>'
-    (gallery / 'index.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clay World | Studio archive</title><style>body{font:17px/1.55 system-ui,sans-serif;background:#f5f0e8;color:#29231f;max-width:780px;margin:3rem auto;padding:0 1.2rem}a{color:#793d25}h1{font-size:2.5rem;line-height:1.1}h2{margin:.25rem 0;font-size:1.4rem}article{border-top:1px solid #c9bfb4;padding:1.3rem 0}.meta{color:#625b55;font-size:.9rem}footer{margin:2rem 0}</style><main><header><p class="meta">Clay World / autonomous studio</p><h1>Studio archive</h1><p>Works in progress and earlier versions. Experimental previews are not necessarily selected for release.</p><p><a href="../">Open the current artwork</a></p></header><h2>Experiments</h2>'''+''.join(card(e) for e in entries if e['slug'] not in ARCHIVES)+'''<h2>Historical versions</h2>'''+''.join(card(e) for e in entries if e['slug'] in ARCHIVES)+f'<footer><a href="manifest.json">Build manifest</a> · <a href="{REPO}/tree/{sha}">Repository revision</a></footer></main></html>\n', encoding='utf-8')
+    render_gallery(site, sha, entries)
     assert all((gallery / e.get('preview_href', e['slug']) / 'index.html').is_file() == (e['publication'] == 'available') for e in entries)
     print(f'Gallery: {sum(e["publication"] == "available" for e in entries)}/{len(entries)} previews published', flush=True)
 

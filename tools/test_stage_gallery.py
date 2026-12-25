@@ -48,7 +48,10 @@ class StagingTest(unittest.TestCase):
             with patch.object(gallery, 'ROOT', root), patch.object(gallery, 'ARCHIVES',
                 {'missing-archive': ('Missing', digest)}), patch.object(gallery, 'restore_assets'):
                 gallery.stage(qualified, site, 'a'*40, 'test')
-            self.assertEqual((site/'index.html').read_bytes(), current)
+            self.assertEqual((site/'current/index.html').read_bytes(), current)
+            home = (site/'index.html').read_text()
+            self.assertIn('href="current/"', home)
+            self.assertIn('href="gallery/failed-test/"', home)
             records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
             for slug in ['good', 'failed-test', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
                 self.assertEqual(records[slug]['publication'], 'available')
