@@ -1,0 +1,4 @@
+# A place for the wind
+An independent kinetic study. Eleven folded forms move on a paper-like plane. A visitor offers a temporary wind at a point; individual forms respond differently and resume their own rhythms. No goal, score, storage, network, external assets, or required interaction.
+
+Build with `python3 tools/build.py OUTPUT.html`; model: `node tests/model.mjs`; browser: `python3 tests/browser.py OUTPUT.html EVIDENCE_DIR` (Python Playwright and Chromium at /usr/bin/chromium). The build has no third-party runtime dependency. Reduced-motion preference begins paused. Keyboard arrows and Enter offer wind; Pause and Begin again are ordinary buttons. Canvas is described but its full visual dynamics are not conveyed nonvisually. This is an experimental independent preview, not a selected release.

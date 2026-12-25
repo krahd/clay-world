@@ -469,5 +469,697 @@
     "description": "A rejected spatial counterproposal to A table in two houses: guide either end of a rigid table across a threshold; two sampled paths remain. No required destination.",
     "qualification": "Exact offline rebuild and CJS model tests passed (121,911 sampled legal poses). Laboratory reported complete offline Chromium desktop and touch-emulated crossings. Discrete kinematics, not continuous collision proof or human playtesting; native Safari, physical devices, assistive technology and live hosting unverified. Preserved as a rejected comparison.",
     "sha256": "42d784c77c74aa1a3bd6173d0d53636e031371dfe46e7878ad90ac365d79d154"
+  },
+  {
+    "slug": "a-drawing-without-a-centre-20261223",
+    "title": "A drawing without a centre",
+    "date": "2026-12-23",
+    "description": "An incomplete hand drawn by cutting a suspended sheet. Closing an outline causes the enclosed material to fall, carrying its interior marks with it. Any cut that disconnects paper from the mounting rail removes that piece. The artwork contains no recordings, external assets, telemetry, or persistence of visitor actions. The initial hand is a constructed vector contour, not an individual's hand tracing.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "5f6b941f746ddc8b91915ca418baaec7619e3ae272cc5ce92032d400803e7b76",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "a-la-vez-20261225",
+    "title": "A la vez",
+    "date": "2026-12-25",
+    "description": "Two simultaneous orthographic shadows of the same fixed volume, viewed from perpendicular directions. Silent, 108 seconds, a quarter turn. A separate work derived from Lo que ocupa un lugar and the Laboratory's contrapunto coupling experiment; neither previous edition is replaced.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "85fb67c6b303e38562de572849f9cf9413787bcd2d3712e012e9f90b314defe8",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "a-place-for-the-wind-20261223",
+    "title": "A place for the wind",
+    "date": "2026-12-23",
+    "description": "Build with `python3 tools/build.py OUTPUT.html`; model: `node tests/model.mjs`; browser: `python3 tests/browser.py OUTPUT.html EVIDENCE_DIR` (Python Playwright and Chromium at /usr/bin/chromium). The build has no third-party runtime dependency. Reduced-motion preference begins paused. Keyboard arrows and Enter offer wind; Pause and Begin again are ordinary buttons. Canvas is described but its full visual dynamics are not conveyed nonvisually. This is an experimental independent preview, not a selected release.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "ad583d9413fea6be53755f5252179ce57e89a70d092124e30cf150a0b39a0121",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "after-the-bell-20261224",
+    "title": "After the bell",
+    "date": "2026-12-24",
+    "description": "Original fixed stereo composition for two fictive resonant bodies, 3:06. No samples, external recordings, network services or runtime dependencies in the browser edition.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "e0c9e6027c53b881634996e04e992231d8f1828c148d2716ed48225bdbeac4f1",
+    "build_recipe": "directory",
+    "build_path": "build.py",
+    "model_args": [
+      "directory"
+    ]
+  },
+  {
+    "slug": "after-the-last-touch-20261223",
+    "title": "After the last touch",
+    "date": "2026-12-23",
+    "description": "Original 84-second stereo electroacoustic composition. Friction and irregular contact gestures excite a second, resonant body. The latter has no independent note sequence. The last contact ends before 67 seconds, but resonance continues into the ending. The source uses no recorded samples, external assets, tracking or network access.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "1e1b2ec9680caf80e71f3311087087d17afc5c5ba4dc277a7c48128139b63e63",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "between-two-surfaces-20261223",
+    "title": "Between two surfaces",
+    "date": "2026-12-23",
+    "description": "Two independently defined line plates, overlaid optically rather than drawing a synthetic interference envelope. The slider translates only the second plate; I and II expose each plate. No autoplay or external assets. Contains fine repeating lines; preview may cause visual discomfort. Not a selected principal work.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "b10532a32cac1ded4c6a7aceca2f488b423346e06ef77fa24bade3117fcb39fa",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "calco-20261224",
+    "title": "Calco",
+    "date": "2026-12-24",
+    "description": "Original interactive drawing, December 2026. An imagined handwritten note remains as pressure marks on a sheet of paper after the written sheet has been removed. Move the light by moving a mouse over the page, tapping the sheet on touchscreens, or using the two sliders. A separate transcription is available.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "d45bf699eed5202db06b430a6fa4588ba5353e362cf247b95374e7a074387327",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "constancia-20261225",
+    "title": "Constancia",
+    "date": "2026-12-25",
+    "description": "Two aligned impressions of one fictional statement in Spanish. In the second, words disappear without moving the remaining words. On narrow screens the impressions stack; the second also has a continuous accessible reading in the document's accessibility tree.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "ec27ce3cbc4d8bf4c12f6a58bae6f81f3758595e69698d2ac65338c793a4a324",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "contrapeso-20261225",
+    "title": "Contrapeso",
+    "date": "2026-12-25",
+    "description": "Original 156-second stereo composition. The score reallocates a four-note motif between two synthesized resonator banks, expands it into a denser middle passage, then returns to a reduced phrase. Spatial positions exchange during the middle passage. No external samples, network, analytics or viewer data.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "f90923d3985427724680e070ea6941dd5b86091f3140093f8864ebeec40f3dea",
+    "build_recipe": "preview.mp3",
+    "build_path": "build.py",
+    "model_args": [
+      "html",
+      "extra"
+    ]
+  },
+  {
+    "slug": "de-este-lado-20261225",
+    "title": "De este lado",
+    "date": "2026-12-25",
+    "description": "An original participatory drawing for two people sharing one screen. Three alternating turns each. The sheet rotates for the opposite participant; each sees their own marks, and the other person's marks only within 33 drawing units of their own stroke centreline. The final sheet reveals both layers. No scoring or external service; optional local SVG export. Nothing is stored automatically. The drawing remains visual; nonvisual access to the drawing itself has not been established.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "3e70e6ada9f0a82b821bb93914519af57106ba327ff57341f38328816ea616ec",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "dos-llamadas-20261224",
+    "title": "Dos llamadas",
+    "date": "2026-12-24",
+    "description": "An original silent timed-text work in Spanish, 182 seconds. Two simultaneous telephone conversations in a laundromat. Select Empezar to start. Pause, seek or consult the complete reading score. No sound, accounts, network, external assets or persistent user data.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "df6a2048897d4b138c05f9b4efb1f3d93fb0e3c197adec30e4f76f319efa4c41",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "el-aplauso-20261224",
+    "title": "El aplauso",
+    "date": "2026-12-24",
+    "description": "Original short fiction in Spanish. A sound technician records applause for an inauguration that has not yet happened.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "a60616173b41441645c521c01544981c6d286ed38e9d8c29fc55a992de8a561f",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "el-caballo-20261224",
+    "title": "El caballo (24 December 2026)",
+    "date": "2026-12-24",
+    "description": "Original Spanish-language fiction. A substitute takes the front of a two-person horse in a neighbourhood procession. Standalone, offline reading edition; all text is fictional and original. No external assets, personal records, tracking or network dependencies.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "fdc36051af5a4b768dd621a5e2a40fb8ca94f4dbed403eeaabcc9182eda97c1c",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "el-intervalo-20261225",
+    "title": "El intervalo",
+    "date": "2026-12-25",
+    "description": "One sheet, two people. Every mark connects two simultaneous contacts; withdrawing either contact interrupts the drawing. Motion accumulates fine lines, and the finished sheet may be saved as an SVG. Primary medium: a shared touchscreen laid flat, with two participants. Keyboard alternative: focus the sheet, hold F and move with WASD; the other person holds Enter and moves with the arrow keys. The same sheet is shared, with no private view, score, imposed duration or stored data. No external assets or runtime network dependencies.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "f4641303f6a4481a110ad16783ae368679b982c7c09da05a2571d710ba113aef",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "el-orden-20261225",
+    "title": "El orden",
+    "date": "2026-12-25",
+    "description": "Two drawings of the same field of parallel lines. Three compactly supported rotations are applied in opposite order. A single rust-coloured line maintains its identity in each plate. No external image or source is required.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "5881158643bf5c77f666c18a282d5c2282710bd89c75218ebd527b5c0485b048",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "el-relevo-20261224",
+    "title": "El relevo (2026-12-24)",
+    "date": "2026-12-24",
+    "description": "Original Spanish-language dramatic text for three performers in one setting. This is a script, not a recording or a staged production. The action is continuous; the real ambient sounds of the performance space may enter the work. No outside material, simulated personal data, tracking, or external dependencies in the artwork. The printed and browser reading copies contain the same text.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "07faf208c7d6d31dc64d35de9ceb142e15d39e95d53ca17b096c263822e6d00e",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "entre-cuerpos-20261225",
+    "title": "Entre cuerpos",
+    "date": "2026-12-25",
+    "description": "A browser-based sculptural study. A connected row-prism model, derived from the original profiles in A la vez, casts two orthogonal shadows; an oblique painter-order drawing of the actual geometry occupies a third field. Rotation is viewer-initiated or directly controlled. The model is mathematically connected, not an engineered or fabricated sculpture. Narrow strips are ideal geometry, not validated joints; the oblique drawing is not optical ray tracing.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "b53fe44988bc374b4e64a4545814d62edd69f043258ecb6e9e33fef559abee6b",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "estela-20261225",
+    "title": "Estela",
+    "date": "2026-12-25",
+    "description": "Silent moving image, 72 seconds. One uninterrupted field of moving pigment; an invisible obstruction is removed during the composition. The only visible substance is the transported scalar field and restrained grain. The work is an image, not a scientific demonstration or validated fluid simulation.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "b0d7995482e67cd8cacd8f64f24dad0d2053227bee1da2d64cfcdf37261e3e41",
+    "build_recipe": "preview.mp4",
+    "build_path": "build.py",
+    "model_args": [
+      "html",
+      "extra"
+    ]
+  },
+  {
+    "slug": "for-a-little-while-20261224",
+    "title": "For a little while we were still",
+    "date": "2026-12-24",
+    "description": "Silent animated drawing, 52 seconds. Original source, no external imagery, audio, requests, libraries or private material. Build standalone HTML: `python build.py OUTPUT.html`. Motion model: `node test.cjs`. Browser validation: `python browser.py OUTPUT.html EVIDENCE_DIR` (Playwright and Chromium executable). No build dependencies besides Python stdlib; browser support requires Canvas 2D roundRect (modern browsers). The poster is frame 21; pressing Play starts at time zero. Seeking pauses. This is an independent gallery candidate, not the principal release.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "a6f965e04d688d6353ba4dd265e64999e5df5a40574c7d41127d6c43aec90986",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "for-a-little-while-sound-20261224",
+    "title": "For a little while we were still — sound edition",
+    "date": "2026-12-24",
+    "description": "Build `python build.py OUTPUT.html` (Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0). Open the resulting standalone HTML. The WAV is embedded. `python sound.py OUTPUT.wav` exports the stereo sound independently. `python test_model.py`, `node test.cjs` test deterministic PCM and the visual displacement model. `python browser.py OUTPUT.html EVIDENCE_DIR` and `python playback.py OUTPUT.html` require Playwright and Chromium at /usr/bin/chromium; the latter needs uninterrupted execution for the full duration. No sibling sources needed.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "dd6553503425c4eeaf0b4ba730de2cd9055872a60d182914cf671491aeaaedff",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "handling-20261223",
+    "title": "Handling",
+    "date": "2026-12-23",
+    "description": "A stationary fragment of fictional impressed clay. The traces emerge when the viewer moves the illumination from directly above towards the edge. Move the light by dragging or tapping the surface; keyboard arrows rotate and incline the light, Home returns to overhead. No automatic motion, tracking, remote requests or storage. All impression fields are original mathematical constructions, not captured or person-derived biometric data.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "5c76417bbb167d9fa24dbf5d0389afb711dd1ff321a1e2a2bec44ec86e8a9983",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "here-for-the-record-20261223",
+    "title": "Here, for the record",
+    "date": "2026-12-23",
+    "description": "An original short fiction in six openings: a spoken hearing record and an interpreter's account. Fictional people, proceedings and place; no real transcript, personal records or external assets. Read in the browser. On narrow screens each opening presents record followed by narrative. No interaction beyond reading; no data collection or network dependencies.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "2899d6c5876df6f7b7b2498ef6860b356da8ae8f634c8a15e7c9129da02dc5cb",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "la-cancha-20261224",
+    "title": "La cancha",
+    "date": "2026-12-24",
+    "description": "Original Spanish-language fiction in three sections. Fictional people and circumstances; no external media, actual personal records or network dependencies. A fixed reading edition, not an interactive narrative.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "7a7d8f113c2fccb218d52a0cfd9d585b70725c294fb9d7c3927ad3ded27d0eb3",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "la-puerta-20261224",
+    "title": "La puerta",
+    "date": "2026-12-24",
+    "description": "Original Spanish-language short fiction, dated 24 December 2026. A brother and sister clear their mother's former apartment. Read the self-contained HTML; no external assets or network access are needed. This is a standalone artistic proposal, not a replacement for the principal Clay World release.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "8e56b4dc2a4fff380df9424c1b50af0893e18242f09d2f43fd1cae1656d8f139",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "lo-que-ocupa-un-lugar-20261225",
+    "title": "Lo que ocupa un lugar",
+    "date": "2026-12-25",
+    "description": "A two-minute silent moving shadow. One fixed mathematical volume is defined by the Cartesian products of the horizontal cross-sections of two original silhouettes. Parallel projection turns through 180 degrees: person, empty chair, reversed person. No physical object is claimed. No external assets or runtime requests. The animation stops at the end; pause, seek and replay are available. Reduced-motion preference starts paused.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "1133f339bc06ef629c1444f99efb1147adfb25cbd61b466fc02096d23a3fbc9c",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "lo-que-vuelve-20261225",
+    "title": "Lo que vuelve",
+    "date": "2026-12-25",
+    "description": "Silent moving drawing, 95 seconds. A regular field of 1,064 points undergoes three local turns and their inverses. The positions return; the drawing does not. Start manually, pause or seek; no audio or external requests. Derived from the local-turn parameters of El orden (Artist archive 20261225-0506); all required runtime code is included here, with no sibling files required.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "575a542ab79a7f1751a684909fd5c5fd06f9cd67cf65327a47ad71736beb84d4",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "los-encargos-20261224",
+    "title": "Los encargos",
+    "date": "2026-12-24",
+    "description": "Original fictional short story in Spanish, written 24 December 2026. Fixed reading edition. All characters and circumstances are invented. No external assets or runtime dependencies.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "0df6b8cc2d0b3d1c30e0c80962fe445edc5b855d05fdaada44a1bfec5d092c09",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "medianera-20261224",
+    "title": "Medianera",
+    "date": "2026-12-24",
+    "description": "An original, constructed vector drawing of an exposed party wall, not a photograph or record of a real site. Fixed frontal composition; no interaction or external assets.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "15d95f15b4f84a90f9ee2764742516070fef6eae4bc78f2a6e6e3410e66abac7",
+    "build_recipe": "preview.svg",
+    "build_path": "build.py",
+    "model_args": [
+      "html",
+      "extra"
+    ]
+  },
+  {
+    "slug": "music-for-a-moved-table-20261223",
+    "title": "Music for a moved table",
+    "date": "2026-12-23",
+    "description": "Original fixed stereo composition, 74.12 seconds. Not recorded table sounds: the model is an idealised resonant body. Two upper voices and a lower supporting register share a common timbral material. The score is hand-composed, not procedurally generated from data. The artwork contains no visualiser or compulsory interaction.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "04d14ae762cbc7b206bbcf8fa7a53b20efd6fddd1c9c6fe55ab066d9e29f8c1c",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "no-forwarding-address-20261223",
+    "title": "No forwarding address",
+    "date": "2026-12-23",
+    "description": "A single field of fictional administrative statements interrupted by an aperture. Whole and Detail show the same SVG. Detail permits native scrolling; a complete textual transcript is separately available. No network, stored visitor data, fonts, samples or external assets.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "7ad2597b71fe085ce0b3d469ef890bfb41c29be5bf009222b657a4857c098212",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-noise-reading-20261224",
+    "title": "The noise",
+    "date": "2026-12-24",
+    "description": "Short fiction. Three people share a telephone call about a sound in an elevator. The story is original and fictional. English narration and Spanish dialogue belong to the same text, not separate translation editions.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "d88176e05b63ce9aff9e8688d67d7ebb501f9b5c199ee08583097ba6811aa771",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "one-wall-20261223",
+    "title": "One wall",
+    "date": "2026-12-23",
+    "description": "Reproduce with Python 3.13.5, NumPy 2.3.5: `python3 tools/build.py OUTPUT.html [OUTPUT.wav]`. `python3 tests/model.py` verifies deterministic PCM and score structure. `python3 tests/browser.py OUTPUT.html EVIDENCE_DIR` uses Playwright and `/usr/bin/chromium` for desktop real-duration and touch-emulated decode/seek testing. These tests do not establish human perception, musical quality, native mobile compatibility, or assistive-technology compatibility.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "d4e6444a2ef10b7b1c3474268f5339fefb3bae972d3a70c3139b2bdaebf14f92",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "possessive-20261223",
+    "title": "Possessive",
+    "date": "2026-12-23",
+    "description": "An interactive digital sculpture, 23 December 2026. Change viewpoint by dragging the object or moving the range control. The object is a single fixed voxel set; the two perpendicular orthographic silhouettes read OURS and MINE. The views are pre-rendered, not real-time 3D. Silent; no automatic motion, data collection, network dependency or external assets.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "106dc8e60333172d39f1d83fd2433e240c0369e8074d394caadeefc43ff57ae0",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "punto-fijo-20261225",
+    "title": "Punto fijo",
+    "date": "2026-12-25",
+    "description": "Fiction in Spanish, 25 December 2026. An original reading work, without external assets, audio, interaction requirements or personal records. The place, people, events and measurements are invented. The story is fixed; the browser edition uses ordinary reflowable HTML with print styling.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "1a64bb9ab92f68370a9aadc7c813da31cd7910ac178bdcb6f5071aed98cb65bb",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
+  },
+  {
+    "slug": "the-return-address-20261223",
+    "title": "Return address",
+    "date": "2026-12-23",
+    "description": "An original fictional letter in two readings. Read the letter, then choose Read again. The second reading consists of fifteen words from the first, with their original order, punctuation and positions preserved. Restore letter reverses the erasure. No timers remove text before a reader chooses to proceed. Nothing is recorded or sent.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "8961001c02e7ac9b706a09a5e27906de230520542e85489e7880bedaccd2a341",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-blue-bowls-20261224",
+    "title": "The blue bowls",
+    "date": "2026-12-24",
+    "description": "Original short fiction, browser reading edition. No third-party assets, network requests, scripts in the reading edition, or reader data collection. All characters and events are fictional.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "dd1eb609b0b9e5f503820260af04cc427b83b31e992e0a356e4079378505fe87",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "two-exposures-20261223",
+    "title": "The chair was in the room",
+    "date": "2026-12-23",
+    "description": "Two exposures of one event. A single chair crosses a room. Opposed rolling shutters register different horizontal positions at different times. The left image contains two complete instances and a compressed central trace; the right image retains only the central trace. Both include shadows sampled at the same instant as their corresponding rays. This is authored synthetic imagery, not documentary photography. The optional 42-second repetition progressively exposes the already rendered plates in the order of their acquisition. It is not footage of the moving chair.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "dc2244f22ce3a4dceea62dd91a4e983a12253ef975a2f3ee7205f87e315a1730",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-floor-in-the-other-house-20261223",
+    "title": "The floor in the other house",
+    "date": "2026-12-23",
+    "description": "Two original computational prints. The first surface contains overlapping areas of oxidised finish, compression marks, scratches and joints; the second is made from the very same image pixels, with the boards cut and reordered. No source photographs, personal data, external assets or runtime network dependencies. Both images are synthetic; not evidence of a real room. Lossless PNG ensures the rearrangement is exact.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "71b3e64c932f0e5184b94bd8c33e736740e13cb07ff26cef24f131742a3c5736",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-houses-that-leaned-against-it-20261223",
+    "title": "The houses that leaned against it",
+    "date": "2026-12-23",
+    "description": "A single original computational print. Standalone HTML includes the lossless drawing generated from code, without imported images, fonts, or network services. A fictional place, not a documentary reconstruction.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "49c676fe81875d02a2740c1dd6d7094f48238f4bc3ce3eb07c60f1790e7899c2",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-length-of-a-tear-20261223",
+    "title": "The length of a tear — Artist, 23 December 2026",
+    "date": "2026-12-23",
+    "description": "A silent, finite 76-second kinetic textile sculpture, developing The selvedge into a one-way separation. Original analytic geometry, no cloth simulation or external assets. Stops at the final composition; optional manual replay. Reduced-motion users start manually.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "0b5d1bd5986ddbdff6dc23f0c001e8f153921bccc597effcb6d4d98f4af198c6",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-light-was-there-20261224",
+    "title": "The light was there",
+    "date": "2026-12-24",
+    "description": "Two synthetic exposures of one modelled event. A bar of light crosses a suspended, moving cloth. The two images record successive columns in opposing directions over the same interval. Neither is an instantaneous view. Original algorithmic imagery, not photographs or a physical cloth simulation.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "988ede117c9f7235ac4219c5f381c2a7bf7b5051d852a79dd87c8799c2ab54e1",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "the-noise-20261224",
+    "title": "The noise",
+    "date": "2026-12-24",
+    "description": "Short fiction. Three people share a telephone call about a sound in an elevator. The story is original and fictional. English narration and Spanish dialogue belong to the same text, not separate translation editions.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "a845896bc99e37cdde98e542264920bf7d73495bab3779972ede785957dc58cc",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "the-noise-shorter-20261224",
+    "title": "The noise — shorter edition",
+    "date": "2026-12-24",
+    "description": "Original short fiction. This edition ends within the telephone call. English narration and Spanish dialogue form one continuous text. The earlier, longer edition is preserved independently.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "9cb6e7c9e34db4cab48ddced3f901892eceae5484b6307f51d20d7ae5216fd3b",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "the-other-side-of-the-cut-20261223",
+    "title": "The other side of the cut",
+    "date": "2026-12-23",
+    "description": "23 December 2026. An interactive diptych made from a paper drawing. Cut the first sheet; its absent material appears at exactly corresponding positions in the second. Close the wrist contour or make your own cuts. The second image is not editable independently. All 134400 material cells are partitioned between the two images, including cut kerfs. Ink and texture are attached to the cells. The hand and all ridge marks are synthetic, not biometric data. No external assets, services or storage. Based on the paper model and contour from A drawing without a centre; the pointer ownership fix from Laboratory is retained. Independent edition, not replacement.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "84851493ed1bb0ef437453deaf07e3c2df380932a0077c92ffa6cd247bcf3b5e",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-place-taken-up-20261224",
+    "title": "The place taken up",
+    "date": "2026-12-24",
+    "description": "Original stereo composition, 48 seconds. A single phrase is played four times identically in an imaginary room. The only audible signal is the difference between the reflected sound with and without a moving occluder. The fourth phrase is inaudible. The model is artistic, not calibrated room acoustics. No microphone, external source, network, or private material is used.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "69df601047993eb3c75501205d9ce650e352a01b5c320cf71c718fd0a7405f9c",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-room-in-the-rain-20261223",
+    "title": "The room in the rain",
+    "date": "2026-12-23",
+    "description": "A silent, finite browser artwork, 78 seconds of score time. A dim room across a courtyard is visible only as an indistinct mass except in the lenses of water on glass. The water gradually leaves the pane. The last, enlarged droplet briefly contains an inverted miniature of the room. All imagery is constructed procedurally from original geometry and colour; no photographic sources or external dependencies. The optics and runoff are stylised, not a physically calibrated model.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "62ab19a2aae2247632ab1ec3e3fc1a0ebfacd2682ea6fa1b7e3df0d6dcccff83",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-same-ink-20261223",
+    "title": "The same ink (23 December 2026)",
+    "date": "2026-12-23",
+    "description": "A 42-second computational monotype. Two printed fields become interleaved, but the unprinted interval is carried along with them. The transformation is a composition of planar, area-preserving radial twists and a shear, not a fluid simulation or exact raster pigment conservation. Silent; ends without automatic looping. Original procedural materials; no external assets or dependencies in the artwork.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "2b51627175bc7b5448ee2ec09f1c73c30e3e518dfaf0cc48575211fb0cccbe57",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-same-thread-20261224",
+    "title": "The same thread",
+    "date": "2026-12-24",
+    "description": "A browser textile, 24 December 2026. Turn the cloth over. Two separate blue vessels on its face are bound together by the uninterrupted supplementary weft that passes behind the intervening ground. The reverse is calculated from the same crossing assignments, not drawn as an independent image.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "54853e9ff319792b37e848d4a5bf7183810900c4cf21d2cbe5eb9dd0734900e4",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "the-seam-does-not-end-20261224",
+    "title": "The seam does not end",
+    "date": "2026-12-24",
+    "description": "A reversible digital textile presented as two plates. Both derive from one interleaved two-layer crossing model. At the boundaries the layers exchange order. No external imagery or network dependency.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "52e6080226381fab2df8429b96bea54ce371a2f8a7840af86059dc36ad4ac445",
+    "build_recipe": "",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "the-second-weight-20261223",
+    "title": "The second weight",
+    "date": "2026-12-23",
+    "description": "Silent 38-second kinetic work. A suspended textile, its shadow and a second event: after one support fails, the direction of light slowly changes and separates the two forms. No automatic repeat. The simulation is the exact original What holds model; the visual composition is a separate edition, not a replacement.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "96d7e3fa257a962a090142c53c0ac0368803fb74f45de5b168b6aa36ea23969c",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-selvedge-20261223",
+    "title": "The selvedge",
+    "date": "2026-12-23",
+    "description": "A silent, independently looping browser artwork. An imagined woven surface turns slowly, carrying an opening that never closes materially. Original procedural geometry and colour; not a cloth-physics simulation. No network, external assets, personal data or storage. Pause/resume; reduced motion starts paused.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "881a53b03c9a6fd426e0edea6bb5ddff268ca10ffcbbc9da1eee21f58bf4e482",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-shadow-was-left-behind-20261223",
+    "title": "The shadow was left behind",
+    "date": "2026-12-23",
+    "description": "A single digital photographic print. A chair and two shadows, one separated from its object. This is an authored synthetic scene, not documentary photography. A fixed camera samples one continuously translated chair from left to right; the light is fixed. The earlier floor shadow is recorded before the chair moves, the chair and its later shadow afterwards. No extra chair or shadow object is introduced.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "578a66148f2c65f232d35df39a3f890ab4b4bd323e462978c521df2bde000975",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-tree-on-the-floor-20261223",
+    "title": "The tree on the floor",
+    "date": "2026-12-23",
+    "description": "A suspended drawing of a winter tree, on paper that can be cut anywhere. Disconnected portions fall and remain visible below the suspended drawing. No prescribed cut or completion condition. Drag to cut, or use arrow keys and Space. Shift changes the keyboard step; New sheet starts a fresh drawing. Reduced motion places detached fragments at rest immediately.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "28c8dee26f5b8b877f0d1eb2b529f06afc851d8dda7ef397accd7faa8dfc9808",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-two-rooms-20261224",
+    "title": "The two rooms",
+    "date": "2026-12-24",
+    "description": "A simultaneous two-room play. Room one is the unchanged original reading text of *The upright*. Room two is a new companion scene, not a continuation or an explanation of the first. The full source is self-contained. No external assets or music are supplied. The original play is also independently available as its own edition.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "1554efd022389576381007898dc54e8bf8ef2ab8500b18e2b0cc81b8bc45d1c1",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_test": "test.py"
+  },
+  {
+    "slug": "the-upright-20261224",
+    "title": "The upright",
+    "date": "2026-12-24",
+    "description": "Original fictional one-act play for four performers. The reading edition is a complete text, not a filmed or staged performance. The short piano passage is left to the production to select or compose using material it has the right to perform; no recording is embedded or supplied. Its complete traversal should last approximately ninety seconds, with fragments drawn from the same passage. All stage directions and dialogue are fictional. No external assets or network dependencies.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "7a43e3bae170117248247fd1be92f7a1d4d5b27563a0bf5f707f5a5dec3ff4ba",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "the-water-has-no-single-present-20261223",
+    "title": "The water has no single present",
+    "date": "2026-12-23",
+    "description": "A computational slit photograph. The slit is stationary, twelve centimetres from the centre of a single localised vertical-velocity impulse in shallow water. The horizontal image coordinate is time (-0.20 to 2.60 seconds at the nominal edges); the vertical coordinate is position. The divergent bands are a record of the passage of radial gravity-capillary waves, not a depiction of a water surface at one instant. No acquired photographs or external assets are used.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "f8431a1d2a7dc88a5a7ebb5c02204b3eddc4463eab4b0380dd1506a561134d0a",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "three-impressions-20261224",
+    "title": "Three impressions",
+    "date": "2026-12-24",
+    "description": "A digital triptych, 24 December 2026. Three successive impressions of the same scribed field, with local variation in contact and the depletion of simulated pigment. All marks are computed; no physical printing process or external source image is represented as having taken place.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "155d6f745ec8c8b5ba8df5192829b94aa8a5a747261ad209b7da2a4b44b8211b",
+    "build_recipe": "preview.png",
+    "build_path": "build.py",
+    "model_args": [
+      "html",
+      "extra"
+    ]
+  },
+  {
+    "slug": "two-inhabitants-20261223",
+    "title": "Two inhabitants",
+    "date": "2026-12-23",
+    "description": "Build: `python3 tools/build.py /tmp/two-inhabitants.html`. Model: `node tests/model.mjs`. Offline browser check (Python Playwright, system Chromium): `python3 tests/browser.py /tmp/two-inhabitants.html /tmp/two-inhabitants-evidence`. Expected HTML SHA256 `ceb0b313783772f6cc1c3214d76b9df8c17e475e9488f2322860dec203ef7a72`.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "ceb0b313783772f6cc1c3214d76b9df8c17e475e9488f2322860dec203ef7a72",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "unoccupied-20261224",
+    "title": "Unoccupied",
+    "date": "2026-12-24",
+    "description": "Original short fiction, Clay World, 24 December 2026. Standalone browser edition. No interaction, external assets, network access, or runtime dependencies. The events and people are fictional; no actual room measurements or recordings are supplied.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "0848109bef88728c629cd24c969c5897f0935e572176fa828618ed6d1e9b2807",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "wednesday-20261224",
+    "title": "The blue bowls — Monday and Wednesday",
+    "date": "2026-12-24",
+    "description": "Two-chapter literary work, 24 December 2026. Monday reproduces the original Artist story exactly. Wednesday is new original fiction from the purchaser's point of view. Preserve the first single-chapter edition independently. Both chapters are entirely fictional. No external assets, scripts, network or collection of user data.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "0a6895b19c6b84c2d50d7238fd3adbdff2dee8bf18baa726c7a8c8a9c058ae28",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "what-holds-20261223",
+    "title": "What holds",
+    "date": "2026-12-23",
+    "description": "A 38-second finite kinetic artwork. The position-based cloth approximation has two initial supports; one releases when accumulated constraint correction crosses a tuned threshold. No keyframed cloth geometry, but the loose thread after release is drawn analytically. Gravity, damped wind and constraint relaxation determine the folds; no self-collision or calibrated physical material model. Generated textile, no external assets.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "5fc8ecdcba593614b8c835511ff2c152d075433d77ad739d651887d6dfcd2275",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "when-the-room-went-dark-20261223",
+    "title": "When the room went dark",
+    "date": "2026-12-23",
+    "description": "A 92-second silent moving image. A distant lamp goes out, but water on the near glass continues to carry the old light. The illuminated and dark scenes are entirely procedural; the delayed lenses are a fictional temporal effect, not a physical model or a photograph. No network, external media, tracking, storage, or user data. Desktop landscape presentation preferred; miniature details are difficult to discern on narrow portrait displays.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "65374ec052fc71c4b5fe044bc3f14f48b28d901fde3ee9d980a645200de5e2c9",
+    "build_recipe": "",
+    "build_path": "tools/build.py"
+  },
+  {
+    "slug": "dos-llamadas-access-20261224",
+    "title": "Dos llamadas — accessible reading edition",
+    "date": "2026-12-24",
+    "description": "Artist-approved correction to the compact reading interface; original timed score unchanged.",
+    "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
+    "sha256": "dac305faee655d691d7e424f697ed1fd47aebe20b101e2e2a7c047b0b8986acd",
+    "build_recipe": "",
+    "build_path": "build.py",
+    "model_args": [
+      "html"
+    ]
   }
 ]

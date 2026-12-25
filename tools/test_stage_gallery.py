@@ -36,6 +36,13 @@ class StagingTest(unittest.TestCase):
                         "require('fs').mkdirSync(process.argv[2], {recursive:true})")
                 entries.append(dict(slug=slug, title=slug, date='test', description='test',
                                     qualification='test', sha256='0'*64 if slug=='wrong-hash' else digest))
+            work = experiments / 'root-builder'
+            work.mkdir()
+            (work / 'build.py').write_text('import sys; from pathlib import Path; Path(sys.argv[1]).write_bytes(' + repr(preview) + '); Path(sys.argv[2]).write_text("extra")')
+            (work / 'test_model.py').write_text('import sys; from pathlib import Path; assert Path(sys.argv[2]).read_text() == "extra"')
+            entries.append(dict(slug='root-builder', title='root-builder', date='test', description='test',
+                                qualification='test', sha256=digest, build_path='build.py',
+                                build_recipe='preview.svg', model_args=['html', 'extra']))
             (experiments / 'gallery.json').write_text(json.dumps(entries))
             site = root / 'site'
             with patch.object(gallery, 'ROOT', root), patch.object(gallery, 'ARCHIVES',
@@ -43,7 +50,7 @@ class StagingTest(unittest.TestCase):
                 gallery.stage(qualified, site, 'a'*40, 'test')
             self.assertEqual((site/'index.html').read_bytes(), current)
             records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
-            for slug in ['good', 'the-weight-of-a-trace-20261222', 'after-failure']:
+            for slug in ['good', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
                 self.assertEqual(records[slug]['publication'], 'available')
                 self.assertEqual((site/'gallery'/slug/'index.html').read_bytes(), preview)
             for slug in ['missing-archive', 'failed-test', 'wrong-hash']:

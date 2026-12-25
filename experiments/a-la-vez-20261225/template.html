@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A la vez</title>
+<style>
+:root{color-scheme:dark;--bg:#181817;--fg:#c8c5bb}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--bg);color:var(--fg);font-family:Georgia,serif;display:grid;place-items:center;padding:clamp(10px,2vw,24px)}main{width:min(100%,1120px);min-width:0;display:grid;justify-items:center;gap:clamp(12px,2vw,24px)}h1{font-size:1.1rem;font-weight:normal;letter-spacing:.06em;margin:0}canvas{width:100%;height:auto;display:block;aspect-ratio:1280/720;max-height:calc(100svh - 10rem);object-fit:contain}section{display:flex;align-items:center;gap:.75rem;width:min(100%,32rem);font: .8rem system-ui,sans-serif}button{min-height:44px;padding:.45rem .75rem;color:inherit;background:transparent;border:1px solid #8e8b82;border-radius:2px;font:inherit}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #f6f0df;outline-offset:3px}input{min-width:0;flex:1;accent-color:#c8c5bb}output{font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:right}details{max-width:32rem;width:100%;font-size:.9rem;line-height:1.5;color:#aaa79e}details p{margin:.4rem 0}summary{cursor:pointer}@media(max-width:480px){canvas{max-height:none}section{flex-wrap:wrap}input{order:3;flex:1 0 100%}output{margin-left:auto}}@media(max-height:480px){canvas{max-height:none}}
+</style></head><body><main><h1>A la vez</h1><canvas width="1280" height="720" id="work" role="img" aria-label="Dos proyecciones de un mismo volumen: una persona sentada y una silla vacía. Las sombras giran al mismo tiempo hasta intercambiar sus lugares."></canvas><section aria-label="Reproducción"><button id="play" type="button">Reproducir</button><input id="seek" type="range" min="0" max="108" step="0.1" value="0" aria-label="Tiempo de la obra en segundos"><output id="clock" for="seek">0:00</output></section><details><summary>Descripción</summary><p>Dos sombras de una sola forma, tomadas desde direcciones perpendiculares. La forma gira un cuarto de vuelta; las sombras intercambian sus lugares sin que desaparezca la forma. Duración: 1 minuto y 48 segundos. Sin sonido.</p></details><noscript>Esta obra requiere JavaScript.</noscript></main>
+<script>
+'use strict';
+const sections=__SECTIONS__;
+const canvas=document.getElementById('work'),ctx=canvas.getContext('2d',{alpha:false});
+const layer=document.createElement('canvas');layer.width=600;layer.height=680;const lc=layer.getContext('2d');
+const DURATION=108;
+function angle(t){if(t<=16)return 0;if(t>=88)return Math.PI/2;const u=(t-16)/72;return Math.PI/2*(u*u*(3-2*u));}
+function shadow(a,x){
+ const c=Math.cos(a),s=Math.sin(a);lc.clearRect(0,0,600,680);lc.fillStyle='#302e2a';
+ for(let y=0;y<sections.length;y++){
+  const intervals=sections[y].map(([x0,x1,z0,z1])=>[Math.min(x0*c,x1*c)+Math.min(z0*s,z1*s),Math.max(x0*c,x1*c)+Math.max(z0*s,z1*s)]).sort((a,b)=>a[0]-b[0]);
+  let lo=null,hi=null;
+  for(const [a,b] of intervals){if(lo===null){lo=a;hi=b;}else if(a<=hi+1e-8){hi=Math.max(hi,b);}else{lc.fillRect(300+lo,30+y,hi-lo,1.015);lo=a;hi=b;}}
+  if(lo!==null)lc.fillRect(300+lo,30+y,hi-lo,1.015);
+ }
+ ctx.save();ctx.beginPath();ctx.rect(x,20,600,680);ctx.clip();ctx.filter='blur(0.85px)';ctx.globalAlpha=.94;ctx.drawImage(layer,x,20);ctx.restore();
+}
+function draw(t){ctx.fillStyle='#181817';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#dfdcd3';ctx.fillRect(20,20,600,680);ctx.fillRect(660,20,600,680);const a=angle(t);shadow(a,20);shadow(a+Math.PI/2,660);}
+const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock');
+let t=0,running=false,last=null,frame=0;
+function update(){draw(t);seek.value=t;const sec=Math.floor(t);clock.value=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');play.textContent=running?'Pausa':t>=DURATION?'Repetir':'Reproducir';}
+function tick(now){if(!running)return;if(last!==null)t=Math.min(DURATION,t+(now-last)/1000);last=now;if(t>=DURATION){running=false;last=null;}update();if(running)frame=requestAnimationFrame(tick);}
+function stop(){running=false;cancelAnimationFrame(frame);last=null;}
+play.addEventListener('click',()=>{if(running)stop();else{if(t>=DURATION)t=0;running=true;last=null;frame=requestAnimationFrame(tick);}update();});
+seek.addEventListener('input',()=>{t=Number(seek.value);last=null;if(t>=DURATION)stop();update();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();update();}});update();
+</script></body></html>

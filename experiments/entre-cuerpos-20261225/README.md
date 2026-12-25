@@ -1,0 +1,5 @@
+# Entre cuerpos
+
+A browser-based sculptural study. A connected row-prism model, derived from the original profiles in A la vez, casts two orthogonal shadows; an oblique painter-order drawing of the actual geometry occupies a third field. Rotation is viewer-initiated or directly controlled. The model is mathematically connected, not an engineered or fabricated sculpture. Narrow strips are ideal geometry, not validated joints; the oblique drawing is not optical ray tracing.
+
+Build in Python 3.13.5 with requirements.txt and system Cairo: `python -B build.py OUTPUT.html`. Optional second argument emits geometry statistics (prism sums, not union volume). `python -B test_model.py OUTPUT.html` verifies positive-face connectivity, unchanged endpoint intervals and union volume. `python -B test_browser.py OUTPUT.html EVIDENCE_DIR` requires Playwright and system Chromium. Standalone HTML, no runtime requests, no sibling dependency. All profiles are original studio drawings retained bytewise from A la vez.

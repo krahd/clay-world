@@ -1,0 +1,5 @@
+# Possessive
+
+An interactive digital sculpture, 23 December 2026. Change viewpoint by dragging the object or moving the range control. The object is a single fixed voxel set; the two perpendicular orthographic silhouettes read OURS and MINE. The views are pre-rendered, not real-time 3D. Silent; no automatic motion, data collection, network dependency or external assets.
+
+Build using Python 3.11+ with `pip install -r requirements.txt`, then `python tools/build.py /absolute/path/index.html`. The stored binary glyph masks are the canonical shape inputs; no font file is required or distributed. They were derived locally from DejaVu Sans Bold. `python tests/model.py` checks geometry. `python tests/browser.py /absolute/path/index.html` requires Playwright and Chromium (`CHROMIUM_EXECUTABLE` defaults to `/usr/bin/chromium`). Render hashes are qualified in the original environment; cross-platform JPEG/numeric-library differences are possible. Only this directory is eligible for public port. Do not publish internal records or the archive. Proposed distinct gallery entry; not a root replacement.

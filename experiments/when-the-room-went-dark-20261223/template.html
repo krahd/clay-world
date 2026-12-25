@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When the room went dark</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#141819;color:#d0d1ca}body{font:14px Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:clamp(12px,3vw,40px)}main{width:min(1100px,100%);margin:auto}canvas{width:100%;height:auto;display:block;background:#363c3b;border:1px solid #353a39}footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}h1{font-size:15px;letter-spacing:.055em;font-weight:normal;margin:0}button{background:none;border:1px solid #626b68;color:#d0d1ca;font:inherit;padding:9px 15px;min-width:78px;cursor:pointer}button:focus-visible{outline:2px solid #d8d9cb;outline-offset:3px}p{font-size:12px;margin:5px 0;color:#afb4af} @media(max-width:500px){footer{align-items:flex-start}h1{font-size:14px}}
+</style>
+<main><canvas width="1100" height="760" aria-label="A distant room at dusk. Its light goes out, but water on a near pane retains fragments of the earlier illuminated room."></canvas><footer><div><h1>When the room went dark</h1><p>92 seconds · silent</p></div><button type="button" id="play">Pause</button></footer></main>
+<script>/*MODEL*/</script>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),btn=document.querySelector('#play');
+function layer(){const c=document.createElement('canvas');c.width=W;c.height=H;return c;}
+const room=layer(), q=room.getContext('2d'), fog=layer(), f=fog.getContext('2d'), noise=layer(), n=noise.getContext('2d');
+const darkRoom=layer(),dq=darkRoom.getContext('2d'),darkFog=layer(),df=darkFog.getContext('2d');
+const rr=rng(781216);
+function rect(x,y,w,h,color){q.fillStyle=color;q.fillRect(x,y,w,h);}
+// An invented interior seen across a narrow courtyard. No photographic source.
+let g=q.createLinearGradient(0,0,W,H);g.addColorStop(0,'#92958a');g.addColorStop(.55,'#636e6b');g.addColorStop(1,'#2e3838');rect(0,0,W,H,g);
+// Recessed wall, left return and narrow ceiling.
+q.fillStyle='#414c4d';q.beginPath();q.moveTo(0,0);q.lineTo(236,102);q.lineTo(244,662);q.lineTo(0,H);q.fill();
+q.fillStyle='#b3b0a0';q.beginPath();q.moveTo(236,102);q.lineTo(988,49);q.lineTo(958,638);q.lineTo(244,662);q.fill();
+q.fillStyle='#65675c';q.beginPath();q.moveTo(0,H);q.lineTo(244,662);q.lineTo(958,638);q.lineTo(W,H);q.fill();
+// Window recess: a pale lamp and an empty chair occupy the same narrow opening.
+rect(448,158,330,401,'#49514d');rect(465,172,301,374,'#333c3b');rect(480,187,269,344,'#62655b');
+g=q.createRadialGradient(626,322,20,626,322,215);g.addColorStop(0,'#e5cf97');g.addColorStop(.37,'#b3a57f');g.addColorStop(1,'#4a5149');rect(481,189,267,341,g);
+rect(481,189,17,342,'#4b514a');rect(733,189,15,342,'#343e3b');rect(482,493,266,37,'#5f5e4e');
+// A curtain, with non-uniform folds.
+for(let i=0;i<44;i++){let x=497+i*2.2;let lum=88+Math.round(18*Math.sin(i*.49)+8*rr());rect(x,190,2.8,271+Math.sin(i*.2)*11,`rgb(${lum+9},${lum+7},${lum})`);}
+// Chair back, seat, legs and the thin lamp stem.
+q.strokeStyle='#3d4036';q.lineWidth=7;q.lineCap='square';q.beginPath();q.moveTo(620,468);q.lineTo(611,366);q.lineTo(665,360);q.lineTo(681,467);q.moveTo(618,410);q.lineTo(675,405);q.moveTo(621,442);q.lineTo(676,439);q.moveTo(628,450);q.lineTo(617,498);q.moveTo(673,449);q.lineTo(686,498);q.stroke();
+rect(610,438,76,9,'#414138');rect(704,279,3,204,'#5c5d4f');q.fillStyle='#e8d9a8';q.beginPath();q.moveTo(684,248);q.lineTo(724,248);q.lineTo(737,287);q.lineTo(670,287);q.closePath();q.fill();
+rect(446,546,340,15,'#343f3e');rect(446,561,340,5,'#969888');rect(590,158,8,389,'#434b44');rect(463,340,303,9,'#424a42');
+// Uneven plaster and building joints, deliberately subdued.
+for(let i=0;i<130;i++){let x=245+rr()*710,y=105+rr()*535;if(x>440&&x<790&&y>150&&y<575)continue;rect(x,y,1+rr()*29,.5+rr()*2,`rgba(48,57,56,${rr()*.08})`);}
+for(let i=0;i<9;i++){q.strokeStyle='rgba(27,39,39,.12)';q.lineWidth=1;q.beginPath();q.moveTo(245,116+i*61);q.lineTo(957,90+i*61);q.stroke();}
+rect(935,0,165,H,'#303b3c');rect(950,0,15,H,'#485151');
+// Fine material grain in the optical source, also visible through the lenses.
+let im=q.getImageData(0,0,W,H);for(let i=0;i<im.data.length;i+=4){let k=(rr()-.5)*17;for(let j=0;j<3;j++)im.data[i+j]+=k;}q.putImageData(im,0,0);
+// The unlit room has cool residual courtyard light; the window itself loses its source.
+let dark=q.getImageData(0,0,W,H);
+for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){const i=(yy*W+xx)*4;const inside=xx>478&&xx<751&&yy>186&&yy<532;const light=inside?.19:.42;dark.data[i]=dark.data[i]*light*.81+4;dark.data[i+1]=dark.data[i+1]*light*.96+7;dark.data[i+2]=dark.data[i+2]*light*1.16+11;}
+dq.putImageData(dark,0,0);
+df.filter='blur(24px)';df.drawImage(darkRoom,-30,-30,W+60,H+60);df.filter='none';df.fillStyle='rgba(15,24,29,.13)';df.fillRect(0,0,W,H);
+f.filter='blur(24px)';f.drawImage(room,-30,-30,W+60,H+60);f.filter='none';f.fillStyle='rgba(51,65,65,.35)';f.fillRect(0,0,W,H);
+let ni=n.createImageData(W,H);for(let i=0;i<ni.data.length;i+=4){let k=rr();ni.data[i]=ni.data[i+1]=ni.data[i+2]=k<.5?15:220;ni.data[i+3]=Math.round(rr()*24);}n.putImageData(ni,0,0);
+// Individual surface tension profiles: a moving drop hangs from a narrow neck.
+function shape(c,x,y,r,stretch,phase=0){
+ c.beginPath();if(r<3){c.ellipse(x,y,r*.89,r*stretch,-.1,0,Math.PI*2);return;}
+ const skew=Math.sin(phase)*.13*r, pinch=stretch>1.1?.75:1;
+ c.moveTo(x+skew,y-r*stretch);
+ c.bezierCurveTo(x+r*.53*pinch+skew,y-r*stretch*.92,x+r*.94,y-r*.31,x+r*.91,y+r*.20);
+ c.bezierCurveTo(x+r*.87,y+r*stretch*.80,x+r*.34,y+r*stretch*1.03,x-skew*.35,y+r*stretch);
+ c.bezierCurveTo(x-r*.55,y+r*stretch*.94,x-r*.98,y+r*.52,x-r*.86,y-r*.03);
+ c.bezierCurveTo(x-r*.77,y-r*.65,x-r*.36*pinch+skew,y-r*stretch*.97,x+skew,y-r*stretch);c.closePath();
+}
+function render(t){const lamp=lampAt(t);ctx.drawImage(darkFog,0,0);if(lamp>0){ctx.globalAlpha=lamp;ctx.drawImage(fog,0,0);ctx.globalAlpha=1;}ctx.drawImage(noise,0,0);
+ // Each droplet locally inverts a larger region of the scene; elongated drops leave wet tracks.
+ for(const d of drops){const p=dropAt(d,t);if(p.a<=0||p.y<-25||p.y>H+25)continue;const {x,y,r,a,moving,dt,light}=p;
+ if(moving&&r>3){ctx.strokeStyle=`rgba(204,216,211,${a*.032})`;ctx.lineWidth=r*.65;ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(x,y);ctx.stroke();}
+ const stretch=moving?1.27:1.04;
+ ctx.save();ctx.globalAlpha=a;shape(ctx,x,y,r,stretch,d.phase);ctx.clip();
+ // Refraction map: source neighbourhood is inverted and compressed within the lens.
+ ctx.translate(x,y);ctx.scale(-1,-1);const sw=Math.min(W,r*20),sh=Math.min(H,r*20*stretch),sx=Math.max(0,Math.min(W-sw,x-sw/2)),sy=Math.max(0,Math.min(H-sh,y-sh/2));const optical=(source,alpha)=>{ctx.globalAlpha=alpha;ctx.drawImage(source,sx,sy,sw,sh,-r,-r*stretch,2*r,2*r*stretch);if(r>8){ctx.save();ctx.beginPath();ctx.ellipse(0,0,r*.66,r*stretch*.68,0,0,Math.PI*2);ctx.clip();const zoom=1.13;ctx.drawImage(source,sx,sy,sw,sh,-r*zoom,-r*stretch*zoom,2*r*zoom,2*r*stretch*zoom);ctx.restore();}};
+ optical(darkRoom,a);if(light>0)optical(room,a*light);ctx.restore();
+ ctx.save();ctx.globalAlpha=a;shape(ctx,x,y,r,stretch,d.phase);let v=ctx.createRadialGradient(x-r*.27,y-r*.4,r*.05,x,y,r*1.34);v.addColorStop(0,'rgba(220,234,221,.16)');v.addColorStop(.62,'rgba(10,24,24,.04)');v.addColorStop(1,'rgba(5,15,16,.75)');ctx.fillStyle=v;ctx.fill();ctx.strokeStyle='rgba(12,24,25,.55)';ctx.lineWidth=Math.max(.45,r*.09);ctx.stroke();ctx.strokeStyle=`rgba(220,228,213,${(.17+.35*light)*(.8+.2*Math.sin(d.phase))})`;ctx.lineWidth=Math.max(.4,r*.045);ctx.beginPath();ctx.ellipse(x,y,r*.74,r*stretch*.83,-.1,3.72,4.73);ctx.stroke();
+ if(r>4){let gl=ctx.createRadialGradient(x-r*.36,y-r*.37,0,x-r*.36,y-r*.37,r*.34);gl.addColorStop(0,`rgba(234,229,208,${.08+.18*light})`);gl.addColorStop(1,'rgba(234,229,208,0)');ctx.fillStyle=gl;ctx.fillRect(x-r,y-r*stretch,2*r,2*r*stretch);}ctx.restore();}
+ // The pane is the near plane, not an overlay on a sharply rendered photograph.
+ let vign=ctx.createRadialGradient(W*.55,H*.43,100,W*.5,H*.5,680);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(5,13,15,.42)');ctx.fillStyle=vign;ctx.fillRect(0,0,W,H);
+}
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0,last=performance.now();
+function updateLabel(){btn.textContent=t>=DURATION?'Replay':playing?'Pause':'Play';}
+function frame(now){if(playing&&!document.hidden){t=Math.min(DURATION,t+Math.max(0,(now-last)/1000));render(t);if(t===DURATION){playing=false;updateLabel();}}last=now;requestAnimationFrame(frame);}
+btn.addEventListener('click',()=>{if(t>=DURATION){t=0;render(t);}playing=!playing;last=performance.now();updateLabel();});
+document.addEventListener('visibilitychange',()=>{last=performance.now();});
+render(0);updateLabel();requestAnimationFrame(frame);
+</script></html>

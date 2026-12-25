@@ -31,3 +31,7 @@ Some recovered artworks preserve exact binary assets in deduplicated, immutable 
 ### Preview failure isolation
 
 The independently qualified current artwork is staged unchanged. Every archive entry remains listed with its source link and a machine-readable `publication` status; failed tests, missing assets or a hash mismatch prevent that individual preview from being served, not the current release or other valid previews. The qualification text records the original test limits; `publication=available` does not imply artistic selection or additional browser qualification. See `gallery/manifest.json` for the release-specific status and `tools/test_stage_gallery.py` for regression coverage.
+
+### December 25 archive reconciliation
+
+The 63 additional reviewed versions preserve 407 exact source blobs. See `experiments/RECOVERY-20261225.json` for archive and build provenance. The registry explicitly describes root-level build scripts and auxiliary output arguments where required. The staging job checks the registered HTML digest and applicable model tests; failures remain visible as unavailable, without replacing the principal artwork or suppressing other entries. Native-browser and human-reception claims are not implied.

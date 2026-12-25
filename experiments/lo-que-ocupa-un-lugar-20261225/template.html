@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lo que ocupa un lugar</title>
+<style>
+:root{color-scheme:light;--paper:#eae6dc;--ink:#33312d}*{box-sizing:border-box}body{margin:0;background:#eae6dc;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100svh;display:grid;place-items:center;padding:clamp(8px,2vw,16px)}main{width:min(100%,820px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.7rem}h1{font-size:clamp(1rem,2.4vw,1.3rem);font-weight:400;margin:0;letter-spacing:.035em}canvas{display:block;width:100%;height:auto;aspect-ratio:820/700;max-height:calc(100svh - 9rem);object-fit:contain}section{display:flex;gap:.7rem;align-items:center;width:min(100%,28rem);font-family:system-ui,sans-serif;font-size:.75rem;color:#514e48}button{font:inherit;min-height:2.5rem;min-width:5.2rem;border:1px solid #77746c;background:transparent;color:inherit;border-radius:2px;padding:.4rem .6rem}button:focus-visible,input:focus-visible{outline:2px solid #34312d;outline-offset:3px}input{min-width:0;flex:1;accent-color:#615e55}output{font-variant-numeric:tabular-nums;min-width:3rem;text-align:right}details{font-size:.85rem;line-height:1.5;color:#514e48;max-width:35rem;width:100%}summary{cursor:pointer;width:max-content}details p{margin:.45rem 0} @media(max-width:440px){section{flex-wrap:wrap}input{order:3;flex:1 0 100%;width:100%}output{margin-left:auto}button{min-width:0}} @media(max-height:440px){canvas{max-height:none}}
+</style></head><body><main><h1>Lo que ocupa un lugar</h1><canvas id="shadow" width="820" height="700" role="img" aria-label="Una sombra cambia lentamente del perfil de una persona sentada al de una silla vacía, y después al perfil opuesto de la persona."></canvas><section aria-label="Controles de reproducción"><button id="play" type="button">Pausa</button><input id="seek" type="range" min="0" max="120" step="0.1" value="0" aria-label="Tiempo de la obra en segundos"><output id="clock" for="seek">0:00</output></section><details><summary>Descripción</summary><p>Una sola forma ocupa el espacio. Sus dos proyecciones son una persona sentada y una silla vacía. Durante dos minutos la dirección de la luz gira media vuelta. Al final la persona aparece de perfil, mirando en la dirección opuesta. No hay sonido.</p></details><noscript>Esta obra requiere JavaScript para dibujar la proyección.</noscript></main>
+<script>
+'use strict';
+const sections=__SECTIONS__;
+const canvas=document.getElementById('shadow'), ctx=canvas.getContext('2d',{alpha:false});
+const layer=document.createElement('canvas'); layer.width=820;layer.height=700;
+const lc=layer.getContext('2d');
+const paper=document.createElement('canvas');paper.width=820;paper.height=700;
+const pc=paper.getContext('2d');const p=pc.createImageData(820,700);
+let seed=138257;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+for(let y=0;y<700;y++)for(let x=0;x<820;x++){
+ const i=(y*820+x)*4, n=(rnd()-.5)*5, v=5*Math.exp(-((x-370)**2+(y-300)**2)/190000)-3;
+ p.data[i]=233+n+v;p.data[i+1]=229+n+v;p.data[i+2]=218+n+v;p.data[i+3]=255;
+}pc.putImageData(p,0,0);
+const DURATION=120;const smooth=x=>x*x*(3-2*x);
+function angle(t){if(t<=12)return 0;if(t<55)return Math.PI/2*smooth((t-12)/43);if(t<=72)return Math.PI/2;if(t<115)return Math.PI/2*(1+smooth((t-72)/43));return Math.PI;}
+function draw(t){
+ const a=angle(t),c=Math.cos(a),s=Math.sin(a);
+ lc.clearRect(0,0,820,700);lc.fillStyle='#35322c';
+ // Each horizontal cross-section is the Cartesian product of two authored interval sets.
+ // Its orthographic projection is the union of their pairwise Minkowski sums.
+ for(let y=0;y<sections.length;y++){
+  const [xs,zs]=sections[y];if(!xs.length)continue;
+  for(let i=0;i<xs.length;i+=2)for(let j=0;j<zs.length;j+=2){
+   const lo=Math.min(xs[i]*c,xs[i+1]*c)+Math.min(zs[j]*s,zs[j+1]*s),hi=Math.max(xs[i]*c,xs[i+1]*c)+Math.max(zs[j]*s,zs[j+1]*s);
+   lc.fillRect(410+lo,38+y,hi-lo,1.015);
+  }
+ }
+ ctx.drawImage(paper,0,0);ctx.save();ctx.globalAlpha=.91;ctx.filter='blur(1.05px)';ctx.drawImage(layer,0,0);ctx.restore();
+}
+const play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock');
+let t=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=null,frame=0;
+function update(){draw(t);seek.value=t;const sec=Math.floor(t);clock.value=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');play.textContent=running?'Pausa':t>=DURATION?'Repetir':'Reproducir';play.setAttribute('aria-label',play.textContent);}
+function tick(now){if(!running)return;if(last!==null)t=Math.min(DURATION,t+(now-last)/1000);last=now;if(t>=DURATION){running=false;last=null;}update();if(running)frame=requestAnimationFrame(tick);}
+function start(){last=null;if(running)frame=requestAnimationFrame(tick);}
+play.addEventListener('click',()=>{if(running){running=false;cancelAnimationFrame(frame);last=null;}else{if(t>=DURATION)t=0;running=true;start();}update();});
+seek.addEventListener('input',()=>{t=Number(seek.value);last=null;if(t>=DURATION){running=false;cancelAnimationFrame(frame);}update();});
+// Pause while hidden rather than skipping the passage of the work.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;cancelAnimationFrame(frame);last=null;update();}});
+update();start();
+</script></body></html>
