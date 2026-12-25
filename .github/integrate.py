@@ -1,0 +1,102 @@
+"""Apply an untrusted artifact only to the Git index. Never run its contents."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+
+def git(*args, data=None):
+    return subprocess.check_output(['git', *args], input=data)
+
+
+def names(*args):
+    return set(git('diff', '--no-renames', '--name-only', '-z', *args).decode().split('\0')[:-1])
+
+
+def require(condition, reason):
+    if not condition:
+        raise SystemExit(reason)
+
+
+role = os.environ['ROLE']
+base = os.environ['BASE']
+run = os.environ['GITHUB_RUN_ID']
+patch = Path(os.environ['RUNNER_TEMP'], 'work.patch')
+require(role in ('artist', 'development', 'laboratory', 'overseer', 'probe'), 'Unknown role')
+require(re.fullmatch('[0-9a-f]{40}', base), 'Invalid base')
+history = f'studio/history/{role}/{run}.md'
+gallery = 'experiments/gallery.json'
+git('merge-base', '--is-ancestor', base, 'HEAD')
+git('read-tree', base)
+git('apply', '--cached', str(patch))
+paths = names('--cached', base)
+new = names('--cached', '--diff-filter=A', base)
+editions = set()
+for path in paths:
+    require(re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_./ +()-]*', path), path)
+    require(not any(part.startswith('.') for part in path.split('/')), path)
+    if path in new and path == history:
+        continue
+    require(role != 'probe', path)
+    if path == f'studio/{role.upper()}.md' or (
+            role == 'overseer' and path == 'studio/WORKING-METHODS.md'):
+        require(git('show', ':' + path).strip(), path)
+        continue
+    if role == 'development' and (path.startswith(('src/', 'assets/', 'tests/', 'vendor/', 'tools/'))
+                                  or path in ('build.py', 'README.md', 'STATUS.md')):
+        require(path != 'tools/verify_public.py', path)
+        continue
+    match = re.fullmatch(r'experiments/([a-z0-9]+(?:-[a-z0-9]+)*)/(.+)', path)
+    require(role != 'overseer' and match and path in new, path)
+    editions.add(match[1])
+
+for item in git('ls-files', '-s', '-z').decode().split('\0')[:-1]:
+    if item.split('\t', 1)[1] in paths:
+        require(item.startswith(('100644 ', '100755 ')), 'Unexpected file type')
+
+entries = []
+for slug in sorted(editions):
+    prefix = 'experiments/' + slug + '/'
+    require(slug not in ('workshop', 'island', 'pavilion', 'asset-packs'), slug)
+    if prefix + 'edition.json' not in paths:
+        require(prefix + 'README.md' in paths, 'Explain source-only handoff in README.md')
+        continue
+    meta = json.loads(git('show', ':' + prefix + 'edition.json'))
+    entry = {key: meta[key] for key in ('title', 'description', 'date', 'qualification')}
+    require(all(isinstance(v, str) for v in entry.values()), slug)
+    html = git('show', ':' + prefix + 'preview.html')
+    require(re.search(rb'<(?:!doctype\s+html|html)\b', html, re.I), slug)
+    entries.append(dict(entry, slug=slug, sha256=hashlib.sha256(html).hexdigest(),
+                        preview_path='preview.html'))
+
+for attempt in range(6):
+    git('fetch', 'origin', 'main')
+    head = git('rev-parse', 'FETCH_HEAD').decode().strip()
+    git('merge-base', '--is-ancestor', base, head)
+    require(not paths.intersection(names(base, head)), 'Concurrent edit. Recover patch from run.')
+    for slug in editions:
+        require(not git('ls-tree', head, 'experiments/' + slug), 'Existing edition ' + slug)
+    git('read-tree', head)
+    git('apply', '--cached', str(patch))
+    if entries:
+        catalog = json.loads(git('show', head + ':' + gallery))
+        require(not editions.intersection(e['slug'] for e in catalog), 'Duplicate slug')
+        raw = (json.dumps(catalog + entries, ensure_ascii=False, indent=2) + '\n').encode()
+        blob = git('hash-object', '-w', '--stdin', data=raw).decode().strip()
+        git('update-index', '--cacheinfo', '100644', blob, gallery)
+    tree = git('write-tree').decode().strip()
+    identity = ['-c', 'user.name=Clay World ' + role,
+                '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com']
+    message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{run}'
+    commit = git(*identity, 'commit-tree', tree, '-p', head, '-m', message).decode().strip()
+    if subprocess.run(['git', 'push', 'origin', commit + ':refs/heads/main']).returncode == 0:
+        git('fetch', 'origin', 'main')
+        git('merge-base', '--is-ancestor', commit, 'FETCH_HEAD')
+        print('Verified canonical commit', commit)
+        break
+    time.sleep(3 + attempt)
+else:
+    raise SystemExit('Push failed. Recover work.patch from run.')

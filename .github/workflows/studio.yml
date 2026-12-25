@@ -1,0 +1,110 @@
+name: Autonomous studio
+on:
+  schedule:
+    - cron: '7 */2 * * *'
+    - cron: '22 */2 * * *'
+    - cron: '37 */2 * * *'
+    - cron: '52 */2 * * *'
+  push:
+    branches: [main]
+    paths: [studio/commissioning.txt]
+  workflow_dispatch:
+    inputs:
+      role:
+        type: choice
+        options: [probe, artist, laboratory, development, overseer]
+        required: true
+concurrency:
+  group: studio-${{ inputs.role || fromJSON('{"7 */2 * * *":"artist","22 */2 * * *":"laboratory","37 */2 * * *":"development","52 */2 * * *":"overseer"}')[github.event.schedule] || 'probe' }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  work:
+    if: github.repository == 'krahd/clay-world' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.role == 'probe' || vars.CLAY_STUDIO == 'enabled')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    outputs:
+      role: ${{ steps.start.outputs.role }}
+      base: ${{ steps.start.outputs.base }}
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: start
+        env:
+          CHOICE: ${{ inputs.role }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            '7 */2 * * *') role=artist ;;
+            '22 */2 * * *') role=laboratory ;;
+            '37 */2 * * *') role=development ;;
+            '52 */2 * * *') role=overseer ;;
+            '') role=${CHOICE:-probe} ;;
+            *) exit 1 ;;
+          esac
+          echo "role=$role" >> "$GITHUB_OUTPUT"
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git switch -c "work/$role-$GITHUB_RUN_ID"
+          if [ "$role" = probe ]; then
+            mkdir -p studio/history/probe
+            echo "Persistence probe from Actions run $GITHUB_RUN_ID at $(git rev-parse HEAD)" > "studio/history/probe/$GITHUB_RUN_ID.md"
+          fi
+      - name: Supply public deployment evidence
+        if: steps.start.outputs.role != 'probe'
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 30 https://krahd.github.io/clay-world/build.json -o "$RUNNER_TEMP/build.json"
+          curl -fsSL --max-time 30 https://krahd.github.io/clay-world/gallery/manifest.json -o "$RUNNER_TEMP/manifest.json"
+      - uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
+        if: steps.start.outputs.role != 'probe'
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ':workspace'
+          safety-strategy: drop-sudo
+          prompt: |
+            You are the continuing Clay World ${{ steps.start.outputs.role }} role.
+            Follow studio/BOOTSTRAP.md now. Your run ID is ${{ github.run_id }}.
+      - id: collect
+        run: |
+          git add -A
+          git diff --cached --binary --full-index "${{ steps.start.outputs.base }}" > "$RUNNER_TEMP/work.patch"
+          if test -s "$RUNNER_TEMP/work.patch"; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.collect.outputs.changed == 'true'
+        with:
+          name: work-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/work.patch
+          retention-days: 90
+  persist:
+    needs: work
+    if: needs.work.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: work-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - name: Integrate only permitted paths and dispatch Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLE: ${{ needs.work.outputs.role }}
+          BASE: ${{ needs.work.outputs.base }}
+        run: |
+          gh auth setup-git
+          cp .github/integrate.py "$RUNNER_TEMP/"
+          python -I "$RUNNER_TEMP/integrate.py"
+          gh workflow run clay-world.yml --ref main

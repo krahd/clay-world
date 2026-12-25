@@ -37,7 +37,7 @@ def check(e):
     try:
         assert e['publication'] == 'available' and href in home
         digest = hashlib.sha256(fetch('gallery/' + href)).hexdigest()
-        assert digest == e.get('actual_sha256', e['sha256'])
+        assert digest == e.get('served_sha256', e['sha256'])
     except Exception as error:
         print('Check failed', href, repr(error))
         return False
