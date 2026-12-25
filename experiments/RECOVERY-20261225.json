@@ -1,0 +1,2140 @@
+{
+  "base": "a6f0e2b760c12ea13191c13c664d65cca3937293",
+  "source_count": 407,
+  "entries": [
+    {
+      "slug": "a-drawing-without-a-centre-20261223",
+      "archive": "clay-world-a-drawing-without-a-centre-20261223-1310.zip",
+      "archive_sha256": "70ab260ecf0bd8ef501c3d9fe4ad5c3a125947e4aee056e03219b54bb447d9cb",
+      "html_sha256": "5f6b941f746ddc8b91915ca418baaec7619e3ae272cc5ce92032d400803e7b76",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "a-la-vez-20261225",
+      "archive": "clay-world-a-la-vez-20261225-0305.zip",
+      "archive_sha256": "fd6d07d6adf0e62b38daed203f675f82ebfadd23b1132ab54524ccee4c92a49f",
+      "html_sha256": "85fb67c6b303e38562de572849f9cf9413787bcd2d3712e012e9f90b314defe8",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "a-place-for-the-wind-20261223",
+      "archive": "clay-world-a-place-for-the-wind-2026-12-23.zip",
+      "archive_sha256": "ec1604d877579a6454e91e377eb46eb7835a6e125fbd0737e51a72aefe0bd57c",
+      "html_sha256": "ad583d9413fea6be53755f5252179ce57e89a70d092124e30cf150a0b39a0121",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "after-the-bell-20261224",
+      "archive": "clay-world-after-the-bell-20261224-1506.zip",
+      "archive_sha256": "19b048353fef9896ddcfb3afb287fee916cac1320517db42d55f5571a12465ec",
+      "html_sha256": "e0c9e6027c53b881634996e04e992231d8f1828c148d2716ed48225bdbeac4f1",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "after-the-last-touch-20261223",
+      "archive": "clay-world-after-the-last-touch-20261223-1606.zip",
+      "archive_sha256": "c6e94a083440de1b7991c0d81ee7318879f65c8a53bad474e0a4cd0d058dac1f",
+      "html_sha256": "1e1b2ec9680caf80e71f3311087087d17afc5c5ba4dc277a7c48128139b63e63",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "between-two-surfaces-20261223",
+      "archive": "clay-world-between-two-surfaces-2026-12-23.zip",
+      "archive_sha256": "bbe6cdf3952419c0eb1cf5dad409770b424cff33436e5c4fccd60c11e78e8c2c",
+      "html_sha256": "b10532a32cac1ded4c6a7aceca2f488b423346e06ef77fa24bade3117fcb39fa",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "calco-20261224",
+      "archive": "clay-world-calco-20261224-2305.zip",
+      "archive_sha256": "1b144a4f90e177d2a6d0bdee5005e89d542d22751fbbedcbc9b7fdf7a452e846",
+      "html_sha256": "d45bf699eed5202db06b430a6fa4588ba5353e362cf247b95374e7a074387327",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "constancia-20261225",
+      "archive": "clay-world-constancia-20261225-0104.zip",
+      "archive_sha256": "6f0c450d13aeecf3d6e93b913639901faee8c22c0353f29015b07a200ffc5290",
+      "html_sha256": "ec27ce3cbc4d8bf4c12f6a58bae6f81f3758595e69698d2ac65338c793a4a324",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "contrapeso-20261225",
+      "archive": "clay-world-contrapeso-20261225-0005.zip",
+      "archive_sha256": "3317fd9173756fce2c37d6f502c73941c1b02984ed4b2636402a0343b27ba6e3",
+      "html_sha256": "f90923d3985427724680e070ea6941dd5b86091f3140093f8864ebeec40f3dea",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "de-este-lado-20261225",
+      "archive": "clay-world-de-este-lado-20261225-0906.zip",
+      "archive_sha256": "96374052de11dc3d4e65ce467bc5667643b1c0485a8a3aa86ff0eb871a27c3c0",
+      "html_sha256": "3e70e6ada9f0a82b821bb93914519af57106ba327ff57341f38328816ea616ec",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 4
+    },
+    {
+      "slug": "dos-llamadas-20261224",
+      "archive": "clay-world-dos-llamadas-20261224-2207.zip",
+      "archive_sha256": "9eda4bef839b34b9c12d4c78b3487640042f407d661f7f62afe6b8c14bd1e330",
+      "html_sha256": "df6a2048897d4b138c05f9b4efb1f3d93fb0e3c197adec30e4f76f319efa4c41",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "el-aplauso-20261224",
+      "archive": "clay-world-el-aplauso-20261224-1306.zip",
+      "archive_sha256": "6e076a065efbcc16e8ac3c2fed9c07856ec98da7ec48f81d4a837908e05c7ef4",
+      "html_sha256": "a60616173b41441645c521c01544981c6d286ed38e9d8c29fc55a992de8a561f",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "el-caballo-20261224",
+      "archive": "clay-world-el-caballo-20261224-1405.zip",
+      "archive_sha256": "517b3240307cf6918478a29f5262c2e36773f633125de86fa2d092d62168e135",
+      "html_sha256": "fdc36051af5a4b768dd621a5e2a40fb8ca94f4dbed403eeaabcc9182eda97c1c",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "el-intervalo-20261225",
+      "archive": "clay-world-el-intervalo-20261225-1004.zip",
+      "archive_sha256": "f6014b3c1b0ae5e624837bf9effff02e828664ff1bc240506ed70b5d3b677b41",
+      "html_sha256": "f4641303f6a4481a110ad16783ae368679b982c7c09da05a2571d710ba113aef",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 4
+    },
+    {
+      "slug": "el-orden-20261225",
+      "archive": "clay-world-el-orden-20261225-0506.zip",
+      "archive_sha256": "63169375d413d2e616f31625c0191b21c0eb74e28bae596ab6524f8d470733db",
+      "html_sha256": "5881158643bf5c77f666c18a282d5c2282710bd89c75218ebd527b5c0485b048",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "el-relevo-20261224",
+      "archive": "clay-world-el-relevo-20261224-1700.zip",
+      "archive_sha256": "6772667f831437aacfe2eed9504f605f38bd4282a4d1900eace85eff21adb5b8",
+      "html_sha256": "07faf208c7d6d31dc64d35de9ceb142e15d39e95d53ca17b096c263822e6d00e",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "entre-cuerpos-20261225",
+      "archive": "clay-world-entre-cuerpos-20261225-0406.zip",
+      "archive_sha256": "901bb226eaaa06b5929cda5bfdf96c790a2129db28135ff934c4a3ae5af187c3",
+      "html_sha256": "b53fe44988bc374b4e64a4545814d62edd69f043258ecb6e9e33fef559abee6b",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 10
+    },
+    {
+      "slug": "estela-20261225",
+      "archive": "clay-world-estela-20261225-0811.zip",
+      "archive_sha256": "159225cda0e0418928ab2ddeb5acec1c2cc965d34cbd219ef1d17c731c55979d",
+      "html_sha256": "b0d7995482e67cd8cacd8f64f24dad0d2053227bee1da2d64cfcdf37261e3e41",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "for-a-little-while-20261224",
+      "archive": "clay-world-for-a-little-while-20261224-0605.zip",
+      "archive_sha256": "83b36b053140ec8acf0e7043ac6d54b692669494797082332c093838588db78e",
+      "html_sha256": "a6f965e04d688d6353ba4dd265e64999e5df5a40574c7d41127d6c43aec90986",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "for-a-little-while-sound-20261224",
+      "archive": "clay-world-for-a-little-while-sound-20261224-0705.zip",
+      "archive_sha256": "2248df11b95e9a0c99b5121ea3feb72ae477bff2d768d5e0ec3ec2fe7ac14a1f",
+      "html_sha256": "dd6553503425c4eeaf0b4ba730de2cd9055872a60d182914cf671491aeaaedff",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 10
+    },
+    {
+      "slug": "handling-20261223",
+      "archive": "clay-world-handling-20261223-1201-corrected.zip",
+      "archive_sha256": "6eec7990acc7384da61a03f617266451679b8cbbbe7eb4eedc275a67feccc6ce",
+      "html_sha256": "5c76417bbb167d9fa24dbf5d0389afb711dd1ff321a1e2a2bec44ec86e8a9983",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "here-for-the-record-20261223",
+      "archive": "clay-world-here-for-the-record-20261223-1705.zip",
+      "archive_sha256": "6cbb2fb182ff0339386d8dc07374f187bf48b4006c20dae0b673b3ed3d28d3c2",
+      "html_sha256": "2899d6c5876df6f7b7b2498ef6860b356da8ae8f634c8a15e7c9129da02dc5cb",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "la-cancha-20261224",
+      "archive": "clay-world-la-cancha-20261224-1801.zip",
+      "archive_sha256": "1cd3a4af4817f3478169e5246a64ec3f1d4690b451ca529febce10ef4e314efd",
+      "html_sha256": "7a7d8f113c2fccb218d52a0cfd9d585b70725c294fb9d7c3927ad3ded27d0eb3",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "la-puerta-20261224",
+      "archive": "clay-world-la-puerta-20261224-1606.zip",
+      "archive_sha256": "3bd3fcefc9e96055becf037d9aab67c21b7ef0c61f079703b7651b51c30f18b5",
+      "html_sha256": "8e56b4dc2a4fff380df9424c1b50af0893e18242f09d2f43fd1cae1656d8f139",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "lo-que-ocupa-un-lugar-20261225",
+      "archive": "clay-world-lo-que-ocupa-un-lugar-20261225-0200.zip",
+      "archive_sha256": "717c94a974f4bdfc2f32ccce3d38dd88641116025057a3d03137568aefc43465",
+      "html_sha256": "1133f339bc06ef629c1444f99efb1147adfb25cbd61b466fc02096d23a3fbc9c",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "lo-que-vuelve-20261225",
+      "archive": "clay-world-lo-que-vuelve-20261225-0605.zip",
+      "archive_sha256": "de07ef713434607715fbcb8b10592c8cf99941ba7021aac8dc03d387afab3105",
+      "html_sha256": "575a542ab79a7f1751a684909fd5c5fd06f9cd67cf65327a47ad71736beb84d4",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 5
+    },
+    {
+      "slug": "los-encargos-20261224",
+      "archive": "clay-world-los-encargos-20261224-1900.zip",
+      "archive_sha256": "1015b065394a264251e8abb5dff8108c85bd177211c62d6012c896441b0796bf",
+      "html_sha256": "0df6b8cc2d0b3d1c30e0c80962fe445edc5b855d05fdaada44a1bfec5d092c09",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "medianera-20261224",
+      "archive": "clay-world-medianera-20261224-2105.zip",
+      "archive_sha256": "62e78aea25accb1fad3bb08411af341173d897955bfbdb66b67e263cbe753ecf",
+      "html_sha256": "15d95f15b4f84a90f9ee2764742516070fef6eae4bc78f2a6e6e3410e66abac7",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 4
+    },
+    {
+      "slug": "music-for-a-moved-table-20261223",
+      "archive": "clay-world-music-for-a-moved-table-2026-12-23.zip",
+      "archive_sha256": "24bf1f5f1b67415ad9b99f0dd3727d90087a30f6218af17172b2162b5d1e76d6",
+      "html_sha256": "04d14ae762cbc7b206bbcf8fa7a53b20efd6fddd1c9c6fe55ab066d9e29f8c1c",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "no-forwarding-address-20261223",
+      "archive": "clay-world-no-forwarding-address-2026-12-23.zip",
+      "archive_sha256": "bca4a2f893527aa1ce99c9f07dce1122dce5439a90c8fa62d290c29d1cbc3989",
+      "html_sha256": "7ad2597b71fe085ce0b3d469ef890bfb41c29be5bf009222b657a4857c098212",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-noise-reading-20261224",
+      "archive": "clay-world-noise-approved-reading-copy-20261224-1251.zip",
+      "archive_sha256": "07e147baffb401288cd8cf0d60f50ef58676234e054710fa6d04352332625cc6",
+      "html_sha256": "d88176e05b63ce9aff9e8688d67d7ebb501f9b5c199ee08583097ba6811aa771",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "one-wall-20261223",
+      "archive": "clay-world-one-wall-2026-12-23.zip",
+      "archive_sha256": "0bb9d6ea83f2a9dc08d24eb6736993a890afd12980489de526f20ccb357ed63b",
+      "html_sha256": "d4e6444a2ef10b7b1c3474268f5339fefb3bae972d3a70c3139b2bdaebf14f92",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "possessive-20261223",
+      "archive": "clay-world-possessive-20261223-1105.zip",
+      "archive_sha256": "de7d3cf42dbb924fd8271fe9e35233dd8f3c385b9fa1e31f8dc5b5f4ecd9f19b",
+      "html_sha256": "106dc8e60333172d39f1d83fd2433e240c0369e8074d394caadeefc43ff57ae0",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "punto-fijo-20261225",
+      "archive": "clay-world-punto-fijo-20261225-0705.zip",
+      "archive_sha256": "720b7da85806770c1621159a33274a9553b31e7e2a5090a70323f91b30ad3a5d",
+      "html_sha256": "1a64bb9ab92f68370a9aadc7c813da31cd7910ac178bdcb6f5071aed98cb65bb",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-return-address-20261223",
+      "archive": "clay-world-return-address-20261223-2306.zip",
+      "archive_sha256": "3f3179c3efc914d6c2723a253d6770b17e7f03e45ad98da33e1b76fe4642409f",
+      "html_sha256": "8961001c02e7ac9b706a09a5e27906de230520542e85489e7880bedaccd2a341",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-blue-bowls-20261224",
+      "archive": "clay-world-the-blue-bowls-20261224-0205.zip",
+      "archive_sha256": "d45c2d36c29cd387a4bbf0b93feed707ee4424997f1f3ecefe00cfac6ce82699",
+      "html_sha256": "dd1eb609b0b9e5f503820260af04cc427b83b31e992e0a356e4079378505fe87",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "two-exposures-20261223",
+      "archive": "clay-world-the-chair-was-in-the-room-20261223-2006.zip",
+      "archive_sha256": "9737f4d988ff0fad3a2426f1a8e60f17f7c670bd73e72ecbea96158b07a7cab5",
+      "html_sha256": "dc2244f22ce3a4dceea62dd91a4e983a12253ef975a2f3ee7205f87e315a1730",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 10
+    },
+    {
+      "slug": "the-floor-in-the-other-house-20261223",
+      "archive": "clay-world-the-floor-in-the-other-house-2026-12-23.zip",
+      "archive_sha256": "aac34835eeb3ffac162b3681cfa6dd45bcd6f7d0c6b38c122bec910f04df2dd3",
+      "html_sha256": "71b3e64c932f0e5184b94bd8c33e736740e13cb07ff26cef24f131742a3c5736",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-houses-that-leaned-against-it-20261223",
+      "archive": "clay-world-the-houses-that-leaned-against-it-2026-12-23.zip",
+      "archive_sha256": "6580fb5481a0f7686f2ce5e69dd3045917d6f64902dad924ed34007aec8c3ad9",
+      "html_sha256": "49c676fe81875d02a2740c1dd6d7094f48238f4bc3ce3eb07c60f1790e7899c2",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-length-of-a-tear-20261223",
+      "archive": "clay-world-the-length-of-a-tear-2026-12-23.zip",
+      "archive_sha256": "314ede853ec2292bcb332ae738e69b205b7428fee416cd00243a6de481e3bc3c",
+      "html_sha256": "0b5d1bd5986ddbdff6dc23f0c001e8f153921bccc597effcb6d4d98f4af198c6",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-light-was-there-20261224",
+      "archive": "clay-world-the-light-was-there-20261224-1006.zip",
+      "archive_sha256": "48cd93d46245a99434e778ac2fe91f7d3172b88e7880449e64f41889c41bbd49",
+      "html_sha256": "988ede117c9f7235ac4219c5f381c2a7bf7b5051d852a79dd87c8799c2ab54e1",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "the-noise-20261224",
+      "archive": "clay-world-the-noise-20261224-1106.zip",
+      "archive_sha256": "e6e5be3bd1963420ce4783cf9c98443844ecfba6c22db5b9fa19e615faa17849",
+      "html_sha256": "a845896bc99e37cdde98e542264920bf7d73495bab3779972ede785957dc58cc",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-noise-shorter-20261224",
+      "archive": "clay-world-the-noise-shorter-20261224-1206.zip",
+      "archive_sha256": "35bb5d910059412dfc666a0283930d20f8135a97703aeae8ae19e47a758e08d1",
+      "html_sha256": "9cb6e7c9e34db4cab48ddced3f901892eceae5484b6307f51d20d7ae5216fd3b",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-other-side-of-the-cut-20261223",
+      "archive": "clay-world-the-other-side-of-the-cut-20261223-1406.zip",
+      "archive_sha256": "af4fd546cbb59e82ddc0ad756d3e31e970534174d7e469c6a587296ba60d619e",
+      "html_sha256": "84851493ed1bb0ef437453deaf07e3c2df380932a0077c92ffa6cd247bcf3b5e",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-place-taken-up-20261224",
+      "archive": "clay-world-the-place-taken-up-20261224-0105.zip",
+      "archive_sha256": "a52581f0d82e2255d42e3c555d7e454a799d3e83b1a9b42fd85eacc02be8ac7c",
+      "html_sha256": "69df601047993eb3c75501205d9ce650e352a01b5c320cf71c718fd0a7405f9c",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-room-in-the-rain-20261223",
+      "archive": "clay-world-the-room-in-the-rain-20261223-1805.zip",
+      "archive_sha256": "3c74265eb0e5c59f66ba7e814327b6b364898cc3baedfca71f4f51d5c108f71f",
+      "html_sha256": "62ab19a2aae2247632ab1ec3e3fc1a0ebfacd2682ea6fa1b7e3df0d6dcccff83",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-same-ink-20261223",
+      "archive": "clay-world-the-same-ink-2026-12-23.zip",
+      "archive_sha256": "5dd66da38c59c7b221c3edd9c8dc8ac1096ca13688dab299d935c5722fcfc093",
+      "html_sha256": "2b51627175bc7b5448ee2ec09f1c73c30e3e518dfaf0cc48575211fb0cccbe57",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 5
+    },
+    {
+      "slug": "the-same-thread-20261224",
+      "archive": "clay-world-the-same-thread-20261224-0805.zip",
+      "archive_sha256": "71218521e240355473bf815a4d7d90f1d60fae32375f1f9807c8ca573703aec8",
+      "html_sha256": "54853e9ff319792b37e848d4a5bf7183810900c4cf21d2cbe5eb9dd0734900e4",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "the-seam-does-not-end-20261224",
+      "archive": "clay-world-the-seam-does-not-end-20261224-0905.zip",
+      "archive_sha256": "d7a017e8379aa59881add39e23f148052a7f0cdf9ec1503b87ba8c5e927f2dfa",
+      "html_sha256": "52e6080226381fab2df8429b96bea54ce371a2f8a7840af86059dc36ad4ac445",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "the-second-weight-20261223",
+      "archive": "clay-world-the-second-weight-2026-12-23.zip",
+      "archive_sha256": "19bc0362736818dfeb631392ebd92dc2fe803dcac3c3747ce22e98fa5572671d",
+      "html_sha256": "96d7e3fa257a962a090142c53c0ac0368803fb74f45de5b168b6aa36ea23969c",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-selvedge-20261223",
+      "archive": "clay-world-the-selvedge-2026-12-23.zip",
+      "archive_sha256": "333bcd2971b299c5735275a4b85538344ce4f3f916799820187da47db8c99922",
+      "html_sha256": "881a53b03c9a6fd426e0edea6bb5ddff268ca10ffcbbc9da1eee21f58bf4e482",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-shadow-was-left-behind-20261223",
+      "archive": "clay-world-the-shadow-was-left-behind-20261223-2105.zip",
+      "archive_sha256": "2316c933e9067c62e964502a97bcafd7c0fd542dc99d8a3b9a34c0266ff43638",
+      "html_sha256": "578a66148f2c65f232d35df39a3f890ab4b4bd323e462978c521df2bde000975",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "the-tree-on-the-floor-20261223",
+      "archive": "clay-world-the-tree-on-the-floor-20261223-1510.zip",
+      "archive_sha256": "cd2c8d4e676d388ffbb8c93869cb16e00036a5fe50615fb6f0a9d284612b00e6",
+      "html_sha256": "28c8dee26f5b8b877f0d1eb2b529f06afc851d8dda7ef397accd7faa8dfc9808",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-two-rooms-20261224",
+      "archive": "clay-world-the-two-rooms-20261224-0506.zip",
+      "archive_sha256": "8ffcefbd07faff81d5c9793d6aeaca3a3aeb3def628bffd3304083daf5213a9d",
+      "html_sha256": "1554efd022389576381007898dc54e8bf8ef2ab8500b18e2b0cc81b8bc45d1c1",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "the-upright-20261224",
+      "archive": "clay-world-the-upright-20261224-0406.zip",
+      "archive_sha256": "0b75bccca15a24252b9dc8b5b899f04b2b310a6917134ff6800693e4704b9331",
+      "html_sha256": "7a43e3bae170117248247fd1be92f7a1d4d5b27563a0bf5f707f5a5dec3ff4ba",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "the-water-has-no-single-present-20261223",
+      "archive": "clay-world-the-water-has-no-single-present-20261223-2206.zip",
+      "archive_sha256": "41661ed198e4d2ec8cc7c54969fc725ab0810e73607a02725066a8b8c0093b52",
+      "html_sha256": "f8431a1d2a7dc88a5a7ebb5c02204b3eddc4463eab4b0380dd1506a561134d0a",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "three-impressions-20261224",
+      "archive": "clay-world-three-impressions-20261224-2006.zip",
+      "archive_sha256": "420e22244859526fe459b6fc24cb3081a79dec9f69798c517de702445afb10b7",
+      "html_sha256": "155d6f745ec8c8b5ba8df5192829b94aa8a5a747261ad209b7da2a4b44b8211b",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "two-inhabitants-20261223",
+      "archive": "clay-world-two-inhabitants-2026-12-23.zip",
+      "archive_sha256": "c45d85950601ae958529cfb442c1a6d37138f680228c46b606060c8b4b782baa",
+      "html_sha256": "ceb0b313783772f6cc1c3214d76b9df8c17e475e9488f2322860dec203ef7a72",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "unoccupied-20261224",
+      "archive": "clay-world-unoccupied-20261224-0005.zip",
+      "archive_sha256": "7c147339bf7991ccee3720fcc8eb0ffaab83d3083f7c2434c36598bfac137973",
+      "html_sha256": "0848109bef88728c629cd24c969c5897f0935e572176fa828618ed6d1e9b2807",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "wednesday-20261224",
+      "archive": "clay-world-wednesday-20261224-0305.zip",
+      "archive_sha256": "1b1680b4ef47f52712240bb34ce4685739d1801c9c34a642a6978149dbdd875c",
+      "html_sha256": "0a6895b19c6b84c2d50d7238fd3adbdff2dee8bf18baa726c7a8c8a9c058ae28",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 7
+    },
+    {
+      "slug": "what-holds-20261223",
+      "archive": "clay-world-what-holds-2026-12-23.zip",
+      "archive_sha256": "0563af2e9eb036cd15fe429acc055d39959e83b6e03f2f1d6aff009fd58f66aa",
+      "html_sha256": "5fc8ecdcba593614b8c835511ff2c152d075433d77ad739d651887d6dfcd2275",
+      "reference": "exact local rebuild matches studio records",
+      "source_count": 6
+    },
+    {
+      "slug": "when-the-room-went-dark-20261223",
+      "archive": "clay-world-when-the-room-went-dark-20261223-1905.zip",
+      "archive_sha256": "e48c5b46c8f254e4a8dab85d028cb94271a49bb12caea3a28c17449e405fffef",
+      "html_sha256": "65374ec052fc71c4b5fe044bc3f14f48b28d901fde3ee9d980a645200de5e2c9",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 8
+    },
+    {
+      "slug": "dos-llamadas-access-20261224",
+      "archive": "clay-world-dos-llamadas-access-20261224-2313.zip",
+      "archive_sha256": "1fc36b9ad9ee9bf5c4dc39800e94c17e9a60b9f2b31d0b638b2cf02b73f35c34",
+      "html_sha256": "dac305faee655d691d7e424f697ed1fd47aebe20b101e2e2a7c047b0b8986acd",
+      "reference": "original reference HTML hash confirmed in archive and studio records",
+      "source_count": 6
+    }
+  ],
+  "source_blobs": [
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/model.js",
+      "sha": "f712a2abd4caac555496d17d2e51f6f157afda2a"
+    },
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/tools/build.py",
+      "sha": "686fe3b385ccbff4566f39c2e05900425d0cc0ec"
+    },
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/tests/model.cjs",
+      "sha": "cd8f3d774a06fa06443a9c82e0993912d330a9c4"
+    },
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/tests/browser.py",
+      "sha": "8d94f2ba23b581c4f59d601a3787c9adcdc118dc"
+    },
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/README.md",
+      "sha": "b893300a7cc6ebef15380abecefd0d5c5ec13981"
+    },
+    {
+      "path": "experiments/a-drawing-without-a-centre-20261223/template.html",
+      "sha": "b8f0da9ad435f2d70bf9a2a18cc81a57bfb8fb72"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/chair.svg",
+      "sha": "51e5a428203a2aa514e8ba4a97db8a010ee7b0e7"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/requirements.txt",
+      "sha": "1eb93d8e98802d1808e36314f4259135d5ebf23d"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/README.md",
+      "sha": "e84ed08b91cff803a5b889b215309215e4927bd8"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/build.py",
+      "sha": "03ade7f371bca242d302a087cddc81eb3577253d"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/person.svg",
+      "sha": "10f8325645ebfa9d2adb2e3b28a2908ce27462ba"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/template.html",
+      "sha": "de414a0f59c7d6561f19166d5f37e8c5bf5b5b10"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/test_model.py",
+      "sha": "1121891b7d3a78f7de283aff0cda234ac439d6cf"
+    },
+    {
+      "path": "experiments/a-la-vez-20261225/test_browser.py",
+      "sha": "35ca83788496cf691b6254b51319ab0f0c2eec51"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/tests/model.mjs",
+      "sha": "541420e41cb46a7a0f3f1bed20a5d001ef5e2fff"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/tests/browser.py",
+      "sha": "9f28f1954969a17f9b86ff061f9120260dce2cae"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/template.html",
+      "sha": "e2190a1c9296172a6cc25a4b21e91f321b34da22"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/tools/build.py",
+      "sha": "5841fe4ac242412c14e4fbf546e3e7390166e58d"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/model.js",
+      "sha": "c49642ea4270410905d9bf1927f6a5a87ce36073"
+    },
+    {
+      "path": "experiments/a-place-for-the-wind-20261223/README.md",
+      "sha": "94a4f18ffb89062e03041032ce739699cda23810"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/test_browser.py",
+      "sha": "0372894e4f2004bb73b71b566fbe78d87946b0f8"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/test_model.py",
+      "sha": "d30a65b04082e618faa526ae6debcb9aa4ba5737"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/score.py",
+      "sha": "3727004c70bd6e1112c76d0a9afdf8518b3fc375"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/template.html",
+      "sha": "876eb8a6bbf745e91d613094f395660b27274d8f"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/README.md",
+      "sha": "b284f0434638bad7e02e963c4b2e82f813ff153e"
+    },
+    {
+      "path": "experiments/after-the-bell-20261224/build.py",
+      "sha": "e7e774ce236a6a98c1666cdddf4bb659301de2fd"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/README.md",
+      "sha": "cd8e7d79b7e1239ac484828f9457bbcbdf58a8a1"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/template.html",
+      "sha": "4b7004791d72b4ebc29431ab69bb8193e5a47379"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/tools/build.py",
+      "sha": "76a2c71ee9f703b7e0b2ef460700344f611dddda"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/tools/render.py",
+      "sha": "919b0b27a76f2ab3a6a937e6a55eb9433d23c27a"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/score.py",
+      "sha": "f5df3f30236dced1027b2de48930cd5c9c57f4e5"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/requirements.txt",
+      "sha": "871c966c09f89af68c058514f0f7ecce9f1578d3"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/tests/model.py",
+      "sha": "97f519db4d48b390bd3283513bf09815ccb2adff"
+    },
+    {
+      "path": "experiments/after-the-last-touch-20261223/tests/browser.py",
+      "sha": "2d473af309946cb09d519ee9293b90d9f9c44ede"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/tests/model.mjs",
+      "sha": "8e8b93e67a8bd2bcff65ffe7a9bc2b2b902c27fb"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/tests/browser.py",
+      "sha": "c53d4f4b9ebe7ecde0f17333d61e114912578b45"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/README.md",
+      "sha": "4beef56fb21beb8885dc51e6da42f12998dc2aa5"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/model.js",
+      "sha": "618662edd671ff29ab0db38ef1c2e7b552ae6d41"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/tools/build.py",
+      "sha": "614de26d5d61eecd3b731089832036f1e513326a"
+    },
+    {
+      "path": "experiments/between-two-surfaces-20261223/template.html",
+      "sha": "430722b80612576a9522467306a2e4ec7e985f1d"
+    },
+    {
+      "path": "experiments/calco-20261224/README.md",
+      "sha": "dc34f3cb1b309f1a3e69ec1ae0b1678756d649e5"
+    },
+    {
+      "path": "experiments/calco-20261224/build.py",
+      "sha": "419aaf106ba9d286af09e74a381da1a978f2f41b"
+    },
+    {
+      "path": "experiments/calco-20261224/requirements.txt",
+      "sha": "55c44e30e099fdd015766d90b10cdf026f642add"
+    },
+    {
+      "path": "experiments/calco-20261224/template.html",
+      "sha": "9a9b7717f2e303f6bf7adaf425cfa9ef10fcdba0"
+    },
+    {
+      "path": "experiments/calco-20261224/test_browser.py",
+      "sha": "d66d201a0c887440dbb30eb4b2ec7a7505ba1460"
+    },
+    {
+      "path": "experiments/calco-20261224/test_model.py",
+      "sha": "cd300bdac9bb5da99b07806db1d351cdb720eed5"
+    },
+    {
+      "path": "experiments/constancia-20261225/test_browser.py",
+      "sha": "2ae02d316b05da60a3cdacd06317678a558252fe"
+    },
+    {
+      "path": "experiments/constancia-20261225/README.md",
+      "sha": "81340ba66e32afa321b72172a0618f6ed493f685"
+    },
+    {
+      "path": "experiments/constancia-20261225/test_model.py",
+      "sha": "a64ca51709f4e7a8c39586cc54c7dad0d67f83d8"
+    },
+    {
+      "path": "experiments/constancia-20261225/template.html",
+      "sha": "e5c4e0f72d142db611f3ebc41dcb451c39ae03f8"
+    },
+    {
+      "path": "experiments/constancia-20261225/build.py",
+      "sha": "df6a27bf3b2a8b316adabbc07c5c46aaac9b0a7f"
+    },
+    {
+      "path": "experiments/constancia-20261225/statement.txt",
+      "sha": "9a5e7aaada5aab79b44cff6483db3d989b634ddc"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/test_model.py",
+      "sha": "1c05e3c9cec938935f214a2660472478fff8492f"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/README.md",
+      "sha": "8feba84d00432430690cbbd7f07813e5f2fa89c7"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/build.py",
+      "sha": "2374452f9c36698a62f2af59316b1ee23d8fdb59"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/requirements.txt",
+      "sha": "d59d856f1cc6c05962ca6bd4f14dd3315acd207c"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/score.py",
+      "sha": "0fd8eb06592854c7b364d48c4340b07119882c85"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/test_browser.py",
+      "sha": "c063ad24fcd9360f1bb076e972e70851067227fc"
+    },
+    {
+      "path": "experiments/contrapeso-20261225/template.html",
+      "sha": "783d1fffff85180159b6d177a99a395df6c182f2"
+    },
+    {
+      "path": "experiments/de-este-lado-20261225/README.md",
+      "sha": "5508d2bf2ef3d3162318054efc56365d2b80310e"
+    },
+    {
+      "path": "experiments/de-este-lado-20261225/build.py",
+      "sha": "e15150a0a1c9f2cf9078496e6f79ed5abac20168"
+    },
+    {
+      "path": "experiments/de-este-lado-20261225/test_browser.py",
+      "sha": "d751b8cb6a1773beac6f08999c869b8ac02c66b0"
+    },
+    {
+      "path": "experiments/de-este-lado-20261225/work.html",
+      "sha": "68546ce6cdfa96f1b4ba7999cd64f7f41290f1ea"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/README.md",
+      "sha": "dea51803590518cf50bf7d5fd0afab41d1ea9514"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/build.py",
+      "sha": "2ba71c567d39e2482c458d4d0901cf706c8ed961"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/score.json",
+      "sha": "82c7710b8ba7b8720fa0d6de6bcb7727599e0698"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/template.html",
+      "sha": "b1f5911b6b1958c1d3284928c67cf62295a001d0"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/test_browser.py",
+      "sha": "14285225296cd6b24541cb694b38284dcb7506ed"
+    },
+    {
+      "path": "experiments/dos-llamadas-20261224/test_model.py",
+      "sha": "2a03200118baf79a58aaf9359bc6c6c5b22d898d"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/README.md",
+      "sha": "8483884ed953966423f885e4eb71f2f2af7efa9d"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/build.py",
+      "sha": "c08cfc785ff17f8f337bdc7b88bd3cabab0f1584"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/story.txt",
+      "sha": "3ec411c68b87834a7eb8a1563566cac9e25bd799"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/template.html",
+      "sha": "cc0deebaf426860081ce52e44cdfcdaf0fbd34a7"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/test_browser.py",
+      "sha": "ec215450d119fcd5067a09d76ea3fb2a23cee27a"
+    },
+    {
+      "path": "experiments/el-aplauso-20261224/test_model.py",
+      "sha": "d07d20953a012ebed16f688b697e56d05ef22291"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/README.md",
+      "sha": "d5e238344f2fedd97acab99f5e0b8bb8b0822299"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/build.py",
+      "sha": "7bde5579b99815c0e1cf60a713f8fb8ebfa80533"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/story.txt",
+      "sha": "e6c162701822e1a61ffaa1daad57414ba7633738"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/template.html",
+      "sha": "5037ec49d4db731c2a64e76915fa4f4a521ba77a"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/test_browser.py",
+      "sha": "f73f57351664cfde15996432874b5bcf5aeb9a0e"
+    },
+    {
+      "path": "experiments/el-caballo-20261224/test_model.py",
+      "sha": "998c1b47cb4370c52786ddc780170eb93e75e650"
+    },
+    {
+      "path": "experiments/el-intervalo-20261225/README.md",
+      "sha": "c51965625d39b20aa6c38e48d8d8ebeec7b2acad"
+    },
+    {
+      "path": "experiments/el-intervalo-20261225/test_browser.py",
+      "sha": "4db5ebdfc185e087c60c333b676f389e033e7234"
+    },
+    {
+      "path": "experiments/el-intervalo-20261225/build.py",
+      "sha": "e15150a0a1c9f2cf9078496e6f79ed5abac20168"
+    },
+    {
+      "path": "experiments/el-intervalo-20261225/work.html",
+      "sha": "d8fbe9ec932914494d8d5776557c9986525ef5ab"
+    },
+    {
+      "path": "experiments/el-orden-20261225/build.py",
+      "sha": "65e93cc95e8b27541182efdc0a766553a1d7ecc1"
+    },
+    {
+      "path": "experiments/el-orden-20261225/test_browser.py",
+      "sha": "6be3f97f0935ab96e6e0239bfb7b5b9de367df25"
+    },
+    {
+      "path": "experiments/el-orden-20261225/template.html",
+      "sha": "22e7f5ee58101530f13c7eaab2bba74b20388cf5"
+    },
+    {
+      "path": "experiments/el-orden-20261225/requirements.txt",
+      "sha": "d59d856f1cc6c05962ca6bd4f14dd3315acd207c"
+    },
+    {
+      "path": "experiments/el-orden-20261225/test_model.py",
+      "sha": "2a8c49fc3d520b287a3424b2ca41470e8fc49f4f"
+    },
+    {
+      "path": "experiments/el-orden-20261225/README.md",
+      "sha": "b358efe70141316915ec7ac0dafbf95287669388"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/README.md",
+      "sha": "2dadfba07a9aa41797934bce4c0aab5eddf4802b"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/build.py",
+      "sha": "c88057a3f75aee45e13da90bb0e0651150314926"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/script.txt",
+      "sha": "c8a744e5b88e773945230199335dafcf9a7372d8"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/template.html",
+      "sha": "4f96c907a992d5d9ba266b8e8d1c58c3f7642236"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/test_browser.py",
+      "sha": "7b87b0a657d81338770625373b6c3bcf09be8820"
+    },
+    {
+      "path": "experiments/el-relevo-20261224/test_model.py",
+      "sha": "92c829edeb23d02d878bd7245c848a8f02e59e78"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/build.py",
+      "sha": "e2725ad95eed953604dc0d101477c9cbd8aca5a5"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/test_model.py",
+      "sha": "8b9f284ae0bea70c003843726a51065364d91e66"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/chair.svg",
+      "sha": "51e5a428203a2aa514e8ba4a97db8a010ee7b0e7"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/person.svg",
+      "sha": "10f8325645ebfa9d2adb2e3b28a2908ce27462ba"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/README.md",
+      "sha": "6aa1155753dfb95754ccc6385f14425ac872388c"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/profiles.py",
+      "sha": "11fa33bb4079d75d37cf9c21bc1e50e77e95a014"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/test_browser.py",
+      "sha": "72511d06cb69bdff37a0039532afbeb89fd61598"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/template.html",
+      "sha": "87bc438a67decbb0fb8ce0af79305b7f32c5020c"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/requirements.txt",
+      "sha": "f5f0dce858c775ddb6b76210cf8a08539d728afe"
+    },
+    {
+      "path": "experiments/entre-cuerpos-20261225/geometry.py",
+      "sha": "5f6a23812b99582676a7eede9d2950b72cc5d60d"
+    },
+    {
+      "path": "experiments/estela-20261225/README.md",
+      "sha": "5542083c4b354b105939b1a5974503357873dddd"
+    },
+    {
+      "path": "experiments/estela-20261225/build.py",
+      "sha": "364eed1608d40d2971f99b106abe9e4515e5343f"
+    },
+    {
+      "path": "experiments/estela-20261225/requirements.txt",
+      "sha": "9b6bad3cebd1a8ba5cff5065af82a170858b687a"
+    },
+    {
+      "path": "experiments/estela-20261225/template.html",
+      "sha": "60d6896ca979be22baf479e72bfa2801e292c88d"
+    },
+    {
+      "path": "experiments/estela-20261225/test_browser.py",
+      "sha": "8710878d3d309a63e2468ebc2aef832dcdf8e392"
+    },
+    {
+      "path": "experiments/estela-20261225/test_model.py",
+      "sha": "58e8ac7d27f08df83b9ac2744506221b2258703a"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/test.cjs",
+      "sha": "ff7dd218602f478b28712aa7aa86ba5a5c533a5a"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/playback.py",
+      "sha": "9d568eff9ebc0ffa56f8aba210151e13fab70327"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/build.py",
+      "sha": "5a6511505e45049426aae019ce4dc272a9f6b9a0"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/film.js",
+      "sha": "d27b34f42c80396a103959cfb9db25039b16a77a"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/template.html",
+      "sha": "09fa8b9f898e9ed4ba390ee3c6dfb4b2a37a6842"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/README.md",
+      "sha": "b5855c008b9da9f86244511ea30ac1d2ec4510f7"
+    },
+    {
+      "path": "experiments/for-a-little-while-20261224/browser.py",
+      "sha": "9924f8b69f90e78b0f4b299ec7a92b32b9d1008a"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/test.cjs",
+      "sha": "ff7dd218602f478b28712aa7aa86ba5a5c533a5a"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/build.py",
+      "sha": "5aa3e05f73c3071532ff8a58fcd1f2f5f5358c21"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/playback.py",
+      "sha": "1bec857d238caa0a9b6cb4db587fc41a2ef1ae75"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/browser.py",
+      "sha": "3acf74dff0d3ba54cb6418b63774687dda262727"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/requirements.txt",
+      "sha": "871c966c09f89af68c058514f0f7ecce9f1578d3"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/test_model.py",
+      "sha": "1285e4e8c114f5774f83ec5af95e53330d41d35b"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/film.js",
+      "sha": "d27b34f42c80396a103959cfb9db25039b16a77a"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/README.md",
+      "sha": "f664888a0464032803ef4a87d7445c58c843e433"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/sound.py",
+      "sha": "5b96fa00068fb42f54faca697e046fa98885ed0a"
+    },
+    {
+      "path": "experiments/for-a-little-while-sound-20261224/template.html",
+      "sha": "02df1beed3151cf80179bde36da4621a107e8a85"
+    },
+    {
+      "path": "experiments/handling-20261223/requirements.txt",
+      "sha": "55c44e30e099fdd015766d90b10cdf026f642add"
+    },
+    {
+      "path": "experiments/handling-20261223/tools/build.py",
+      "sha": "b475f9eaf4b52783c9627842e9b6efec7ec65fbb"
+    },
+    {
+      "path": "experiments/handling-20261223/tools/render.py",
+      "sha": "ce2875c815f0fbceb2edead3f63551f37b7d1dcb"
+    },
+    {
+      "path": "experiments/handling-20261223/tests/model.py",
+      "sha": "63c0bc9541e2dfaceed6da26790217ccfe031bfc"
+    },
+    {
+      "path": "experiments/handling-20261223/tests/browser.py",
+      "sha": "779375aba5a8e0cf2da4e7ed378f71e1b67057c4"
+    },
+    {
+      "path": "experiments/handling-20261223/template.html",
+      "sha": "48850a201f3ae61e17772eca36c7bebb17a46b24"
+    },
+    {
+      "path": "experiments/handling-20261223/README.md",
+      "sha": "d282ad5ea1d7b5356015a8174c043926292ac961"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/work.json",
+      "sha": "886fb831d79877470e7c2ea4e988136e157d752c"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/README.md",
+      "sha": "38ce2cb53cdd4ae7c394d6d02e118080b9fd1822"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/tools/build.py",
+      "sha": "8ce8d0b7c48e47d14a7998e6f396e45e28c068f2"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/tests/browser.py",
+      "sha": "de2d5bd5eeccb5fd03b9e9567575980ebf7bab03"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/tests/model.py",
+      "sha": "8293a2e5c6be9e45155b55fdb90c5637d4b80fc3"
+    },
+    {
+      "path": "experiments/here-for-the-record-20261223/template.html",
+      "sha": "3743a659ab345c6f45995251a096d376970f8dd9"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/README.md",
+      "sha": "2da3f2083146e854d5159ac04024c86d09fc8cb0"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/build.py",
+      "sha": "32c640941ce8374eb343b275028320e442b19b0d"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/story.txt",
+      "sha": "dee14f5f539a936254dcfa9b01f2d4a52d84f68c"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/template.html",
+      "sha": "3c687b00f923cf266dd8baf7cc56e2556752cf99"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/test_browser.py",
+      "sha": "3e1803e079128c4965108b23b0b6c909fa58b89d"
+    },
+    {
+      "path": "experiments/la-cancha-20261224/test_model.py",
+      "sha": "c5dfa0a8faf07aad5688d2cc9536d094ed900421"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/test_browser.py",
+      "sha": "b9a4e90a050708ea60d896d5bf292432735b8584"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/template.html",
+      "sha": "29e8188c0d179f73d7f9f0700db517e4253a3510"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/README.md",
+      "sha": "18091b9c7e94c1e42d1df03b25725482435dcccb"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/story.txt",
+      "sha": "331d894ac3ec0543f79fdbf015f72e16f593ab14"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/test_model.py",
+      "sha": "63acf6b1a249599957760c7e3d1bd1e0b819bb88"
+    },
+    {
+      "path": "experiments/la-puerta-20261224/build.py",
+      "sha": "77bbb29847935bdbf84277d1796d6bad0cbec455"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/README.md",
+      "sha": "d8dc63a51cbec95d9dd68daab98bb3b048768233"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/build.py",
+      "sha": "79d2867d11718c49cf18d878d8600978aa594907"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/chair.svg",
+      "sha": "51e5a428203a2aa514e8ba4a97db8a010ee7b0e7"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/person.svg",
+      "sha": "10f8325645ebfa9d2adb2e3b28a2908ce27462ba"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/requirements.txt",
+      "sha": "1eb93d8e98802d1808e36314f4259135d5ebf23d"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/template.html",
+      "sha": "b2b32d384fcd6206b5836b034f5e8fc756a534cc"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/test_browser.py",
+      "sha": "d27be1fbdd78ceda5361789d9cb82ddcbd31d442"
+    },
+    {
+      "path": "experiments/lo-que-ocupa-un-lugar-20261225/test_model.py",
+      "sha": "bdabdf302ae2438af24421ec888b2635fd051e0e"
+    },
+    {
+      "path": "experiments/lo-que-vuelve-20261225/test_model.py",
+      "sha": "2aa6dd88e027ba681a4ae220fdcec420ca120d50"
+    },
+    {
+      "path": "experiments/lo-que-vuelve-20261225/build.py",
+      "sha": "1f953bfe27d3b3849005c433f0f4c1f60a723ddb"
+    },
+    {
+      "path": "experiments/lo-que-vuelve-20261225/test_browser.py",
+      "sha": "3d99ce60bd524a5172f1df808fb9a7461a0ebd96"
+    },
+    {
+      "path": "experiments/lo-que-vuelve-20261225/README.md",
+      "sha": "ea0c7b94f7d4976a9be218264809c370f15c2ba1"
+    },
+    {
+      "path": "experiments/lo-que-vuelve-20261225/work.html",
+      "sha": "88a8cc585d42db28ae98b951eadd00f142bb8256"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/template.html",
+      "sha": "591ab227269cfb8d660e361cb6931898cab36be2"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/test_browser.py",
+      "sha": "ae46c5ef2721b9d4c4414698936817a567043200"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/test_model.py",
+      "sha": "bcefd21bc65ce738b8de0a2fa74e346b2d9ce277"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/build.py",
+      "sha": "5dfa78681f9e1d75791a75df51a1818e4fd6868b"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/README.md",
+      "sha": "702b15f0fbb8e8dd4877e5ca35f3ff48b810e333"
+    },
+    {
+      "path": "experiments/los-encargos-20261224/story.txt",
+      "sha": "6cb628880f3f2a4698f734d2d01764498083b9d9"
+    },
+    {
+      "path": "experiments/medianera-20261224/README.md",
+      "sha": "06a310f833725257b1dabe5907b08cdcbf386fce"
+    },
+    {
+      "path": "experiments/medianera-20261224/build.py",
+      "sha": "6b0adfda9eb12885ddfb75fdbe0961248dfd332e"
+    },
+    {
+      "path": "experiments/medianera-20261224/test_browser.py",
+      "sha": "bdfcb15ec811f8a9bcfbf7357bb70665f7bb2c86"
+    },
+    {
+      "path": "experiments/medianera-20261224/test_model.py",
+      "sha": "a73718d78ce7519f926eb5876ec8482bbc0be8bc"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/score.py",
+      "sha": "9fcd5add4a306163cc1f2bc9085501ac59d3fecc"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/template.html",
+      "sha": "2b20401a95ebc55b10d1433620082f798be421d7"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/tests/model.py",
+      "sha": "4adec6cdb871761dd02c5a50e4a0ad768e741eab"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/tests/browser.py",
+      "sha": "bfe9cc02ce9674d500ac39336f88191bf2fb2eda"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/tests/full_playback.py",
+      "sha": "dcac3c148783705edcef727f60cdb33ceb40a17d"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/tools/build.py",
+      "sha": "6de12911a488d9753a3ecb5c41a877a8616e8243"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/tools/synth.py",
+      "sha": "207b42110ae27070027343c1e8acafec27b3b532"
+    },
+    {
+      "path": "experiments/music-for-a-moved-table-20261223/README.md",
+      "sha": "df4a54274aa35d6ea0624ac774388a36175019d6"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/tests/browser.py",
+      "sha": "43f4af4837412940de81de6cae396fc86a66d321"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/tests/model.py",
+      "sha": "a3d19a5c97e1e7b7610caba58c1339aa9cd3d3b1"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/README.md",
+      "sha": "abdd8597434f690a8cdf46ae1312dd84edad93d8"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/notices.txt",
+      "sha": "a3063049f389dc4b0771347393b765c3bb640564"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/tools/build.py",
+      "sha": "4329020d4333cd75fbe848897c025b2acf136406"
+    },
+    {
+      "path": "experiments/no-forwarding-address-20261223/template.html",
+      "sha": "199cbb5990a70946d8256cdc04f99204a43e7153"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/template.html",
+      "sha": "8291231d5b62be163456c8c8ae5310ec46f78676"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/build.py",
+      "sha": "fd3b2d269d76e15904e75b6b6a8178170bc38131"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/test_model.py",
+      "sha": "e347f318b4b320ad656c1aa8f62c9bfd5d893b4d"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/story.txt",
+      "sha": "9354689c54847439e9343491599cd2f2a7088bc1"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/test_browser.py",
+      "sha": "b00e60ca7d9b37b2cffa81d7127842907f1ab3a2"
+    },
+    {
+      "path": "experiments/the-noise-reading-20261224/README.md",
+      "sha": "911cf9a23b884e0547d5955c5df4ade56eeb5c30"
+    },
+    {
+      "path": "experiments/one-wall-20261223/score.py",
+      "sha": "b0493ac8d1f4486773a0441471c3c4671630ff6b"
+    },
+    {
+      "path": "experiments/one-wall-20261223/README.md",
+      "sha": "2d15aa11ac562ee4635d7ff250a9a2e6cad56d7b"
+    },
+    {
+      "path": "experiments/one-wall-20261223/template.html",
+      "sha": "8e6a35bcfd26ca54ca50e5834c45f3feba0b9e74"
+    },
+    {
+      "path": "experiments/one-wall-20261223/tools/build.py",
+      "sha": "4da4bd8643fd3d0bc034857eb9337763118e69fe"
+    },
+    {
+      "path": "experiments/one-wall-20261223/tests/model.py",
+      "sha": "979aa5d961dbc203d374e933b965be85ee77bf1c"
+    },
+    {
+      "path": "experiments/one-wall-20261223/tests/browser.py",
+      "sha": "e2c7c0c8305533a447c799e7bd45608583f39faf"
+    },
+    {
+      "path": "experiments/possessive-20261223/README.md",
+      "sha": "eb3a2c9a9e11bba55d9b3e4a66a39338004e75db"
+    },
+    {
+      "path": "experiments/possessive-20261223/masks.json",
+      "sha": "1bf8df52bbfb7b77e14028d5ba80cfe41ee2d64d"
+    },
+    {
+      "path": "experiments/possessive-20261223/requirements.txt",
+      "sha": "b2d978fb336b716f5b8cd0d6a75ba54d0639abac"
+    },
+    {
+      "path": "experiments/possessive-20261223/template.html",
+      "sha": "b8ee9332db90ce6b9136481fa525ae5341e7941b"
+    },
+    {
+      "path": "experiments/possessive-20261223/tests/browser.py",
+      "sha": "6eda3cad927295a28be0658f4ba742133eab6502"
+    },
+    {
+      "path": "experiments/possessive-20261223/tests/model.py",
+      "sha": "ff7fcab3f93b195626f6eed1d4aaeb46a2be2dbd"
+    },
+    {
+      "path": "experiments/possessive-20261223/tools/build.py",
+      "sha": "f0472949cc4c1491d60646d59e3c6acfb7d65184"
+    },
+    {
+      "path": "experiments/possessive-20261223/tools/render.py",
+      "sha": "0a99aaaa8ba6e114397ba17dd193e99e9194dbaa"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/README.md",
+      "sha": "7a5db67e25e0aa38a3d5b86352abad489de18368"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/build.py",
+      "sha": "03ea9970131070e046d0361271135296c16a077f"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/story.txt",
+      "sha": "565a2cde1527ec9d15cfeb11b663e292e27eaf41"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/template.html",
+      "sha": "ba066b5bd00bbc5aa8a1c30c6e08dd21a7a4fb40"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/test_browser.py",
+      "sha": "93d20123668ae5beca78d660b2d30282f3c0d49a"
+    },
+    {
+      "path": "experiments/punto-fijo-20261225/test_model.py",
+      "sha": "f32f7b917133e635c68e507e4c47298c82623279"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/tools/build.py",
+      "sha": "44536056dd92f5960be7ad2d12aedea005a8ccdb"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/template.html",
+      "sha": "872a4ed4c8ced9513035c562606e2596d7e9f107"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/README.md",
+      "sha": "87933fc7e800e3455820fe110c49549d43d791da"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/tests/model.py",
+      "sha": "6ff9923b2788d4947bc2a3469753cae147dd04e7"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/tests/browser.py",
+      "sha": "cea736c783f2da2065f44636f5d6a28576ec28fe"
+    },
+    {
+      "path": "experiments/the-return-address-20261223/letter.json",
+      "sha": "d79f141066475def4aa1f93d1d0c961e58f3153d"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/tools/build.py",
+      "sha": "e477097085a5147b3da7ae52abddaddf9b76e95b"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/story.txt",
+      "sha": "bb2264ee028373d53ba4a1ea955f50eeed467930"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/README.md",
+      "sha": "b8a136efda8a95599a5422ae541b4e27eab376b5"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/tests/browser.py",
+      "sha": "f79087f89c211dfb03057c05972ecff5981db5cb"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/tests/model.py",
+      "sha": "286e41739cbe49e604bae45cb3d7d1e4de4ac87d"
+    },
+    {
+      "path": "experiments/the-blue-bowls-20261224/template.html",
+      "sha": "a4534d69051c8cfa23ac1995ef6b5d3413427c66"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/README.md",
+      "sha": "ffd66eb6056b0847c347697b413b1e122e919e5c"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/template.html",
+      "sha": "980dc056fa81b68ac504c88dcd6d1c334eccecd9"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tests/browser.py",
+      "sha": "be20abe0305417e597f0891878c5e4f9c52651d1"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tests/model.py",
+      "sha": "4e7cd62dd187d6d4e467026f5a0d80fadc0cc061"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tests/plates.mjs",
+      "sha": "4435868699857c5f50fd8ed3ccd3e97c36ace41d"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tests/playback.py",
+      "sha": "f094782c64184028331dd5dfeca1eb9c64cb16cd"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tools/build.py",
+      "sha": "7408f47c9ee5b854137bf244011bb68c068842f5"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/tools/render.py",
+      "sha": "dc3481aaadadd6c1cbb4a10edf1864d9a444614a"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/tools/render.py",
+      "sha": "a729f9772e7225f9b6ae720d14a9b2845c6057a9"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/tools/build.py",
+      "sha": "225a081ceaa3472e1bb42fbeeb85ed9f4044c656"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/README.md",
+      "sha": "488568673395916564eeb9f167127f317ee36ab5"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/template.html",
+      "sha": "ae4cc9c0dc66fa6994b78a28017e00e2808b51af"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/tests/model.py",
+      "sha": "159f2dd1747c00e06f5211004ebaaaaf30af3db7"
+    },
+    {
+      "path": "experiments/the-floor-in-the-other-house-20261223/tests/browser.py",
+      "sha": "ea02cccb74ce585a5dc9f33f064145adbbb66c23"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/tools/render.py",
+      "sha": "2680a10d826ff8d04256f94034495f6324576fd6"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/tools/build.py",
+      "sha": "0a2ab5b83e4df9ec3131f4bce1d4be00e89946ab"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/README.md",
+      "sha": "a8c13d98b4408982b4eec7d94bd4d6e6586d755d"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/tests/model.py",
+      "sha": "127ff679a5c8825ad1b88c604b1e3becaaec3696"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/tests/browser.py",
+      "sha": "7a4889493ef94e1027bfc30dd98032af0a2f1aa8"
+    },
+    {
+      "path": "experiments/the-houses-that-leaned-against-it-20261223/template.html",
+      "sha": "4ba30e1dcca0931f92113488a969704b44c7c986"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/tests/model.mjs",
+      "sha": "8271ca5bf66d0613cf7d4205efbb0fe8e9562c54"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/tests/browser.py",
+      "sha": "4eb1eeb57b1fbc9ddeb3485abbd4e4cce9237773"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/template.html",
+      "sha": "2c3e98fb5fc30823af4db8405aa9e996ebd2dddc"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/tools/build.py",
+      "sha": "614de26d5d61eecd3b731089832036f1e513326a"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/README.md",
+      "sha": "d988ca9e73274aeb2a170dd13c54ec4652fedcf6"
+    },
+    {
+      "path": "experiments/the-length-of-a-tear-20261223/model.js",
+      "sha": "764f98fda89f4e79cad391c3372480d705436612"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/template.html",
+      "sha": "8ffdfa5989f8d423c8ff352b74a6bc9233f5a7f8"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/test_browser.py",
+      "sha": "841a7228ad74bd4b4460b081e66d9816f1707fd1"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/test_model.py",
+      "sha": "2d163792b4bcef1e570b274ff5de6be2d5398f3e"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/build.py",
+      "sha": "490e471f19ed5e8f5b534c653a7c644279a6e15e"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/requirements.txt",
+      "sha": "55c44e30e099fdd015766d90b10cdf026f642add"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/render.py",
+      "sha": "5f8d70f53a179a9c59410e0b408fc385d6a5ee4a"
+    },
+    {
+      "path": "experiments/the-light-was-there-20261224/README.md",
+      "sha": "c4d181e40282760c74e24fc1041d3709bf7a08fe"
+    },
+    {
+      "path": "experiments/the-noise-20261224/template.html",
+      "sha": "8291231d5b62be163456c8c8ae5310ec46f78676"
+    },
+    {
+      "path": "experiments/the-noise-20261224/README.md",
+      "sha": "ea8bc5181035214e28fe4a05d746ba91c3119a30"
+    },
+    {
+      "path": "experiments/the-noise-20261224/test_browser.py",
+      "sha": "1f3d65eb020cf4a61545b68f94a80a899e852b35"
+    },
+    {
+      "path": "experiments/the-noise-20261224/build.py",
+      "sha": "1256cb7410c4eaacc5309af6371dfa42d124f62d"
+    },
+    {
+      "path": "experiments/the-noise-20261224/test_model.py",
+      "sha": "f577572884954e9075fef116c21553016babed8e"
+    },
+    {
+      "path": "experiments/the-noise-20261224/story.txt",
+      "sha": "9354689c54847439e9343491599cd2f2a7088bc1"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/test_browser.py",
+      "sha": "1982318b83a2a5289530b088359fbee9f0d00b55"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/README.md",
+      "sha": "f39d4c9f57132ff6bd9f90a209087a32c03dddca"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/story.txt",
+      "sha": "92404276cb287b250aed327d1ef1c6c78cb6c88c"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/test_model.py",
+      "sha": "e431a337e14bd55e754b159de08ffe4ae83dd428"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/build.py",
+      "sha": "fd3b2d269d76e15904e75b6b6a8178170bc38131"
+    },
+    {
+      "path": "experiments/the-noise-shorter-20261224/template.html",
+      "sha": "75faffe579ddaad12eaeb2bb8b1eeb7d6bb54052"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/template.html",
+      "sha": "c48976835a5abac16f187f776da66a49fe02e74c"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/model.js",
+      "sha": "f712a2abd4caac555496d17d2e51f6f157afda2a"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/README.md",
+      "sha": "a784e2cc72e152fa3c0ce739a3e497deed904c36"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/tests/model.cjs",
+      "sha": "3cc3dae56653c417eb178031900b65a59f2cd9ba"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/tests/browser.py",
+      "sha": "1e782f35b8118d391ad64fb867b46c0766fd72bb"
+    },
+    {
+      "path": "experiments/the-other-side-of-the-cut-20261223/tools/build.py",
+      "sha": "686fe3b385ccbff4566f39c2e05900425d0cc0ec"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/template.html",
+      "sha": "0cfed05ce65b3d43a16ae5a0e8c8091505d3a590"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/tests/browser.py",
+      "sha": "92985968f9b4763863c515017ba4041f41831a5d"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/tests/model.py",
+      "sha": "0e8da13cac22254fcbd7fdb9c43a9249af33b5af"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/tools/sound.py",
+      "sha": "d1515979848808e89b601298e69fcdde8434f8fa"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/tools/build.py",
+      "sha": "71d28b478f9568e0ebc99bffe4045a6330b309a9"
+    },
+    {
+      "path": "experiments/the-place-taken-up-20261224/README.md",
+      "sha": "1518a5aeec4d04d08232677c573981d3cf4aa888"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/model.js",
+      "sha": "727b4d18d89b6c39d4515652a349a03cfe4933f7"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/tests/browser.py",
+      "sha": "51236ecda3c8b49601ac510f9191969a71519bca"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/tests/model.cjs",
+      "sha": "34087b888e2e514334dd4049e58827529fdd9274"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/template.html",
+      "sha": "303d940e7769905c5209bc48472061010dbdf6ea"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/README.md",
+      "sha": "edf1e32f43f49afe0cc5e5d3793264796e13202e"
+    },
+    {
+      "path": "experiments/the-room-in-the-rain-20261223/tools/build.py",
+      "sha": "9ea6dc063bfad9123c69f56baa5bb0236e572341"
+    },
+    {
+      "path": "experiments/the-same-ink-20261223/tests/browser.py",
+      "sha": "02ecaf4be038038fd2386465a2b75d35672bcde0"
+    },
+    {
+      "path": "experiments/the-same-ink-20261223/tests/model.mjs",
+      "sha": "9b1f43b972a19272ddbcf9888a97cf941167d795"
+    },
+    {
+      "path": "experiments/the-same-ink-20261223/README.md",
+      "sha": "1ab69436c0a1590277a7b05ae8c67e01e3f8f13c"
+    },
+    {
+      "path": "experiments/the-same-ink-20261223/template.html",
+      "sha": "2bd82a703f411363687f0851b995c7b1d1ac2f4d"
+    },
+    {
+      "path": "experiments/the-same-ink-20261223/tools/build.py",
+      "sha": "a84d6e62384e0370561578d08b1adf98e255fbdc"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/requirements.txt",
+      "sha": "e7cc6c178b542946a555ad07fa55b5dde3fca566"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/template.html",
+      "sha": "fd0a8d3157ff1bf8f4bda3ea9f6d47c56e2f6642"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/test_model.py",
+      "sha": "bfe7a502e213979e60ae7f34ddebe7c5a60cb073"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/test_browser.py",
+      "sha": "01b8b81b7d432657ac60a8778e2698565815c298"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/build.py",
+      "sha": "2f680e8d3a3be0ee2ed43a29168403d1e676bf98"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/render.py",
+      "sha": "e38eba959c3b5faf94821111df1a566acd149e28"
+    },
+    {
+      "path": "experiments/the-same-thread-20261224/README.md",
+      "sha": "8a4a7e6c48e219d597cea442b8bcb4b04972623a"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/README.md",
+      "sha": "84db39239c3be0e75c53b979dd7fd834efaedcd1"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/build.py",
+      "sha": "645fbb8434bb3232ead8af92a03cf479a8179775"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/requirements.txt",
+      "sha": "e7cc6c178b542946a555ad07fa55b5dde3fca566"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/template.html",
+      "sha": "eb83fa794cf077c03aaecd345d49fd70b5e6acee"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/test_browser.py",
+      "sha": "5165c2bfb10a77e24ddc0666d0b8967b1c4c5ec8"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/test_model.py",
+      "sha": "fbf8c5d47a47bc8be2f1ee6712a75d3faa0f030a"
+    },
+    {
+      "path": "experiments/the-seam-does-not-end-20261224/weave.py",
+      "sha": "6766d155878357a751895e29370339ac1384479b"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/tests/browser.py",
+      "sha": "3da63170af88f7d3fe2cf53d5b0fe9ee58ecea5f"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/tests/model.mjs",
+      "sha": "1d655b63f03687a91384ba563e8608a0ee0a6f75"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/template.html",
+      "sha": "2e0f1b55bdeb5a1d373bce2711722bea5d147787"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/README.md",
+      "sha": "302f7fe8d83bec2be2279a123da2f2f1ca6a691e"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/simulation.cjs",
+      "sha": "1a483dde6799ac460ce1a7ab423cb7e59fcf5613"
+    },
+    {
+      "path": "experiments/the-second-weight-20261223/tools/build.py",
+      "sha": "ae288cd56bc03006da7461df568414bdb2de0e26"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/template.html",
+      "sha": "dfafb70a5329d314261102e7158d6d8b114cab1c"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/tests/model.mjs",
+      "sha": "5a593c1cb2980a679ad0d70ba47451a71f46998e"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/tests/browser.py",
+      "sha": "4992180c1f316262355ff131265bf54c7e967c6a"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/model.js",
+      "sha": "6ad85a697bc9c2bfa1d9c7b7c766cddf8977c6d9"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/tools/build.py",
+      "sha": "9ea6dc063bfad9123c69f56baa5bb0236e572341"
+    },
+    {
+      "path": "experiments/the-selvedge-20261223/README.md",
+      "sha": "948b800c216bf78cc7a284bca7394b3ef842a1a1"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/README.md",
+      "sha": "71754e31491f9b27d791c8afc9e18acfbe0d4566"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/plate.sha256",
+      "sha": "6d0906db94938f61bede91ba9f419e04e015fa65"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/template.html",
+      "sha": "f0198ddb8d2ad4b74521f63f208dd28adc03d462"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/tests/browser.py",
+      "sha": "962f3e9acdf59b562aa228143048ca0abad7114c"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/tests/model.py",
+      "sha": "fc5c919e7834e580fc1c1391cfd08db99ea25f6d"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/tools/build.py",
+      "sha": "c672e2cf04d8bcef02be8ce4bdcceb3c09a39932"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/tools/render.py",
+      "sha": "f24075ae7492faccbc76d0ced34c9a037c1dd575"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/model.js",
+      "sha": "f712a2abd4caac555496d17d2e51f6f157afda2a"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/template.html",
+      "sha": "cc58581b84cd2371282a7e203eacbcbe6f6031a1"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/README.md",
+      "sha": "93edb42cf1ff1bc7ec25c8e07002204f14532b6c"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/tests/browser.py",
+      "sha": "b7ca10fb4490b7252ca304220b67e1add70b3dc8"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/tests/model.cjs",
+      "sha": "0aab19a6621a58639dd5b9b60de671000439a379"
+    },
+    {
+      "path": "experiments/the-tree-on-the-floor-20261223/tools/build.py",
+      "sha": "686fe3b385ccbff4566f39c2e05900425d0cc0ec"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/build.py",
+      "sha": "98b7fd2854de0d7a6cbe0a4201de42eb2b967926"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/browser.py",
+      "sha": "92901f1542ea8b63912302a9aa601199096e3467"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/test.py",
+      "sha": "c22f0336de35512ac508f9ae2cb3c0a758303895"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/production.txt",
+      "sha": "e86c0837b5f18d819c08a1ff73c896e4c215cabe"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/room-two.txt",
+      "sha": "31963afdab65dc47f7e4ca33b1e060187f1a91bc"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/template.html",
+      "sha": "5683f30fa682d63f72b9ad39d503ddb26160726f"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/README.md",
+      "sha": "b8a797fe05b7df7ab8b937c20ec697de61348b72"
+    },
+    {
+      "path": "experiments/the-two-rooms-20261224/room-one.txt",
+      "sha": "0af73a6bececb0d4d90c7da52f9f2e5321a9f67f"
+    },
+    {
+      "path": "experiments/the-upright-20261224/play.txt",
+      "sha": "0af73a6bececb0d4d90c7da52f9f2e5321a9f67f"
+    },
+    {
+      "path": "experiments/the-upright-20261224/tools/build.py",
+      "sha": "4a00113589e7561ae1bec7cbf2460a90c45c7e24"
+    },
+    {
+      "path": "experiments/the-upright-20261224/tests/model.py",
+      "sha": "bebfe0c519e23c373d60a136c16d987b21758ca5"
+    },
+    {
+      "path": "experiments/the-upright-20261224/tests/browser.py",
+      "sha": "bc3d0efa6b88d818cd3573b9297adc2463bb9874"
+    },
+    {
+      "path": "experiments/the-upright-20261224/template.html",
+      "sha": "4a2ac21663847f1a156ad5e6323ebe42eca60b7e"
+    },
+    {
+      "path": "experiments/the-upright-20261224/README.md",
+      "sha": "e9cad5612d839f4654f31edbb7c9da85ae70e750"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/tests/model.py",
+      "sha": "a2fa591c9d8e11874d9d13b13e490b21528b550d"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/tests/browser.py",
+      "sha": "9c1c21443e61ff4d0240a8cbb4bcb51f128e8177"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/plate.sha256",
+      "sha": "0ece58f66aabb4d09957b1f5e7ffad217528e5ab"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/tools/render.py",
+      "sha": "de97c682bbcab1a41c18a02bb13dd47537d3401f"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/tools/build.py",
+      "sha": "e71485e2e0250eff4ccb2fe4ce6150e90b361e63"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/README.md",
+      "sha": "10b7e31620abc7e7a123401dc61c0e8d99c22c89"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/template.html",
+      "sha": "4190ff683d3e01519f9259fd09c91d867725af79"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/README.md",
+      "sha": "b4a0062052fcda616a141740ae5dbcb6026e6d23"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/build.py",
+      "sha": "34b556cd732e082ff96e8fda257f1427636ef409"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/requirements.txt",
+      "sha": "55c44e30e099fdd015766d90b10cdf026f642add"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/template.html",
+      "sha": "0b038036330a3e8cfa915645b5e505b4879fd61c"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/test_browser.py",
+      "sha": "beab2035ea0c64d65b2b0fd7c987f9f84d62ad2a"
+    },
+    {
+      "path": "experiments/three-impressions-20261224/test_model.py",
+      "sha": "defe504a37529949448a4e9a0ff733addd5d1378"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/tests/browser.py",
+      "sha": "05243d72fefead73f99b26ee34e4cf4b8c203772"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/tests/model.mjs",
+      "sha": "3f81ec174f0240ab6a85f539d42a52e5cf1e81be"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/template.html",
+      "sha": "a05ff76b84efa74692f70e21d9d22278489dc386"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/model.js",
+      "sha": "696d9d9e901d7f04e4e0d987309dba45626058b8"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/README.md",
+      "sha": "17f897b4ef2b733ae75a442d1f3c5ad80ca024e2"
+    },
+    {
+      "path": "experiments/two-inhabitants-20261223/tools/build.py",
+      "sha": "614de26d5d61eecd3b731089832036f1e513326a"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/tools/build.py",
+      "sha": "20964f7d0ce139985fdfbf3a20ad1f11f1005a35"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/README.md",
+      "sha": "f28a5247bbc1b396a8152587050d8f262c095e71"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/tests/model.py",
+      "sha": "76fb7cc76d8ceae2dc736037a08e88563ca3ac11"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/tests/browser.py",
+      "sha": "a0a8aa8d1e37baa9921944eb1f831b992f161f45"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/template.html",
+      "sha": "55752e656ca2ffa4dc16a9e16f0fc2be3e1f9cc9"
+    },
+    {
+      "path": "experiments/unoccupied-20261224/story.txt",
+      "sha": "8e1b267e205e1b3ce7179cac1e1473dbdfdedaf9"
+    },
+    {
+      "path": "experiments/wednesday-20261224/README.md",
+      "sha": "818c68b754975d56597001743d1e9fbbfd4c7fae"
+    },
+    {
+      "path": "experiments/wednesday-20261224/tools/build.py",
+      "sha": "e40a42a596adb543f05821dcd2182397d1b57133"
+    },
+    {
+      "path": "experiments/wednesday-20261224/wednesday.txt",
+      "sha": "033817f169a707d08ba6067e7ce4a665c13fe73c"
+    },
+    {
+      "path": "experiments/wednesday-20261224/tests/model.py",
+      "sha": "b4f66709c1e81bd7576417e60bcf625853063193"
+    },
+    {
+      "path": "experiments/wednesday-20261224/tests/browser.py",
+      "sha": "1d633000095fcb9bdc1da8d156e81b3c337f66a7"
+    },
+    {
+      "path": "experiments/wednesday-20261224/template.html",
+      "sha": "e5ac17b5004e4e1205fcc73dea61d2471309d9c6"
+    },
+    {
+      "path": "experiments/wednesday-20261224/monday.txt",
+      "sha": "bb2264ee028373d53ba4a1ea955f50eeed467930"
+    },
+    {
+      "path": "experiments/what-holds-20261223/tools/build.py",
+      "sha": "ae288cd56bc03006da7461df568414bdb2de0e26"
+    },
+    {
+      "path": "experiments/what-holds-20261223/simulation.cjs",
+      "sha": "1a483dde6799ac460ce1a7ab423cb7e59fcf5613"
+    },
+    {
+      "path": "experiments/what-holds-20261223/template.html",
+      "sha": "ec0b9e8d0d9e411d15bffe6b2f3668e5a6a32892"
+    },
+    {
+      "path": "experiments/what-holds-20261223/tests/model.mjs",
+      "sha": "1d655b63f03687a91384ba563e8608a0ee0a6f75"
+    },
+    {
+      "path": "experiments/what-holds-20261223/tests/browser.py",
+      "sha": "1b80804efb054e5ecf3d320d472ba66c807d9e3a"
+    },
+    {
+      "path": "experiments/what-holds-20261223/README.md",
+      "sha": "4aad06987fae050ad4c9121d42a9fc6a88f849f5"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/README.md",
+      "sha": "366b68756e44e4ccbf380b56d1d9036248910237"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/model.js",
+      "sha": "6594f51dba27215d5e61d2b3f86de60175217316"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/template.html",
+      "sha": "673045948ddbff557cb1be6c18c93aeb0e344c34"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/tests/browser.py",
+      "sha": "ed707a870c75606e4d296e7dac8143d05c84321b"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/tests/model.cjs",
+      "sha": "a368cd28f5965f8b8df156fb3c336ea51bc3ba61"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/tests/playback.py",
+      "sha": "ab0aad0f332b8058f51727c024c3cdfaef0ae214"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/tests/timing.py",
+      "sha": "6d7a872c4146515abdd76196cd4ad27984e64730"
+    },
+    {
+      "path": "experiments/when-the-room-went-dark-20261223/tools/build.py",
+      "sha": "9ea6dc063bfad9123c69f56baa5bb0236e572341"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/README.md",
+      "sha": "dea51803590518cf50bf7d5fd0afab41d1ea9514"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/build.py",
+      "sha": "2ba71c567d39e2482c458d4d0901cf706c8ed961"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/score.json",
+      "sha": "82c7710b8ba7b8720fa0d6de6bcb7727599e0698"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/template.html",
+      "sha": "56943c84bbcf1f5c4cb6a6859430d76d2250ccf5"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/test_browser.py",
+      "sha": "14285225296cd6b24541cb694b38284dcb7506ed"
+    },
+    {
+      "path": "experiments/dos-llamadas-access-20261224/test_model.py",
+      "sha": "2a03200118baf79a58aaf9359bc6c6c5b22d898d"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/plates/first.png",
+      "sha": "1d49cbb4b304d97de62827f15fcd301755ea80ee"
+    },
+    {
+      "path": "experiments/two-exposures-20261223/plates/second.png",
+      "sha": "2ab9ab7b6a36835ee291ae900aae89b1a4ba921f"
+    },
+    {
+      "path": "experiments/the-shadow-was-left-behind-20261223/plates/first.png",
+      "sha": "8a603c30d389dae9197d460f0555e5997ff9510a"
+    },
+    {
+      "path": "experiments/the-water-has-no-single-present-20261223/plates/slit.png",
+      "sha": "fc67ca590c164a3f3e339d7fb4d43f6d7d96028e"
+    }
+  ]
+}

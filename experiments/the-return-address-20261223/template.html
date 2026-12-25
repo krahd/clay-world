@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return address</title>
+<style>
+:root{color-scheme:light;--ink:#27251f;--paper:#f7f3e9;--ground:#d9d6ce}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,4vw,56px)}
+main{width:min(100%,690px)}.sheet{background:var(--paper);padding:clamp(25px,7vw,83px) clamp(22px,7vw,80px) clamp(38px,8vw,98px);min-height:clamp(400px,60vh,650px);box-shadow:0 1px 2px #241b151c,0 14px 35px #241b1510;border:1px solid #c8c3b6}
+.letter{font-size:clamp(17px,2.5vw,23px);line-height:1.62;letter-spacing:.005em}.letter p{margin:0 0 1.45em}.letter p:last-child{margin-bottom:0}.word{transition:opacity 2.4s cubic-bezier(.42,0,.24,1)}.residue .word:not(.keep){opacity:0}.word.keep{opacity:1}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 2px 0;font:13px/1.4 system-ui,sans-serif;color:#454238}h1{font-size:13px;font-weight:500;margin:0}button{font:inherit;color:#29271f;background:transparent;border:0;border-bottom:1px solid #716d62;padding:7px 0;cursor:pointer;white-space:nowrap}button:focus-visible{outline:2px solid #383329;outline-offset:5px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.word{transition:none}}@media(max-width:400px){.sheet{padding:32px 20px 46px}.letter{line-height:1.55}footer{padding-top:12px}}
+</style></head><body><main><article class="sheet" aria-label="Letter"><div class="letter" id="letter" aria-hidden="true">__PARAGRAPHS__</div><div class="sr" id="accessible" aria-live="polite">__FULL__</div></article><footer><h1>Return address</h1><button id="again" type="button" aria-pressed="false">Read again</button></footer></main>
+<script>
+const letter=document.querySelector('#letter'), button=document.querySelector('#again'), accessible=document.querySelector('#accessible');
+const full=accessible.textContent, remaining=__RESIDUAL_JSON__;
+button.addEventListener('click',()=>{const erased=letter.classList.toggle('residue');button.textContent=erased?'Restore letter':'Read again';button.setAttribute('aria-pressed',String(erased));accessible.textContent=erased?remaining:full;});
+</script></body></html>

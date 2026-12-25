@@ -93,7 +93,29 @@ def stage(qualified, site, sha, run):
                 if model_test.is_file():
                     subprocess.run([sys.executable, str(model_test)], cwd=work, check=True, timeout=120)
                 output = Path(directory) / 'preview.html'
-                subprocess.run([sys.executable, str(work / 'tools/build.py'), str(output)], cwd=work, check=True, timeout=120)
+                build_path = entry.get('build_path', 'tools/build.py')
+                assert build_path in ('build.py', 'tools/build.py')
+                recipe = entry.get('build_recipe', '')
+                assert recipe in ('', 'directory', 'preview.mp3', 'preview.mp4', 'preview.svg', 'preview.png')
+                extra = Path(directory) / recipe if recipe and recipe != 'directory' else None
+                build_args = [str(output)]
+                if recipe == 'directory':
+                    build_args = [str(Path(directory) / 'render')]
+                    output = Path(build_args[0]) / 'after-the-bell.html'
+                elif extra is not None:
+                    build_args.append(str(extra))
+                subprocess.run([sys.executable, str(work / build_path), *build_args], cwd=work, check=True, timeout=480 if 'build_path' in entry else 120)
+                for test in sorted([*work.glob('test.cjs'), *work.glob('test.mjs')]):
+                    subprocess.run(['node', str(test)], cwd=work, check=True, timeout=120)
+                model_name = entry.get('model_test', 'test_model.py')
+                assert model_name in ('test_model.py', 'test.py')
+                model = work / model_name
+                if model.is_file():
+                    args = entry.get('model_args', [])
+                    assert isinstance(args, list) and all(a in ('html', 'extra', 'directory') for a in args)
+                    paths = {'html': output, 'extra': extra, 'directory': output.parent}
+                    assert all(paths[a] is not None for a in args)
+                    subprocess.run([sys.executable, str(model), *[str(paths[a]) for a in args]], cwd=work, check=True, timeout=480)
                 checked_copy(output, gallery / slug / 'index.html', entry['sha256'])
             record['publication'] = 'available'
         except (AssertionError, OSError, ValueError, subprocess.SubprocessError) as exc:

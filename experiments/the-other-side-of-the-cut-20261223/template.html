@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The other side of the cut</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#1e1d1a;color:#c5bbab;font-family:Georgia,serif}body{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}main{min-height:0;display:grid;place-items:center}canvas{display:block;max-width:100%;max-height:100%;object-fit:contain;touch-action:none;cursor:crosshair;outline:none}canvas:focus-visible{outline:1px solid #ada28f;outline-offset:-3px}footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px 18px;font-size:13px;line-height:1.4;letter-spacing:.02em}small{color:#a59a8a;font:inherit}button{background:none;border:1px solid #70685c;color:inherit;font:inherit;padding:6px 12px;white-space:nowrap;cursor:pointer}button:focus-visible{outline:2px solid #ede1c6}@media(max-width:600px){footer{padding:8px 12px 10px;font-size:11px}small{display:block}}
+</style></head><body><main><canvas id="work" tabindex="0" aria-label="Two complementary paper images. Cut the first sheet by dragging or use arrows and Space. Removed material appears in the other image."></canvas></main><footer><span>The other side of the cut <small>Cut the first sheet.</small></span><button id="reset">New sheet</button></footer><script>/* MODEL */</script><script>
+'use strict';const C=document.getElementById('work'),ctx=C.getContext('2d'),W=320,H=420;const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});const texture=make(W,H),tc=texture.getContext('2d'),paper=make(W,H),pctx=paper.getContext('2d'),reverse=make(W,H),rctx=reverse.getContext('2d');
+let seed=792391;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}let im=tc.createImageData(W,H);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4,cloud=3*Math.sin(x*.032+y*.011)+2*Math.sin(y*.067-x*.028),grain=(rnd()-.5)*15+(rnd()-.5)*5,edge=Math.min(1,Math.min(x,W-1-x,y,H-1-y)/9),v=cloud+grain-(1-edge)*11;im.data[k]=221+v;im.data[k+1]=212+v;im.data[k+2]=184+v;im.data[k+3]=255;}tc.putImageData(im,0,0);
+// Long sparse pulp fibres, not a tiled noise overlay.
+for(let i=0;i<2400;i++){let x=rnd()*W,y=rnd()*H,a=rnd()*Math.PI*2,l=1+rnd()*5;tc.strokeStyle=rnd()<.45?'rgba(103,86,60,.15)':'rgba(255,250,217,.30)';tc.lineWidth=.35+rnd()*.45;tc.beginPath();tc.moveTo(x,y);tc.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);tc.stroke()}
+
+// Pigment belongs to the same physical grid in both images.
+for(let i=0;i<52;i++){let y=40+i*6.6;tc.strokeStyle='rgba(71,62,49,.10)';tc.lineWidth=.45;tc.beginPath();for(let x=12;x<=308;x+=2){let v=y+4*Math.sin(x*.018+i*.11)+1.7*Math.sin(x*.064-i*.17);if(x===12)tc.moveTo(x,v);else tc.lineTo(x,v)}tc.stroke()}
+const baseTexture=tc.getImageData(0,0,W,H);let original;let model,drag=null,activePointer=null,kb=false,cursor=[160,210],keyboardCursor=false;let layout;
+function arrange(){const tall=innerWidth/innerHeight<.89;C.width=tall?660:1320;C.height=tall?1460:820;const S=tall?1.50:1.45;layout={S,first:tall?[90,65]:[120,90],second:tall?[90,765]:[736,90]};C.style.aspectRatio=C.width+'/'+C.height;const main=C.parentElement,f=Math.min(main.clientWidth/C.width,main.clientHeight/C.height);C.style.width=(C.width*f)+'px';C.style.height=(C.height*f)+'px';draw()}
+function cutCurve(points){for(let i=1;i<points.length;i++)model.line(points[i-1],points[i],.80)}function curve(fn){return Array.from({length:151},(_,i)=>fn(i/150))}
+function init(){model=new Paper(W,H);drag=null;activePointer=null;kb=false;cursor=[160,210];keyboardCursor=false;
+  // A hand-shaped incision, open only at the wrist. The drawing is incomplete by necessity.
+  const bez=(a,b,c,d)=>curve(t=>{let u=1-t;return [0,1].map(i=>u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i])});
+  let path=[124,344];const go=(b,c,d)=>{cutCurve(bez(path,b,c,d));path=d};
+  go([123,317],[102,296],[100,271]);go([97,248],[71,227],[61,202]);
+  go([48,170],[66,164],[80,185]);go([91,200],[109,220],[116,210]);
+  go([120,185],[104,118],[111,94]);go([119,66],[134,78],[137,101]);
+  go([146,136],[145,174],[151,171]);go([158,165],[147,87],[153,61]);
+  go([160,35],[178,41],[181,67]);go([185,99],[178,169],[185,172]);
+  go([192,172],[188,107],[198,86]);go([211,65],[224,79],[220,105]);
+  go([215,132],[207,183],[215,185]);go([221,186],[225,143],[235,133]);
+  go([250,119],[260,135],[250,157]);go([236,192],[244,236],[226,269]);
+  go([213,293],[197,311],[200,344]);
+  // The incised contour and ink drawing are distinct. Preserve ink on the material.
+  const mask=new Paper(W,H);mask.cells.set(model.cells);mask.line([124,344],[200,344]);const region=mask.detach().flat();
+  tc.putImageData(baseTexture,0,0);const ink=make(W,H),ic=ink.getContext('2d');
+  function stroke(points,width,alpha){ic.strokeStyle=`rgba(62,48,33,${alpha})`;ic.lineWidth=width;ic.lineCap='round';ic.beginPath();for(let i=0;i<points.length;i++)i?ic.lineTo(...points[i]):ic.moveTo(...points[i]);ic.stroke()}
+  const creases=[[[119,239],[138,211],[170,208],[188,220]],[[141,274],[159,249],[190,246],[213,253]],[[156,290],[153,310],[159,321],[170,327]]];for(const c of creases){stroke(bez(...c),.9,.78);stroke(bez(...c.map(([x,y],i)=>[x+1.6*Math.sin(i),y+2])),.36,.35)}
+  // Draw individual irregular contour lines, clipped to the paper region of the hand.
+  for(const [cx,cy,rx,ry,angle] of [[71,193,13,23,-.55],[124,101,12,27,-.17],[166,65,13,26,.05],[207,100,13,25,.12],[240,146,12,22,.27],[149,257,41,49,-.34]]){
+    for(let j=1;j<18;j++){let f=.11+j*.078;let points=curve(t=>{let a=t*6.0+.15,u=rx*f*Math.cos(a)*(1+.025*Math.sin(5*a+j)),v=ry*f*Math.sin(a)*(1+.03*Math.cos(4*a+j*.6));return [cx+u*Math.cos(angle)-v*Math.sin(angle)+.9*Math.sin(j*.44),cy+u*Math.sin(angle)+v*Math.cos(angle)]});stroke(points,.32+(j%5===0?.14:0),.26+(j%4)*.045)}
+  }
+  let m=ic.getImageData(0,0,W,H),keep=new Uint8Array(W*H);for(let j of region)keep[j]=1;for(let i=0;i<keep.length;i++)if(!keep[i])m.data[4*i+3]=0;ic.putImageData(m,0,0);tc.drawImage(ink,0,0);original=tc.getImageData(0,0,W,H);
+
+if(model.detach().length)throw Error('initial cuts detached paper');refresh();arrange()}
+function refresh(){let a=pctx.createImageData(W,H),b=rctx.createImageData(W,H);a.data.set(original.data);b.data.set(original.data);for(let i=0;i<model.cells.length;i++){a.data[4*i+3]=model.cells[i]?255:0;b.data[4*i+3]=model.cells[i]?0:255}pctx.putImageData(a,0,0);rctx.putImageData(b,0,0)}
+function apply(a,b){model.line(a,b);model.detach();refresh();draw()}
+function draw(){if(!layout||!model)return;let {S,first,second}=layout;let g=ctx.createRadialGradient(C.width*.49,C.height*.44,30,C.width*.50,C.height*.50,C.height*.80);g.addColorStop(0,'#35312a');g.addColorStop(1,'#191815');ctx.fillStyle=g;ctx.fillRect(0,0,C.width,C.height);
+for(let [i,pos] of [first,second].entries()){let [x,y]=pos,w=W*S,h=H*S;ctx.save();ctx.fillStyle='#24221d';ctx.shadowColor='#0d0d0bc0';ctx.shadowBlur=18;ctx.shadowOffsetX=9;ctx.shadowOffsetY=13;ctx.fillRect(x-10,y-10,w+20,h+20);ctx.restore();ctx.strokeStyle='#71685a';ctx.lineWidth=.7;ctx.strokeRect(x-10.5,y-10.5,w+21,h+21);ctx.fillStyle='#27241e';ctx.fillRect(x,y,w,h);ctx.drawImage(i===0?paper:reverse,x,y,w,h);ctx.strokeStyle='#a89b7a45';ctx.strokeRect(x+.5,y+.5,w-1,h-1);}
+if(keyboardCursor){let [X,Y]=first;ctx.strokeStyle=kb?'#c34f3f':'#a18b6a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(X+cursor[0]*S,Y+cursor[1]*S,5,0,Math.PI*2);ctx.stroke()}}
+function bladeLocation(e){let r=C.getBoundingClientRect(),{S,first:[X,Y]}=layout;return [((e.clientX-r.left)*C.width/r.width-X)/S,((e.clientY-r.top)*C.height/r.height-Y)/S]}
+function near(p){return p[0]>=-6&&p[0]<W+6&&p[1]>=-6&&p[1]<H+6}
+C.addEventListener('pointerdown',e=>{if(e.button!==0||activePointer!==null||!e.isPrimary)return;let p=bladeLocation(e);if(!near(p))return;e.preventDefault();C.setPointerCapture(e.pointerId);activePointer=e.pointerId;keyboardCursor=false;drag=p;apply(p,p)});
+C.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==activePointer)return;let p=bladeLocation(e);p=[Math.max(-8,Math.min(W+8,p[0])),Math.max(-8,Math.min(H+8,p[1]))];apply(drag,p);drag=p;});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])C.addEventListener(type,e=>{if(e.pointerId===activePointer){drag=null;activePointer=null}});
+C.addEventListener('keydown',e=>{let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(e.key===' '){e.preventDefault();keyboardCursor=true;kb=!kb;if(kb)apply(cursor,cursor);else draw();return}if(!d)return;e.preventDefault();keyboardCursor=true;let n=e.shiftKey?18:4,p=[Math.max(0,Math.min(W-1,cursor[0]+d[0]*n)),Math.max(1,Math.min(H-1,cursor[1]+d[1]*n))];if(kb){let a=cursor;cursor=p;apply(a,p)}else{cursor=p;draw()}});
+
+document.getElementById('reset').addEventListener('click',init);window.addEventListener('resize',arrange);
+window.paperState=()=>{let a=pctx.getImageData(0,0,W,H).data,b=rctx.getImageData(0,0,W,H).data,remaining=0,transferred=0,invalid=0;for(let i=3;i<a.length;i+=4){remaining+=a[i]===255;transferred+=b[i]===255;invalid+=a[i]+b[i]!==255}return {remaining,transferred,invalid,total:W*H,layout}};init();
+</script></body></html>

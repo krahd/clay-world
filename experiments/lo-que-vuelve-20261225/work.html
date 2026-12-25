@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo que vuelve</title><style>
+*{box-sizing:border-box}html{background:#242522;color:#d7d4cb;color-scheme:dark}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:12px}main{width:min(100%,520px,calc((100svh - 110px)*.7333));min-width:min(230px,100%)}canvas{width:100%;height:auto;display:block;background:#f3efe6;box-shadow:0 2px 18px #0004}h1{font:400 .85rem/1.5 Georgia,serif;letter-spacing:.14em;text-align:center;margin:12px 0 6px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:12px/1.4 system-ui}button{font:inherit;border:1px solid #77776b;background:transparent;color:inherit;padding:8px 12px;min-height:40px;cursor:pointer;border-radius:2px}button:focus-visible,input:focus-visible{outline:2px solid #e1c099;outline-offset:3px}input{flex:1;min-width:80px;accent-color:#c6a58d}output{font-variant-numeric:tabular-nums;min-width:33px;text-align:right}@media(max-height:550px){main{width:min(100%,420px)}body{place-items:start center}}@media print{html{background:white;color:black}body{min-height:auto}main{width:100%;max-width:100%}canvas{box-shadow:none}.controls{display:none}}
+</style></head><body><main><canvas id="sheet" width="880" height="1200" role="img" aria-label="Una cuadrícula de puntos se deforma y vuelve a su posición inicial, dejando sus trayectorias sobre la superficie."></canvas><h1>Lo que vuelve</h1><div class="controls"><button id="play" type="button">Comenzar</button><input type="range" id="seek" min="0" max="95" step="0.1" value="0" aria-label="Posición temporal"><output id="clock" for="seek">0:00</output></div></main>
+<script>
+'use strict';
+const W=440,H=600,NX=28,NY=38,T=95;
+const OPS=[[171,231,150,5],[264,353,154,-4.8],[241,177,112,2.4]];
+const STAGES=[[4,17,0,1],[17,30,1,1],[30,43,2,1],[48,61,2,-1],[61,74,1,-1],[74,87,0,-1]];
+const starts=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)starts.push([24+i*392/(NX-1),24+j*552/(NY-1)]);
+const red=i=>Math.floor(i/NX)===14;
+function twist(p,op,f){const [cx,cy,r,a]=op,dx=p[0]-cx,dy=p[1]-cy,q=Math.max(0,1-(dx*dx+dy*dy)/(r*r)),v=f*a*q*q,c=Math.cos(v),s=Math.sin(v);return [cx+dx*c-dy*s,cy+dx*s+dy*c];}
+const ease=x=>x*x*(3-2*x);
+let bases=[],base=starts;for(const st of STAGES){bases.push(base);base=base.map(p=>twist(p,OPS[st[2]],st[3]));}
+function points(t){let k=0;for(;k<STAGES.length;k++){const st=STAGES[k];if(t<st[0])return bases[k];if(t<=st[1])return bases[k].map(p=>twist(p,OPS[st[2]],st[3]*ease((t-st[0])/(st[1]-st[0]))));}return base;}
+const canvas=document.querySelector('#sheet'),ctx=canvas.getContext('2d');const ink=document.createElement('canvas');ink.width=880;ink.height=1200;const ic=ink.getContext('2d');ic.scale(2,2);ctx.scale(2,2);
+const FPS=10;let step=0,last=starts;
+function reset(){ic.clearRect(0,0,W,H);step=0;last=starts;}
+function deposit(a,b,back){for(const isRed of [false,true]){ic.beginPath();for(let i=0;i<a.length;i++){if(red(i)!==isRed)continue;const dx=b[i][0]-a[i][0],dy=b[i][1]-a[i][1];if(dx*dx+dy*dy<1e-10)continue;ic.moveTo(a[i][0],a[i][1]);ic.lineTo(b[i][0],b[i][1]);}ic.lineWidth=isRed?.75:.45;ic.strokeStyle=isRed?(back?'rgba(155,63,43,.27)':'rgba(155,63,43,.62)'):(back?'rgba(46,62,53,.16)':'rgba(46,62,53,.40)');ic.lineCap='round';ic.stroke();}}
+function render(t){const target=Math.floor(t*FPS+1e-8);if(target<step)reset();while(step<target){step++;const next=points(step/FPS);if(next!==last)deposit(last,next,step/FPS>48);last=next;}ctx.fillStyle='#f3efe6';ctx.fillRect(0,0,W,H);ctx.drawImage(ink,0,0,W,H);const ps=points(t);for(const isRed of [false,true]){ctx.beginPath();for(let i=0;i<ps.length;i++){if(red(i)!==isRed)continue;const [x,y]=ps[i];const r=isRed?1.65:1.08;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2);}ctx.strokeStyle='#f3efe6';ctx.lineWidth=1.05;ctx.stroke();ctx.fillStyle=isRed?'#9b3f2b':'#35413a';ctx.fill();}}
+const play=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock');let t=0,running=false,frame=0,anchor=0;
+function update(){render(t);seek.value=t;clock.value=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');play.textContent=running?'Pausar':t>=T?'Repetir':t===0?'Comenzar':'Continuar';}
+function stop(){running=false;cancelAnimationFrame(frame);}
+function tick(now){if(!running)return;t=Math.min(T,(now-anchor)/1000);if(t>=T)stop();update();if(running)frame=requestAnimationFrame(tick);}
+play.addEventListener('click',()=>{if(running){stop();update();return;}if(t>=T)t=0;running=true;anchor=performance.now()-t*1000;update();frame=requestAnimationFrame(tick);});seek.addEventListener('input',()=>{stop();t=Number(seek.value);update();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();update();}});update();
+</script></body></html>

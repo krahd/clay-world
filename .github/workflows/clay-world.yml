@@ -87,6 +87,10 @@ jobs:
         with:
           name: clay-world-qualification-world
           path: qualified
+      - name: Install reviewed gallery build dependencies
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0 Pillow==12.3.0 CairoSVG==2.8.2 networkx==3.6.1 opencv-python-headless==4.13.0.92 numba==0.65.1 llvmlite==0.47.0
+          ffmpeg -version
       - name: Stage qualified release and reviewed studio archive
         run: python tools/stage_gallery.py qualified site "$GITHUB_SHA" "$GITHUB_RUN_ID"
       - uses: actions/upload-pages-artifact@v3

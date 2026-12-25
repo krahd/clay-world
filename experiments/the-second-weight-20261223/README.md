@@ -1,0 +1,5 @@
+# The second weight
+
+Silent 38-second kinetic work. A suspended textile, its shadow and a second event: after one support fails, the direction of light slowly changes and separates the two forms. No automatic repeat. The simulation is the exact original What holds model; the visual composition is a separate edition, not a replacement.
+
+Build: `python3 tools/build.py /tmp/second-weight.html` (Python 3.13.5, Node 22.16.0; standard library only). SHA256: `96d7e3fa257a962a090142c53c0ac0368803fb74f45de5b168b6aa36ea23969c`. Model: `node tests/model.mjs`. Optional offline Chromium browser qualification: `python tests/browser.py /tmp/second-weight.html` (Playwright, /usr/bin/chromium). The projected shadow uses oriented triangles and fixed soft masks, not a physically calibrated lighting model. No self-collision. Full uninterrupted playback unverified; sampled frames and control tests passed desktop/portrait emulation. No dependencies, external requests, or third-party assets. No principal selection.

@@ -1,0 +1,11 @@
+# The chair was in the room
+
+Two exposures of one event. A single chair crosses a room. Opposed rolling shutters register different horizontal positions at different times. The left image contains two complete instances and a compressed central trace; the right image retains only the central trace. Both include shadows sampled at the same instant as their corresponding rays. This is authored synthetic imagery, not documentary photography. The optional 42-second repetition progressively exposes the already rendered plates in the order of their acquisition. It is not footage of the moving chair.
+
+Standalone build: `python3 tools/build.py OUTPUT.html` (Python standard library). Plates are original procedural raster assets and are included; no external assets, network, storage, tracking, or user data. On narrow displays the diptych stacks. Default display is the completed stills; explicit controls replay, pause, resume or show both plates. Hidden-tab replay pauses.
+
+Regenerate the two 960x720 plates using Python 3.13.5, NumPy 2.3.5 and Pillow 12.3.0: `OPENBLAS_NUM_THREADS=1 python3 tools/render.py --plate first` and then `OPENBLAS_NUM_THREADS=1 python3 tools/render.py --plate second`. Run separately to avoid execution timeouts. Each defaults to four subpixel samples. The renderer is a simplified authored ray model, not a physical photographic simulation; there is no gravity or person carrying the chair. Byte equality across different numeric libraries and CPU architectures is not asserted. Build from included plates is byte-reproducible.
+
+Qualification: `python3 tests/model.py` (NumPy/Pillow), `python3 tests/browser.py OUTPUT.html EVIDENCE_DIR` (Playwright and /usr/bin/chromium). No dependencies on sibling experiments. Public source is limited to this README, template, two rendered plates, renderer, builder and tests.
+
+Gallery asset qualification (Node.js, no dependencies): `node tests/plates.mjs`. Optional actual-duration playback test: `python3 tests/playback.py OUTPUT.html PLAYBACK.json` (the original attempt reached the execution boundary after capturing the midpoint; uninterrupted completion was not verified). Browser qualification also checks the final state using a virtual clock.

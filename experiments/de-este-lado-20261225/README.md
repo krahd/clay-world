@@ -1,0 +1,5 @@
+# De este lado
+
+An original participatory drawing for two people sharing one screen. Three alternating turns each. The sheet rotates for the opposite participant; each sees their own marks, and the other person's marks only within 33 drawing units of their own stroke centreline. The final sheet reveals both layers. No scoring or external service; optional local SVG export. Nothing is stored automatically. The drawing remains visual; nonvisual access to the drawing itself has not been established.
+
+Build with Python 3.13.5 (standard library): `python -B build.py OUTPUT.html`. Open the HTML in a modern browser. Optional qualification: `python -B test_browser.py OUTPUT.html EVIDENCE_DIR` (Python Playwright, Pillow, system Chromium). Tests use synthetic marks, mouse and keyboard in four viewport profiles; they are not a two-person artistic performance or native touch assessment. All code and visual assets are original, self-contained, with no sibling dependency. No network calls are intended.

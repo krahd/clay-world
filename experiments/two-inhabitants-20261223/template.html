@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two inhabitants</title><style>
+*{box-sizing:border-box}body{margin:0;background:#d9d1bc;color:#262621;font:16px Georgia,serif;min-height:100svh;display:grid;place-items:center}main{width:min(1120px,96vw);padding:20px 12px}canvas{width:100%;height:auto;display:block;background:#e4dbc7}footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:15px 6px}h1{font-size:18px;font-weight:400;margin:0 auto 0 0}label{display:flex;align-items:center;gap:12px;font:14px system-ui}input{width:min(38vw,250px);accent-color:#794b37;min-height:44px;cursor:ew-resize}button{font:14px system-ui;background:transparent;border:1px solid #5c584e;border-radius:2px;padding:10px 14px;color:inherit;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #7c4831;outline-offset:4px}details{font:14px/1.5 system-ui;color:#423e36;padding:0 6px;max-width:680px}summary{cursor:pointer} @media(max-width:600px){main{padding:8px 4px}footer{gap:7px}h1{width:100%}label{flex:1}input{width:100%;min-width:80px}}
+</style><main><canvas id="art" width="1100" height="680" role="img" aria-label="A brown voxel sculpture and the changing silhouette it casts. At the two ends of the light control, the silhouette depicts a bird and a chair."></canvas><footer><h1>Two inhabitants</h1><label>Light <input id="light" type="range" min="0" max="90" value="42" aria-label="Light angle"></label><button id="reset">Return</button></footer><details><summary>About the image</summary>One object occupies the space common to two silhouettes. Turning the light reveals a bird at one end and a chair at the other. Between them, neither image has priority. The projection is calculated, not a simulated physical lamp.</details></main><script>
+/*MODEL*/
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),light=document.querySelector('#light');
+const az=.68,ca=Math.cos(az),sa=Math.sin(az),elev=.32;let faces=[];
+function iso(x,y,z){return [(x-N/2)*ca-(z-N/2)*sa,(y-N/2)+((x-N/2)*sa+(z-N/2)*ca)*elev]}
+function face(x,y,z,pts,shade){const a=pts.map(p=>iso(x+p[0],y+p[1],z+p[2]));faces.push({a,depth:(x+.5)*sa+(z+.5)*ca-(y+.5)*.05,shade})}
+for(const [x,y,z] of voxels){let n=((x*73+y*29+z*53)%17)/17;
+ if(!has(x,y-1,z))face(x,y,z,[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],`rgb(${174+n*24},${122+n*15},${83+n*13})`);
+ if(!has(x+1,y,z))face(x,y,z,[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],`rgb(${112+n*17},${71+n*13},${48+n*11})`);
+ if(!has(x,y,z+1))face(x,y,z,[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],`rgb(${143+n*22},${92+n*15},${63+n*12})`);
+}
+faces.sort((a,b)=>a.depth-b.depth);let portrait=false;
+function paint(){const p=innerWidth<601;portrait=p;canvas.width=p?680:1100;canvas.height=p?1100:680;const W=canvas.width,H=canvas.height;
+ let grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#f0e6cf');grad.addColorStop(1,'#cfc3a8');g.fillStyle=grad;g.fillRect(0,0,W,H);
+ const x1=p?W*.5:W*.27,y1=p?H*.26:H*.48,x2=p?W*.5:W*.75,y2=p?H*.75:H*.48,scale=p?8.3:7.6;
+ // A subtle boundary distinguishes the projected field without presenting a diagram.
+ g.fillStyle='#bcb096';g.globalAlpha=.23;g.fillRect(x2-235,y2-225,470,450);g.globalAlpha=1;
+ g.save();g.translate(x1,y1);g.scale(scale,scale);for(const f of faces){g.fillStyle=f.shade;g.strokeStyle=f.shade;g.lineWidth=.11;g.beginPath();f.a.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fill();g.stroke()}g.restore();
+ let angle=Number(light.value)*Math.PI/180;g.fillStyle='#49423a';for(const [y,row] of shadow(angle).entries())for(const [lo,hi] of row)g.fillRect(x2+lo*scale,Math.round(y2+(y-N/2)*scale),(hi-lo)*scale,Math.round(y2+(y+1-N/2)*scale)-Math.round(y2+(y-N/2)*scale));
+ light.setAttribute("aria-valuetext",`${light.value} degrees, ${light.value==0?"bird":light.value==90?"chair":"intermediate projection"}`);canvas.dataset.angle=light.value;canvas.dataset.voxels=voxels.length;}
+light.addEventListener('input',paint);document.querySelector('#reset').onclick=()=>{light.value=42;paint();light.focus()};addEventListener('resize',()=>{if(portrait!==(innerWidth<601))paint()});paint();
+</script></html>

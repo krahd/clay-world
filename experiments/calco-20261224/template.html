@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calco</title>
+<style>
+:root{color-scheme:dark;background:#21201e;color:#d6d1c8;font:15px/1.45 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;min-height:100svh;padding:24px 26px 30px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:clamp(24px,5vw,64px);align-items:center}.sheet{min-width:0;display:flex;justify-content:center;align-items:center;position:relative}canvas{display:block;width:min(100%,calc((100svh - 54px)*.7742));height:auto;aspect-ratio:960/1240;background:#d5ccba;box-shadow:2px 4px 8px #100f0e80,0 12px 45px #100f0e70;touch-action:pan-y;cursor:crosshair}aside{min-width:0;display:grid;gap:1.4rem}header.intro{display:grid;gap:1.1rem}h1{font-size:1rem;font-weight:500;letter-spacing:.06em;margin:0}p{margin:0;font-size:.87rem;color:#bfb8ab}label{font-size:.8rem;color:#d6d1c8;display:block;margin-bottom:.35rem}input{width:100%;accent-color:#c3b5a0;margin:0;cursor:pointer}button{width:fit-content;color:#d6d1c8;font:inherit;font-size:.8rem;border:1px solid #686258;background:none;padding:.45rem .7rem;border-radius:2px;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ead9ba;outline-offset:4px}details{border-top:1px solid #504b43;padding-top:.8rem;font-size:.8rem}summary{cursor:pointer;color:#bfb8ab}pre{white-space:pre-wrap;font: .82rem/1.6 system-ui,sans-serif;color:#d6d1c8}#status{font-size:.75rem}#status:empty{display:none}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){main{display:flex;flex-direction:column;gap:18px;padding:16px 16px 28px;align-items:center}canvas{width:100%}.sheet{width:min(100%,520px)}aside{display:contents}header.intro{order:-1;gap:.35rem;width:min(100%,520px)}h1{font-size:.95rem}.adjust{width:min(100%,520px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}details,#status{width:min(100%,520px)}button{align-self:flex-start}}@media(prefers-contrast:more){:root{color:#fff}p,summary,label{color:#fff}}
+</style></head><body><main><div class="sheet"><canvas id="paper" width="960" height="1240" role="img" aria-label="Hoja de papel sin tinta, con hendiduras de una escritura. La luz rasante permite distinguir las marcas."></canvas></div><aside><header class="intro"><h1>Calco</h1><p>Mové la luz sobre la hoja, o tocala.</p></header><div class="adjust"><div><label for="angle">Dirección de la luz</label><input type="range" id="angle" min="0" max="360" value="310" step="1"></div><div><label for="elevation">Altura de la luz</label><input type="range" id="elevation" min="8" max="90" value="83" step="1"></div></div><button id="reset" type="button">Luz inicial</button><p id="status" role="status"></p><details><summary>Transcripción</summary><pre>@@TEXT@@</pre></details><noscript>La iluminación de la hoja requiere JavaScript. La transcripción sigue disponible.</noscript></aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('paper'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+const W=canvas.width,H=canvas.height;let normals=null,out=null,scheduled=false;
+const image=new Image();image.onload=()=>{ctx.drawImage(image,0,0);normals=ctx.getImageData(0,0,W,H).data;out=ctx.createImageData(W,H);draw();document.documentElement.dataset.ready='true';};image.onerror=()=>{$('status').textContent='No se pudo iluminar la hoja. La transcripción está disponible.'};image.src='data:image/png;base64,@@MAP@@';
+function draw(){scheduled=false;if(!normals)return;
+ const a=+$('angle').value*Math.PI/180,e=+$('elevation').value*Math.PI/180;
+ const lx=Math.cos(a)*Math.cos(e),ly=Math.sin(a)*Math.cos(e),lz=Math.sin(e),den=.36+.64*lz;
+ const p=out.data;
+ for(let y=0,j=0;y<H;y++){for(let x=0;x<W;x++,j+=4){
+  const gx=(normals[j]-128)/130,gy=(normals[j+1]-128)/130;
+  const n=1/Math.sqrt(1+gx*gx+gy*gy);
+  const diffuse=Math.max(0,(lz-gx*lx-gy*ly)*n);
+  // Global light falloff from the moving source, without revealing any stored ink.
+  const xx=(x-W/2)/W,yy=(y-H/2)/H;
+  const fall=1-.085*(xx*xx+yy*yy)+.16*(xx*lx+yy*ly);
+  const shade=(.36+.64*diffuse)/den*fall;
+  const c=normals[j+2]*shade;
+  p[j]=c*.985;p[j+1]=c*.955;p[j+2]=c*.885;p[j+3]=255;
+ }}ctx.putImageData(out,0,0);
+}
+function requestDraw(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
+for(const id of ['angle','elevation'])$(id).addEventListener('input',requestDraw);
+$('reset').addEventListener('click',()=>{$('angle').value=310;$('elevation').value=83;requestDraw()});
+// A moving mouse or a tap positions the virtual source. A touch scroll does
+// not change the work; it remains possible to scroll to the labelled controls.
+function placeLight(ev){const r=canvas.getBoundingClientRect(),x=(ev.clientX-r.left-r.width/2)/(r.width/2),y=(ev.clientY-r.top-r.height/2)/(r.height/2);const d=Math.min(1,Math.hypot(x,y));$('angle').value=(Math.atan2(y,x)*180/Math.PI+360)%360;$('elevation').value=Math.round(90-79*d);requestDraw()}
+let tap=null;
+canvas.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'||ev.pointerType==='pen')placeLight(ev);});
+canvas.addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch')tap=[ev.pointerId,ev.clientX,ev.clientY]});
+canvas.addEventListener('pointercancel',()=>{tap=null});
+canvas.addEventListener('pointerup',ev=>{if(tap&&tap[0]===ev.pointerId&&Math.hypot(tap[1]-ev.clientX,tap[2]-ev.clientY)<12)placeLight(ev);tap=null});
+</script></body></html>

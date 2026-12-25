@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For a little while we were still — sound edition</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0c1114;color:#c9c3b3;font:15px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vw,36px)}main{width:min(100%,1200px)}h1{font:400 clamp(18px,2.2vw,27px)/1.25 Georgia,serif;letter-spacing:.015em;margin:0 0 18px}canvas{display:block;width:100%;height:auto;background:#0a0f12;border:1px solid #293438}footer{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-top:14px}button{font:inherit;color:#e2dbca;background:#202a2d;border:1px solid #48514e;border-radius:3px;min-height:44px;padding:8px 22px;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #d1c5a1;outline-offset:3px}input{accent-color:#a79b7b;flex:1;min-width:90px;height:30px}output{font-variant-numeric:tabular-nums;color:#b6b0a1;min-width:80px;text-align:right}details{margin-top:17px;color:#9faaa7;font-size:13px}details p{max-width:62ch} @media(max-width:480px){footer{gap:9px}button{padding:7px 12px}output{min-width:68px}}
+
+/* Keep the complete film and playback controls simultaneously visible on short landscape screens. */
+@media (orientation: landscape) and (max-height: 500px) {
+ body {padding: 8px;}
+ main {width: min(100%, max(240px, calc((100svh - 138px) * 1.7777778)));}
+ h1 {font-size: 18px; margin-bottom: 8px;}
+ footer {padding-top: 8px; gap: 8px;}
+ button {padding: 6px 12px;}
+ output {min-width: 68px;}
+ details {margin-top: 8px;}
+}
+</style><main><h1>For a little while we were still</h1><canvas width="1200" height="675" aria-label="Animated drawing from a train window: another carriage gradually matches our speed, a seated passenger folds a newspaper, then the carriage moves away.">An animated drawing with original stereo sound, 52 seconds. Another carriage draws alongside the viewer, briefly stays in view, and moves away.</canvas><footer><button id="play" type="button">Play</button><input id="seek" type="range" min="0" max="52" step="0.01" value="0" aria-label="Film position in seconds"><output id="clock" for="seek">0:00 / 0:52</output></footer><audio id="rail" preload="auto" src="data:audio/wav;base64,AUDIO_BASE64"></audio><p id="notice" role="status" hidden></p><details><summary>About the film</summary><p>Sound edition, 52 seconds. Original animated drawing and synthetic rail sounds. Two rhythms approach and briefly run alongside one another. Headphones optional.</p></details></main><script>
+/*FILM*/
+const canvas=document.querySelector('canvas'),draw=film(canvas.getContext('2d')),button=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock'),audio=document.getElementById('rail'),notice=document.getElementById('notice');
+let handle=0,request=0;
+function show(){const t=Math.min(DURATION,audio.currentTime);draw(t);seek.value=t;clock.textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:52';button.textContent=audio.paused?(audio.ended||t>=DURATION?'Replay':'Play'):'Pause'}
+function tick(){show();if(!audio.paused&&!audio.ended)handle=requestAnimationFrame(tick)}
+function stop(){request++;audio.pause();cancelAnimationFrame(handle);show()}
+button.addEventListener('click',async()=>{if(!audio.paused){stop();return}const token=++request;if(audio.ended||audio.currentTime>=DURATION)audio.currentTime=0;notice.hidden=true;try{await audio.play();if(token!==request)return;cancelAnimationFrame(handle);tick()}catch(e){if(token===request){notice.hidden=false;notice.textContent='Sound playback could not start. Press Play to try again.';show()}}});
+seek.addEventListener('input',()=>{const t=Number(seek.value);stop();audio.currentTime=t;draw(t);seek.value=t;clock.textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:52';button.textContent=t>=DURATION?'Replay':'Play'});
+audio.addEventListener('seeked',show);audio.addEventListener('pause',show);audio.addEventListener('ended',()=>{cancelAnimationFrame(handle);show()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+// Same poster as silent edition; playback begins from zero.
+draw(21);
+</script></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos llamadas</title>
+<style>
+:root{color-scheme:dark;background:#151515;color:#e6e1d9;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100svh}main{width:min(100%,1240px);margin:auto;padding:clamp(18px,4vw,56px);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:1.5rem}h1{font:500 1.02rem/1.3 system-ui,sans-serif;letter-spacing:.045em;margin:0;color:#c6c1b9}header{display:flex;justify-content:space-between;gap:1rem;align-items:center}header p{margin:0;color:#aaa49b;font-size:.75rem}.stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;min-height:360px}.stage:before{content:"";position:absolute;left:50%;top:15%;bottom:15%;border-left:1px solid #363330;pointer-events:none}.voice{padding:0 clamp(18px,4vw,56px);min-height:8em;display:flex;align-items:center;justify-content:center;text-align:left;line-height:1.45;font-family:Georgia,serif;font-size:clamp(1.25rem,2.2vw,2rem);margin:0;overflow-wrap:break-word}.voice span{width:100%;max-width:27ch}.left{color:#e6ddd1}.right{color:#d4dedb}.intro{color:#a7a199;font-size:.95rem;line-height:1.5;max-width:32ch;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:#151515;padding:1rem}.stage:not(.ready) .intro{display:none}.stage.ready .voice{visibility:hidden}.stage.ready:before{display:none}footer{display:grid;gap:.8rem}.controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}button,summary{font:inherit;color:#dcd8d0;cursor:pointer}button{background:#242321;border:1px solid #625e57;border-radius:3px;padding:.6rem .85rem}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #e0d4b8;outline-offset:4px}button:disabled{opacity:.5;cursor:default}#clock{font-size:.8rem;font-variant-numeric:tabular-nums;color:#b6b0a8;margin-left:auto}input[type=range]{width:100%;accent-color:#afa398;cursor:pointer;margin:0}details{border-top:1px solid #393633;padding:1rem 0 0;color:#bfb9b1;font-size:.85rem}summary{width:fit-content}.transcript{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;margin-top:1rem;font:1rem/1.6 Georgia,serif}.transcript p{margin:.3em 0}.transcript time{font: .72rem system-ui,sans-serif;color:#b1a99e;margin-right:.6em;white-space:nowrap}.transcript h2{font:500 .85rem system-ui,sans-serif;margin:0 0 1rem;color:#c9c3bb}@media(max-width:620px){main{padding:20px;gap:1rem}.stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:330px}.stage:before{left:8%;right:8%;top:50%;bottom:auto;border-left:0;border-top:1px solid #363330}.voice{padding:1rem .25rem;min-height:5em;font-size:clamp(1.2rem,5.2vw,1.5rem)}.voice span{max-width:29ch}.transcript{gap:1rem;grid-template-columns:1fr 1fr;font-size:.92rem}.transcript time{display:block}header p{font-size:.7rem}}@media(max-height:500px) and (min-width:621px){.stage{min-height:175px}.voice{font-size:1.25rem;min-height:5em}main{padding:12px 24px;gap:.65rem}}
+</style>
+</head>
+<body><main><header><h1>Dos llamadas</h1><p>3 min 02 s · sin audio</p></header>
+<section class="stage ready" id="stage" aria-label="Dos conversaciones simultáneas"><p class="voice left" aria-label="Primera llamada"><span id="left"></span></p><p class="voice right" aria-label="Segunda llamada"><span id="right"></span></p><p class="intro" id="intro">Dos personas en un lavadero. Las otras voces no se oyen.</p></section>
+<footer><div class="controls"><button id="play" type="button">Empezar</button><button id="restart" type="button" disabled>Volver al inicio</button><span id="clock">0:00 / 3:02</span></div><input type="range" id="position" min="0" max="182" value="0" step="0.1" aria-label="Posición temporal"><details><summary>Partitura de lectura</summary><div class="transcript" id="transcript">@@TRANSCRIPT@@</div></details></footer>
+<noscript>Esta pieza necesita JavaScript para su reproducción temporal. La partitura de lectura está disponible arriba.</noscript>
+</main>
+<script id="score" type="application/json">@@SCORE@@</script>
+<script>
+'use strict';
+const score=JSON.parse(document.getElementById('score').textContent), $=id=>document.getElementById(id);
+let t=0, running=false, started=false, anchor=0, frame=0;
+const cue=(lane,sec)=>lane.find(x=>x[0]<=sec&&sec<x[1])?.[2]||'';
+const fmt=x=>`${Math.floor(x/60)}:${String(Math.floor(x)%60).padStart(2,'0')}`;
+function paint(){for(const lane of ['left','right']){const s=cue(score[lane],t);if($(lane).textContent!==s)$(lane).textContent=s;} $('position').value=t; $('position').setAttribute('aria-valuetext',fmt(t));$('clock').textContent=`${fmt(t)} / ${fmt(score.duration)}`; $('stage').classList.toggle('ready',!started);$('play').textContent=running?'Pausa':!started?'Empezar':t>=score.duration?'Repetir':'Continuar';$('restart').disabled=!started;}
+function tick(now){if(!running)return;t=Math.min(score.duration,(now-anchor)/1000);if(t>=score.duration){running=false;frame=0;}paint();if(running)frame=requestAnimationFrame(tick);}
+function pause(){if(running){t=Math.min(score.duration,(performance.now()-anchor)/1000);running=false;cancelAnimationFrame(frame);frame=0;paint();}}
+$('play').addEventListener('click',()=>{if(running){pause();return;}if(t>=score.duration)t=0;started=true;running=true;anchor=performance.now()-t*1000;paint();frame=requestAnimationFrame(tick);});
+$('restart').addEventListener('click',()=>{pause();t=0;started=false;paint();});
+$('position').addEventListener('input',e=>{t=Number(e.target.value);started=true;anchor=performance.now()-t*1000;if(t>=score.duration&&running){running=false;cancelAnimationFrame(frame);}paint();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+$('transcript').closest('details').addEventListener('toggle',e=>{if(e.target.open)pause();});paint();
+</script></body></html>

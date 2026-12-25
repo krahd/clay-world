@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same ink</title><style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#22231f;color:#d6d4cb;font:12px system-ui,sans-serif}main{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:16px 14px 64px}canvas{display:block;width:min(72vw,calc((100svh - 82px)*.76),570px);height:auto;aspect-ratio:3/4;box-shadow:0 12px 45px #0006}footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:16px;align-items:center;justify-content:center;padding:12px;background:#22231f}button{font:inherit;color:inherit;border:1px solid #63645b;background:none;padding:8px 13px;border-radius:2px}button:focus-visible,input:focus-visible{outline:2px solid #fff}input{width:min(28vw,200px);accent-color:#a6a398}output{font-variant-numeric:tabular-nums;width:36px}@media(max-width:550px){canvas{width:min(94vw,calc((100svh - 82px)*.75))}footer{gap:10px}}
+</style></head><body><main><canvas id="print" width="540" height="720" role="img" aria-label="Two fields of black and red pigment deform into interleaved contours on pale paper."></canvas></main><footer><span>The same ink</span><button id="play">Pause</button><input id="seek" type="range" min="0" max="42" step="0.1" value="0" aria-label="Time in the artwork"><output id="clock">0:00</output></footer><script>
+/* Original computational monotype. The time-dependent map is invertible in the
+   continuous plane; discrete texture sampling is not exact mass conservation. */
+const c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false}),W=c.width,H=c.height;
+const img=ctx.createImageData(W,H), data=img.data, paper=new Uint8Array(W*H), grain=new Float32Array(W*H);
+let seed=180726;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let k=y*W+x;let n=rand();paper[k]=Math.round(232+8*n+1.7*Math.sin(y*.027)+1.2*Math.sin(x*.042));grain[k]=rand()}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+// Dense dry pigment with feathered edge; initial fields are separated by a small unprinted interval.
+const iw=810,ih=1080,tex=new Uint8Array(iw*ih*2);
+for(let j=0;j<ih;j++)for(let i=0;i<iw;i++){
+ let x=(i+.5-iw/2)/ih,y=(j+.5-ih/2)/ih;
+ const edge=.0032*Math.sin(86*y+4*Math.sin(17*y))+.0018*Math.sin(193*y)+.0008*Math.sin(440*y);
+ const sides=[[-.233,-.020],[.013,.204]], ends=[[-.318,.326],[-.287,.298]];
+ for(let s=0;s<2;s++){
+  const [a,b]=sides[s], [top,bot]=ends[s];
+  let d=Math.min(x-a-edge,b+edge*.6-x,y-top+.004*Math.sin(x*133),bot-y+.004*Math.sin(x*151));
+  let alpha=smooth((d+.005)/.009);
+  let fiber=.5+.5*Math.sin(x*1100+1.7*Math.sin(y*31)+.9*Math.sin(y*90));
+  let dropout=rand()<(.055+.045*fiber)?(.38+.3*rand()):1;
+  let tone=(.88+.055*Math.sin(y*16+x*9)+.045*Math.sin(y*81+x*13)+.04*rand())*dropout;
+  tex[(j*iw+i)*2+s]=Math.round(255*clamp(alpha*tone,0,1));
+ }
+}
+// Inverse of smooth, area-preserving circular twists. No expanding or contracting coordinate transform.
+function inverse(x,y,t,out){
+ let q=smooth((t-1.8)/36), r=smooth((t-8)/28);
+ let dx=x+.025,dy=y-.015, a=9.4*smooth((t-16)/24)*Math.exp(-(dx*dx+dy*dy)/.014), ca=Math.cos(a),sa=Math.sin(a);
+ x=-.025+ca*dx-sa*dy;y=.015+sa*dx+ca*dy;
+ dx=x-.109;dy=y-.095; a= -7.2*r*Math.exp(-(dx*dx+dy*dy)/.0185); ca=Math.cos(a);sa=Math.sin(a);
+ x=.109+ca*dx-sa*dy;y=.095+sa*dx+ca*dy;
+ dx=x+.093;dy=y+.137;a=6.8*q*Math.exp(-(dx*dx+dy*dy)/.027);ca=Math.cos(a);sa=Math.sin(a);
+ x=-.093+ca*dx-sa*dy;y=-.137+sa*dx+ca*dy;
+ x-=.045*q*Math.sin(9*y+1.1)*Math.exp(-9*y*y);
+ out[0]=x;out[1]=y;
+}
+let out=[0,0];function render(t){
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  let k=j*W+i,p=k*4,x=(i+.5-W/2)/H,y=(j+.5-H/2)/H;
+  inverse(x,y,t,out);let u=(out[0]*ih+iw/2-.5),v=(out[1]*ih+ih/2-.5),a=0,b=0;
+  if(u>=0&&v>=0&&u<iw-1&&v<ih-1){let ix=u|0,iy=v|0,fx=u-ix,fy=v-iy,z=(iy*iw+ix)*2,z2=z+iw*2;for(let s=0;s<2;s++){let val=(tex[z+s]*(1-fx)+tex[z+2+s]*fx)*(1-fy)+(tex[z2+s]*(1-fx)+tex[z2+2+s]*fx)*fy;if(s===0)a=val/255;else b=val/255}}
+  let g=paper[k],g2=grain[k],pigment=(.96+.04*g2);a*=pigment;b*=pigment;
+  data[p]=Math.round((g-3)*(1-a)*(1-b)+20*a*(1-b)+139*b);
+  data[p+1]=Math.round((g-5)*(1-a)*(1-b)+22*a*(1-b)+39*b);
+  data[p+2]=Math.round((g-14)*(1-a)*(1-b)+20*a*(1-b)+23*b);data[p+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+}
+const D=42,seek=document.querySelector('#seek'),play=document.querySelector('#play'),clock=document.querySelector('#clock');let t=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastRendered=-1;
+function show(){render(t);lastRendered=t;seek.value=t;clock.value='0:'+String(Math.floor(t)).padStart(2,'0');play.textContent=playing?'Pause':t===D?'Replay':'Play'}
+play.onclick=()=>{if(t===D)t=0;playing=!playing;last=performance.now();show()};seek.oninput=()=>{playing=false;t=Number(seek.value);show()};
+function tick(now){if(playing){t=Math.min(D,t+Math.max(0,now-last)/1000);if(t===D)playing=false;if(t-lastRendered>=1/24||!playing)show()}last=now;requestAnimationFrame(tick)}show();requestAnimationFrame(tick);
+window.artwork={duration:D,seek(s){playing=false;t=clamp(s,0,D);show()},inverse,texture:()=>({width:iw,height:ih})};
+</script></body></html>
