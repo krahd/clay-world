@@ -18,7 +18,7 @@ The former twenty-phase roadmap is historical, not a constraint. The aim is imag
 
 The public repository contains Clay World source, project assets and tests. Public visibility does not itself grant an open-source licence to the artwork or original assets. The vendored Three.js licence is retained.
 
-GitHub Actions qualifies each build; on main, a successful run publishes the generated artwork, build provenance and reviewed studio archive to Pages.
+GitHub Actions builds and publishes directly from main. The full diagnostic suite is available on manual workflow dispatch with `diagnostics=true`; it does not gate publication.
 
 ## Studio archive
 
@@ -30,8 +30,8 @@ Some recovered artworks preserve exact binary assets in deduplicated, immutable 
 
 ### Preview failure isolation
 
-The independently qualified current artwork is staged unchanged. Every archive entry remains listed with its source link and a machine-readable `publication` status; failed tests, missing assets or a hash mismatch prevent that individual preview from being served, not the current release or other valid previews. The qualification text records the original test limits; `publication=available` does not imply artistic selection or additional browser qualification. See `gallery/manifest.json` for the release-specific status and `tools/test_stage_gallery.py` for regression coverage.
+The current artwork and reviewed experimental archive are staged directly. No full test suite or experiment model tests are required for publication. Every archive entry retains its source link and actual publication status. Exact standalone HTML can be registered with `preview_path: preview.html` (or `index.html`), which avoids rebuilding. Exact verified previews are cached. If a rebuild differs from its reference hash, it is published as a labelled reconstruction at a distinct content-addressed URL, never as the immutable original. Missing or invalid HTML affects only its own entry. See `gallery/manifest.json` for the actual served hash and status.
 
 ### December 25 archive reconciliation
 
-The 63 additional reviewed versions preserve 407 exact source blobs. See `experiments/RECOVERY-20261225.json` for archive and build provenance. The registry explicitly describes root-level build scripts and auxiliary output arguments where required. The staging job checks the registered HTML digest and applicable model tests; failures remain visible as unavailable, without replacing the principal artwork or suppressing other entries. Native-browser and human-reception claims are not implied.
+The 63 additional reviewed versions preserve 407 exact source blobs. See `experiments/RECOVERY-20261225.json` for archive and build provenance. The registry explicitly describes root-level build scripts and auxiliary output arguments where required. The staging job builds or reuses reviewed HTML, records actual integrity and does not run model tests. Unbuildable works remain visible as source entries. Native-browser and human-reception claims are not implied.

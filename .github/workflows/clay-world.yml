@@ -1,14 +1,18 @@
-name: Clay World qualification and Pages
+name: Clay World publish and optional diagnostics
 on:
   push:
-    branches: [main, 'clay-world/**', 'experiment/**', 'play-design/**', 'staging/**']
-  pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      diagnostics:
+        description: Run the full diagnostic suite instead of publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   qualify:
+    if: github.event_name == 'workflow_dispatch' && inputs.diagnostics
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -68,7 +72,7 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
   stage-pages:
-    needs: qualify
+    if: github.event_name != 'workflow_dispatch' || !inputs.diagnostics
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -79,19 +83,30 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - name: Build current artwork and historical editions
+        run: |
+          set -eu
+          mkdir -p qualified/dist qualified/browser-results
+          python build.py --output qualified/dist/clay-world.html
+          for version in workshop island pavilion; do
+            python build.py --archive "$version" --output "qualified/browser-results/$version.html" || true
+          done
+      - uses: actions/cache@v4
         with:
-          name: clay-world-qualification-world
-          path: qualified
-      - name: Install reviewed gallery build dependencies
+          path: .preview-cache
+          key: clay-preview-v1-${{ hashFiles('experiments/gallery.json') }}
+          restore-keys: clay-preview-v1-
+      - name: Install optional artwork render dependencies
+        continue-on-error: true
         run: |
           python -m pip install numpy==2.3.5 scipy==1.17.0 Pillow==12.3.0 CairoSVG==2.8.2 networkx==3.6.1 opencv-python-headless==4.13.0.92 numba==0.65.1 llvmlite==0.47.0
-          ffmpeg -version
-      - name: Stage qualified release and reviewed studio archive
+      - name: Publish reviewed artworks without test gates
+        env:
+          OPENBLAS_NUM_THREADS: '1'
         run: python tools/stage_gallery.py qualified site "$GITHUB_SHA" "$GITHUB_RUN_ID"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

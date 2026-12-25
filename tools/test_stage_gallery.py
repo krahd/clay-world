@@ -50,15 +50,20 @@ class StagingTest(unittest.TestCase):
                 gallery.stage(qualified, site, 'a'*40, 'test')
             self.assertEqual((site/'index.html').read_bytes(), current)
             records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
-            for slug in ['good', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
+            for slug in ['good', 'failed-test', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
                 self.assertEqual(records[slug]['publication'], 'available')
                 self.assertEqual((site/'gallery'/slug/'index.html').read_bytes(), preview)
-            for slug in ['missing-archive', 'failed-test', 'wrong-hash']:
+            for slug in ['missing-archive']:
                 self.assertEqual(records[slug]['publication'], 'unavailable')
                 self.assertFalse((site/'gallery'/slug/'index.html').exists())
             index = (site/'gallery/index.html').read_text()
-            self.assertIn('failed-test — preview unavailable', index)
-            self.assertNotIn('href="failed-test/"', index)
+            self.assertIn('href="failed-test/"', index)
+            rebuilt = records['wrong-hash']
+            self.assertEqual(rebuilt['publication'], 'available')
+            self.assertEqual(rebuilt['served_sha256'], digest)
+            self.assertTrue(rebuilt['preview_href'].startswith('wrong-hash/reconstructed-'))
+            self.assertEqual((site/'gallery'/rebuilt['preview_href']/'index.html').read_bytes(), preview)
+            self.assertFalse((site/'gallery/wrong-hash/index.html').exists())
 
 if __name__ == '__main__':
     unittest.main()
