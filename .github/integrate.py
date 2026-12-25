@@ -23,7 +23,9 @@ def require(condition, reason):
 
 role = os.environ['ROLE']
 base = os.environ['BASE']
-run = os.environ['GITHUB_RUN_ID']
+action = os.environ['GITHUB_RUN_ID']
+run = os.environ.get('HANDOFF_ID', action)
+require(re.fullmatch('[a-zA-Z0-9_-]{1,80}', run), 'Invalid handoff ID')
 patch = Path(os.environ['RUNNER_TEMP'], 'work.patch')
 require(role in ('artist', 'development', 'laboratory', 'overseer', 'probe'), 'Unknown role')
 require(re.fullmatch('[0-9a-f]{40}', base), 'Invalid base')
@@ -33,6 +35,7 @@ git('merge-base', '--is-ancestor', base, 'HEAD')
 git('read-tree', base)
 git('apply', '--cached', str(patch))
 paths = names('--cached', base)
+require(paths, 'Empty change')
 new = names('--cached', '--diff-filter=A', base)
 editions = set()
 for path in paths:
@@ -90,7 +93,9 @@ for attempt in range(6):
     tree = git('write-tree').decode().strip()
     identity = ['-c', 'user.name=Clay World ' + role,
                 '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com']
-    message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{run}'
+    message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{action}'
+    if 'HANDOFF_SHA' in os.environ:
+        message += '\n\nHandoff: ' + os.environ['HANDOFF_SHA']
     commit = git(*identity, 'commit-tree', tree, '-p', head, '-m', message).decode().strip()
     if subprocess.run(['git', 'push', 'origin', commit + ':refs/heads/main']).returncode == 0:
         git('fetch', 'origin', 'main')

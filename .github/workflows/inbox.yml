@@ -1,0 +1,47 @@
+name: Publish cloud inbox
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Optional transport probe JSON (public receipt only)
+        type: string
+        required: false
+concurrency:
+  group: clay-inbox
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'krahd/clay-world' && github.ref == 'refs/heads/main' && (inputs.probe != '' || vars.CLAY_INBOX == 'enabled')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: drive
+        if: inputs.probe == ''
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.CLAY_PROVIDER }}
+          service_account: ${{ vars.CLAY_READER }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Process handoffs and publish changes
+        env:
+          PROBE: ${{ inputs.probe }}
+          INBOX: ${{ vars.CLAY_FOLDER }}
+          DRIVE_TOKEN: ${{ steps.drive.outputs.access_token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python -I .github/inbox.py
