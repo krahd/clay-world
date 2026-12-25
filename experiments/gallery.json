@@ -1161,5 +1161,41 @@
     "model_args": [
       "html"
     ]
+  },
+  {
+    "slug": "legacy-pr-99",
+    "title": "Motion calligraphy",
+    "date": "Historical",
+    "description": "Recovered candidate from legacy PR 99.",
+    "qualification": "Standalone rebuild from recovery branch. Interaction unverified.",
+    "sha256": "09bda2aa0f8dbef90d1cd4f8e17c52bd0e59a3874f9ea5c59d08d1358b4fcb49",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "legacy-pr-100",
+    "title": "Close looking",
+    "date": "Historical",
+    "description": "Recovered candidate from legacy PR 100.",
+    "qualification": "Standalone rebuild from recovery branch. Interaction unverified.",
+    "sha256": "7634453594011c7b66a4c95bc2060e7db92e0d922c495dfc777d8afe709dd1d7",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "legacy-pr-101",
+    "title": "Creature encounters",
+    "date": "Historical",
+    "description": "Recovered candidate from legacy PR 101.",
+    "qualification": "Standalone rebuild from recovery branch. Interaction unverified.",
+    "sha256": "f5935b0e3318bdd774021ecfe7da08ce2d230716386c795329b6de0bc2c7bd77",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "legacy-pr-103",
+    "title": "Native audio",
+    "date": "Historical",
+    "description": "Recovered candidate from legacy PR 103.",
+    "qualification": "Standalone rebuild from recovery branch. Interaction unverified.",
+    "sha256": "e024511dd9d51597c32841f1b7b7b430b85df1cafb3e6e95edb9984e76abcf04",
+    "preview_path": "preview.html"
   }
 ]
