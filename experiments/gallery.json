@@ -937,6 +937,8 @@
   {
     "slug": "the-noise-20261224",
     "title": "The noise",
+    "edition_of": "the-noise-reading-20261224",
+    "edition_label": "Original edition",
     "date": "2026-12-24",
     "description": "Short fiction. Three people share a telephone call about a sound in an elevator. The story is original and fictional. English narration and Spanish dialogue belong to the same text, not separate translation editions.",
     "qualification": "Reviewed public source preserved and exact standalone reference hash recorded. Publication requires matching rebuilt HTML and applicable model tests; archived browser evidence is not a claim of live or native-device qualification.",
