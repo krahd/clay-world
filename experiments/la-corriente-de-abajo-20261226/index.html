@@ -1,0 +1,46 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La corriente de abajo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#22231f;color:#dbd8cd;font:14px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(96vw,1100px);padding:18px 0 22px}canvas{display:block;width:100%;height:auto;aspect-ratio:1100/740;background:#e9e2d2}footer{display:flex;align-items:center;gap:14px;margin-top:13px}h1{font:normal 14px Georgia,serif;letter-spacing:.025em;margin:0;white-space:nowrap}button{background:none;border:1px solid #6b6b62;color:inherit;font:inherit;padding:6px 10px;min-width:65px;border-radius:2px}input{min-width:0;flex:1;accent-color:#b5af9f}output{font:12px ui-monospace,monospace;min-width:37px;text-align:right}button:focus-visible,input:focus-visible{outline:2px solid #ddd5bd;outline-offset:3px}@media(max-width:550px){footer{flex-wrap:wrap;gap:10px}h1{width:100%}main{width:96vw}}
+</style>
+<main><canvas id="work" width="1100" height="740" role="img" aria-label="Dibujo en movimiento: dos corrientes de trazos azules y rojos se entrelazan sobre un fondo de papel."></canvas><footer><h1>La corriente de abajo</h1><button id="play" type="button">Pausa</button><input id="time" type="range" aria-label="Tiempo" min="0" max="84" step="0.1" value="0"><output id="clock">0:00</output></footer></main>
+<script>
+'use strict';
+const W=1100,H=740,D=84, canvas=document.querySelector('#work'),g=canvas.getContext('2d'),range=document.querySelector('#time'),button=document.querySelector('#play'),clock=document.querySelector('#clock');
+function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const rand=rng(23239),paper=document.createElement('canvas');paper.width=W;paper.height=H;const p=paper.getContext('2d'),im=p.createImageData(W,H);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=(y*W+x)*4;const v=(rand()-.5)*13 + 1.2*Math.sin(x*.06+y*.037)+1.0*Math.sin(y*.091);im.data[i]=235+v;im.data[i+1]=228+v;im.data[i+2]=210+v;im.data[i+3]=255;}p.putImageData(im,0,0);
+// Each station is x, y, and the half-width of a ribbon of drawn marks.
+// Hand-composed states: the red field does not simply mirror the blue field.
+const blue=[
+[0, [[-100,540,21],[110,488,68],[325,425,113],[520,260,92],[710,210,56],[885,318,35],[1160,375,8]]],
+[14,[[-100,550,18],[110,505,71],[325,385,112],[510,226,105],[680,180,62],[865,270,50],[1160,355,11]]],
+[28,[[-100,500,30],[115,390,78],[285,228,88],[478,260,119],[668,403,112],[843,407,62],[1160,252,17]]],
+[42,[[-100,390,18],[110,320,50],[293,255,69],[490,330,95],[675,480,115],[875,530,54],[1160,390,12]]],
+[57,[[-100,340,11],[115,369,32],[290,465,57],[470,480,77],[658,412,70],[868,322,39],[1160,310,11]]],
+[72,[[-100,384,5],[110,409,13],[308,433,27],[496,403,43],[673,342,46],[866,318,19],[1160,328,4]]],
+[84,[[-100,390,3],[110,406,7],[308,419,10],[496,399,20],[675,365,26],[867,345,12],[1160,345,4]]]];
+const red=[
+[0, [[-100,655,4],[120,645,11],[322,588,33],[480,531,43],[650,550,51],[870,626,18],[1160,680,7]]],
+[14,[[-100,653,5],[120,610,16],[320,532,48],[482,468,59],[653,460,50],[874,580,37],[1160,674,7]]],
+[28,[[-100,645,7],[120,562,32],[292,432,61],[461,298,93],[647,290,78],[867,457,50],[1160,620,11]]],
+[42,[[-100,640,8],[115,550,34],[283,400,66],[460,285,72],[650,250,97],[865,238,74],[1160,410,18]]],
+[57,[[-100,630,9],[110,605,23],[302,540,52],[499,350,79],[675,226,104],[878,220,68],[1160,335,15]]],
+[72,[[-100,634,8],[110,591,25],[302,478,67],[499,312,72],[675,238,66],[878,258,34],[1160,299,8]]],
+[84,[[-100,634,4],[110,600,16],[300,503,48],[498,415,46],[677,425,33],[878,480,19],[1160,475,5]]]];
+function ease(v){return v*v*(3-2*v)}
+function state(keys,t){let k=0;while(k<keys.length-2&&t>keys[k+1][0])k++;const f=ease((t-keys[k][0])/(keys[k+1][0]-keys[k][0]));return keys[k][1].map((q,i)=>q.map((v,j)=>v+(keys[k+1][1][i][j]-v)*f));}
+function cat(a,b,c,d,t){return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)}
+function stations(q){let out=[];for(let i=0;i<q.length-1;i++)for(let j=0;j<22;j++){let f=j/22;out.push(q[i].map((_,k)=>cat(q[Math.max(0,i-1)][k],q[i][k],q[i+1][k],q[Math.min(q.length-1,i+2)][k],f)))}out.push(q[q.length-1]);return out.map((v,i)=>{let a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [v[0],v[1],v[2],-dy/l,dx/l]})}
+function threads(n,seed){let r=rng(seed);return Array.from({length:n},(_,i)=>({offset:((i+.3+.4*r())/n*2-1),phase:r()*6.283,amp:1.5+4*r(),width:.25+.85*Math.pow(r(),2),alpha:.16+.50*r(),start:r()<.17?Math.floor(r()*45):0,end:r()<.16?88+Math.floor(r()*44):132,grain:r()*6.28,branch:r()}));}
+const bt=threads(214,129),rt=threads(138,1293);
+function drawThread(s,a,color,t,isBlue=false){g.beginPath();for(let j=a.start;j<=Math.min(a.end,s.length-1);j++){let [x,y,w,nx,ny]=s[j];let u=j/132;const flutter=a.amp*(1-.60*ease(Math.max(0,(t-60)/24)))*(Math.sin(u*19+a.phase+t*.14)+.31*Math.sin(u*71+a.grain-t*.08));const offset=(a.offset+ .045*Math.sin(u*11+a.phase+t*.05))*w+flutter;const departure=isBlue&&a.offset<-.70?ease(Math.max(0,Math.min(1,(t-19)/32)))*(1-.20*ease(Math.max(0,Math.min(1,(t-64)/20)))):0; const separation=departure*(180+42*a.branch)*Math.pow(Math.sin(Math.PI*u),1.55)*(0.70+0.40*u); const xx=x+nx*offset,yy=y+ny*offset-separation;if(j===a.start)g.moveTo(xx,yy);else g.lineTo(xx,yy)}g.strokeStyle=color;g.globalAlpha=a.alpha;g.lineWidth=a.width;g.stroke();}
+function draw(t){t=Math.max(0,Math.min(D,t));g.globalAlpha=1;g.drawImage(paper,0,0);g.save();g.beginPath();g.rect(44,43,W-88,H-86);g.clip();let b=stations(state(blue,t)),r=stations(state(red,t)); // sparse broken marks precede the continuous bundles
+for(let i=0;i<bt.length;i++){if(i%4!==0)drawThread(b,bt[i],'#142b3e',t,true)}
+for(let i=0;i<rt.length;i++)drawThread(r,rt[i],'#9c3d2e',t);
+for(let i=0;i<bt.length;i++)if(i%4===0)drawThread(b,bt[i],'#203342',t,true);
+g.restore();g.globalAlpha=1;range.value=t;clock.value=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;}
+let pos=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();
+function updateButton(){button.textContent=playing?'Pausa':pos>=D?'Repetir':'Seguir';}
+function frame(now){if(playing){pos=Math.min(D,pos+Math.max(0,now-last)/1000);draw(pos);if(pos>=D){playing=false;updateButton()}}last=now;requestAnimationFrame(frame);}
+button.addEventListener('click',()=>{if(pos>=D)pos=0;playing=!playing;last=performance.now();draw(pos);updateButton()});range.addEventListener('input',()=>{pos=Number(range.value);playing=false;draw(pos);updateButton()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;updateButton()}last=performance.now()});draw(0);updateButton();requestAnimationFrame(frame);
+</script></html>

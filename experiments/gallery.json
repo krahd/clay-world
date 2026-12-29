@@ -1197,5 +1197,14 @@
     "qualification": "Standalone rebuild from recovery branch. Interaction unverified.",
     "sha256": "e024511dd9d51597c32841f1b7b7b430b85df1cafb3e6e95edb9984e76abcf04",
     "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-corriente-de-abajo-20261226",
+    "title": "La corriente de abajo",
+    "date": "2026-12-26",
+    "description": "84-second silent moving drawing with blue and rust-red fields of individually parameterised lines.",
+    "sha256": "52f889aee2f6a561f302a9a23454937a619af15536a94518af55110dbef37802",
+    "qualification": "Exact rebuilt HTML matches archived Artist preview and Lab original. Fresh system Chromium set_content tests at 1200x900 and 390x844: seven distinct seek frames, repeat/pause, reduced motion, no overflow, requests or errors. Native Safari, direct file navigation, sustained performance and human reception untested.",
+    "preview_path": "index.html"
   }
 ]
