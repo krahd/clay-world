@@ -36,6 +36,7 @@ class StagingTest(unittest.TestCase):
                         "require('fs').mkdirSync(process.argv[2], {recursive:true})")
                 entries.append(dict(slug=slug, title=slug, date='test', description='test',
                                     qualification='test', sha256='0'*64 if slug=='wrong-hash' else digest))
+            entries[1].update(edition_of='good', edition_label='Original edition')
             work = experiments / 'root-builder'
             work.mkdir()
             (work / 'build.py').write_text('import sys; from pathlib import Path; Path(sys.argv[1]).write_bytes(' + repr(preview) + '); Path(sys.argv[2]).write_text("extra")')
@@ -51,7 +52,8 @@ class StagingTest(unittest.TestCase):
             self.assertEqual((site/'current/index.html').read_bytes(), current)
             home = (site/'index.html').read_text()
             self.assertIn('href="current/"', home)
-            self.assertIn('href="gallery/failed-test/"', home)
+            self.assertIn('href="gallery/failed-test/">Original edition</a>', home)
+            self.assertNotIn('<h3><a href="gallery/failed-test/"', home)
             records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
             for slug in ['good', 'failed-test', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
                 self.assertEqual(records[slug]['publication'], 'available')
@@ -60,7 +62,8 @@ class StagingTest(unittest.TestCase):
                 self.assertEqual(records[slug]['publication'], 'unavailable')
                 self.assertFalse((site/'gallery'/slug/'index.html').exists())
             index = (site/'gallery/index.html').read_text()
-            self.assertIn('href="failed-test/"', index)
+            self.assertIn('href="failed-test/">Original edition</a>', index)
+            self.assertNotIn('<h3><a href="failed-test/"', index)
             rebuilt = records['wrong-hash']
             self.assertEqual(rebuilt['publication'], 'available')
             self.assertEqual(rebuilt['served_sha256'], digest)

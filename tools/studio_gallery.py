@@ -44,6 +44,15 @@ def render_gallery(site, sha, entries):
     featured = json.loads((site / 'build.json').read_text())
     current_hash = featured['sha256']
     thumb_dir = gallery / 'thumbnails'
+    works = {e['slug']: e for e in entries if 'edition_of' not in e}
+    editions = {}
+    for entry in entries:
+        if 'edition_of' in entry:
+            parent = entry['edition_of']
+            if parent not in works:
+                raise ValueError(f'Unknown gallery work for {entry["slug"]}: {parent}')
+            editions.setdefault(parent, []).append(entry)
+
     def thumb(digest, prefix):
         if re.fullmatch(r'[0-9a-f]{64}', digest or '') and (thumb_dir / (digest + '.jpg')).is_file():
             return prefix + 'thumbnails/' + digest + '.jpg'
@@ -67,14 +76,23 @@ def render_gallery(site, sha, entries):
         desc = e.get('description', '')
         short = desc if len(desc) <= 230 else desc[:230].rsplit(' ', 1)[0] + '…'
         source = f'{REPO}/tree/{sha}/{e["source"]}'
+        edition_links = []
+        for edition in editions.get(e['slug'], []):
+            label = esc(edition['edition_label'])
+            edition_source = f'{REPO}/tree/{sha}/{edition["source"]}'
+            if edition['publication'] == 'available':
+                edition_href = prefix + edition.get('preview_href', edition['slug'] + '/')
+                label = f'<a href="{esc(edition_href)}">{label}</a>'
+            edition_links.append(f'<p>{label} · <a href="{esc(edition_source)}">Edition source</a></p>')
         return (f'<article class="card">{plate(e["title"], href, digest, prefix)}'
                 f'<p class="date">{esc(e["date"])}{esc(note)}</p><h3>{heading}</h3>'
                 f'<p class="description">{esc(short)}</p>'
                 f'<details><summary>About / source</summary><p>{esc(desc)}</p>'
-                f'<p>{esc(e.get("qualification", ""))}</p><a href="{esc(source)}">Source at this revision</a></details></article>')
+                f'<p>{esc(e.get("qualification", ""))}</p><a href="{esc(source)}">Source at this revision</a>'
+                f'{"".join(edition_links)}</details></article>')
 
-    recent = sorted((e for e in entries if e['date'] != 'Historical'), key=lambda e:e['date'], reverse=True)
-    historical = [e for e in entries if e['date'] == 'Historical']
+    recent = sorted((e for e in works.values() if e['date'] != 'Historical'), key=lambda e:e['date'], reverse=True)
+    historical = [e for e in works.values() if e['date'] == 'Historical']
     for path, prefix, current_link in [(site/'index.html','gallery/','current/'),(gallery/'index.html','','../current/')]:
         cards = ''.join(card(e,prefix) for e in recent)
         old = ''.join(card(e,prefix) for e in historical)
@@ -108,7 +126,7 @@ def capture(site, entries, seconds=180):
     ordered = sorted(entries,key=lambda e:e['date'] if e['date']!='Historical' else '', reverse=True)
     targets = [(current_hash,'current/')]
     targets.extend((e.get('served_sha256',e.get('sha256')), 'gallery/'+e.get('preview_href',e['slug']+'/'))
-                   for e in ordered if e['publication']=='available')
+                   for e in ordered if e['publication']=='available' and 'edition_of' not in e)
     missing = []
     seen = set()
     for digest, path in targets:
