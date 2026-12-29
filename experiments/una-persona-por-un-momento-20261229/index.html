@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Una persona, por un momento</title><style>
+:root{color-scheme:dark;background:#131715;color:#cfcec4;font-family:Georgia,serif}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vw,36px)}main{width:min(100%,1050px);min-width:0}canvas{display:block;width:100%;height:auto;background:#222522;touch-action:pan-y}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:clamp(15px,2vw,20px);font-weight:400;margin:0 0 12px;letter-spacing:.01em}footer{margin-top:12px;font-size:13px}button{font:inherit;color:inherit;border:1px solid #555a53;background:transparent;border-radius:0;padding:7px 13px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f1c68a;outline-offset:3px}input{accent-color:#ac9b81;width:min(46vw,260px)}.controls{display:flex;align-items:center;gap:12px}label{display:flex;align-items:center;gap:10px}small{font-size:12px;color:#a3a89e} @media(max-width:480px){footer{align-items:flex-start}input{width:min(36vw,150px)} .controls{gap:7px;flex-wrap:wrap;max-width:100%}button{padding:6px 10px}}
+</style></head><body><main><header><h1>Una persona, por un momento</h1></header><canvas id="work" width="1200" height="800" role="img" aria-label="Impresión animada: una figura sentada se reúne fugazmente entre cortes verticales de papel."></canvas><footer><div class="controls"><button id="play" type="button">Ver</button><button id="reset" type="button">Volver</button><label><span>Posición</span><input id="position" type="range" min="0" max="1000" value="0" aria-label="Posición de la mirada"></label></div><small>70 segundos · sin sonido</small></footer></main><script>
+'use strict';
+const canvas=document.getElementById('work'), c=canvas.getContext('2d'), W=1200,H=800;
+const paper=document.createElement('canvas');paper.width=W;paper.height=H;const p=paper.getContext('2d');
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+const rand=rng(123877);
+const figure=new Path2D('M 627 175 C 607 170 591 182 583 204 C 578 215 579 230 575 240 L 560 254 L 573 261 L 574 276 Q 579 286 598 286 L 598 304 C 567 312 540 331 521 363 Q 500 397 491 442 L 465 482 Q 452 497 435 518 L 417 541 Q 410 558 428 562 L 462 552 L 499 529 Q 515 518 540 475 L 553 459 Q 574 484 592 506 C 557 511 527 530 503 564 Q 484 596 458 640 L 416 663 Q 408 671 417 683 L 497 686 Q 512 682 521 663 L 580 593 Q 604 581 636 581 L 670 584 Q 678 628 694 671 L 678 685 Q 671 699 686 702 L 749 698 Q 761 695 757 680 L 734 596 Q 730 549 701 526 Q 679 510 643 508 C 661 479 661 451 657 421 Q 660 379 649 348 Q 640 320 622 305 L 620 283 Q 644 273 652 255 Q 668 228 654 201 Q 646 182 627 175 Z');
+// The full plate is an original composed image; the seven strips are separately displaced.
+const grad=p.createLinearGradient(80,40,1070,760);grad.addColorStop(0,'#c4b69b');grad.addColorStop(.46,'#af9676');grad.addColorStop(1,'#746b56');p.fillStyle=grad;p.fillRect(0,0,W,H);
+// Architecture: plaster, a high pale opening, skirting and dark floor.
+p.fillStyle='#9e957a';p.fillRect(0,0,248,800);p.fillStyle='#b8aa8b';p.fillRect(252,0,5,800);
+p.fillStyle='#d5c7a9';p.fillRect(828,66,272,423);p.fillStyle='#a9a089';p.fillRect(846,84,238,384);const sky=p.createLinearGradient(852,92,1078,457);sky.addColorStop(0,'#ece0c3');sky.addColorStop(.53,'#d8c9a8');sky.addColorStop(1,'#b7b19a');p.fillStyle=sky;p.fillRect(853,92,225,365);p.fillStyle='#c5b99b';p.fillRect(851,261,229,5);p.fillRect(964,90,5,373);
+p.fillStyle='#8b8067';p.fillRect(812,490,308,14);p.fillStyle='#6e6b57';p.fillRect(0,614,W,186);p.fillStyle='#93846a';p.fillRect(0,602,W,12);
+// Floorboards recede toward an off-centre vanishing point.
+p.lineWidth=1.5;for(let i=-4;i<16;i++){p.strokeStyle=i%3===0?'#554e43':'#80735d';p.beginPath();p.moveTo(724+(i-6)*26,615);p.lineTo(i*132-370,800);p.stroke()}
+for(let i=0;i<10;i++){let y=616+Math.pow(i/9,1.6)*184;p.strokeStyle='rgba(45,43,35,.16)';p.beginPath();p.moveTo(0,y);p.lineTo(W,y);p.stroke()}
+// Faint coat hook and small bench, outside the figure.
+p.strokeStyle='#6f6450';p.lineWidth=3;p.beginPath();p.moveTo(315,155);p.lineTo(315,194);p.quadraticCurveTo(324,209,335,194);p.stroke();
+p.fillStyle='#77705a';p.fillRect(383,580,382,15);p.fillRect(398,595,12,77);p.fillRect(744,595,12,77);
+// Subtle reflected light on the floor.
+p.fillStyle='rgba(226,211,171,.13)';p.beginPath();p.moveTo(871,615);p.lineTo(1081,615);p.lineTo(1200,781);p.lineTo(712,747);p.closePath();p.fill();
+// Uneven pigment density in the plaster, not a repeated decorative pattern.
+for(let i=0;i<160;i++){const x=rand()*W,y=rand()*600,r=18+rand()*85;const g=p.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rand()<.53?'rgba(53,50,39,.045)':'rgba(239,214,166,.045)');g.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=g;p.fillRect(x-r,y-r,2*r,2*r)}
+// Surface texture is applied before the figure; the figure is the ink-dark interruption.
+for(let i=0;i<62000;i++){const x=rand()*W,y=rand()*H;const a=.035+rand()*.09;p.fillStyle=rand()<.54?`rgba(36,34,29,${a})`:`rgba(255,243,204,${a})`;p.fillRect(x,y,.35+rand()*2.1,.35+rand()*1.5)}
+for(let i=0;i<2600;i++){let x=rand()*W,y=rand()*602;p.strokeStyle=`rgba(64,59,45,${.015+rand()*.04})`;p.lineWidth=.5;p.beginPath();p.moveTo(x,y);p.lineTo(x+rand()*3-1.5,y+3+rand()*15);p.stroke()}
+// A single dark seated figure. Its few internal marks are deliberately incomplete.
+const ink=p.createLinearGradient(450,200,750,700);ink.addColorStop(0,'#272e2c');ink.addColorStop(.6,'#353b34');ink.addColorStop(1,'#222a28');p.fillStyle=ink;p.fill(figure);p.save();p.clip(figure);
+for(let i=0;i<6800;i++){const x=408+rand()*354,y=172+rand()*535;p.fillStyle=rand()<.6?'rgba(170,163,130,.045)':'rgba(11,16,15,.10)';p.fillRect(x,y,1+rand()*1.6,.6+rand()*2)}
+p.strokeStyle='rgba(177,167,132,.22)';p.lineWidth=1.2;const marks=['M 608 306 Q 581 342 576 375 Q 570 409 553 459','M 646 350 Q 628 393 634 424','M 594 505 Q 637 504 664 520','M 541 579 Q 563 551 594 547','M 685 586 Q 690 622 710 671'];marks.forEach(d=>p.stroke(new Path2D(d)));p.restore();
+// The bands have distinct displacement scales, not random frame jitter.
+const bands=[{a:0,b:182,k:-.34},{a:182,b:365,k:.72},{a:365,b:474,k:-1.04},{a:474,b:571,k:.82},{a:571,b:649,k:-.70},{a:649,b:742,k:1.05},{a:742,b:938,k:-.62},{a:938,b:1200,k:.26}];
+let progress=0, running=false, last=null, raf=0;const duration=70000;
+const play=document.getElementById('play'), reset=document.getElementById('reset'), position=document.getElementById('position');
+function draw(t){progress=Math.max(0,Math.min(1,t));position.value=Math.round(progress*1000);const x= -1.0+2*progress;const displacement=x*(.27+.73*Math.abs(x));
+ c.fillStyle='#242822';c.fillRect(0,0,W,H);
+ bands.forEach(({a,b,k},i)=>{const dx=displacement*k*125;const dy=displacement*(i%2===0?1:-1)*7; c.save();c.beginPath();c.rect(a,0,b-a,H);c.clip();c.fillStyle=i%2?'#a39579':'#afa083';c.fillRect(a,0,b-a,H);c.drawImage(paper,dx,dy);c.restore();
+ if(i>0){c.fillStyle='rgba(25,27,22,.65)';c.fillRect(a-1.1,0,2.2,H);c.fillStyle='rgba(243,224,179,.24)';c.fillRect(a+1.1,0,.8,H)} });
+ // Narrow plate edge, not an overlay or a title in the image.
+ c.strokeStyle='rgba(22,23,18,.4)';c.lineWidth=2;c.strokeRect(1,1,W-2,H-2);
+}
+function pause(){running=false;last=null;cancelAnimationFrame(raf);play.textContent=progress>=1?'Repetir':'Ver';}
+function tick(now){if(!running)return;if(last!==null)draw(progress+(now-last)/duration);last=now;if(progress>=1){pause();return}raf=requestAnimationFrame(tick)}
+function start(){if(running){pause();return}if(progress>=1)draw(0);running=true;last=null;play.textContent='Pausa';raf=requestAnimationFrame(tick)}
+play.addEventListener('click',start);reset.addEventListener('click',()=>{pause();draw(0);play.textContent='Ver'});position.addEventListener('input',()=>{pause();draw(Number(position.value)/1000)});
+let drag=null;canvas.addEventListener('pointerdown',e=>{pause();drag={x:e.clientX,t:progress};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag)draw(drag.t+(e.clientX-drag.x)/canvas.clientWidth)});['pointerup','pointercancel','lostpointercapture'].forEach(x=>canvas.addEventListener(x,()=>{drag=null}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});draw(0);
+</script></body></html>

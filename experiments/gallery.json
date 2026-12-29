@@ -1930,5 +1930,50 @@
     "qualification": "Original HTML and WAVs byte-identical independent rebuild. Repaired HTML reproduces Lab hash; WAVs unchanged. Chromium 390/1100 rapid switching 4/4 pass (original 0/4); sequential switching, seek, playback, WAV header and layout pass both widths. No native Safari, actual device, human audition, acoustic cancellation or live access verified.",
     "sha256": "12728bcf3d96120974af7b7bf80ef3b642a2b159ae203a6bdfb22aca43f89ccb",
     "preview_path": "preview.html"
+  },
+  {
+    "slug": "el-agua-negra-20261229",
+    "title": "El agua negra",
+    "date": "2026-12-29",
+    "description": "Original Spanish short fiction, presented as a standalone reading edition.",
+    "qualification": "Exact Artist public edition, public manifest verified; no new browser or audience qualification claimed.",
+    "sha256": "a6554dbfc743f987a96864d590d82436962c7d3882dcdf2266a065de2bf31522",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-caballo-20261229",
+    "title": "El caballo",
+    "date": "2026-12-29",
+    "description": "Original short play in Spanish for three performers and a single two-person horse costume.",
+    "qualification": "Exact Artist public reading edition, public manifest verified. No live staging or independent browser qualification claimed.",
+    "sha256": "9c0ba0a23d30ba42e6fd6f19a287bcbacd555828f1776e42d4bfd99584195219",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-ultimo-reflector-20261229",
+    "title": "El último reflector",
+    "date": "2026-12-29",
+    "description": "A 1600 × 1100 digital print of an empty football pitch at dusk, with one remaining lit floodlight.",
+    "qualification": "Exact Artist public edition. Overseer reports byte-identical rebuild, image decoding and viewport checks; no physical print or audience evidence.",
+    "sha256": "682150766d2b677b0415d2d8454954046cc32c685501f3c2174ddc3fdbeffed8",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "traslado-20261228",
+    "title": "Traslado",
+    "date": "2026-12-28",
+    "description": "A silent 58-second moving print: a portion of a drawing returns to its original position while the surrounding surface changes.",
+    "qualification": "Exact Artist public edition. Independent source checks and Chromium viewport checks reported by Overseer; no uninterrupted human viewing or live serving yet.",
+    "sha256": "351865c7189b80d536695ee597b3b24d3876ed60cb5cea6a23cc61a8943f6407",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "una-persona-por-un-momento-20261229",
+    "title": "Una persona, por un momento",
+    "date": "2026-12-29",
+    "description": "Silent 70-second moving print: eight vertical bands displace the image of a figure and room at different rates.",
+    "qualification": "Exact Artist public edition. Development reports three in-memory Chromium viewport checks; no native Safari, uninterrupted human viewing or live serving yet.",
+    "sha256": "f09708948c612a57f5185fa216a8b7712f505f92b02493cb309724503149a6ae",
+    "preview_path": "index.html"
   }
 ]

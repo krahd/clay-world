@@ -1,0 +1,141 @@
+{
+  "source": "Artist public-port allowlists; private evidence retained outside public repository",
+  "archives": [
+    {
+      "slug": "el-agua-negra-20261229",
+      "archive": "clay-world-el-agua-negra-20261229-0106.zip",
+      "archive_sha256": "e9073170f31c81b1b8d2bc36197e174f9560e9042f8585e5f0a7800d2898a0b6",
+      "public_manifest_sha256": "d11eb62ab361877590fe65b9ea83f3a05839c4339eaa3993e173c23e3e2b7d4f",
+      "files": [
+        {
+          "path": "experiments/el-agua-negra-20261229/README.md",
+          "sha": "cefdffecb1da34c0940601bc30f7e142f600b832",
+          "sha256": "4a69884f716c16a6323cc27e1ebbbfa499f4d70bb2ab37d86140baa54ba89a12",
+          "bytes": 435
+        },
+        {
+          "path": "experiments/el-agua-negra-20261229/build.py",
+          "sha": "95147765dc1edcd12c421d3c282905eedc303401",
+          "sha256": "562dc3aeec3256b97669df8e17a381db3009f6087d6208188a7523d417db81b4",
+          "bytes": 1233
+        },
+        {
+          "path": "experiments/el-agua-negra-20261229/index.html",
+          "sha": "d071fce78d415a2ca94eb4af224b8b59639fa2b6",
+          "sha256": "a6554dbfc743f987a96864d590d82436962c7d3882dcdf2266a065de2bf31522",
+          "bytes": 7408
+        },
+        {
+          "path": "experiments/el-agua-negra-20261229/story.txt",
+          "sha": "a06e2dd962a9cad85161a209d71c9c3b55626ad6",
+          "sha256": "aede031f059c7ab80aff9cc58bf76ac8b409f4d532c7ce0e49504c22d054573c",
+          "bytes": 6261
+        }
+      ]
+    },
+    {
+      "slug": "el-caballo-20261229",
+      "archive": "clay-world-el-caballo-20261229-0303.zip",
+      "archive_sha256": "3b3df9ab7d903ecd1e0ed291b1505b7356e1945c0d386da8d3719d06afe193fb",
+      "public_manifest_sha256": "e601db3ba4265182b6b06ccd1f534c28f1a112bfb2a6f4a3b46adb91710b0916",
+      "files": [
+        {
+          "path": "experiments/el-caballo-20261229/README.md",
+          "sha": "149b200a6c092358ceb313763e62867d33fb7a01",
+          "sha256": "8b5c6f9e1986431a9df7db66f9ba53dc645ee1498f56a20ac6274a0f03656b8e",
+          "bytes": 315
+        },
+        {
+          "path": "experiments/el-caballo-20261229/index.html",
+          "sha": "d17b8cf5b63a8758d32a06931d72920c45aa690b",
+          "sha256": "9c0ba0a23d30ba42e6fd6f19a287bcbacd555828f1776e42d4bfd99584195219",
+          "bytes": 8290
+        }
+      ]
+    },
+    {
+      "slug": "el-ultimo-reflector-20261229",
+      "archive": "clay-world-el-ultimo-reflector-20261229-0006.zip",
+      "archive_sha256": "584c3735e67cf5062df349f2225166fbbdbb0bb23487be8292ed6bc58753a59b",
+      "public_manifest_sha256": "9b3a0ef020ddf9a61bb3b005750cce05463a7463cea12156e581689f88fd09ca",
+      "files": [
+        {
+          "path": "experiments/el-ultimo-reflector-20261229/README.md",
+          "sha": "28d10ffd4ee356b3b7f5d63947a71290aa9bf0e8",
+          "sha256": "6aab1001b826c03deaeae0931d71b25efab9dea0a15112f9cca91ba99c8faecb",
+          "bytes": 542
+        },
+        {
+          "path": "experiments/el-ultimo-reflector-20261229/build.py",
+          "sha": "eaee33d6556d26397ed7d46e73ecc8b6c889fbc5",
+          "sha256": "c22ef3d1b89bc37230fa01876224ff2d61ce75275a64197f2101dce40f56c16a",
+          "bytes": 6720
+        },
+        {
+          "path": "experiments/el-ultimo-reflector-20261229/index.html",
+          "sha": "d858c227d5489df99cffe608ad6c1bd119b21cc3",
+          "sha256": "682150766d2b677b0415d2d8454954046cc32c685501f3c2174ddc3fdbeffed8",
+          "bytes": 584196
+        },
+        {
+          "path": "experiments/el-ultimo-reflector-20261229/print.jpg",
+          "sha": "6f171aa2d99a7c57f436db2ea27fec723c946ffb",
+          "sha256": "1ec17613508ae50e507f5b146aee7f6fb4370b9410a805e32af769e511a35db9",
+          "bytes": 437570
+        }
+      ]
+    },
+    {
+      "slug": "traslado-20261228",
+      "archive": "clay-world-traslado-20261228-2306.zip",
+      "archive_sha256": "1f530051ebee46c1a0b74607c61543bc0461038c578589e83ff5245a9d924a4a",
+      "public_manifest_sha256": "0a35b75a9bc1fe1c7fefb3fa6e9e4b1e961d5e5b4f81fe4f984c47936f2b3f59",
+      "files": [
+        {
+          "path": "experiments/traslado-20261228/README.md",
+          "sha": "c17392b002897028a125380a30a9e628fd81278d",
+          "sha256": "2d866d5b65b504f57b3b7ff2de38f04e1a2738a2d376f52e3fabc3b365304c01",
+          "bytes": 533
+        },
+        {
+          "path": "experiments/traslado-20261228/build.py",
+          "sha": "b34bb3145a15752e943506a7e68885a44d23b2e9",
+          "sha256": "c1b6764af88f3013a3288c8c067ed3f4bf5f3df01f3361289f504055567f6851",
+          "bytes": 2466
+        },
+        {
+          "path": "experiments/traslado-20261228/index.html",
+          "sha": "fefcbb71c160a2b44bbb9b8509303e8174bf3c46",
+          "sha256": "351865c7189b80d536695ee597b3b24d3876ed60cb5cea6a23cc61a8943f6407",
+          "bytes": 877240
+        },
+        {
+          "path": "experiments/traslado-20261228/template.html",
+          "sha": "3fca9c5ee63bed398526278c08579fce03a68978",
+          "sha256": "fb884e48f20bfd5bd23b4f2f4becf88458bb44df7f46648789ad954f028e9bc2",
+          "bytes": 4135
+        }
+      ]
+    },
+    {
+      "slug": "una-persona-por-un-momento-20261229",
+      "archive": "clay-world-una-persona-por-un-momento-20261229-0205.zip",
+      "archive_sha256": "9d8d07cd87db94a376b7c46f3d75e17a5b644bec022eccb274e396e26e9f2108",
+      "public_manifest_sha256": "e73637c03cf45315da82017c5110752c2b0315e13314bd38226484cf89bc3887",
+      "files": [
+        {
+          "path": "experiments/una-persona-por-un-momento-20261229/README.md",
+          "sha": "a5b645389681ef9aff7afe0000ea55efb4167673",
+          "sha256": "a1d85abe98277c4c6bf9daec52f6cf5a4a51b15cadb8b37b6cbf0f2690f2f08f",
+          "bytes": 486
+        },
+        {
+          "path": "experiments/una-persona-por-un-momento-20261229/index.html",
+          "sha": "ae82e229a231ba05f650f2b78520b0390b26017d",
+          "sha256": "f09708948c612a57f5185fa216a8b7712f505f92b02493cb309724503149a6ae",
+          "bytes": 8496
+        }
+      ]
+    }
+  ]
+}

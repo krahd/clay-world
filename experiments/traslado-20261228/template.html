@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traslado</title><style>
+*{box-sizing:border-box}html{background:#eae6dc;color:#393832;font:15px Georgia,serif}body{margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(94vw,1000px);padding:20px 0}canvas{display:block;width:100%;height:auto;background:#ede7d8;box-shadow:0 1px 12px #34312618}header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px}header{margin-bottom:10px}h1{font-size:21px;font-weight:normal;margin:0}footer{margin-top:13px;flex-wrap:wrap;color:#68645c;font-size:13px}button{font:inherit;background:transparent;border:1px solid #a7a094;padding:7px 14px;color:#393832;cursor:pointer}button:focus-visible{outline:2px solid #49433b;outline-offset:3px}button:disabled{opacity:.5;cursor:default}small{font-size:12px;color:#68645c}#time{font-variant-numeric:tabular-nums}#status{min-width:8ch}
+</style></head><body><main><header><h1>Traslado</h1><small>una estampa en movimiento</small></header><canvas width="900" height="660" aria-label="Una estampa de líneas oscuras y una impresión roja que se desplaza por la superficie y vuelve al lugar inicial."></canvas><footer><span id="status" aria-live="polite">Cargando</span><span id="time">0:00 / 0:58</span><div><button id="play" disabled>Ver</button> <button id="reset" disabled>Volver</button></div></footer></main><script>
+'use strict';
+const W=900,H=660, S=140, canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d',{alpha:false});
+const image=new Image();image.src='data:image/png;base64,@@PNG@@';
+let original, pixels, frame, x=205,y=225, clock=0, playing=false,last=0, raf=0;
+const duration=58;
+// A closed path of orthogonal moves. Each one-pixel step exchanges a column
+// or row at the advancing edge with the one behind the transported parcel.
+// Every operation is a bijection of the original RGBA pixels.
+const legs=[{a:4,b:15,dx:1,dy:0,n:395},{a:17,b:27,dx:0,dy:1,n:210},{a:29,b:40,dx:-1,dy:0,n:395},{a:42,b:53,dx:0,dy:-1,n:210}];
+let done=[0,0,0,0];
+function step(dx,dy){
+ if(dx===1){for(let j=y;j<y+S;j++){const k=j*W+x, v=pixels[k+S];pixels.copyWithin(k+1,k,k+S);pixels[k]=v;}}
+ if(dx===-1){for(let j=y;j<y+S;j++){const k=j*W+x, v=pixels[k-1];pixels.copyWithin(k-1,k,k+S);pixels[k+S-1]=v;}}
+ if(dy===1){for(let i=x;i<x+S;i++){const k=y*W+i,v=pixels[k+S*W];for(let j=S;j>0;j--)pixels[k+j*W]=pixels[k+(j-1)*W];pixels[k]=v;}}
+ if(dy===-1){for(let i=x;i<x+S;i++){const k=y*W+i,v=pixels[k-W];for(let j=-1;j<S-1;j++)pixels[k+j*W]=pixels[k+(j+1)*W];pixels[k+(S-1)*W]=v;}}
+ x+=dx;y+=dy;
+}
+function render(){ctx.putImageData(frame,0,0)}
+function resetPixels(){pixels.set(original);x=205;y=225;done=[0,0,0,0]}
+function seek(t){t=Math.max(0,Math.min(duration,t));if(t<clock)resetPixels();for(let i=0;i<legs.length;i++){const l=legs[i],u=Math.max(0,Math.min(1,(t-l.a)/(l.b-l.a))),n=Math.floor(l.n*(u*u*(3-2*u))+1e-7);while(done[i]<n){step(l.dx,l.dy);done[i]++}}clock=t;render();document.querySelector('#time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:58'}
+const play=document.querySelector('#play'), reset=document.querySelector('#reset'),status=document.querySelector('#status');
+function stop(label){playing=false;cancelAnimationFrame(raf);play.textContent=clock>=duration?'Repetir':'Continuar';status.textContent=label}
+function tick(now){if(!playing)return;seek(clock+Math.min(.12,(now-last)/1000));last=now;if(clock>=duration){stop('Fin');return}raf=requestAnimationFrame(tick)}
+play.onclick=()=>{if(playing){stop('En pausa');return}if(clock>=duration)seek(0);playing=true;last=performance.now();play.textContent='Pausa';status.textContent='';raf=requestAnimationFrame(tick)};
+reset.onclick=()=>{stop('');seek(0);play.textContent='Ver'};
+image.onload=()=>{ctx.drawImage(image,0,0);frame=ctx.getImageData(0,0,W,H);pixels=new Uint32Array(frame.data.buffer);original=new Uint32Array(pixels);play.disabled=reset.disabled=false;status.textContent='';};
+image.onerror=()=>{status.textContent='No se pudo cargar la estampa'};
+</script></body></html>
