@@ -1206,5 +1206,14 @@
     "sha256": "52f889aee2f6a561f302a9a23454937a619af15536a94518af55110dbef37802",
     "qualification": "Exact rebuilt HTML matches archived Artist preview and Lab original. Fresh system Chromium set_content tests at 1200x900 and 390x844: seven distinct seek frames, repeat/pause, reduced motion, no overflow, requests or errors. Native Safari, direct file navigation, sustained performance and human reception untested.",
     "preview_path": "index.html"
+  },
+  {
+    "slug": "la-materia-que-queda-20261228",
+    "title": "La materia que queda",
+    "date": "2026-12-28",
+    "description": "Interactive drawing through redistribution of a finite pigment field.",
+    "qualification": "Artist-reviewed original; archive and public manifest verified. Artist reports three Chromium viewport checks; actual touch and audience experience unverified.",
+    "sha256": "515f994284fdcc4a5e3828a42f6875b8051f70aa69c1f6130058eab1b496670f",
+    "preview_path": "index.html"
   }
 ]
