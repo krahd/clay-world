@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Una sombra menos</title><style>
+*{box-sizing:border-box}html{background:#20211e;color:#d5d0c3;font:15px Georgia,serif}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,46px)}h1{font-weight:400;font-size:clamp(20px,3vw,30px);margin:0 0 19px}canvas{display:block;width:100%;height:auto;background:#bdb09a}footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}button{color:inherit;background:none;border:1px solid #77776e;padding:8px 15px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #eee;outline-offset:3px}#time{font:12px system-ui;font-variant-numeric:tabular-nums;color:#aaa99d} @media(max-width:450px){main{padding:15px}h1{margin-bottom:12px}}
+</style></head><body><main><h1>Una sombra menos</h1><canvas id="image" width="960" height="640" role="img" aria-label="Dos sombras de sillas se desplazan sobre una pared. Allí donde coinciden, la pared se ilumina."></canvas><footer><button id="play">Ver</button><span id="time">0:00 / 1:18</span><button id="again">Volver</button></footer></main><script>
+'use strict';
+const W=960,H=640,canvas=document.querySelector('#image'),ctx=canvas.getContext('2d');
+function layer(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
+const paper=layer(),p=paper.getContext('2d'),mask=layer(),m=mask.getContext('2d');let seed=32497;
+function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+// Stationary plaster: light falls from a high window outside the frame.
+const tex=p.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=4*(y*W+x),light=14*Math.exp(-((x-420)**2/220000+(y-240)**2/120000))-14*y/H-10*x/W;let grain=(rnd()-.5)*12+2.5*Math.sin(.026*x+.014*y)+1.5*Math.sin(.07*y+.033*x);let b=light+grain;tex.data[i]=189+b;tex.data[i+1]=177+b;tex.data[i+2]=153+b;tex.data[i+3]=255}p.putImageData(tex,0,0);
+p.strokeStyle='#6b60552b';p.lineWidth=1.4;p.beginPath();p.moveTo(0,530);p.lineTo(370,533);p.lineTo(960,527);p.stroke();
+// A chair seen in oblique projection. Slats, seat and feet are separately drawn.
+const pieces=[
+'M -129 -252 L -106 -255 L -76 -29 L -91 -26 Z',
+'M -22 -242 L -3 -244 L 16 -32 L -2 -29 Z',
+'M -123 -250 L -10 -239 L -9 -219 L -120 -230 Z',
+'M -115 -198 L -8 -187 L -6 -170 L -112 -180 Z',
+'M -109 -154 L -4 -144 L -2 -127 L -106 -137 Z',
+'M -90 -39 L 17 -45 L 122 -10 L 103 13 L -11 26 L -87 1 Z',
+'M -86 -3 L -66 0 L -90 160 L -104 163 Z',
+'M 7 14 L 25 12 L 39 181 L 22 183 Z',
+'M 103 7 L 120 -8 L 134 132 L 120 140 Z',
+'M -5 -34 L 12 -34 L 1 108 L -12 112 Z',
+'M -78 78 L 22 103 L 22 113 L -79 88 Z',
+'M 27 104 L 124 77 L 126 86 L 28 114 Z'
+].map(d=>new Path2D(d));
+// Interpolation stops are compositional holds, not a constant-speed demonstration.
+const scoreA=[[0,-30,408,.95,1.15,-.14],[9,124,410,1.0,1.11,-.11],[24,323,410,1.12,1.09,-.08],[33,395,412,1.18,1.12,-.05],[45,395,412,1.18,1.12,-.05],[55,454,411,1.18,1.12,-.025],[67,555,412,1.07,1.1,.06],[78,605,414,1.03,1.11,.08]];
+const scoreB=[[0,1072,395,1.13,1.18,.12],[11,845,396,1.16,1.17,.1],[24,635,398,1.15,1.16,.06],[33,494,409,1.18,1.13,.01],[45,494,409,1.18,1.13,.01],[55,449,412,1.18,1.12,-.025],[67,328,413,1.03,1.12,-.04],[78,252,413,.99,1.12,-.06]];
+function sample(score,t){let j=1;while(j<score.length-1&&t>score[j][0])j++;const a=score[j-1],b=score[j];let u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));u=u*u*(3-2*u);return a.slice(1).map((v,k)=>v+(b[k+1]-v)*u)}
+const single=layer(),q=single.getContext('2d');function drawChair(v){m.save();m.translate(v[0],v[1]);m.rotate(v[4]);m.scale(v[2],v[3]);for(const part of pieces)m.fill(part);m.restore()}
+// Each complete chair is combined as a single mask: intersecting slats of one chair do not cancel.
+function shadow(v,op){m.clearRect(0,0,W,H);m.fillStyle='#fff';drawChair(v);q.globalCompositeOperation=op;q.drawImage(mask,0,0)}
+function render(t){q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);shadow(sample(scoreA,t),'source-over');shadow(sample(scoreB,t),'xor');q.globalCompositeOperation='source-in';q.fillStyle='#3c3d3a';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';ctx.drawImage(paper,0,0);ctx.save();ctx.globalAlpha=.82;ctx.filter='blur(2.2px)';ctx.drawImage(single,0,0);ctx.restore();}
+const btn=document.querySelector('#play'),label=document.querySelector('#time');let elapsed=0,active=false,start=0,raf=0;
+function show(t){elapsed=Math.max(0,Math.min(78,t));render(elapsed);let s=Math.floor(elapsed);label.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / 1:18`}
+function frame(now){if(!active)return;show((now-start)/1000);if(elapsed>=78){active=false;btn.textContent='Ver de nuevo';return}raf=requestAnimationFrame(frame)}
+btn.addEventListener('click',()=>{if(active){active=false;cancelAnimationFrame(raf);btn.textContent='Continuar'}else{if(elapsed>=78)elapsed=0;active=true;start=performance.now()-elapsed*1000;btn.textContent='Pausa';raf=requestAnimationFrame(frame)}});document.querySelector('#again').addEventListener('click',()=>{active=false;cancelAnimationFrame(raf);btn.textContent='Ver';show(0)});
+show(0);
+</script></body></html>

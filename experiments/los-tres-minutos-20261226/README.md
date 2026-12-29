@@ -1,0 +1,2 @@
+# Los tres minutos
+Original fictional short story in Spanish. A reading edition, not an interactive simulation. No real persons, building, private source or external assets are represented. All prose is authored for Clay World. Build from this directory with `python -B build.py OUTPUT.html` (Python 3.10+, standard library). The result is a self-contained HTML document. No runtime network dependencies. No external fonts. The story is also available as UTF-8 text. The browser is the primary reading edition; print CSS is included but physical printing is untested.

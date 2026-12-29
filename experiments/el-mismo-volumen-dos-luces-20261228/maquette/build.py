@@ -1,0 +1,5 @@
+from pathlib import Path
+import base64
+p=Path(__file__).parent
+image=base64.b64encode((p/'maquette.jpg').read_bytes()).decode()
+(p/'index.html').write_text('''<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>El mismo volumen: maqueta</title><style>body{margin:0;background:#eae8e1;color:#302b23;font-family:Georgia,serif}main{max-width:1120px;margin:0 auto;padding:24px}figure{margin:0}img{width:100%;height:auto;display:block}figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:1rem}small{display:block;line-height:1.5;margin-top:24px;max-width:56ch;color:#514c42}</style><main><figure><img alt="Maqueta laminada de una silla, con las sombras de una silla vacía y de una persona sentada sobre paredes perpendiculares" src="data:image/jpeg;base64,'''+image+'''"><figcaption><span>El mismo volumen: maqueta</span><span>38 estratos · 1:10</span></figcaption></figure><small>Estudio virtual con fuentes puntuales y campos de iluminación separados. No es una fotografía de una escultura construida.</small></main></html>\n''',encoding='utf8')

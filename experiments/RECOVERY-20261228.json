@@ -1,0 +1,2660 @@
+{
+  "base_commit": "980c68e5051170bed6c0335709e02a564d1f46c6",
+  "date": "2026-12-28",
+  "registered_entries": 81,
+  "public_source_paths": 329,
+  "public_source": {
+    "experiments/aire-entre-las-notas-20261225/README.md": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/README.md",
+      "sha256": "c65538c08e9beebd5519682c1e1e6d76c9cbf0214225daecf2c8355a616c494e",
+      "git_blob_sha1": "675af721ecb206a1ba632d26ee8b9dcb4b471ba6",
+      "bytes": 766
+    },
+    "experiments/aire-entre-las-notas-20261225/build.py": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/build.py",
+      "sha256": "c0c466fb20eedb3d4e597a704319585e795af80d8ff821fe35f3ee0a533b4cf9",
+      "git_blob_sha1": "4c0cdf615a6cfd99191d30d736a36da2800da012",
+      "bytes": 3745
+    },
+    "experiments/aire-entre-las-notas-20261225/preview.html": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/preview.html",
+      "sha256": "ef78cf926356cf7fdcf1bc371c0396a66ffb793d73ce358a8d703565ea9a1617",
+      "git_blob_sha1": "dadb6e92d8144302108ad2823a04b2dcebd42fa5",
+      "bytes": 3331232
+    },
+    "experiments/aire-entre-las-notas-20261225/score.json": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/score.json",
+      "sha256": "e4d94415e7e6b39b10b5b0e65a0b438f43499073454cd95e5f7de70ca43a2b50",
+      "git_blob_sha1": "12961daada4420b1e5164b9eb9428ba59f02c406",
+      "bytes": 889
+    },
+    "experiments/aire-entre-las-notas-20261225/template.html": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/template.html",
+      "sha256": "c51a348e5055110a26149df4ae495672e4f99a50f4fc093a5b39e8d6d12afa69",
+      "git_blob_sha1": "0461ccc87e032ad496ea73784880eb5a31bb4410",
+      "bytes": 883
+    },
+    "experiments/aire-entre-las-notas-20261225/test_model.py": {
+      "archive": "clay-world-aire-entre-las-notas-20261225-1300.zip",
+      "archive_sha256": "9adeae4687521837bff9781c1e5565de0f682a7dec68f35e8b5df16c2c168b56",
+      "member": "public-port/experiments/aire-entre-las-notas-20261225/test_model.py",
+      "sha256": "3c04507698f017a194eea296154c8c72b8308057c1b723c7277064c35ee749c1",
+      "git_blob_sha1": "5774d48ee1389216e763d43cc4e217600e8b9d7f",
+      "bytes": 1189
+    },
+    "experiments/vidrio-20261225/README.md": {
+      "archive": "clay-world-vidrio-20261225-1405.zip",
+      "archive_sha256": "667258559236f4d3ee623f0de81623ae85a9e4c81ae4eaed67394c21a4e7a462",
+      "member": "public-port/experiments/vidrio-20261225/README.md",
+      "sha256": "5246f022ac5c6442c335227c2259c7b5cfe422397082034829927d8d311a2967",
+      "git_blob_sha1": "6d282426132b1ec1ffabea2f81bc7931b03fa7fe",
+      "bytes": 707
+    },
+    "experiments/vidrio-20261225/build.py": {
+      "archive": "clay-world-vidrio-20261225-1405.zip",
+      "archive_sha256": "667258559236f4d3ee623f0de81623ae85a9e4c81ae4eaed67394c21a4e7a462",
+      "member": "public-port/experiments/vidrio-20261225/build.py",
+      "sha256": "99bf56daa9c4c860a005491630162465344c26f300ae77e89be33895d1884323",
+      "git_blob_sha1": "e15150a0a1c9f2cf9078496e6f79ed5abac20168",
+      "bytes": 118
+    },
+    "experiments/vidrio-20261225/preview.html": {
+      "archive": "clay-world-vidrio-20261225-1405.zip",
+      "archive_sha256": "667258559236f4d3ee623f0de81623ae85a9e4c81ae4eaed67394c21a4e7a462",
+      "member": "public-port/experiments/vidrio-20261225/preview.html",
+      "sha256": "bdbb767e4437c723f4ac5a31fe8d843cc7fc19ee01cad7d46b88dceb3debe42e",
+      "git_blob_sha1": "e23b763ac87c329f04ac2caccd491d7ba0e914e3",
+      "bytes": 10371
+    },
+    "experiments/vidrio-20261225/test_preview.py": {
+      "archive": "clay-world-vidrio-20261225-1405.zip",
+      "archive_sha256": "667258559236f4d3ee623f0de81623ae85a9e4c81ae4eaed67394c21a4e7a462",
+      "member": "public-port/experiments/vidrio-20261225/test_preview.py",
+      "sha256": "ba14b98c53c240c0058bc7cc8617775d6f1daa3071ac7c6e6fd7101b06e944da",
+      "git_blob_sha1": "aa2a8b1f3c705bb9b1b57bd58ca2b02e66c1b420",
+      "bytes": 2049
+    },
+    "experiments/vidrio-20261225/work.html": {
+      "archive": "clay-world-vidrio-20261225-1405.zip",
+      "archive_sha256": "667258559236f4d3ee623f0de81623ae85a9e4c81ae4eaed67394c21a4e7a462",
+      "member": "public-port/experiments/vidrio-20261225/work.html",
+      "sha256": "bdbb767e4437c723f4ac5a31fe8d843cc7fc19ee01cad7d46b88dceb3debe42e",
+      "git_blob_sha1": "e23b763ac87c329f04ac2caccd491d7ba0e914e3",
+      "bytes": 10371
+    },
+    "experiments/la-bisagra-20261225/README.md": {
+      "archive": "clay-world-la-bisagra-20261225-1506.zip",
+      "archive_sha256": "fd968ec47c9c3c2380ca5233aee7a6a524b5cc876dd933e3050aa0ab058f6b23",
+      "member": "public-port/experiments/la-bisagra-20261225/README.md",
+      "sha256": "9841d5e3dbe39ac7b29b6f29ee82bcbdcdd1d4af137178452f91cb4507c47ae8",
+      "git_blob_sha1": "f0632c3a549dc3079f5d7452f6903b07512c2dae",
+      "bytes": 695
+    },
+    "experiments/la-bisagra-20261225/build.py": {
+      "archive": "clay-world-la-bisagra-20261225-1506.zip",
+      "archive_sha256": "fd968ec47c9c3c2380ca5233aee7a6a524b5cc876dd933e3050aa0ab058f6b23",
+      "member": "public-port/experiments/la-bisagra-20261225/build.py",
+      "sha256": "5a8863a3739ddb97e999882a9f2aa45bc3596c35e649a3df62a0d9869b9bb614",
+      "git_blob_sha1": "2075a61603247b23af2a0281438bc034c749a3e7",
+      "bytes": 2737
+    },
+    "experiments/la-bisagra-20261225/preview.html": {
+      "archive": "clay-world-la-bisagra-20261225-1506.zip",
+      "archive_sha256": "fd968ec47c9c3c2380ca5233aee7a6a524b5cc876dd933e3050aa0ab058f6b23",
+      "member": "public-port/experiments/la-bisagra-20261225/preview.html",
+      "sha256": "1d00973989103dbbdc7183e07df9d92a78912da38bf78f5d0d1ee8c141f9976e",
+      "git_blob_sha1": "fd17ab063bef3c6ec24eced3fedd48600181725d",
+      "bytes": 2915049
+    },
+    "experiments/la-bisagra-20261225/score.py": {
+      "archive": "clay-world-la-bisagra-20261225-1506.zip",
+      "archive_sha256": "fd968ec47c9c3c2380ca5233aee7a6a524b5cc876dd933e3050aa0ab058f6b23",
+      "member": "public-port/experiments/la-bisagra-20261225/score.py",
+      "sha256": "c3593b99655c5808954e49334fa5504aa8a81d4a4cfbf1793ee6d7aa24fd4bec",
+      "git_blob_sha1": "007ad7d1365d6cf06ada949652e1d07f18fb92f3",
+      "bytes": 3388
+    },
+    "experiments/la-bisagra-20261225/template.html": {
+      "archive": "clay-world-la-bisagra-20261225-1506.zip",
+      "archive_sha256": "fd968ec47c9c3c2380ca5233aee7a6a524b5cc876dd933e3050aa0ab058f6b23",
+      "member": "public-port/experiments/la-bisagra-20261225/template.html",
+      "sha256": "ba171978b10e8ae9eba5a5dfb35dbaa30da49811b5c662328f3a682076ae0f4b",
+      "git_blob_sha1": "0a57ab69982a2e8863f56c50cd9b8687d38fe922",
+      "bytes": 990
+    },
+    "experiments/el-cilindro-20261225/README.md": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/README.md",
+      "sha256": "fbaef32a90c9183520f89439ac37b8819add89bc0cef61874318a00fca884a2e",
+      "git_blob_sha1": "a90031703002e13c55d3660c2b9a14bedfdad415",
+      "bytes": 753
+    },
+    "experiments/el-cilindro-20261225/build.py": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/build.py",
+      "sha256": "572d98e48d3c2cbd1b4c047a07186002e607d21ed05936616d988e6dabae4ae8",
+      "git_blob_sha1": "494e8574bdefff2aa8764c91748a77022e061cc5",
+      "bytes": 1009
+    },
+    "experiments/el-cilindro-20261225/obra.txt": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/obra.txt",
+      "sha256": "a5ee6d6e0e1f01c0364f807c5e8a57bd36c2a4c8695ebf3d17944543cd126daf",
+      "git_blob_sha1": "f9ff68160f046d85ae941e37ec33e137f70ba0f8",
+      "bytes": 7042
+    },
+    "experiments/el-cilindro-20261225/preview.html": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/preview.html",
+      "sha256": "43c87f04f14bda4927432d472b2066f1f76eedb24a00b3f317ce13178c7ecff9",
+      "git_blob_sha1": "7cde0bd1f566289f044cae61a2fa3604bc9ee0ce",
+      "bytes": 15304
+    },
+    "experiments/el-cilindro-20261225/template.html": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/template.html",
+      "sha256": "1b012934ed227ad90ebfd35f2d10260ee0e731479b8660a33aa2ed9fe07dbb11",
+      "git_blob_sha1": "91e06e7ccfccc98f022e3cf69f4b4f6842ca3b9b",
+      "bytes": 1427
+    },
+    "experiments/el-cilindro-20261225/test_preview.py": {
+      "archive": "clay-world-el-cilindro-20261225-1606.zip",
+      "archive_sha256": "e48086c9cb1935d6d3d11776ada8a30d9e52d640ad9407ca85170853715f64ad",
+      "member": "public-port/experiments/el-cilindro-20261225/test_preview.py",
+      "sha256": "22d11f993e2cf4d6c23fe4844154a6a2efdc9c63cfd420086c6639c0d630bbd7",
+      "git_blob_sha1": "96873373f568adf0f4419b4f4e35e840fce7acfd",
+      "bytes": 1237
+    },
+    "experiments/una-de-las-patas-20261225/README.md": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/README.md",
+      "sha256": "07a0528b18c11467d0ee5c0fde6c29a782c6001d585c6907fe8625e4870d6641",
+      "git_blob_sha1": "a29f768ae8d92dc72fad1dc74c8eb9d470314a91",
+      "bytes": 670
+    },
+    "experiments/una-de-las-patas-20261225/build.py": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/build.py",
+      "sha256": "a87375b89dfa61b4bb4a685a35263b667ad9ebd171079eadbecf502a3aade062",
+      "git_blob_sha1": "2315340235ea10534cd3072483db4f31b497b20b",
+      "bytes": 489
+    },
+    "experiments/una-de-las-patas-20261225/poema.tsv": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/poema.tsv",
+      "sha256": "fc3f931729d3a3eeda6a266aac27db9c568d6282a3313f04b24c3399c8f0f4b2",
+      "git_blob_sha1": "1e7cb5d062c7ff24393db9119d3bd7f70d172f07",
+      "bytes": 1158
+    },
+    "experiments/una-de-las-patas-20261225/preview.html": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/preview.html",
+      "sha256": "7fc3c7addc2ddfeff3155ab270726d661dc55abbd0581a6bb8c5fdb016ed0c6d",
+      "git_blob_sha1": "4162bf24ad7b4079ddf18dbc6c81d812e670ba11",
+      "bytes": 4452
+    },
+    "experiments/una-de-las-patas-20261225/template.html": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/template.html",
+      "sha256": "47a97cd2aeefe9c5e4a923343499cff09ef17583e3adc9bb96a1b3455940a64f",
+      "git_blob_sha1": "22d5b8ace7be5ea9342a544757edc64866a8e9fc",
+      "bytes": 2749
+    },
+    "experiments/una-de-las-patas-20261225/test_preview.py": {
+      "archive": "clay-world-una-de-las-patas-20261225-1705.zip",
+      "archive_sha256": "1cbf3cb3b77c2add6590c9ff107c2271e09a53bcb2b8f33c630e40bf590addfc",
+      "member": "public-port/experiments/una-de-las-patas-20261225/test_preview.py",
+      "sha256": "756dd2680b3a6cabd3550cf153c55be0fc8114d3edc91f018ad6a1d73d571c58",
+      "git_blob_sha1": "d01e4c5f8e3255cd8fbb431eb7adac8a9e8dc0d0",
+      "bytes": 733
+    },
+    "experiments/a-contrahilo-20261225/README.md": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/README.md",
+      "sha256": "e3bfeaa8153a0043049159e05e55d5eba41ab864785df347b6d487dd1ccc24fb",
+      "git_blob_sha1": "631407dce8d4ce667c23ab60fd4ae0093e7e4bf4",
+      "bytes": 1011
+    },
+    "experiments/a-contrahilo-20261225/artwork.js": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/artwork.js",
+      "sha256": "325b1a72697d586847b638542f43756b9875829819ba5ebb22bc63da6f2e45cd",
+      "git_blob_sha1": "8e5dcac8a270d5626406e634edbc96f1d94c798a",
+      "bytes": 9654
+    },
+    "experiments/a-contrahilo-20261225/build.py": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/build.py",
+      "sha256": "69622cdb18f9840feed57bdadc39965ea9a513a8e77d3b67d2f17ff166601839",
+      "git_blob_sha1": "de189645b79d2ac501f2b8b1a2d5fabf9e3d232f",
+      "bytes": 360
+    },
+    "experiments/a-contrahilo-20261225/draft.txt": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/draft.txt",
+      "sha256": "fd01d91e45a977a3d613f0c5a6ca4bea3b2e7057502a3e3c38ce45414befa774",
+      "git_blob_sha1": "ca4a93082250981d7b13d6ac25ff684c8f428d8d",
+      "bytes": 44401
+    },
+    "experiments/a-contrahilo-20261225/preview.html": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/preview.html",
+      "sha256": "74615deafa50c4dbab98e0383db1914fb64bd73d8bfe4921509560f950182d6d",
+      "git_blob_sha1": "6354c67f62cca768fefb64ba47fa5471abd1fea8",
+      "bytes": 12765
+    },
+    "experiments/a-contrahilo-20261225/template.html": {
+      "archive": "clay-world-a-contrahilo-20261225-1805.zip",
+      "archive_sha256": "3066d4d7d6074225bfdd9dd5c405ab36225218e4bd9fb4da89efe1eac442ae9f",
+      "member": "public-port/experiments/a-contrahilo-20261225/template.html",
+      "sha256": "812145b65645bc39a1074391aaf39ae8c36c218ff483790777d4e0fd271c8386",
+      "git_blob_sha1": "453c2c61cea940ab6c73f984da5ebcf346a8f4ac",
+      "bytes": 3126
+    },
+    "experiments/orilla-de-vuelta-20261225/README.md": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/README.md",
+      "sha256": "4b9d41331525592b89a6c5edebc99871efc9eae0a7dc06d5f737fd44469e5381",
+      "git_blob_sha1": "8a04d0fe84cf195cfe995b60603b701dc9ddca5a",
+      "bytes": 794
+    },
+    "experiments/orilla-de-vuelta-20261225/build.py": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/build.py",
+      "sha256": "4ffe376aced3a901b93afed01b509827d661d940ea9b2027dc446be79f810f82",
+      "git_blob_sha1": "49d0fe60d711c4fe3d237f6146bc8ed721ceae29",
+      "bytes": 1844
+    },
+    "experiments/orilla-de-vuelta-20261225/design.py": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/design.py",
+      "sha256": "379f8072adc0d67dcf8ec0348e9851b083978cc5c137da8ac6983485e61ac5e1",
+      "git_blob_sha1": "5490a677730b280f9894cb36d07c4f4f5b751c71",
+      "bytes": 1225
+    },
+    "experiments/orilla-de-vuelta-20261225/draft.csv": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/draft.csv",
+      "sha256": "cdd3bbaaa9c58961fd7fc6b11a9f5b02f7a701ef2babfbab80957f7e4456d6b8",
+      "git_blob_sha1": "76c835609e022d3ec0b022cb37f03461e79c691a",
+      "bytes": 3499
+    },
+    "experiments/orilla-de-vuelta-20261225/draft.json": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/draft.json",
+      "sha256": "d0a418b21d32ae119a694d77d8480d7a38075acbee376cb772fafc8b05d0c48a",
+      "git_blob_sha1": "a27cc2f72d05044113d4b281eb8c0c7c507490c1",
+      "bytes": 3552
+    },
+    "experiments/orilla-de-vuelta-20261225/preview.html": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/preview.html",
+      "sha256": "0b72da3d4437af18aea5065bfc271e87a0bbd266c52e220402deafe0ef4a7bcc",
+      "git_blob_sha1": "2665444cefc36eab28eefd5b4d020666af5e59c4",
+      "bytes": 135193
+    },
+    "experiments/orilla-de-vuelta-20261225/template.html": {
+      "archive": "clay-world-orilla-de-vuelta-20261225-1933.zip",
+      "archive_sha256": "7088aa1171e4727492741042b9e8f53895c1c94d187bc098fd8707c15131323a",
+      "member": "public-port/experiments/orilla-de-vuelta-20261225/template.html",
+      "sha256": "2eb1cebfee2505b007f4fbc9cdf7ff0df988e725958bf674747dbb3d20403409",
+      "git_blob_sha1": "b60a249d2bc3793f2b05eec89d6d7b1b17891b75",
+      "bytes": 2394
+    },
+    "experiments/luz-de-una-linea-20261225/README.md": {
+      "archive": "clay-world-luz-de-una-linea-20261225-2006.zip",
+      "archive_sha256": "da0b179c9216e221bd6a12c0fcfb26644df849165850680d43d84620c0a8e779",
+      "member": "public-port/experiments/luz-de-una-linea-20261225/README.md",
+      "sha256": "1ff992fe48bb8754193a017c84a23186a068a913358ed503ccb14c57a52f3082",
+      "git_blob_sha1": "bf65d8c799bd78808db281f75962f8e17f28accb",
+      "bytes": 985
+    },
+    "experiments/luz-de-una-linea-20261225/build.py": {
+      "archive": "clay-world-luz-de-una-linea-20261225-2006.zip",
+      "archive_sha256": "da0b179c9216e221bd6a12c0fcfb26644df849165850680d43d84620c0a8e779",
+      "member": "public-port/experiments/luz-de-una-linea-20261225/build.py",
+      "sha256": "58e1346cf209808e1b6df4e5f1d32b3ff20b9056316645a8b51cae1f41025f77",
+      "git_blob_sha1": "ef581b768e002b30b1a52308b39cb1a4adeaaada",
+      "bytes": 1262
+    },
+    "experiments/luz-de-una-linea-20261225/design.py": {
+      "archive": "clay-world-luz-de-una-linea-20261225-2006.zip",
+      "archive_sha256": "da0b179c9216e221bd6a12c0fcfb26644df849165850680d43d84620c0a8e779",
+      "member": "public-port/experiments/luz-de-una-linea-20261225/design.py",
+      "sha256": "46c9bdc4ebeb2ca6a1ff46e76da154113aad8f0c6c85bde893b86bf4a49db7e4",
+      "git_blob_sha1": "d9c4a952e2acf77f64420d956aeeb37b581fdb23",
+      "bytes": 2918
+    },
+    "experiments/luz-de-una-linea-20261225/drawing.svg": {
+      "archive": "clay-world-luz-de-una-linea-20261225-2006.zip",
+      "archive_sha256": "da0b179c9216e221bd6a12c0fcfb26644df849165850680d43d84620c0a8e779",
+      "member": "public-port/experiments/luz-de-una-linea-20261225/drawing.svg",
+      "sha256": "96121b9371eb4a1217fe886122b0fec3257df87dad7dca8345434e87ca855e03",
+      "git_blob_sha1": "baf32ffc96084199a2d62a9a748f37f89ddf86c5",
+      "bytes": 768768
+    },
+    "experiments/luz-de-una-linea-20261225/preview.html": {
+      "archive": "clay-world-luz-de-una-linea-20261225-2006.zip",
+      "archive_sha256": "da0b179c9216e221bd6a12c0fcfb26644df849165850680d43d84620c0a8e779",
+      "member": "private-evidence/preview.html",
+      "sha256": "9e71bf0f3233ab2441c3611e37dc27d71f1acc804e01e1e4ac2e755c17aa3ae4",
+      "git_blob_sha1": "34b96963a5f95ad4339115fbd9007d1539731028",
+      "bytes": 1794798,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/la-orilla-que-queda-20261225/README.md": {
+      "archive": "clay-world-la-orilla-que-queda-20261225-2103.zip",
+      "archive_sha256": "7acd6272c324f9d1cf408f8b3be7c285dfcf107650c574834b1d709a38d9f766",
+      "member": "public-port/experiments/la-orilla-que-queda-20261225/README.md",
+      "sha256": "7a05963976a738b38a91bbc9598c306a93b21e860ebacb92670c83b3c2ef9c5c",
+      "git_blob_sha1": "b882be8ec3b92352b266fad3f3f319c79abd0bb4",
+      "bytes": 699
+    },
+    "experiments/la-orilla-que-queda-20261225/build.py": {
+      "archive": "clay-world-la-orilla-que-queda-20261225-2103.zip",
+      "archive_sha256": "7acd6272c324f9d1cf408f8b3be7c285dfcf107650c574834b1d709a38d9f766",
+      "member": "public-port/experiments/la-orilla-que-queda-20261225/build.py",
+      "sha256": "972da02e2bc508c38dcd20bbe97712e21b00fcb007b51c7afbc3719231b97794",
+      "git_blob_sha1": "dcdffc01b5af62da800f67db4e3a7162457e1a02",
+      "bytes": 8455
+    },
+    "experiments/la-orilla-que-queda-20261225/preview.html": {
+      "archive": "clay-world-la-orilla-que-queda-20261225-2103.zip",
+      "archive_sha256": "7acd6272c324f9d1cf408f8b3be7c285dfcf107650c574834b1d709a38d9f766",
+      "member": "private-evidence/preview.html",
+      "sha256": "94687945bf70a903fb80b2f79ce90e9230cd26b712293c5da8a257a309e4aa84",
+      "git_blob_sha1": "69faece137a7dd755a479a0bd72dd61af831e34b",
+      "bytes": 629621,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/acta-de-entrega-20261225/README.md": {
+      "archive": "clay-world-acta-de-entrega-20261225-2206.zip",
+      "archive_sha256": "80e77422bf575c37b70ed13ad758611c721c6090eb3c03f3b1120bf01a83c96c",
+      "member": "public-port/experiments/acta-de-entrega-20261225/README.md",
+      "sha256": "297d17b377062d3aba5173b66cb94a9c9a3f17a59bca572d2c8972c9d9bc3805",
+      "git_blob_sha1": "a85d18aabf9b025932850905438e043c8f567cbe",
+      "bytes": 754
+    },
+    "experiments/acta-de-entrega-20261225/build.py": {
+      "archive": "clay-world-acta-de-entrega-20261225-2206.zip",
+      "archive_sha256": "80e77422bf575c37b70ed13ad758611c721c6090eb3c03f3b1120bf01a83c96c",
+      "member": "public-port/experiments/acta-de-entrega-20261225/build.py",
+      "sha256": "23c382dcb9c111b3732fa1bb57cb0d4396a9462bade408cf2e7938f636fd4f25",
+      "git_blob_sha1": "1854e640ff2d9519177353d0dc1829d12f203b86",
+      "bytes": 7101
+    },
+    "experiments/acta-de-entrega-20261225/preview.html": {
+      "archive": "clay-world-acta-de-entrega-20261225-2206.zip",
+      "archive_sha256": "80e77422bf575c37b70ed13ad758611c721c6090eb3c03f3b1120bf01a83c96c",
+      "member": "private-evidence/preview.html",
+      "sha256": "5a3bd961f631cba5e572970051e80a0ba1c3281c3ea312e7e83b368074a55153",
+      "git_blob_sha1": "b393a6d00a2beae6a15f0259e28474ae7fda19e0",
+      "bytes": 108269,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/la-misma-silla-20261225/README.md": {
+      "archive": "clay-world-la-misma-silla-20261225-2303.zip",
+      "archive_sha256": "e58cf710dda9d90cb0a08fc9b91126f8c796c3e0f04670362063931003fd274f",
+      "member": "public-port/experiments/la-misma-silla-20261225/README.md",
+      "sha256": "d12c600a12b9e1caf75a67585a968ef701a486433292b2b38d7c22c8784a16dc",
+      "git_blob_sha1": "ae5c30e7b8f2b2c535eb1f7f4be4ceabc7f68648",
+      "bytes": 964
+    },
+    "experiments/la-misma-silla-20261225/build.py": {
+      "archive": "clay-world-la-misma-silla-20261225-2303.zip",
+      "archive_sha256": "e58cf710dda9d90cb0a08fc9b91126f8c796c3e0f04670362063931003fd274f",
+      "member": "public-port/experiments/la-misma-silla-20261225/build.py",
+      "sha256": "c04e0bdb51dce23a5f4d75191982065e750ba291f14ac11c9cc2d41dedd074d2",
+      "git_blob_sha1": "892e587fe473e94dc6618f55702ad552dc4be3b6",
+      "bytes": 11335
+    },
+    "experiments/la-misma-silla-20261225/requirements.txt": {
+      "archive": "clay-world-la-misma-silla-20261225-2303.zip",
+      "archive_sha256": "e58cf710dda9d90cb0a08fc9b91126f8c796c3e0f04670362063931003fd274f",
+      "member": "public-port/experiments/la-misma-silla-20261225/requirements.txt",
+      "sha256": "e0753df42df740e5493c58709ed705757d8d0bbf5ec42dea9e2750021d1fe654",
+      "git_blob_sha1": "b2d978fb336b716f5b8cd0d6a75ba54d0639abac",
+      "bytes": 42
+    },
+    "experiments/la-misma-silla-20261225/preview.html": {
+      "archive": "clay-world-la-misma-silla-20261225-2303.zip",
+      "archive_sha256": "e58cf710dda9d90cb0a08fc9b91126f8c796c3e0f04670362063931003fd274f",
+      "member": "private-evidence/preview.html",
+      "sha256": "301c7159294c4c91a67fe2d43e9de4d8db115ef390170e5b9f397b9c9e047471",
+      "git_blob_sha1": "24e00c713b5b91b3ed69e29cc495f9f67fd848de",
+      "bytes": 4495546,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/el-acompanamiento-20261226/README.md": {
+      "archive": "clay-world-el-acompanamiento-20261226-0105.zip",
+      "archive_sha256": "445699531777b2f3d23fd4f5ad3697bc42db18bb6be117bd9a178734163da5fb",
+      "member": "public-port/experiments/el-acompanamiento-20261226/README.md",
+      "sha256": "3cd4e007b24018505bd01b1b259dfe685d5a33d3dc240cba1714c99b74cc53ee",
+      "git_blob_sha1": "74e0b6a135ac3c7aa35b42cd707e00b3b601530e",
+      "bytes": 533
+    },
+    "experiments/el-acompanamiento-20261226/build.py": {
+      "archive": "clay-world-el-acompanamiento-20261226-0105.zip",
+      "archive_sha256": "445699531777b2f3d23fd4f5ad3697bc42db18bb6be117bd9a178734163da5fb",
+      "member": "public-port/experiments/el-acompanamiento-20261226/build.py",
+      "sha256": "6ec836a29aa2dc79db7fe310b9098766a94eaa55bf0155785a96a93381aa18c3",
+      "git_blob_sha1": "bce91617b432e8360421da631326293aff5e8ca4",
+      "bytes": 490
+    },
+    "experiments/el-acompanamiento-20261226/edition.html": {
+      "archive": "clay-world-el-acompanamiento-20261226-0105.zip",
+      "archive_sha256": "445699531777b2f3d23fd4f5ad3697bc42db18bb6be117bd9a178734163da5fb",
+      "member": "public-port/experiments/el-acompanamiento-20261226/edition.html",
+      "sha256": "834f912e0e77c622196e3ce9a0d2401c2b2b358eb878d48de02b4502c67a276f",
+      "git_blob_sha1": "943f557a6530e988d03df1ea75a6b54b815e5c25",
+      "bytes": 1476
+    },
+    "experiments/el-acompanamiento-20261226/story.txt": {
+      "archive": "clay-world-el-acompanamiento-20261226-0105.zip",
+      "archive_sha256": "445699531777b2f3d23fd4f5ad3697bc42db18bb6be117bd9a178734163da5fb",
+      "member": "public-port/experiments/el-acompanamiento-20261226/story.txt",
+      "sha256": "6f7112a0f00712177aa36baa7254763e353ddb71a126fedb7b9fadf18e3e6db7",
+      "git_blob_sha1": "1eaa25f025b6d033094a37fc7c44baab6a9cfd40",
+      "bytes": 7349
+    },
+    "experiments/el-acompanamiento-20261226/preview.html": {
+      "archive": "clay-world-el-acompanamiento-20261226-0105.zip",
+      "archive_sha256": "445699531777b2f3d23fd4f5ad3697bc42db18bb6be117bd9a178734163da5fb",
+      "member": "private-evidence/preview.html",
+      "sha256": "1fc660a776a373a8f15ebc44d3259cb3b807e262accdf7e90d1825fe8741e1f5",
+      "git_blob_sha1": "929b70dbe8bfa2225a6439ba86acc14db6b5fe1f",
+      "bytes": 9036,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/las-horas-de-afuera-20261226/README.md": {
+      "archive": "clay-world-las-horas-de-afuera-20261226-0203.zip",
+      "archive_sha256": "3b1485385d77379f9f5996a35d79aa01d58495c67835eac8a26caed1bf5ca370",
+      "member": "public-port/experiments/las-horas-de-afuera-20261226/README.md",
+      "sha256": "33df117bd4122f98343e7f7fbc98aee3f03bed414b6938f68ef7c7fb818b4110",
+      "git_blob_sha1": "3f63d3234dd4efc5a7f8d731b07317cfd18340d3",
+      "bytes": 799
+    },
+    "experiments/las-horas-de-afuera-20261226/build.py": {
+      "archive": "clay-world-las-horas-de-afuera-20261226-0203.zip",
+      "archive_sha256": "3b1485385d77379f9f5996a35d79aa01d58495c67835eac8a26caed1bf5ca370",
+      "member": "public-port/experiments/las-horas-de-afuera-20261226/build.py",
+      "sha256": "271be12fe8e81329060b123232d557723681bd431cbef3adaf2edbf0476862ed",
+      "git_blob_sha1": "f5714012152b2f42333e8b59ab908a7536d838f8",
+      "bytes": 4258
+    },
+    "experiments/las-horas-de-afuera-20261226/edition.html": {
+      "archive": "clay-world-las-horas-de-afuera-20261226-0203.zip",
+      "archive_sha256": "3b1485385d77379f9f5996a35d79aa01d58495c67835eac8a26caed1bf5ca370",
+      "member": "public-port/experiments/las-horas-de-afuera-20261226/edition.html",
+      "sha256": "8d6977ad7c3687288260140afef98fc711a1ab98cc810ad0e5069bf0a4ba330d",
+      "git_blob_sha1": "04a70fa63553fa8c8d1e1f07c45a34ad7d52acfd",
+      "bytes": 1000
+    },
+    "experiments/las-horas-de-afuera-20261226/score.json": {
+      "archive": "clay-world-las-horas-de-afuera-20261226-0203.zip",
+      "archive_sha256": "3b1485385d77379f9f5996a35d79aa01d58495c67835eac8a26caed1bf5ca370",
+      "member": "public-port/experiments/las-horas-de-afuera-20261226/score.json",
+      "sha256": "1783e396a004dba18dde6982f41a73e91ecb55888927e1ede971e6ce32f0105e",
+      "git_blob_sha1": "8d1b5cc58758fe347f9619ac155153ae6f4b20f9",
+      "bytes": 3288
+    },
+    "experiments/las-horas-de-afuera-20261226/preview.html": {
+      "archive": "clay-world-las-horas-de-afuera-20261226-0203.zip",
+      "archive_sha256": "3b1485385d77379f9f5996a35d79aa01d58495c67835eac8a26caed1bf5ca370",
+      "member": "private-evidence/preview.html",
+      "sha256": "9fe0239e6f5a3465014dc2c120a94e96d30b3aca719ef7f7898376b547a0afe8",
+      "git_blob_sha1": "c7ccd42e9289e5c01ae2fea5ef6ba31c589b9687",
+      "bytes": 2649631,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/despues-de-las-cuatro-20261226/README.md": {
+      "archive": "clay-world-despues-de-las-cuatro-20261226-0305.zip",
+      "archive_sha256": "10c4df5a8c9ec2ac516359d7110785c36988c5fbd75e862330c5708016dee3d5",
+      "member": "public-port/experiments/despues-de-las-cuatro-20261226/README.md",
+      "sha256": "783d26d0ccc5a51208ca891d350469ea5c76b46acd640ca14a305b0f0d512a16",
+      "git_blob_sha1": "b9bc31916dbf541becabe200955dd2d1ec07dfcc",
+      "bytes": 796
+    },
+    "experiments/despues-de-las-cuatro-20261226/build.py": {
+      "archive": "clay-world-despues-de-las-cuatro-20261226-0305.zip",
+      "archive_sha256": "10c4df5a8c9ec2ac516359d7110785c36988c5fbd75e862330c5708016dee3d5",
+      "member": "public-port/experiments/despues-de-las-cuatro-20261226/build.py",
+      "sha256": "0597b6698cb9e9a5153bf64c09f427893b2e619e7c93795fd7a909ad0c48dce7",
+      "git_blob_sha1": "694d3e5aacbe32d4d9fc3b967f27b90d2d4c9085",
+      "bytes": 1479
+    },
+    "experiments/despues-de-las-cuatro-20261226/render.py": {
+      "archive": "clay-world-despues-de-las-cuatro-20261226-0305.zip",
+      "archive_sha256": "10c4df5a8c9ec2ac516359d7110785c36988c5fbd75e862330c5708016dee3d5",
+      "member": "public-port/experiments/despues-de-las-cuatro-20261226/render.py",
+      "sha256": "84dc2034a74b130846ac9e8efe0bc3dfa5ff974a754b978caf2ccdeb06799b78",
+      "git_blob_sha1": "8da80bf54fc63c539f9f53e7f0ab697498dbd6f9",
+      "bytes": 7651
+    },
+    "experiments/despues-de-las-cuatro-20261226/preview.html": {
+      "archive": "clay-world-despues-de-las-cuatro-20261226-0305.zip",
+      "archive_sha256": "10c4df5a8c9ec2ac516359d7110785c36988c5fbd75e862330c5708016dee3d5",
+      "member": "private-evidence/preview.html",
+      "sha256": "ded0feedf9b843500fc71d17cda46ef9363424692d1587f9efb0304d5112ba11",
+      "git_blob_sha1": "093b6cc5c56b18b366150646b88b809becde593b",
+      "bytes": 1672724,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/el-patio-de-enfrente-20261226/README.md": {
+      "archive": "clay-world-el-patio-de-enfrente-20261226-0405.zip",
+      "archive_sha256": "b7ceae89eb2f8a44bacdbb98b1de1fb0cbf75dc89a6423536848c9a2e81c407b",
+      "member": "public-port/experiments/el-patio-de-enfrente-20261226/README.md",
+      "sha256": "8636cc167ed599abe363d4549f5a0667639be346a1d0cbfe5242892dc5ead94e",
+      "git_blob_sha1": "fa402dd307c7a3368f81977e1644dc5f26746c8e",
+      "bytes": 653
+    },
+    "experiments/el-patio-de-enfrente-20261226/build.py": {
+      "archive": "clay-world-el-patio-de-enfrente-20261226-0405.zip",
+      "archive_sha256": "b7ceae89eb2f8a44bacdbb98b1de1fb0cbf75dc89a6423536848c9a2e81c407b",
+      "member": "public-port/experiments/el-patio-de-enfrente-20261226/build.py",
+      "sha256": "19757ac9daa48c637e898b345800790eb0660979522defda96fc6b3db198093a",
+      "git_blob_sha1": "79da0bc47d1901bbae0f7d0358be8583d5473f29",
+      "bytes": 119
+    },
+    "experiments/el-patio-de-enfrente-20261226/index.html": {
+      "archive": "clay-world-el-patio-de-enfrente-20261226-0405.zip",
+      "archive_sha256": "b7ceae89eb2f8a44bacdbb98b1de1fb0cbf75dc89a6423536848c9a2e81c407b",
+      "member": "public-port/experiments/el-patio-de-enfrente-20261226/index.html",
+      "sha256": "53da1078220c91b8d05811d7b48775dd108d3b3c2d596b76d9eb07421b7c5562",
+      "git_blob_sha1": "b02714e9113c632605e1bcccced15fb6ca4cf6b6",
+      "bytes": 8814
+    },
+    "experiments/los-tres-minutos-20261226/README.md": {
+      "archive": "clay-world-los-tres-minutos-20261226-0504.zip",
+      "archive_sha256": "cf688a29a518227edf3c63e5d9d939edc9585b28b687a958afae8a1beb0cf4a0",
+      "member": "public-port/experiments/los-tres-minutos-20261226/README.md",
+      "sha256": "e2189398a05c6eaa2cf5e1d6480afba0df390c281d1fb7122485e0a66cffb938",
+      "git_blob_sha1": "82c56eb9082babee9b0382b808bfa706a8ddb192",
+      "bytes": 568
+    },
+    "experiments/los-tres-minutos-20261226/build.py": {
+      "archive": "clay-world-los-tres-minutos-20261226-0504.zip",
+      "archive_sha256": "cf688a29a518227edf3c63e5d9d939edc9585b28b687a958afae8a1beb0cf4a0",
+      "member": "public-port/experiments/los-tres-minutos-20261226/build.py",
+      "sha256": "8f28d75908866172ffed731a14910da30780cc567457e108d95b6b6dbdd15e56",
+      "git_blob_sha1": "0356fdfef21f7c352aa15e08fe30c58822655020",
+      "bytes": 1340
+    },
+    "experiments/los-tres-minutos-20261226/story.txt": {
+      "archive": "clay-world-los-tres-minutos-20261226-0504.zip",
+      "archive_sha256": "cf688a29a518227edf3c63e5d9d939edc9585b28b687a958afae8a1beb0cf4a0",
+      "member": "public-port/experiments/los-tres-minutos-20261226/story.txt",
+      "sha256": "8582b5c0ca9cec02a58074d646d55a03ae79c8190d080bfde683eb8a94fbdada",
+      "git_blob_sha1": "a8a97cc8b1bdf5759b185c5305d5e9e3329127d2",
+      "bytes": 6518
+    },
+    "experiments/los-tres-minutos-20261226/preview.html": {
+      "archive": "clay-world-los-tres-minutos-20261226-0504.zip",
+      "archive_sha256": "cf688a29a518227edf3c63e5d9d939edc9585b28b687a958afae8a1beb0cf4a0",
+      "member": "evidence/preview.html",
+      "sha256": "562ce5ba574f40a2149315e3bc2aca385df96368966047c9f021fe26f6cbe8ab",
+      "git_blob_sha1": "4866967457b6cc2651e27fa4c6f53986cdb94f5e",
+      "bytes": 7735,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/la-corriente-de-abajo-20261226/README.md": {
+      "archive": "clay-world-la-corriente-de-abajo-20261226-0605.zip",
+      "archive_sha256": "96e716f828939bb477dec8ba1db3f05030f5eaf460cc1117b5a3ecc67783a47b",
+      "member": "public-port/experiments/la-corriente-de-abajo-20261226/README.md",
+      "sha256": "25cd4dd8fbf4f62edf2e1adeb03396506f33e9898099b5b2ce76ca45a1af8fa2",
+      "git_blob_sha1": "e6aded616ce3eb9e361192b5aeeb64f4ef907429",
+      "bytes": 584
+    },
+    "experiments/la-corriente-de-abajo-20261226/build.py": {
+      "archive": "clay-world-la-corriente-de-abajo-20261226-0605.zip",
+      "archive_sha256": "96e716f828939bb477dec8ba1db3f05030f5eaf460cc1117b5a3ecc67783a47b",
+      "member": "public-port/experiments/la-corriente-de-abajo-20261226/build.py",
+      "sha256": "0f6f8eb0374ee25f19c09dcc329b227ab525e70ffbb3b0e35bfc6dc6bc0a58ec",
+      "git_blob_sha1": "064a6802eccd733fbec40b1e3501c1334bb03044",
+      "bytes": 192
+    },
+    "experiments/la-corriente-de-abajo-20261226/index.html": {
+      "archive": "clay-world-la-corriente-de-abajo-20261226-0605.zip",
+      "archive_sha256": "96e716f828939bb477dec8ba1db3f05030f5eaf460cc1117b5a3ecc67783a47b",
+      "member": "public-port/experiments/la-corriente-de-abajo-20261226/index.html",
+      "sha256": "52f889aee2f6a561f302a9a23454937a619af15536a94518af55110dbef37802",
+      "git_blob_sha1": "98c24b4d92bc7341f43444569d4c768c5542069c",
+      "bytes": 6947
+    },
+    "experiments/tierra-apisonada-20261226/README.md": {
+      "archive": "clay-world-tierra-apisonada-20261226-0701.zip",
+      "archive_sha256": "0d3254f31c4845564636f9c5a4a24d0712f805cc75c389aa73018749901486df",
+      "member": "public-port/experiments/tierra-apisonada-20261226/README.md",
+      "sha256": "f6643dce5515d9342693fc047607a3b8e324ea29c7b9f1c9bea9848540681e34",
+      "git_blob_sha1": "7fd38a0785031c9ef3260a21d357523956aae734",
+      "bytes": 879
+    },
+    "experiments/tierra-apisonada-20261226/build.py": {
+      "archive": "clay-world-tierra-apisonada-20261226-0701.zip",
+      "archive_sha256": "0d3254f31c4845564636f9c5a4a24d0712f805cc75c389aa73018749901486df",
+      "member": "public-port/experiments/tierra-apisonada-20261226/build.py",
+      "sha256": "a0e8feff8066d1277e74a4659fbe2c23dfef0df6b6e0ea90763f514b3508c542",
+      "git_blob_sha1": "9261ef077274348b29e07cfcebfed7b940cc52ae",
+      "bytes": 3660
+    },
+    "experiments/tierra-apisonada-20261226/score.py": {
+      "archive": "clay-world-tierra-apisonada-20261226-0701.zip",
+      "archive_sha256": "0d3254f31c4845564636f9c5a4a24d0712f805cc75c389aa73018749901486df",
+      "member": "public-port/experiments/tierra-apisonada-20261226/score.py",
+      "sha256": "ffc919f8c86743823ad5b9320e12e4e393d378e62d6c043ddc167b753fe7247f",
+      "git_blob_sha1": "addd342e4d22774f655b343d6f3bd1545be813e3",
+      "bytes": 3930
+    },
+    "experiments/tierra-apisonada-20261226/template.html": {
+      "archive": "clay-world-tierra-apisonada-20261226-0701.zip",
+      "archive_sha256": "0d3254f31c4845564636f9c5a4a24d0712f805cc75c389aa73018749901486df",
+      "member": "public-port/experiments/tierra-apisonada-20261226/template.html",
+      "sha256": "6c404cf33fe6bd03bf4b7df7de7f331f91aacc647e9f3a5b5b1107578e9d81f0",
+      "git_blob_sha1": "cd5eb1b429e31841d3c0b6787bcc1e9805542852",
+      "bytes": 955
+    },
+    "experiments/tierra-apisonada-20261226/preview.html": {
+      "archive": "clay-world-tierra-apisonada-20261226-0701.zip",
+      "archive_sha256": "0d3254f31c4845564636f9c5a4a24d0712f805cc75c389aa73018749901486df",
+      "member": "evidence/preview.html",
+      "sha256": "87eb96f5496b86105875cf8d0eef74da5fa9d4dba34f72065017f7d83ed0a053",
+      "git_blob_sha1": "702a37a6b22c78c4f1436538eff22bf0f89cd2cd",
+      "bytes": 3970918,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/las-cuatro-decimas-20261226/README.md": {
+      "archive": "clay-world-las-cuatro-decimas-20261226-0804.zip",
+      "archive_sha256": "d5c70612f3d354efe05a62a8b104067c3fde04982945f0fcb919305606bceb00",
+      "member": "public-port/experiments/las-cuatro-decimas-20261226/README.md",
+      "sha256": "3fbd338c1f11d52a71600c13c7f42a38056ed90dd9264a6db9e30e96c43693d4",
+      "git_blob_sha1": "2bc311051c03cca43307d47f963c67be87b856b6",
+      "bytes": 524
+    },
+    "experiments/las-cuatro-decimas-20261226/build.py": {
+      "archive": "clay-world-las-cuatro-decimas-20261226-0804.zip",
+      "archive_sha256": "d5c70612f3d354efe05a62a8b104067c3fde04982945f0fcb919305606bceb00",
+      "member": "public-port/experiments/las-cuatro-decimas-20261226/build.py",
+      "sha256": "c5103cfffe85a629ceb73d8a6d342698d8f09937360cbcc673ee0a7c24cd5d92",
+      "git_blob_sha1": "57327e085ac73884f289cec1fc08b64f4ae9d1b8",
+      "bytes": 468
+    },
+    "experiments/las-cuatro-decimas-20261226/story.txt": {
+      "archive": "clay-world-las-cuatro-decimas-20261226-0804.zip",
+      "archive_sha256": "d5c70612f3d354efe05a62a8b104067c3fde04982945f0fcb919305606bceb00",
+      "member": "public-port/experiments/las-cuatro-decimas-20261226/story.txt",
+      "sha256": "64355b6ca9b68a769a884d8f32497740aac03126642d3d7107c25964bb967b2e",
+      "git_blob_sha1": "6b224b502631dfb622c38ec68bde870255942792",
+      "bytes": 8501
+    },
+    "experiments/las-cuatro-decimas-20261226/template.html": {
+      "archive": "clay-world-las-cuatro-decimas-20261226-0804.zip",
+      "archive_sha256": "d5c70612f3d354efe05a62a8b104067c3fde04982945f0fcb919305606bceb00",
+      "member": "public-port/experiments/las-cuatro-decimas-20261226/template.html",
+      "sha256": "ce190fa45b5867caec8bec4ee48ea3913636a682c18ad938a52bde36afd9a2fe",
+      "git_blob_sha1": "1f8e639d357768b9e5b66455acb8f904573a25b5",
+      "bytes": 1548
+    },
+    "experiments/las-cuatro-decimas-20261226/preview.html": {
+      "archive": "clay-world-las-cuatro-decimas-20261226-0804.zip",
+      "archive_sha256": "d5c70612f3d354efe05a62a8b104067c3fde04982945f0fcb919305606bceb00",
+      "member": "evidence/preview.html",
+      "sha256": "aee8e91014735ebe8fc5cb54bd4901a517b387f325060d5695695c3164f24bf4",
+      "git_blob_sha1": "7faed5cb2aa930f07221d7d2621986daabb55150",
+      "bytes": 10366,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/de-un-solo-lado-20261226/README.md": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "public-port/experiments/de-un-solo-lado-20261226/README.md",
+      "sha256": "1bd1ca876c7ac9b2c3566c0e6726ba882974695dded17bba720b2d080b6025e2",
+      "git_blob_sha1": "af9ffabdfaa7ff997b9192ed2fc4a069af84425b",
+      "bytes": 756
+    },
+    "experiments/de-un-solo-lado-20261226/build.py": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "public-port/experiments/de-un-solo-lado-20261226/build.py",
+      "sha256": "1cfe45257cb1a12450afa000e7f5e7308efc3e97e8cf04428d79830e8a7a4c16",
+      "git_blob_sha1": "b66b1d277d77ee544cb6f36eede5aec1d8da422f",
+      "bytes": 350
+    },
+    "experiments/de-un-solo-lado-20261226/master.mp4": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "public-port/experiments/de-un-solo-lado-20261226/master.mp4",
+      "sha256": "f8085baa1037bf3b5bc52ec85540617e153a82a37d3af85ddc455037275fa126",
+      "git_blob_sha1": "6bac2c37e6ff354fd73b76771c89d353a5ff689b",
+      "bytes": 1602354
+    },
+    "experiments/de-un-solo-lado-20261226/render.py": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "public-port/experiments/de-un-solo-lado-20261226/render.py",
+      "sha256": "015fb883743156a05250f8388406531ae79c9c23a62fae37e9f7c962021d0401",
+      "git_blob_sha1": "ecaf7e38568ad9552b9e82c137f85c8a11ba301e",
+      "bytes": 8151
+    },
+    "experiments/de-un-solo-lado-20261226/template.html": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "public-port/experiments/de-un-solo-lado-20261226/template.html",
+      "sha256": "4a2039d9368f0a8176756246aa14a63da7792d804e4ca91f5e484f7dc399de91",
+      "git_blob_sha1": "66306c42539debe76b2e616590519c42af5f21c4",
+      "bytes": 1109
+    },
+    "experiments/de-un-solo-lado-20261226/preview.html": {
+      "archive": "clay-world-de-un-solo-lado-20261226-0905.zip",
+      "archive_sha256": "7ab3a11f4d31405d0fd5c721fa4f04b0bb46379055e57961fa9ba94532246bc0",
+      "member": "evidence/preview.html",
+      "sha256": "e25ff5c81c47d76e09edaa8b8b353f454e035b0f8404c16e83fc6b3da7fbaff9",
+      "git_blob_sha1": "a9093db293a6468a9d56949a8fc7deec39056de5",
+      "bytes": 2137573,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/la-suplente-20261226/README.md": {
+      "archive": "clay-world-la-suplente-20261226-1001.zip",
+      "archive_sha256": "7c91899914ee2826c6d7199cb0c5712802350fe7f8ab3dd5532be10ca61a9057",
+      "member": "public-port/experiments/la-suplente-20261226/README.md",
+      "sha256": "673ffe48ed143630c7e12ddc272dafd018b443cc54d6299819d74480bebc29c1",
+      "git_blob_sha1": "add796117eee3087b6f35c1f0f6b7d1b0e61a8b0",
+      "bytes": 682
+    },
+    "experiments/la-suplente-20261226/build.py": {
+      "archive": "clay-world-la-suplente-20261226-1001.zip",
+      "archive_sha256": "7c91899914ee2826c6d7199cb0c5712802350fe7f8ab3dd5532be10ca61a9057",
+      "member": "public-port/experiments/la-suplente-20261226/build.py",
+      "sha256": "3dcd241993c4fb1b42b4a3b0d96678311526927ff77559993f0a4989ce779daa",
+      "git_blob_sha1": "de28428462523f3c5163b2f0496c6733c9bd8ee4",
+      "bytes": 2799
+    },
+    "experiments/la-suplente-20261226/score.txt": {
+      "archive": "clay-world-la-suplente-20261226-1001.zip",
+      "archive_sha256": "7c91899914ee2826c6d7199cb0c5712802350fe7f8ab3dd5532be10ca61a9057",
+      "member": "public-port/experiments/la-suplente-20261226/score.txt",
+      "sha256": "b5c95328f83716fcf4b67bfdc084bbf778ee4df13f6113a47ed656629bbcb424",
+      "git_blob_sha1": "71c3f6321f584255fbaa30291b540a2eb431612f",
+      "bytes": 7119
+    },
+    "experiments/la-suplente-20261226/preview.html": {
+      "archive": "clay-world-la-suplente-20261226-1001.zip",
+      "archive_sha256": "7c91899914ee2826c6d7199cb0c5712802350fe7f8ab3dd5532be10ca61a9057",
+      "member": "output/preview.html",
+      "sha256": "2ca45abda31bbba9160f5e38fcb3572541b8b509854a82dc5a27f12c62019bfb",
+      "git_blob_sha1": "821f35b89718274658c14675af06d5e1d0dc8517",
+      "bytes": 16228,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/intermedio-20261226/README.md": {
+      "archive": "clay-world-intermedio-20261226-1105.zip",
+      "archive_sha256": "fa7a862263625d9ec0e2a1f701c08ca3268e59ca89ccf1b1807a86367a82e561",
+      "member": "public-port/experiments/intermedio-20261226/README.md",
+      "sha256": "a709633d72b927d4dacbfe8df37c4a5128da942260a0072f52e54268991819b0",
+      "git_blob_sha1": "808d0254f26a9058924598b5405782707d35b020",
+      "bytes": 790
+    },
+    "experiments/intermedio-20261226/build.py": {
+      "archive": "clay-world-intermedio-20261226-1105.zip",
+      "archive_sha256": "fa7a862263625d9ec0e2a1f701c08ca3268e59ca89ccf1b1807a86367a82e561",
+      "member": "public-port/experiments/intermedio-20261226/build.py",
+      "sha256": "c7b8a0a8ecff4e66566baa4f7f3278d816a813de868cdf3e83d1a526b915f17f",
+      "git_blob_sha1": "10175fb828eec8534605bef8d27adfc84a89ea38",
+      "bytes": 3563
+    },
+    "experiments/intermedio-20261226/score.txt": {
+      "archive": "clay-world-intermedio-20261226-1105.zip",
+      "archive_sha256": "fa7a862263625d9ec0e2a1f701c08ca3268e59ca89ccf1b1807a86367a82e561",
+      "member": "public-port/experiments/intermedio-20261226/score.txt",
+      "sha256": "1d83c7d01f597c186cf0d984ba326294f60bd00cbddadd923ab04a8f9e4782d3",
+      "git_blob_sha1": "c04209ce602ad107eb70fbf4d484fed74d498517",
+      "bytes": 1624
+    },
+    "experiments/intermedio-20261226/template.html": {
+      "archive": "clay-world-intermedio-20261226-1105.zip",
+      "archive_sha256": "fa7a862263625d9ec0e2a1f701c08ca3268e59ca89ccf1b1807a86367a82e561",
+      "member": "public-port/experiments/intermedio-20261226/template.html",
+      "sha256": "e3d229cc263406eb1f4c3d7eb62fd60ae51ad4a9511e3c5245dd8d851778d877",
+      "git_blob_sha1": "9fa15bf1ee6dcafa709907bb7da1b4c27251f93a",
+      "bytes": 966
+    },
+    "experiments/intermedio-20261226/preview.html": {
+      "archive": "clay-world-intermedio-20261226-1105.zip",
+      "archive_sha256": "fa7a862263625d9ec0e2a1f701c08ca3268e59ca89ccf1b1807a86367a82e561",
+      "member": "output/preview.html",
+      "sha256": "5bf669a949d4b332ffa94f43676af36ed00707bfa657c19b6dc10928f71b0c4d",
+      "git_blob_sha1": "63a7e2f736cdac4ae1d2e30d234a2287e85782e4",
+      "bytes": 3363079,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/restos-de-una-division-20261226/README.md": {
+      "archive": "clay-world-restos-de-una-division-20261226-1206.zip",
+      "archive_sha256": "9242a5a9aeab2ab8bc9e370c5ac744ef24e333d72b7b6523d32504b065e4808e",
+      "member": "public-port/experiments/restos-de-una-division-20261226/README.md",
+      "sha256": "caaca300272e1810a0937d8480e167d75378d75cd49d7ca8b617c8db89accbab",
+      "git_blob_sha1": "92835b2892134a8b1c900c2f9a7b85fc1036fbcf",
+      "bytes": 722
+    },
+    "experiments/restos-de-una-division-20261226/build.py": {
+      "archive": "clay-world-restos-de-una-division-20261226-1206.zip",
+      "archive_sha256": "9242a5a9aeab2ab8bc9e370c5ac744ef24e333d72b7b6523d32504b065e4808e",
+      "member": "public-port/experiments/restos-de-una-division-20261226/build.py",
+      "sha256": "7abbfde3c944f37709989aa92ee76dfed5077292ad7a2fdce11c333ea105cdc7",
+      "git_blob_sha1": "725881a2d320f404ce05166c6f6416a0fa23ddc9",
+      "bytes": 442
+    },
+    "experiments/restos-de-una-division-20261226/render.py": {
+      "archive": "clay-world-restos-de-una-division-20261226-1206.zip",
+      "archive_sha256": "9242a5a9aeab2ab8bc9e370c5ac744ef24e333d72b7b6523d32504b065e4808e",
+      "member": "public-port/experiments/restos-de-una-division-20261226/render.py",
+      "sha256": "847fa73b19e299a2f2095bb66e1ab5873f7ce4700ce52b2b230712c0802ec3d3",
+      "git_blob_sha1": "e247342114ff9e070895b3b116f1d38b5a4a7d5f",
+      "bytes": 6860
+    },
+    "experiments/restos-de-una-division-20261226/template.html": {
+      "archive": "clay-world-restos-de-una-division-20261226-1206.zip",
+      "archive_sha256": "9242a5a9aeab2ab8bc9e370c5ac744ef24e333d72b7b6523d32504b065e4808e",
+      "member": "public-port/experiments/restos-de-una-division-20261226/template.html",
+      "sha256": "0410628e30c92e03a46921d0d931bc04a6ffc8c0eb2fc924a08e7de81ff1a902",
+      "git_blob_sha1": "66afd705a9ab98ecec5f48b5674fb827b802b66a",
+      "bytes": 1063
+    },
+    "experiments/restos-de-una-division-20261226/preview.html": {
+      "archive": "clay-world-restos-de-una-division-20261226-1206.zip",
+      "archive_sha256": "9242a5a9aeab2ab8bc9e370c5ac744ef24e333d72b7b6523d32504b065e4808e",
+      "member": "output/preview.html",
+      "sha256": "c2faad1050d7a15a8530992afa5c463eea6c48331d1a61cd62523ce17e5f6426",
+      "git_blob_sha1": "a3666609541509aa92b1a839dc369e30e070e7f3",
+      "bytes": 2754598,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/acta-de-entrega-20261226/README.md": {
+      "archive": "clay-world-acta-de-entrega-20261226-1300.zip",
+      "archive_sha256": "acfce9f0b604bef84468ffe4e4105bfcc3e55572ee19a69ef7e4a8ccccfacf9d",
+      "member": "public-port/experiments/acta-de-entrega-20261226/README.md",
+      "sha256": "65c5e7ccf676cdcc48e3abce9bfadf3959c802052f5216064c072be114c2854b",
+      "git_blob_sha1": "18f6772fc79fddedbfcb76ed67995c684066f075",
+      "bytes": 462
+    },
+    "experiments/acta-de-entrega-20261226/build.py": {
+      "archive": "clay-world-acta-de-entrega-20261226-1300.zip",
+      "archive_sha256": "acfce9f0b604bef84468ffe4e4105bfcc3e55572ee19a69ef7e4a8ccccfacf9d",
+      "member": "public-port/experiments/acta-de-entrega-20261226/build.py",
+      "sha256": "96c642d4d134fe92ec89cf468c0f8d0f99f2cec09072a628e191a7fe81156088",
+      "git_blob_sha1": "dc1ac685c420b3db750f475a1c9d0324aecc90d5",
+      "bytes": 2027
+    },
+    "experiments/acta-de-entrega-20261226/work.txt": {
+      "archive": "clay-world-acta-de-entrega-20261226-1300.zip",
+      "archive_sha256": "acfce9f0b604bef84468ffe4e4105bfcc3e55572ee19a69ef7e4a8ccccfacf9d",
+      "member": "public-port/experiments/acta-de-entrega-20261226/work.txt",
+      "sha256": "83f884332cc072b966e1089af3d690f67b12b88f9e5b13b2c0beccefc1a72a66",
+      "git_blob_sha1": "a8af28e2dcf4d26e28720dd0c1d4fb3b9b66d2ac",
+      "bytes": 6331
+    },
+    "experiments/acta-de-entrega-20261226/preview.html": {
+      "archive": "clay-world-acta-de-entrega-20261226-1300.zip",
+      "archive_sha256": "acfce9f0b604bef84468ffe4e4105bfcc3e55572ee19a69ef7e4a8ccccfacf9d",
+      "member": "output/preview.html",
+      "sha256": "9a13eafae6ddc34a848fb5a1cfe9a3092186e16ca2a3f5342334c76a7581089e",
+      "git_blob_sha1": "c1078eae685fc9f63eee93d990d7407bf952a4c7",
+      "bytes": 12150,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/la-hora-de-salir-20261226/README.md": {
+      "archive": "clay-world-la-hora-de-salir-20261226-1405.zip",
+      "archive_sha256": "c1be81aa8d81c87c506b555dac572a41c57d706f998cac8df0ea16026a152ff7",
+      "member": "public-port/experiments/la-hora-de-salir-20261226/README.md",
+      "sha256": "65c265524c6dbcb3acb8950771cf20f1ef4d817cddaa600d6183b758a1092956",
+      "git_blob_sha1": "b9bd6a381a8cc5dc730dca227f8388dd328b68d9",
+      "bytes": 489
+    },
+    "experiments/la-hora-de-salir-20261226/build.py": {
+      "archive": "clay-world-la-hora-de-salir-20261226-1405.zip",
+      "archive_sha256": "c1be81aa8d81c87c506b555dac572a41c57d706f998cac8df0ea16026a152ff7",
+      "member": "public-port/experiments/la-hora-de-salir-20261226/build.py",
+      "sha256": "19757ac9daa48c637e898b345800790eb0660979522defda96fc6b3db198093a",
+      "git_blob_sha1": "79da0bc47d1901bbae0f7d0358be8583d5473f29",
+      "bytes": 119
+    },
+    "experiments/la-hora-de-salir-20261226/index.html": {
+      "archive": "clay-world-la-hora-de-salir-20261226-1405.zip",
+      "archive_sha256": "c1be81aa8d81c87c506b555dac572a41c57d706f998cac8df0ea16026a152ff7",
+      "member": "public-port/experiments/la-hora-de-salir-20261226/index.html",
+      "sha256": "9d339c036c182a9c37a3bbef3e415de8506928ae33421e7b1b184e0c342fba44",
+      "git_blob_sha1": "bfdfb3328427b20a650aabac946429d9da1ed88d",
+      "bytes": 9845
+    },
+    "experiments/la-hora-de-salir-gestos-20261226/README.md": {
+      "archive": "clay-world-la-hora-de-salir-gestos-20261226-1506.zip",
+      "archive_sha256": "c85776b990fafe2dd9aab78f6d84b9e3196f6201affed963e372ed9d5f02c5ce",
+      "member": "public-port/experiments/la-hora-de-salir-gestos-20261226/README.md",
+      "sha256": "e6916ee4bba33a09fc2775c9d029811983a78da63c3f116df087c7948d1d3f9d",
+      "git_blob_sha1": "2f0b259e53c297d932befcd7879017c63fbf37ff",
+      "bytes": 531
+    },
+    "experiments/la-hora-de-salir-gestos-20261226/build.py": {
+      "archive": "clay-world-la-hora-de-salir-gestos-20261226-1506.zip",
+      "archive_sha256": "c85776b990fafe2dd9aab78f6d84b9e3196f6201affed963e372ed9d5f02c5ce",
+      "member": "public-port/experiments/la-hora-de-salir-gestos-20261226/build.py",
+      "sha256": "19757ac9daa48c637e898b345800790eb0660979522defda96fc6b3db198093a",
+      "git_blob_sha1": "79da0bc47d1901bbae0f7d0358be8583d5473f29",
+      "bytes": 119
+    },
+    "experiments/la-hora-de-salir-gestos-20261226/index.html": {
+      "archive": "clay-world-la-hora-de-salir-gestos-20261226-1506.zip",
+      "archive_sha256": "c85776b990fafe2dd9aab78f6d84b9e3196f6201affed963e372ed9d5f02c5ce",
+      "member": "public-port/experiments/la-hora-de-salir-gestos-20261226/index.html",
+      "sha256": "43e4d3e053789d574c94668b5612e669915722c3a32d18b0565e0e86079c410f",
+      "git_blob_sha1": "1814ccd5c4656883cb65b6d1b3fd59918d8b08ec",
+      "bytes": 11105
+    },
+    "experiments/la-voz-de-la-derecha-20261226/README.md": {
+      "archive": "clay-world-la-voz-de-la-derecha-20261226-1600.zip",
+      "archive_sha256": "2571202f650757221e9d4ba476472e17c95a20685bbb3ce0c550d3480cafeab6",
+      "member": "public-port/experiments/la-voz-de-la-derecha-20261226/README.md",
+      "sha256": "b557814b3bef5224a1bece6ed9ea5354d475f1466618e8bb052a36ad76ae0ef8",
+      "git_blob_sha1": "74ca0407d9ff17954dee11991c73d84df708d473",
+      "bytes": 417
+    },
+    "experiments/la-voz-de-la-derecha-20261226/build.py": {
+      "archive": "clay-world-la-voz-de-la-derecha-20261226-1600.zip",
+      "archive_sha256": "2571202f650757221e9d4ba476472e17c95a20685bbb3ce0c550d3480cafeab6",
+      "member": "public-port/experiments/la-voz-de-la-derecha-20261226/build.py",
+      "sha256": "eded32ca7e84de71659fb9cfdc685d8567998ea7e1ca6c567574aa90784aac19",
+      "git_blob_sha1": "937ec4aec4dc1f792b6501e7dee1a92c4b08b7c7",
+      "bytes": 418
+    },
+    "experiments/la-voz-de-la-derecha-20261226/story.txt": {
+      "archive": "clay-world-la-voz-de-la-derecha-20261226-1600.zip",
+      "archive_sha256": "2571202f650757221e9d4ba476472e17c95a20685bbb3ce0c550d3480cafeab6",
+      "member": "public-port/experiments/la-voz-de-la-derecha-20261226/story.txt",
+      "sha256": "715d5333b530d87669c3df28a7ba911de6b5cf0afcb02c020ba6a9764ee852cc",
+      "git_blob_sha1": "6d2f3d4c0aa869ce7ecb465adf142e47f449a805",
+      "bytes": 6756
+    },
+    "experiments/la-voz-de-la-derecha-20261226/template.html": {
+      "archive": "clay-world-la-voz-de-la-derecha-20261226-1600.zip",
+      "archive_sha256": "2571202f650757221e9d4ba476472e17c95a20685bbb3ce0c550d3480cafeab6",
+      "member": "public-port/experiments/la-voz-de-la-derecha-20261226/template.html",
+      "sha256": "4fb15a80b0f6f8d547597e0c2bab3a0cae4aca8ec7fbcf054bc8aedb31ef853b",
+      "git_blob_sha1": "c935df95b0b82cd488d387ef589553b9a5cb8a94",
+      "bytes": 1002
+    },
+    "experiments/la-voz-de-la-derecha-20261226/preview.html": {
+      "archive": "clay-world-la-voz-de-la-derecha-20261226-1600.zip",
+      "archive_sha256": "2571202f650757221e9d4ba476472e17c95a20685bbb3ce0c550d3480cafeab6",
+      "member": "output/preview.html",
+      "sha256": "26313b9d2edff395bc67f7c0aedc08e603da87d256aa776b340e1c2dfc66015e",
+      "git_blob_sha1": "ec7140c61cdca33a2a82237b4efcf446666d0aeb",
+      "bytes": 7941,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/entre-dos-golpes-20261226/README.md": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/README.md",
+      "sha256": "11ec0f2c91fcbbc90f68326e0254ca8d1362cf516190c791838363db0b95ee07",
+      "git_blob_sha1": "e16856c3bdc099990f23755aab82a0259a45dc37",
+      "bytes": 857
+    },
+    "experiments/entre-dos-golpes-20261226/build.py": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/build.py",
+      "sha256": "8af16d668643aad4b4d9840170113b148d016eb77169186a850618001da005cd",
+      "git_blob_sha1": "89d6194e3336792b0c5c22244e61ce15a497005e",
+      "bytes": 361
+    },
+    "experiments/entre-dos-golpes-20261226/master.mp3": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/master.mp3",
+      "sha256": "1b1cf2165084cebbed773ffe3706e798d489843845c1d01d6720fcbad23871df",
+      "git_blob_sha1": "fdd456bd3c0adb98152004a421888dab56ae6513",
+      "bytes": 2353571
+    },
+    "experiments/entre-dos-golpes-20261226/render.py": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/render.py",
+      "sha256": "e18e800bac73986ac761bfe7eaf7ed6e7b91d1dadbd3522bc51f7a793c86b153",
+      "git_blob_sha1": "6078f1213448de9dfc42e631c391b6629ca7b2cb",
+      "bytes": 3274
+    },
+    "experiments/entre-dos-golpes-20261226/score.json": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/score.json",
+      "sha256": "70987ba3abcf43957bcaa288dfdc92edbee487f9f9a6ea9ad8cec8daf19b7d6c",
+      "git_blob_sha1": "a0437210df13ec5b8d5beee59e2d7e3e7eb7db59",
+      "bytes": 1907
+    },
+    "experiments/entre-dos-golpes-20261226/template.html": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "public-port/experiments/entre-dos-golpes-20261226/template.html",
+      "sha256": "a16613df1416e00cfce0eff56e96ac21042c0af6a26c96176198db90675d5cf2",
+      "git_blob_sha1": "6b3aa5900d94f0297016cd5afe8eed785e6da597",
+      "bytes": 1013
+    },
+    "experiments/entre-dos-golpes-20261226/preview.html": {
+      "archive": "clay-world-entre-dos-golpes-20261226-1702.zip",
+      "archive_sha256": "a712d2717cc2d5c5f71239d327ad1596b7d9b68ce83194206d8f09d0d4b9e2af",
+      "member": "output/preview.html",
+      "sha256": "eff414daec2c0163463088815df81894f493ea8d84c92db9768753b7b3c658d2",
+      "git_blob_sha1": "7d949eca8baf9dcb75f9a79431b85981d122aa4c",
+      "bytes": 3139100,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/hasta-la-ventanilla-20261226/README.md": {
+      "archive": "clay-world-hasta-la-ventanilla-20261226-1806.zip",
+      "archive_sha256": "95011c683c6405efc07ae2524f3f6d99cdb846f17ef26eb28b031017f7708a6c",
+      "member": "public-port/experiments/hasta-la-ventanilla-20261226/README.md",
+      "sha256": "14eee72559bd3c22d9f42569e1818c17f550a0a88f3fb2deb97bc0e770717401",
+      "git_blob_sha1": "c24bf82f6ae2f307911086bace78372d0fa30f7f",
+      "bytes": 542
+    },
+    "experiments/hasta-la-ventanilla-20261226/build.py": {
+      "archive": "clay-world-hasta-la-ventanilla-20261226-1806.zip",
+      "archive_sha256": "95011c683c6405efc07ae2524f3f6d99cdb846f17ef26eb28b031017f7708a6c",
+      "member": "public-port/experiments/hasta-la-ventanilla-20261226/build.py",
+      "sha256": "c8b95df6a6b13ac5837cd8d72a7323d2a8b507bb62a8e9b8503243a49fa7fa03",
+      "git_blob_sha1": "e64768edde75ae54ee095ed33c1581fcf8f6cb6b",
+      "bytes": 322
+    },
+    "experiments/hasta-la-ventanilla-20261226/score.json": {
+      "archive": "clay-world-hasta-la-ventanilla-20261226-1806.zip",
+      "archive_sha256": "95011c683c6405efc07ae2524f3f6d99cdb846f17ef26eb28b031017f7708a6c",
+      "member": "public-port/experiments/hasta-la-ventanilla-20261226/score.json",
+      "sha256": "7e68997cec0192236d25f065d8ced0ea8e39c50814a3117d7d6a6155e7a56f09",
+      "git_blob_sha1": "8f60fe2b540e509ebc6c36626292f9000dd8f202",
+      "bytes": 2619
+    },
+    "experiments/hasta-la-ventanilla-20261226/template.html": {
+      "archive": "clay-world-hasta-la-ventanilla-20261226-1806.zip",
+      "archive_sha256": "95011c683c6405efc07ae2524f3f6d99cdb846f17ef26eb28b031017f7708a6c",
+      "member": "public-port/experiments/hasta-la-ventanilla-20261226/template.html",
+      "sha256": "bbcf894bdb52a9fda2c482bdd0151eb1453e29701f69b20405611c76e64c500f",
+      "git_blob_sha1": "ac0135141337467bd3afbaa4121ce0cfd15344a4",
+      "bytes": 6093
+    },
+    "experiments/hasta-la-ventanilla-20261226/preview.html": {
+      "archive": "clay-world-hasta-la-ventanilla-20261226-1806.zip",
+      "archive_sha256": "95011c683c6405efc07ae2524f3f6d99cdb846f17ef26eb28b031017f7708a6c",
+      "member": "output/preview.html",
+      "sha256": "a459b18c7d6c5905f7e07fb411bfdbcf91ce81a5af75b3e901df6a7cba7d6d03",
+      "git_blob_sha1": "6a8304c20024b7ed5095430d151f3af75306da85",
+      "bytes": 8702,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/hoja-de-tiempo-20261226/README.md": {
+      "archive": "clay-world-hoja-de-tiempo-20261226-1906.zip",
+      "archive_sha256": "1b7e6dfdf3d3e7267b4c51d7bd4b85f09c251e3385676736caf553e0507b1896",
+      "member": "public-port/experiments/hoja-de-tiempo-20261226/README.md",
+      "sha256": "9582fb34290f5b880ea419bc1024346c612648b7cf29f4d06bec19768d7fba32",
+      "git_blob_sha1": "bb7d968a2abd04dcf364647b684506b39e58c6fd",
+      "bytes": 591
+    },
+    "experiments/hoja-de-tiempo-20261226/build.py": {
+      "archive": "clay-world-hoja-de-tiempo-20261226-1906.zip",
+      "archive_sha256": "1b7e6dfdf3d3e7267b4c51d7bd4b85f09c251e3385676736caf553e0507b1896",
+      "member": "public-port/experiments/hoja-de-tiempo-20261226/build.py",
+      "sha256": "19757ac9daa48c637e898b345800790eb0660979522defda96fc6b3db198093a",
+      "git_blob_sha1": "79da0bc47d1901bbae0f7d0358be8583d5473f29",
+      "bytes": 119
+    },
+    "experiments/hoja-de-tiempo-20261226/index.html": {
+      "archive": "clay-world-hoja-de-tiempo-20261226-1906.zip",
+      "archive_sha256": "1b7e6dfdf3d3e7267b4c51d7bd4b85f09c251e3385676736caf553e0507b1896",
+      "member": "public-port/experiments/hoja-de-tiempo-20261226/index.html",
+      "sha256": "8c0c99f9f5a3c42855904c544717621443549df49b2ed36bb0328bad45582d82",
+      "git_blob_sha1": "526022e08ccd4aa08c80b28d1db9b1d7f80a8d5c",
+      "bytes": 7069
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/I.png": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/I.png",
+      "sha256": "6223426b577521e99fbd0a6a29a6c1550c36fab1e542e0c3058fdeac712b5f35",
+      "git_blob_sha1": "9c2cc910dabfc4fd5be22339660f218bc44f2f9a",
+      "bytes": 239242
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/II.png": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/II.png",
+      "sha256": "99b25cf2d2152f64592a84dfc09eaf8503a8124b4b093cf793ff16f1047a797a",
+      "git_blob_sha1": "1df985f94ff046bed53b02d4198e1343124ebb2f",
+      "bytes": 229287
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/README.md": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/README.md",
+      "sha256": "a456867b0388ba465cd435ba0925d93037d112d85b586d80d03072b6b54e974b",
+      "git_blob_sha1": "2bcca628fe3028a0e7f2abb74878ed26b00588ab",
+      "bytes": 1087
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/build.py": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/build.py",
+      "sha256": "c6adb70d06c17597778de29a1ecab6e13d42006bc80bbf848a2dc39f54c79ea6",
+      "git_blob_sha1": "12b4de8c68aa1a45e8ebd0bb8d47a93655ac625a",
+      "bytes": 296
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/render.html": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/render.html",
+      "sha256": "52fada74a2e1af374be703ce62d62c2c8015c5d4e1a1393d09b664c7f47b4e64",
+      "git_blob_sha1": "5e4b217a1ffeb64c97a6e0f47e3102a95fa60563",
+      "bytes": 7129
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/render.py": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/render.py",
+      "sha256": "4a3a90244ee37f56207c2482b6a6514708ff5eb2ab0a5f70b1d42c79d1fed231",
+      "git_blob_sha1": "6a63be98673f4b84a6b8751262bfed673012383f",
+      "bytes": 569
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/template.html": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "public-port/experiments/hoja-de-tiempo-diptico-20261226/template.html",
+      "sha256": "07e1729a4b91b578980cdaa0d3818f99c0c9b16fc6dc30a4ba503271aa18f3c4",
+      "git_blob_sha1": "6924c2489380a8784040f30ad0a22f1e9f4382c6",
+      "bytes": 4439
+    },
+    "experiments/hoja-de-tiempo-diptico-20261226/preview.html": {
+      "archive": "clay-world-hoja-de-tiempo-diptico-20261226-2006.zip",
+      "archive_sha256": "c9821b48cb4988ebf5cf2f475f33d8c4ff0fe4b0a416558cb33eade478d1d30a",
+      "member": "output/preview.html",
+      "sha256": "9a7d0e4350cdf0dd6334c6c2766780b02e702f03e0767e759e12df28c76055dd",
+      "git_blob_sha1": "502b71957b8e6f363fbe726d7b26f4c1fc30e262",
+      "bytes": 629166,
+      "note": "exact hash of reviewed standalone preview"
+    },
+    "experiments/el-sitio-de-una-piedra-20261226/README.md": {
+      "archive": "clay-world-el-sitio-de-una-piedra-20261226-2106.zip",
+      "archive_sha256": "41a3512ec8dd6964c8c001683d8918479774eee6b0067e5733c8fd959a38ee5e",
+      "member": "public-port/experiments/el-sitio-de-una-piedra-20261226/README.md",
+      "sha256": "d2288fc8dfceebad7e3352216b74e2ab502a579ec3bb669b76a6c7d28459ff08",
+      "git_blob_sha1": "9135dbff5ff50c6f1a7ede642b46c61acf559c9e",
+      "bytes": 671
+    },
+    "experiments/el-sitio-de-una-piedra-20261226/index.html": {
+      "archive": "clay-world-el-sitio-de-una-piedra-20261226-2106.zip",
+      "archive_sha256": "41a3512ec8dd6964c8c001683d8918479774eee6b0067e5733c8fd959a38ee5e",
+      "member": "public-port/experiments/el-sitio-de-una-piedra-20261226/index.html",
+      "sha256": "94b2d9e990b8cb63332ca7eb8cd2b1acc1bd18cf6c287c42626ec25ff801aa47",
+      "git_blob_sha1": "0290e93b09230eb7bc86ff7b99dbca091b654821",
+      "bytes": 6314
+    },
+    "experiments/el-sitio-de-una-piedra-contrahuella-20261226/README.md": {
+      "archive": "clay-world-el-sitio-de-una-piedra-contrahuella-20261226-2206.zip",
+      "archive_sha256": "a9b1d8cbad5f1b127f8b1bc854e17e2e4f0ac1b12d8bf8e86bcd2bfc8e709ed3",
+      "member": "public-port/experiments/el-sitio-de-una-piedra-contrahuella-20261226/README.md",
+      "sha256": "90a532b4235c382127d1f6974370ccbc9e2e9d4cc38a0ee0e1454c212a32d27e",
+      "git_blob_sha1": "7899a5414856a8ab9c7a249a8de5471205bd4079",
+      "bytes": 692
+    },
+    "experiments/el-sitio-de-una-piedra-contrahuella-20261226/index.html": {
+      "archive": "clay-world-el-sitio-de-una-piedra-contrahuella-20261226-2206.zip",
+      "archive_sha256": "a9b1d8cbad5f1b127f8b1bc854e17e2e4f0ac1b12d8bf8e86bcd2bfc8e709ed3",
+      "member": "public-port/experiments/el-sitio-de-una-piedra-contrahuella-20261226/index.html",
+      "sha256": "355b9dd685e1ad169861f6f79ec6229231f7a9becc229827bc7aee7620939888",
+      "git_blob_sha1": "156a96f41be9e6dc20b7a38df1e3dae696c2b830",
+      "bytes": 7020
+    },
+    "experiments/del-lado-de-la-escalera-20261226/README.md": {
+      "archive": "clay-world-del-lado-de-la-escalera-20261226-2306.zip",
+      "archive_sha256": "e0389be17d482da19ce64811683ea06a8ed364c143b35e6f4621238c47c1dc1c",
+      "member": "public-port/experiments/del-lado-de-la-escalera-20261226/README.md",
+      "sha256": "3a511f55c5efe70f4d3eb5282d5fd3f08c974916bfec60afebc59a6c688cc726",
+      "git_blob_sha1": "42cb61db9e8feaa83e7e2f1d59c38b63f9790c6a",
+      "bytes": 579
+    },
+    "experiments/del-lado-de-la-escalera-20261226/index.html": {
+      "archive": "clay-world-del-lado-de-la-escalera-20261226-2306.zip",
+      "archive_sha256": "e0389be17d482da19ce64811683ea06a8ed364c143b35e6f4621238c47c1dc1c",
+      "member": "public-port/experiments/del-lado-de-la-escalera-20261226/index.html",
+      "sha256": "1252b1eedc6b79fbd5736ef2b9b9c23e38f34b6309c9a3603ef6f1a6473b3cd1",
+      "git_blob_sha1": "8ce6945df1b9dfd3f67ceed888ac0472cb0a1f99",
+      "bytes": 8476
+    },
+    "experiments/del-lado-de-la-escalera-proximidad-20261227/README.md": {
+      "archive": "clay-world-del-lado-de-la-escalera-proximidad-20261227-0006.zip",
+      "archive_sha256": "1410901303fca42e81b2285c4669a1178c1943e7c74ffedca2638d994937b401",
+      "member": "public-port/experiments/del-lado-de-la-escalera-proximidad-20261227/README.md",
+      "sha256": "133b86c7b8295d72d794c92eec009e481b91fdb3b99fdc35471530f60fbe7359",
+      "git_blob_sha1": "f7110a62f42ff3163424519e8260883fe5e6d2a9",
+      "bytes": 676
+    },
+    "experiments/del-lado-de-la-escalera-proximidad-20261227/index.html": {
+      "archive": "clay-world-del-lado-de-la-escalera-proximidad-20261227-0006.zip",
+      "archive_sha256": "1410901303fca42e81b2285c4669a1178c1943e7c74ffedca2638d994937b401",
+      "member": "public-port/experiments/del-lado-de-la-escalera-proximidad-20261227/index.html",
+      "sha256": "e1e3d710cf256aeb41f9665bd013ebe0440dec2b4dd59ab0723a87592c62850f",
+      "git_blob_sha1": "52d8d49cd1a07421c983e16927eface31cc726b6",
+      "bytes": 9604
+    },
+    "experiments/la-parte-honda-20261227/README.md": {
+      "archive": "clay-world-la-parte-honda-20261227-0106.zip",
+      "archive_sha256": "432553d933b06bdffd8ffc8489492db64a352edd1af6da07ce9dc76124ac7ea3",
+      "member": "public-port/experiments/la-parte-honda-20261227/README.md",
+      "sha256": "6c62350264bd02188ed1f670269b529bfd3df8138fea8d6b09e4064bc5da33dc",
+      "git_blob_sha1": "dc2e641ecdfe85c54a14682f89629f9848fc35fd",
+      "bytes": 597
+    },
+    "experiments/la-parte-honda-20261227/index.html": {
+      "archive": "clay-world-la-parte-honda-20261227-0106.zip",
+      "archive_sha256": "432553d933b06bdffd8ffc8489492db64a352edd1af6da07ce9dc76124ac7ea3",
+      "member": "public-port/experiments/la-parte-honda-20261227/index.html",
+      "sha256": "01c2d35409b7b227925f45a096ccbae5dfad79221dd87b2a2f77b2ec3d4c0d8f",
+      "git_blob_sha1": "b7fdf331ba1ce9328c7711e1f0d6312bd3e927f9",
+      "bytes": 8370
+    },
+    "experiments/una-sombra-menos-20261227/README.md": {
+      "archive": "clay-world-una-sombra-menos-20261227-0206.zip",
+      "archive_sha256": "a52340cff677c475b63634df3aa8d4f1c2762f27645fd7353d5ee968af400a38",
+      "member": "public-port/experiments/una-sombra-menos-20261227/README.md",
+      "sha256": "46c7462135750ea08694ebda0a8292d82624c9bcbce2b61997541c78eeb317c4",
+      "git_blob_sha1": "36bc065992b436ceea24622374c0a0761a6eeee4",
+      "bytes": 563
+    },
+    "experiments/una-sombra-menos-20261227/index.html": {
+      "archive": "clay-world-una-sombra-menos-20261227-0206.zip",
+      "archive_sha256": "a52340cff677c475b63634df3aa8d4f1c2762f27645fd7353d5ee968af400a38",
+      "member": "public-port/experiments/una-sombra-menos-20261227/index.html",
+      "sha256": "1fe22470d25939c675b0afe18ee9860e100b97f638c780cfebeadad0bdff6022",
+      "git_blob_sha1": "f2737ee9f706ae1766d5aa4d5d348daaa7d52074",
+      "bytes": 5267
+    },
+    "experiments/lo-que-cruza-20261227/README.md": {
+      "archive": "clay-world-lo-que-cruza-20261227-0306.zip",
+      "archive_sha256": "e7ceadf864051968b5097c3634a1a44ae5ddb822520463b63098e68ddd067047",
+      "member": "public-port/experiments/lo-que-cruza-20261227/README.md",
+      "sha256": "6f05ad5f8041330904e2bbe0ed3c0ce35083c80e76f79e0c9ecd0fe12c5cb41a",
+      "git_blob_sha1": "a0bfd4fd9dfdc3441fb2e034feafb159bb9c09ae",
+      "bytes": 572
+    },
+    "experiments/lo-que-cruza-20261227/index.html": {
+      "archive": "clay-world-lo-que-cruza-20261227-0306.zip",
+      "archive_sha256": "e7ceadf864051968b5097c3634a1a44ae5ddb822520463b63098e68ddd067047",
+      "member": "public-port/experiments/lo-que-cruza-20261227/index.html",
+      "sha256": "b8e8fde1c549e6be1c61e2d118282a62883f2da5961e722941cd7bea1daeaae1",
+      "git_blob_sha1": "b7910ad628fc359a75b8058ff46b1f371cc905de",
+      "bytes": 7658
+    },
+    "experiments/el-turno-de-la-mesa-20261227/README.md": {
+      "archive": "clay-world-el-turno-de-la-mesa-20261227-0406.zip",
+      "archive_sha256": "89dcf42f07ba8b53d933f34279d48192c0ed174940bf187adcbf9900085d7329",
+      "member": "public-port/experiments/el-turno-de-la-mesa-20261227/README.md",
+      "sha256": "208fe72e26dc4508f9eadc39e5bc05c3db57117618a76c0ca1a42f4b4f2b63bf",
+      "git_blob_sha1": "261b6c37015d2992985c33fb5a47bdb704be9a4c",
+      "bytes": 430
+    },
+    "experiments/el-turno-de-la-mesa-20261227/index.html": {
+      "archive": "clay-world-el-turno-de-la-mesa-20261227-0406.zip",
+      "archive_sha256": "89dcf42f07ba8b53d933f34279d48192c0ed174940bf187adcbf9900085d7329",
+      "member": "public-port/experiments/el-turno-de-la-mesa-20261227/index.html",
+      "sha256": "2808ad6ffcb249ae68ffc995380b381966af615c8c2755b1488bd75134042f92",
+      "git_blob_sha1": "3e8ecde201cd2548c51f00e8050d5a27be5197f5",
+      "bytes": 8993
+    },
+    "experiments/el-cuarto-a-distintas-horas-20261227/README.md": {
+      "archive": "clay-world-el-cuarto-a-distintas-horas-20261227-0506.zip",
+      "archive_sha256": "1437ca9e9d7d8560ff90cfa518701529fd4b459d9642098e50a06219f46a8501",
+      "member": "public-port/experiments/el-cuarto-a-distintas-horas-20261227/README.md",
+      "sha256": "4ff870c969af8d12cd1ab2c03f47a50ef1a25d038b353cfc3047914c12373828",
+      "git_blob_sha1": "7feea3e3119bfffbd7dcf32dcbd9f582a778df84",
+      "bytes": 473
+    },
+    "experiments/el-cuarto-a-distintas-horas-20261227/index.html": {
+      "archive": "clay-world-el-cuarto-a-distintas-horas-20261227-0506.zip",
+      "archive_sha256": "1437ca9e9d7d8560ff90cfa518701529fd4b459d9642098e50a06219f46a8501",
+      "member": "public-port/experiments/el-cuarto-a-distintas-horas-20261227/index.html",
+      "sha256": "6f167fda15882d84df55d4c98914b26fcff049435d94486987e645500cb62e9e",
+      "git_blob_sha1": "744fb58aa1185022a4637ac55e45a487972d1723",
+      "bytes": 27127
+    },
+    "experiments/con-las-diferencias-anotadas-20261227/README.md": {
+      "archive": "clay-world-con-las-diferencias-anotadas-20261227-0606.zip",
+      "archive_sha256": "90a66cfc870344247be4379cf81130d6b94c3f0eb1468b57519134300de50540",
+      "member": "public-port/experiments/con-las-diferencias-anotadas-20261227/README.md",
+      "sha256": "843fb1acc9a24d760e4fb1a696d5b1903bc10aa7920f6975e68bb87c05fbde64",
+      "git_blob_sha1": "fe522219ea97db3138e8172ecb75752cc42528aa",
+      "bytes": 511
+    },
+    "experiments/con-las-diferencias-anotadas-20261227/index.html": {
+      "archive": "clay-world-con-las-diferencias-anotadas-20261227-0606.zip",
+      "archive_sha256": "90a66cfc870344247be4379cf81130d6b94c3f0eb1468b57519134300de50540",
+      "member": "public-port/experiments/con-las-diferencias-anotadas-20261227/index.html",
+      "sha256": "48ce53d05c168eab48361cd66d2abdd858fd91715b3dd30b16d7acf3abe41e3e",
+      "git_blob_sha1": "5a3c69c79a501cd8848606cab241850f07f06ab2",
+      "bytes": 9834
+    },
+    "experiments/una-sola-superficie-20261227/README.md": {
+      "archive": "clay-world-una-sola-superficie-20261227-0706.zip",
+      "archive_sha256": "b0bb1a4ad8c7eb3d7725833961e3ddac48e30d8e3f75cb21f6a0ca12b75a6056",
+      "member": "public-port/README.md",
+      "sha256": "4dfb2f63dfb2b7c893afb1d37a31ab88064cd42068009604f6a2cb4d2d1efc57",
+      "git_blob_sha1": "6b0c1425378ea9bf07b2f3b038eb9a4e1c045b48",
+      "bytes": 503
+    },
+    "experiments/una-sola-superficie-20261227/index.html": {
+      "archive": "clay-world-una-sola-superficie-20261227-0706.zip",
+      "archive_sha256": "b0bb1a4ad8c7eb3d7725833961e3ddac48e30d8e3f75cb21f6a0ca12b75a6056",
+      "member": "public-port/index.html",
+      "sha256": "9a58bd7d199a6b0c0f8f730bbf09d7828b9ecd21921ada0a46ce7b9536c0426e",
+      "git_blob_sha1": "4e88a40d0a2ab10d2118c6d5f522da9ead759b22",
+      "bytes": 461921
+    },
+    "experiments/los-jueves-20261227/README.md": {
+      "archive": "clay-world-los-jueves-20261227-0803.zip",
+      "archive_sha256": "cf915db007651f9ce9e1a9e876df1c228255b961b23a0aa67a6897330d196b6f",
+      "member": "public-port/README.md",
+      "sha256": "5869caa1fb64786a96c6e823a480782d87b03c094e60113013fff1b657f667e8",
+      "git_blob_sha1": "e89d1fa77932e6adeb75f429e03a2a3c6f1073fb",
+      "bytes": 446
+    },
+    "experiments/los-jueves-20261227/index.html": {
+      "archive": "clay-world-los-jueves-20261227-0803.zip",
+      "archive_sha256": "cf915db007651f9ce9e1a9e876df1c228255b961b23a0aa67a6897330d196b6f",
+      "member": "public-port/index.html",
+      "sha256": "eaf0cf4f86b2bc6ae22fed9b790c8e82a27e2cf8cb9a50dee9d471d05c5be02f",
+      "git_blob_sha1": "ab8ebe3e010719a9d1281a33c21140785cb70ef7",
+      "bytes": 8160
+    },
+    "experiments/entre-dos-golpes-20261227/README.md": {
+      "archive": "clay-world-entre-dos-golpes-20261227-0906.zip",
+      "archive_sha256": "2d6017205ff548ea1aacbbf54368b170dff4abd1ddac4b3834c56a2dfcc60161",
+      "member": "public-port/README.md",
+      "sha256": "856a6b6719bffa6ba7e7bd6d88352ec1e6ac13f5c75048a632a8509155ab9243",
+      "git_blob_sha1": "ef9ebe3c2f9efb60e9d6146accf8723a013137c0",
+      "bytes": 337
+    },
+    "experiments/entre-dos-golpes-20261227/audio.mp3": {
+      "archive": "clay-world-entre-dos-golpes-20261227-0906.zip",
+      "archive_sha256": "2d6017205ff548ea1aacbbf54368b170dff4abd1ddac4b3834c56a2dfcc60161",
+      "member": "public-port/audio.mp3",
+      "sha256": "f56ffb6568c856e9dec3a0fef1ee53961e1671b92ecb039a933448e498cd2684",
+      "git_blob_sha1": "2322b11076976301277dae6c8bc019d0b8738b18",
+      "bytes": 2353571
+    },
+    "experiments/entre-dos-golpes-20261227/index.html": {
+      "archive": "clay-world-entre-dos-golpes-20261227-0906.zip",
+      "archive_sha256": "2d6017205ff548ea1aacbbf54368b170dff4abd1ddac4b3834c56a2dfcc60161",
+      "member": "public-port/index.html",
+      "sha256": "cb53bb2cf3ad1f1dc4c9955c6859f7e8e5587c2b19f6d391c2a0f48b1cb0fbc9",
+      "git_blob_sha1": "0073a84082e924b53a7e0b315d5488bc4fa0c575",
+      "bytes": 3138800
+    },
+    "experiments/mientras-desmontan-20261227/README.md": {
+      "archive": "clay-world-mientras-desmontan-20261227-1006.zip",
+      "archive_sha256": "4a6f7ed81d4fac98093d475209eeced32ac84acdf40f25f3ff7c7598a03465f5",
+      "member": "public-port/README.md",
+      "sha256": "9d47ccadc6030c62eb591efb6eb7870369818fa6372a6b7a251810e6428d75c1",
+      "git_blob_sha1": "a7a4a1671f838a1a248c782d56cbd5e41c4cb59f",
+      "bytes": 417
+    },
+    "experiments/mientras-desmontan-20261227/index.html": {
+      "archive": "clay-world-mientras-desmontan-20261227-1006.zip",
+      "archive_sha256": "4a6f7ed81d4fac98093d475209eeced32ac84acdf40f25f3ff7c7598a03465f5",
+      "member": "public-port/index.html",
+      "sha256": "01cc10230a35df486b17b3fa5e34e52a40c0ff19c86d6d040d753e77d5630481",
+      "git_blob_sha1": "d7385f1e71c03fd527c47a5c8ce61c203ee02080",
+      "bytes": 9459
+    },
+    "experiments/la-tirada-20261227/README.md": {
+      "archive": "clay-world-la-tirada-20261227-1103.zip",
+      "archive_sha256": "fcbdb4c0ae58dbc977a4bd90a207b3e9c57453981ba64b9bba42ec7b46ad9496",
+      "member": "public-port/README.md",
+      "sha256": "85d959a9bbee726362a3d50f0eb8d56e2673e7009f8c9cd0b41d98cd54ebcaa7",
+      "git_blob_sha1": "c50619e1d7fff85f64d0efa3e3d456121e791842",
+      "bytes": 265
+    },
+    "experiments/la-tirada-20261227/index.html": {
+      "archive": "clay-world-la-tirada-20261227-1103.zip",
+      "archive_sha256": "fcbdb4c0ae58dbc977a4bd90a207b3e9c57453981ba64b9bba42ec7b46ad9496",
+      "member": "public-port/index.html",
+      "sha256": "e290d816d4675d31a951c396cd1bb0bf1652d1a0747979796e8a3bf9728d836b",
+      "git_blob_sha1": "7c0fb3877e68c63698acd6e673b8702e96102266",
+      "bytes": 2640559
+    },
+    "experiments/de-perfil-20261227/README.md": {
+      "archive": "clay-world-de-perfil-20261227-1205.zip",
+      "archive_sha256": "0de3f85938560e4631fc56f02b7e6df506d3930ab6eb38e3647ca84a34e55956",
+      "member": "public-port/README.md",
+      "sha256": "dbe6eb6759dc20ae5ba10a6c1d34bc12eab54ed276e2d2ea9112006999a87793",
+      "git_blob_sha1": "43b4d00060742148864cabd1125999b8c252a344",
+      "bytes": 256
+    },
+    "experiments/de-perfil-20261227/index.html": {
+      "archive": "clay-world-de-perfil-20261227-1205.zip",
+      "archive_sha256": "0de3f85938560e4631fc56f02b7e6df506d3930ab6eb38e3647ca84a34e55956",
+      "member": "public-port/index.html",
+      "sha256": "5e0beafaa7cb110170c540c05d8f4f829e5464851f6fd32c40ed8c2e36099f3f",
+      "git_blob_sha1": "011c6623ebaec99c584e317041988198326c255d",
+      "bytes": 18035
+    },
+    "experiments/dos-extremos-tinta-20261227/README.md": {
+      "archive": "clay-world-dos-extremos-tinta-20261227-1309.zip",
+      "archive_sha256": "39c82dcbb2c07f1c50a59519a553fa018a5ec29b2ace31a12be706f2da214644",
+      "member": "public-port/README.md",
+      "sha256": "bd5775a7c61b4e5f6824105f719d0f1f2027fbfd1e713fc8c46d5d0cbfab07a4",
+      "git_blob_sha1": "8c16a65b7dbd1a21ae94ba766af584ebc403991b",
+      "bytes": 339
+    },
+    "experiments/dos-extremos-tinta-20261227/index.html": {
+      "archive": "clay-world-dos-extremos-tinta-20261227-1309.zip",
+      "archive_sha256": "39c82dcbb2c07f1c50a59519a553fa018a5ec29b2ace31a12be706f2da214644",
+      "member": "public-port/index.html",
+      "sha256": "31474f8dade78743c1ab1fd03e0fb3de6f9cc1f0973f105fd305c3ced581267b",
+      "git_blob_sha1": "d208a3b8e4693e2d29e3cf52d2eec943b7b0a9c8",
+      "bytes": 9380
+    },
+    "experiments/dos-extremos-la-mano-quieta-20261227/README.md": {
+      "archive": "clay-world-la-mano-quieta-20261227-1406.zip",
+      "archive_sha256": "d895167a83558814de93e64abd0f2d3d8d0ce703fad229767daa13e8b59d7321",
+      "member": "public-port/README.md",
+      "sha256": "196da6462cdeca03061140c306014f3c7fbc7197a7df9d928a3b471152ef0080",
+      "git_blob_sha1": "442b058661840709a70865b369912cc9fdd9198f",
+      "bytes": 425
+    },
+    "experiments/dos-extremos-la-mano-quieta-20261227/index.html": {
+      "archive": "clay-world-la-mano-quieta-20261227-1406.zip",
+      "archive_sha256": "d895167a83558814de93e64abd0f2d3d8d0ce703fad229767daa13e8b59d7321",
+      "member": "public-port/index.html",
+      "sha256": "7e86955ae4d34d65758e34b61eaa406bb62b21fe56582d57bc5bced0db93fdd1",
+      "git_blob_sha1": "132d8d9986452a10e5eba671f96e9956013125a4",
+      "bytes": 10164
+    },
+    "experiments/la-mano-de-antes-20261227/README.md": {
+      "archive": "clay-world-la-mano-de-antes-20261227-1506.zip",
+      "archive_sha256": "76d30f36cee3f12c64d5c14eb2d892632e8cca6d7a0825c70e1a099f88f9e87a",
+      "member": "public-port/README.md",
+      "sha256": "5b402240c4a0dd0760a5045d5291fa413aed2bd59fa78d9936587e371fe77fd1",
+      "git_blob_sha1": "63c6cfe335ba6f0514f1c3c9ec06532dc5477781",
+      "bytes": 390
+    },
+    "experiments/la-mano-de-antes-20261227/index.html": {
+      "archive": "clay-world-la-mano-de-antes-20261227-1506.zip",
+      "archive_sha256": "76d30f36cee3f12c64d5c14eb2d892632e8cca6d7a0825c70e1a099f88f9e87a",
+      "member": "public-port/index.html",
+      "sha256": "48dcbbbba7b66a615cbbf4b9753732d710adbc48582c58b6bbdc44f70a57967b",
+      "git_blob_sha1": "aab03304d1b2b8f1fdfb27407bf92a3f644087b2",
+      "bytes": 10508
+    },
+    "experiments/lo-que-se-envia-20261227/README.md": {
+      "archive": "clay-world-lo-que-se-envia-20261227-1601.zip",
+      "archive_sha256": "bab9e3379919f04bf11ff84aac8a07e19a91e0857a06ae2765091fcd5f5633e7",
+      "member": "public-port/README.md",
+      "sha256": "895271be24d4474ce753b8073389e42fd0fc393ba6256fcbaed6e2bd90389b81",
+      "git_blob_sha1": "384bbfed66dfd8c92ed4ee6be58683541f4cb2c6",
+      "bytes": 443
+    },
+    "experiments/lo-que-se-envia-20261227/index.html": {
+      "archive": "clay-world-lo-que-se-envia-20261227-1601.zip",
+      "archive_sha256": "bab9e3379919f04bf11ff84aac8a07e19a91e0857a06ae2765091fcd5f5633e7",
+      "member": "public-port/index.html",
+      "sha256": "a6ec0cbe1d967b44e417bd3e71b43e4dbb215e7376bffdd03ef83e87a034e752",
+      "git_blob_sha1": "b8738b3b84eb5b560c7f6e7ba9971d8f75d2bcf8",
+      "bytes": 13592
+    },
+    "experiments/lo-que-se-envia-el-tiempo-propio-20261227/README.md": {
+      "archive": "clay-world-el-tiempo-propio-20261227-1701.zip",
+      "archive_sha256": "e160e3702d54b56b83686b722762e59c800e8ee09d93cb8f004268cb0c70a8a0",
+      "member": "public-port/README.md",
+      "sha256": "c793b798278ae5a8ee2d3f45600b74c38156298ddcb91d92abdf549f8de5d687",
+      "git_blob_sha1": "ef20b19a99454cd46df987b8c93a195564d6275a",
+      "bytes": 468
+    },
+    "experiments/lo-que-se-envia-el-tiempo-propio-20261227/index.html": {
+      "archive": "clay-world-el-tiempo-propio-20261227-1701.zip",
+      "archive_sha256": "e160e3702d54b56b83686b722762e59c800e8ee09d93cb8f004268cb0c70a8a0",
+      "member": "public-port/index.html",
+      "sha256": "c23c77b9c6acfef8e615cb05022e5ddcfda0a3c0dd5a7a5fcc1487593900f138",
+      "git_blob_sha1": "bd4e72d0950bf2e28fe34df07a74d2d50c0124eb",
+      "bytes": 15125
+    },
+    "experiments/la-marca-de-arriba-20261227/README.md": {
+      "archive": "clay-world-la-marca-de-arriba-20261227-1805.zip",
+      "archive_sha256": "a1e063e15f84488fc6f7133a5cb5a540bee2926ac90532f3aef282d5b44ab009",
+      "member": "public-port/README.md",
+      "sha256": "84b6170ad971a56c3297e847c102afdb35da4f6373daf75af278155eda970b3f",
+      "git_blob_sha1": "21340470fca544b100f914f813185948d2487c7e",
+      "bytes": 349
+    },
+    "experiments/la-marca-de-arriba-20261227/index.html": {
+      "archive": "clay-world-la-marca-de-arriba-20261227-1805.zip",
+      "archive_sha256": "a1e063e15f84488fc6f7133a5cb5a540bee2926ac90532f3aef282d5b44ab009",
+      "member": "public-port/index.html",
+      "sha256": "cb5300d31965e1e7d6ebba40e4793b1220a9fd36727015bb63148e119ef65d04",
+      "git_blob_sha1": "3627f798ebd4c1ecc0bf1041edafe66158763ba3",
+      "bytes": 6091
+    },
+    "experiments/la-ultima-trama-20261227/README.md": {
+      "archive": "clay-world-la-ultima-trama-20261227-1905.zip",
+      "archive_sha256": "eec900c204bc9dd192565d3a5334472bdda38e1a4e6500452135dcf7b6ccc6b1",
+      "member": "public-port/README.md",
+      "sha256": "397c7d21050289103688c48919045f386c4536138b112da3786319395b1be3f0",
+      "git_blob_sha1": "9d11e33926912e42a031faacb9a8c72e15c4259d",
+      "bytes": 438
+    },
+    "experiments/la-ultima-trama-20261227/index.html": {
+      "archive": "clay-world-la-ultima-trama-20261227-1905.zip",
+      "archive_sha256": "eec900c204bc9dd192565d3a5334472bdda38e1a4e6500452135dcf7b6ccc6b1",
+      "member": "public-port/index.html",
+      "sha256": "276dee29697d1526fbb66e3a174dc098bedd6abe6a7264d9cf7bcdf5b216a453",
+      "git_blob_sha1": "39445688ec5ffddb85979c0c7a32c42f1ab5f735",
+      "bytes": 8320
+    },
+    "experiments/la-parte-que-no-suma-20261227/README.md": {
+      "archive": "clay-world-la-parte-que-no-suma-20261227-2006.zip",
+      "archive_sha256": "66e90eac94f0b2d1a0da17142e19f7f1a15db72c6b726936954ea54b4d150af7",
+      "member": "public-port/README.md",
+      "sha256": "b670c8b512a1840686dc4f4a631c115e17827cdccf1eb38d5218696950fe4d16",
+      "git_blob_sha1": "246d16cae2a532c9e2e04c6ad9b2cf096da4a0fe",
+      "bytes": 437
+    },
+    "experiments/la-parte-que-no-suma-20261227/index.html": {
+      "archive": "clay-world-la-parte-que-no-suma-20261227-2006.zip",
+      "archive_sha256": "66e90eac94f0b2d1a0da17142e19f7f1a15db72c6b726936954ea54b4d150af7",
+      "member": "public-port/index.html",
+      "sha256": "9a6cfc44cf88770b8de9b884613bc7da6bf8e48d8dba9a0f966d5259cae62c1c",
+      "git_blob_sha1": "ef0939c583f4c9cbde5ee4848bdf4961d709412e",
+      "bytes": 2896
+    },
+    "experiments/la-parte-que-no-suma-20261227/mono.flac": {
+      "archive": "clay-world-la-parte-que-no-suma-20261227-2006.zip",
+      "archive_sha256": "66e90eac94f0b2d1a0da17142e19f7f1a15db72c6b726936954ea54b4d150af7",
+      "member": "public-port/mono.flac",
+      "sha256": "3a58885e04695be0aee8414c7ce75dca05ddcdd55784bcbb001312f7fb5ea0db",
+      "git_blob_sha1": "a580df56e916e6ed76eaf38b1fa2766087bb4fc8",
+      "bytes": 916091
+    },
+    "experiments/la-parte-que-no-suma-20261227/stereo.flac": {
+      "archive": "clay-world-la-parte-que-no-suma-20261227-2006.zip",
+      "archive_sha256": "66e90eac94f0b2d1a0da17142e19f7f1a15db72c6b726936954ea54b4d150af7",
+      "member": "public-port/stereo.flac",
+      "sha256": "506720216e6b620a612ef309493578469f10db3a0abe44c611e82b157a6ee980",
+      "git_blob_sha1": "a7b2e508bf96455ba7ed2b1041dbe96e40d99c64",
+      "bytes": 1799698
+    },
+    "experiments/de-nueve-20261227/README.md": {
+      "archive": "clay-world-de-nueve-20261227-2105.zip",
+      "archive_sha256": "7ad7f25e6e9e986e140c09e31ecc4ab0c90ccf0af5eaae1ca8d15ad4ee4f76e1",
+      "member": "public-port/README.md",
+      "sha256": "d193ef9e8d7cc8652d6e37a8f9c485d5df4a6a7e5de33fb78393a4297c9e5e15",
+      "git_blob_sha1": "439d28987b643eaf608e2492f7a33b1c43b2f4f7",
+      "bytes": 332
+    },
+    "experiments/de-nueve-20261227/index.html": {
+      "archive": "clay-world-de-nueve-20261227-2105.zip",
+      "archive_sha256": "7ad7f25e6e9e986e140c09e31ecc4ab0c90ccf0af5eaae1ca8d15ad4ee4f76e1",
+      "member": "public-port/index.html",
+      "sha256": "0845c10483a104569fd6f855960921f481ecbafe3294be329a4de9b92dddbb12",
+      "git_blob_sha1": "9ecbafca7fcd1ed674d82224e1db03d3a0f1469f",
+      "bytes": 8584
+    },
+    "experiments/el-anden-de-enfrente-20261227/README.md": {
+      "archive": "clay-world-el-anden-de-enfrente-20261227-2205.zip",
+      "archive_sha256": "b09e58dc31405d1b7cb01564ca433a2073386be7db69790c2f29454ead088913",
+      "member": "public-port/README.md",
+      "sha256": "7f33ffa4652c578ca9166576bd73155ffd6edecf7416f93ee4f84f8d4497c399",
+      "git_blob_sha1": "64a967209265f8d2b77429b31cdea79b9b0650a0",
+      "bytes": 427
+    },
+    "experiments/el-anden-de-enfrente-20261227/index.html": {
+      "archive": "clay-world-el-anden-de-enfrente-20261227-2205.zip",
+      "archive_sha256": "b09e58dc31405d1b7cb01564ca433a2073386be7db69790c2f29454ead088913",
+      "member": "public-port/index.html",
+      "sha256": "0cf2fbd19df7d91c358dfe17a4c271c285eb341db69d4ad0496b4cb28adb58a2",
+      "git_blob_sha1": "6dde0501c279bac3d31444a7fbf25ac31c9f36b9",
+      "bytes": 12227
+    },
+    "experiments/barlovento-20261227/README.md": {
+      "archive": "clay-world-barlovento-20261227-2309.zip",
+      "archive_sha256": "102d3d9e30a0d016eb244769a678a1510c6f1249f8d51665b68013cf54116041",
+      "member": "public-port/README.md",
+      "sha256": "5d7f98e64b97493de0dc8c489b6e18acdae26d6b9c723ace90b87213897e70e8",
+      "git_blob_sha1": "fdcd945fb06bba6c4b4711121556891403f8c0e1",
+      "bytes": 347
+    },
+    "experiments/barlovento-20261227/index.html": {
+      "archive": "clay-world-barlovento-20261227-2309.zip",
+      "archive_sha256": "102d3d9e30a0d016eb244769a678a1510c6f1249f8d51665b68013cf54116041",
+      "member": "public-port/index.html",
+      "sha256": "4ede7a6d9becb849a69c5896c18f802096c05b78ef7ace2ee6aa909f14db6371",
+      "git_blob_sha1": "31e120fa2fc77ac5f259a4b11048cd056e6fc459",
+      "bytes": 10703
+    },
+    "experiments/el-peso-de-la-luz-20261228/README.md": {
+      "archive": "clay-world-el-peso-de-la-luz-20261228-0006.zip",
+      "archive_sha256": "8342587cf40cb279c581a6ac464494b98f8559fe5471c7d8dbbf24c54dd77fb8",
+      "member": "public-port/README.md",
+      "sha256": "1f3e6b54ef7f4b7b7d32bbf81b880bf35b99fce63645449cceb0798c88167049",
+      "git_blob_sha1": "f18a37e00d248cc7cc659738162b027ca5e65a17",
+      "bytes": 388
+    },
+    "experiments/el-peso-de-la-luz-20261228/index.html": {
+      "archive": "clay-world-el-peso-de-la-luz-20261228-0006.zip",
+      "archive_sha256": "8342587cf40cb279c581a6ac464494b98f8559fe5471c7d8dbbf24c54dd77fb8",
+      "member": "public-port/index.html",
+      "sha256": "da58b59b934a471eae8095da3dae07dc2a87c6184eec0fabfa49aab4ca1136ed",
+      "git_blob_sha1": "8faa5e6dca10b064ff6c1fe81cf7a7a8671793b9",
+      "bytes": 8491
+    },
+    "experiments/sin-desprender-20261228/README.md": {
+      "archive": "clay-world-sin-desprender-20261228-0106.zip",
+      "archive_sha256": "2f2b701e4d5c8e3c2192a593e36eeacac69396f4d1c3c5eff9de411b2ba61cf0",
+      "member": "public-port/README.md",
+      "sha256": "01c4ca15837ab77b83e8a3c425ce894a7464a2b8550ea6e06bdf7b985cb16fe4",
+      "git_blob_sha1": "4838b0baaac6094127a3f09835d7b027f2bc9471",
+      "bytes": 503
+    },
+    "experiments/sin-desprender-20261228/index.html": {
+      "archive": "clay-world-sin-desprender-20261228-0106.zip",
+      "archive_sha256": "2f2b701e4d5c8e3c2192a593e36eeacac69396f4d1c3c5eff9de411b2ba61cf0",
+      "member": "public-port/index.html",
+      "sha256": "dae8b554f132e62d0a8a3511bdf9d80e4097d9a22f3f43a908b0e3274be9ea9c",
+      "git_blob_sha1": "bc7e2c41c11000ba1a5c431826152d0ee3de6c11",
+      "bytes": 8388
+    },
+    "experiments/sin-desprender-20261228/template.svg": {
+      "archive": "clay-world-sin-desprender-20261228-0106.zip",
+      "archive_sha256": "2f2b701e4d5c8e3c2192a593e36eeacac69396f4d1c3c5eff9de411b2ba61cf0",
+      "member": "public-port/template.svg",
+      "sha256": "5740d6ef75f8127e2226f0df1c8ea461b8a86d401685b4eb174795db21ce97ff",
+      "git_blob_sha1": "ce0f6912269b6c946bbe6771261cc22b0c357cc5",
+      "bytes": 2544
+    },
+    "experiments/el-perro-de-la-banda-20261228/README.md": {
+      "archive": "clay-world-el-perro-de-la-banda-20261228-0200.zip",
+      "archive_sha256": "2e76c8aaa2a44828d3bfe48526815296025badfb6d81e9ce53cd7f9ad8ce00fe",
+      "member": "public-port/README.md",
+      "sha256": "0355dae0ac6ea51f515981cc9a31f943ffc4a5956e9e9c0011771068da563332",
+      "git_blob_sha1": "1aef3ddef34f47109322c431ac22111242b014ba",
+      "bytes": 324
+    },
+    "experiments/el-perro-de-la-banda-20261228/index.html": {
+      "archive": "clay-world-el-perro-de-la-banda-20261228-0200.zip",
+      "archive_sha256": "2e76c8aaa2a44828d3bfe48526815296025badfb6d81e9ce53cd7f9ad8ce00fe",
+      "member": "public-port/index.html",
+      "sha256": "e39daab87d7780c904857bb575b663f2ee90ac2dc979618629fe78040d8164d5",
+      "git_blob_sha1": "eb4592497c1af644863b8556c5892a59ce53e7bf",
+      "bytes": 9024
+    },
+    "experiments/el-fondo-del-metal-20261228/README.md": {
+      "archive": "clay-world-el-fondo-del-metal-20261228-0305.zip",
+      "archive_sha256": "7d661b205a8fe36b580b8977b08ac8cd83618c55140d85d0b815ca9d679df4e4",
+      "member": "public-port/README.md",
+      "sha256": "5532a2f54c479181479c57c516e3440b004c00de1b48a5be1306cb0c608d23b3",
+      "git_blob_sha1": "eff411971041c63e95d50c900191db5422f0b621",
+      "bytes": 538
+    },
+    "experiments/el-fondo-del-metal-20261228/build.py": {
+      "archive": "clay-world-el-fondo-del-metal-20261228-0305.zip",
+      "archive_sha256": "7d661b205a8fe36b580b8977b08ac8cd83618c55140d85d0b815ca9d679df4e4",
+      "member": "public-port/build.py",
+      "sha256": "c65dd9afbcb54c7e4e9ff66eba4f1208288def63cfac7f3d58ada9af97b1f68a",
+      "git_blob_sha1": "f28ebce2ba5292926f9a67191ac8725b8394a86e",
+      "bytes": 6786
+    },
+    "experiments/el-fondo-del-metal-20261228/audio.mp3": {
+      "archive": "clay-world-el-fondo-del-metal-20261228-0305.zip",
+      "archive_sha256": "7d661b205a8fe36b580b8977b08ac8cd83618c55140d85d0b815ca9d679df4e4",
+      "member": "public-port/audio.mp3",
+      "sha256": "1b71ed23f011f2b68c314dba50b61ced09d6aa0b55837c25593e1b4227e05c56",
+      "git_blob_sha1": "7ea937bbd9dc8d5a0f392882a9cf322415ac5a69",
+      "bytes": 2241350
+    },
+    "experiments/el-fondo-del-metal-20261228/index.html": {
+      "archive": "clay-world-el-fondo-del-metal-20261228-0305.zip",
+      "archive_sha256": "7d661b205a8fe36b580b8977b08ac8cd83618c55140d85d0b815ca9d679df4e4",
+      "member": "public-port/index.html",
+      "sha256": "55cce326b7ce008872393edf1a6962f189b51e3b0e27bd180de8b51e19a877a9",
+      "git_blob_sha1": "5e6fb5de4d5df769f84415c657e4fd57e8dfd8d3",
+      "bytes": 2989300
+    },
+    "experiments/se-deja-constancia-20261228/README.md": {
+      "archive": "clay-world-se-deja-constancia-revision-20261228-0505.zip",
+      "archive_sha256": "ee968c162336869a5cd872a4762719c5c1dcae85163c1336d476ac35f94bb7a7",
+      "member": "public-port/README.md",
+      "sha256": "76917f825576455cdd2a6a92149cdb3858390f54a6a02cde33b6fe25fc09cba1",
+      "git_blob_sha1": "ad5017f13c448eece01720de70f821f4ea61df91",
+      "bytes": 454
+    },
+    "experiments/se-deja-constancia-20261228/index.html": {
+      "archive": "clay-world-se-deja-constancia-revision-20261228-0505.zip",
+      "archive_sha256": "ee968c162336869a5cd872a4762719c5c1dcae85163c1336d476ac35f94bb7a7",
+      "member": "public-port/index.html",
+      "sha256": "2f44035747431857c48653112cab0326572b6cb8691d52b2d9c36616ec8a24c2",
+      "git_blob_sha1": "e36e90aa5f707db60deebf6178c2055ade29636e",
+      "bytes": 3769
+    },
+    "experiments/el-pie-de-maquina-20261228/README.md": {
+      "archive": "clay-world-el-pie-de-maquina-20261228-0600.zip",
+      "archive_sha256": "2eb0920243def1e53c3801d0da00f963bbe0fe894e642c5472d8eef4a4148b10",
+      "member": "public-port/README.md",
+      "sha256": "32ccce05cfe7743caac70be49b67b31d6871331d34f25718532ec06bf97e396f",
+      "git_blob_sha1": "9c306491dc3edd9020d347c6817c2804364cb2a7",
+      "bytes": 462
+    },
+    "experiments/el-pie-de-maquina-20261228/index.html": {
+      "archive": "clay-world-el-pie-de-maquina-20261228-0600.zip",
+      "archive_sha256": "2eb0920243def1e53c3801d0da00f963bbe0fe894e642c5472d8eef4a4148b10",
+      "member": "public-port/index.html",
+      "sha256": "a4e97a66f1a60ac0ffb6eb11456269a2736fe82c80a8a734835d9091047d4eab",
+      "git_blob_sha1": "8c069007ac1d33a81aa9973f280400458dce2c90",
+      "bytes": 11546
+    },
+    "experiments/el-reves-del-papel-20261228/README.md": {
+      "archive": "clay-world-el-reves-del-papel-revision-20261228-0806.zip",
+      "archive_sha256": "ed4994ca77eb3b4bb20c795f20aada6e905dc1cdf9ca8231fb43c07532ce08ba",
+      "member": "public-port/README.md",
+      "sha256": "778990797a73e75b4382c9fd1c616fb46bcbbab271bc58fe689bd19ed11d9d81",
+      "git_blob_sha1": "405593fb9d24afb42abb1741c270b20255ec1500",
+      "bytes": 441
+    },
+    "experiments/el-reves-del-papel-20261228/index.html": {
+      "archive": "clay-world-el-reves-del-papel-revision-20261228-0806.zip",
+      "archive_sha256": "ed4994ca77eb3b4bb20c795f20aada6e905dc1cdf9ca8231fb43c07532ce08ba",
+      "member": "public-port/index.html",
+      "sha256": "5387e7f38f836ba36e4db1c321b1fb19ef69a14c4ea5e53a77898349457ca7b9",
+      "git_blob_sha1": "630b6e4bc075eb3a1409a34580a22bfa5e7c4699",
+      "bytes": 7957
+    },
+    "experiments/a-ras-del-agua-20261228/README.md": {
+      "archive": "clay-world-a-ras-del-agua-20261228-0906.zip",
+      "archive_sha256": "1ef0689f81ba7ecd9923318c1ffb4ff964ad000b470dc01ce80a104599a0dda1",
+      "member": "public-port/README.md",
+      "sha256": "a9db1e7279f91beeb1e4e35ca0f09bfef2f1f024b7fbe64149a47002fb5a75bc",
+      "git_blob_sha1": "c6889ac4eb92c48e19b6bea170196894078453c7",
+      "bytes": 391
+    },
+    "experiments/a-ras-del-agua-20261228/index.html": {
+      "archive": "clay-world-a-ras-del-agua-20261228-0906.zip",
+      "archive_sha256": "1ef0689f81ba7ecd9923318c1ffb4ff964ad000b470dc01ce80a104599a0dda1",
+      "member": "public-port/index.html",
+      "sha256": "7f29f5bb47e2434867c116751cad1a7b73792415f5a2a02f5b3bd04b34aaef65",
+      "git_blob_sha1": "b56aff693c9bfb700f7ba7de2aab19613fa053ca",
+      "bytes": 9418
+    },
+    "experiments/el-cuerpo-de-la-frase-20261228/README.md": {
+      "archive": "clay-world-el-cuerpo-de-la-frase-20261228-1106.zip",
+      "archive_sha256": "18e24921886121c971bd846d0aeab7e8202f86c4558e3eecaf9fab3e5ea0f168",
+      "member": "public-port/README.md",
+      "sha256": "35aa025bc14d5260ff6a08b111dbc0e30072964477fc3876bae7b0009aec9c2a",
+      "git_blob_sha1": "8980468e714658292723f2aa0e73171b4f729511",
+      "bytes": 439
+    },
+    "experiments/el-cuerpo-de-la-frase-20261228/audio.mp3": {
+      "archive": "clay-world-el-cuerpo-de-la-frase-20261228-1106.zip",
+      "archive_sha256": "18e24921886121c971bd846d0aeab7e8202f86c4558e3eecaf9fab3e5ea0f168",
+      "member": "public-port/audio.mp3",
+      "sha256": "215991b99dff96e2d69aa5c1681b8a6a38ca56f1910e7896e4954da1890ae287",
+      "git_blob_sha1": "cf7ff61e65a876d9587ea9be2e4a3ad933e0f51d",
+      "bytes": 2221287
+    },
+    "experiments/el-cuerpo-de-la-frase-20261228/index.html": {
+      "archive": "clay-world-el-cuerpo-de-la-frase-20261228-1106.zip",
+      "archive_sha256": "18e24921886121c971bd846d0aeab7e8202f86c4558e3eecaf9fab3e5ea0f168",
+      "member": "public-port/index.html",
+      "sha256": "733d246e616057874ded5b5f9f6bdfef7b406d2bcf3c8305ed7a7fadc70a4ff4",
+      "git_blob_sha1": "02a98ae349de90dac31ba9ff44f242c50e13112e",
+      "bytes": 2962558
+    },
+    "experiments/fuera-de-tiempo-20261228/README.md": {
+      "archive": "clay-world-fuera-de-tiempo-revision-20261228-1106.zip",
+      "archive_sha256": "c2946fc955018f3bd8f944be460bd21f0c6bf55a4eb68bc0f7a26d395cff9220",
+      "member": "public-port/README.md",
+      "sha256": "ca70c81ccee2afa5f370f9af486dbf55c358fd2334a870bf26d4ba43ec6f18c6",
+      "git_blob_sha1": "17d952acf045c7c81e9c913151ffbc4a6f741884",
+      "bytes": 340
+    },
+    "experiments/fuera-de-tiempo-20261228/index.html": {
+      "archive": "clay-world-fuera-de-tiempo-revision-20261228-1106.zip",
+      "archive_sha256": "c2946fc955018f3bd8f944be460bd21f0c6bf55a4eb68bc0f7a26d395cff9220",
+      "member": "public-port/index.html",
+      "sha256": "53a86d9224080f676a9de606ddaddbc0a825f07860562988981d5bf5bc0a2f03",
+      "git_blob_sha1": "e1a70858652ac8967835c75ed0014e688533e8b9",
+      "bytes": 6527
+    },
+    "experiments/el-trazo-entre-dos-20261228/README.md": {
+      "archive": "clay-world-el-trazo-entre-dos-20261228-1205.zip",
+      "archive_sha256": "bf547f8039807d0b9c3949703a2fb6f709340efc50499afbf155e7d7c23c025f",
+      "member": "public-port/README.md",
+      "sha256": "1b045d72a2402fa5478e9cb4ed0097efd88f66b92f7d43c4d29a9a698fc6aab0",
+      "git_blob_sha1": "dfd681f0a1b926896ff077cfbdc4f66dfdf43707",
+      "bytes": 424
+    },
+    "experiments/el-trazo-entre-dos-20261228/index.html": {
+      "archive": "clay-world-el-trazo-entre-dos-20261228-1205.zip",
+      "archive_sha256": "bf547f8039807d0b9c3949703a2fb6f709340efc50499afbf155e7d7c23c025f",
+      "member": "public-port/index.html",
+      "sha256": "1e40af6e3aa2a184ad91209a591c800de1ce7361f82f7210dda05e03e876cfb3",
+      "git_blob_sha1": "983f2bbafbaef62d55425eca7a3b21b50818ab2a",
+      "bytes": 7860
+    },
+    "experiments/el-mismo-volumen-20261228/README.md": {
+      "archive": "clay-world-el-mismo-volumen-20261228-1306.zip",
+      "archive_sha256": "ba61d40923b628898a16a29d1886cf59e81266f234ac6fcc6d1c1c93ea21f692",
+      "member": "public-port/README.md",
+      "sha256": "b8b8ec35140c86bab5e4a536fcbebfe6c279d78f06346c2a08cbf9d5fdec581b",
+      "git_blob_sha1": "9d3a9493dad598e2c6e1d4dfb89f6f2a3c92a460",
+      "bytes": 430
+    },
+    "experiments/el-mismo-volumen-20261228/index.html": {
+      "archive": "clay-world-el-mismo-volumen-20261228-1306.zip",
+      "archive_sha256": "ba61d40923b628898a16a29d1886cf59e81266f234ac6fcc6d1c1c93ea21f692",
+      "member": "public-port/index.html",
+      "sha256": "5ed88ec4aded6c24442803262200387d1c1b656eca7520bc5355f8957c009e5f",
+      "git_blob_sha1": "98130c7ea1bbfa80b24fcccb2ebc6d54b8e2bd0e",
+      "bytes": 7262
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/README.md": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/README.md",
+      "sha256": "54926bce3416043bb58dc2416f7091912f464f295f1f79505a7fd19053ce77c3",
+      "git_blob_sha1": "1fe1a9e4593c38806ab58748b223804daa08935c",
+      "bytes": 1280
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/build.py": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/build.py",
+      "sha256": "ca5c638ef08aa0783dc8aa5d5f5601f0152022d78d292ecb1bc419bf394ee6e5",
+      "git_blob_sha1": "bf8837cdc377c24632aa5cccb590dafc3ae4cf53",
+      "bytes": 1533
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/export_geometry.py": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/export_geometry.py",
+      "sha256": "15b1cb6278bbe480371ddbbb25b014ffac209d4764e13c737f70db3f8963fea2",
+      "git_blob_sha1": "4e825f2089be5c88ebdbbe1653fef47b2957e356",
+      "bytes": 799
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/index.html": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/index.html",
+      "sha256": "99066b493a164b027e56e13cc20388498533b3ceaf658d34b99c23d3004480b2",
+      "git_blob_sha1": "a2665c4a6594b95cb85e247869bdf44ab7b2c2d4",
+      "bytes": 232277
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/installation.jpg": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/installation.jpg",
+      "sha256": "3deba4714fdb6611457342be712112364cfe060feeeacf40913af32547813048",
+      "git_blob_sha1": "c01fb4bd129aea8158a0a51d681f731463d202f5",
+      "bytes": 173288
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/mask-0.png": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/mask-0.png",
+      "sha256": "7b9fa83b3d927ca8dc69e74787ae1d25b823461168697f1e4fdf58830c7d7702",
+      "git_blob_sha1": "dddcee8f4b3fb0c2d7851b53ae1d4cae351bb64c",
+      "bytes": 1160
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/mask-1.png": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/mask-1.png",
+      "sha256": "224ceb212974faac1c5675006ea101d4c111c9b64e524f1cb2cb6a4522e762a4",
+      "git_blob_sha1": "333da9abf19aa45d10e0e259fc13441f549406cd",
+      "bytes": 2451
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/render.py": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/render.py",
+      "sha256": "30a8f956eb215ee7317daecb9e029fae50bcae2fb1b66f4de60f25343d2b5bb3",
+      "git_blob_sha1": "6b72800bc81c4e764e9e20e36a4402aa77281535",
+      "bytes": 5164
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/sculpture.obj": {
+      "archive": "clay-world-el-mismo-volumen-dos-luces-20261228-1406.zip",
+      "archive_sha256": "5c1ba2eeedb4bc00f2b0092d2565443cca3cf16a461b644bf8507c383eaf2a71",
+      "member": "public-port/sculpture.obj",
+      "sha256": "1645cfe9aeee76424488f4aabc57705381317c5029cc918d1a561396c0c58383",
+      "git_blob_sha1": "d0a47541e6d870562d367794ccc6d81a9406769d",
+      "bytes": 2632685
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/README.md": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/README.md",
+      "sha256": "7075881ac67612d39e4ea7141e80098135cb307d1c1b5bc651a84a16883802db",
+      "git_blob_sha1": "aa0338e60042faab5eeca83ecb1df30dc7dc0c4c",
+      "bytes": 2023
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/build.py": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/build.py",
+      "sha256": "4d911a50603268caf18b599313b6a46ac65fe200a2fdb4697d6a5713ee4a173f",
+      "git_blob_sha1": "621d51848a74d2ba611cc5170006ca21f92b17ae",
+      "bytes": 1174
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/index.html": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/index.html",
+      "sha256": "c55501b3cdfd772ba2bc8b49d67f82646b97a7c77d054f4ac7ba24ffcfdc7bca",
+      "git_blob_sha1": "b2a222cd9235409673d754a3f94da329e761db8c",
+      "bytes": 133308
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/01.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/01.svg",
+      "sha256": "2ef6fe8d736b57e765780cfeb044fed3a6280b15eb33afd08b7bbc99cb8cda20",
+      "git_blob_sha1": "974f9ac213e1b3a6eb5f76d4095f31c035db4047",
+      "bytes": 1130
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/02.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/02.svg",
+      "sha256": "1d3ad50ca4b63cd233bac0c730ab1f59c612b08dc911830a3e71425ed0ddd48e",
+      "git_blob_sha1": "7658c9ee677ff7ff6ecf564bfb5bf2b7ec530f52",
+      "bytes": 756
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/03.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/03.svg",
+      "sha256": "451b8fd0a58bbea331b3885bb4d08f889daa84e6f1afdd9cc9a14b4f901758e7",
+      "git_blob_sha1": "4165fc785a03c2f814051b6661d5e006da54db4c",
+      "bytes": 728
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/04.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/04.svg",
+      "sha256": "21cef46734966498c8e7b6811c2115e33ef05c071df067ddb8d70d782c278d12",
+      "git_blob_sha1": "93f38eeedd400c4ec7b220e191c69c7846b683a6",
+      "bytes": 728
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/05.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/05.svg",
+      "sha256": "bf74ba8932266d64cf7eb497f5fc8e86277b4b61ab22c2ff299e7f166f051d4a",
+      "git_blob_sha1": "a98c16028e232b4730d051f96167a3bfb0362cf4",
+      "bytes": 742
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/06.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/06.svg",
+      "sha256": "a1275ecd984beb660023c8974aec3ad7580b54b0fe0d79494ad3e7d28761cc6a",
+      "git_blob_sha1": "8512705644ba321e25f119d1e58f2a9b80c71790",
+      "bytes": 756
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/07.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/07.svg",
+      "sha256": "eaea29a1e3dd217c4e3dac1bb93db37141d01029f8efe7e101af506fcf89b0cd",
+      "git_blob_sha1": "c13955d8be87e1eb851414478fdfcfc7800670d2",
+      "bytes": 1036
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/08.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/08.svg",
+      "sha256": "c62139cebd3db4ff1027931835cd3fc163b6101b417a1941301eae44c48468a1",
+      "git_blob_sha1": "86cd8e6398e449b3e692f1c4d0a6d2543d12092f",
+      "bytes": 798
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/09.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/09.svg",
+      "sha256": "9cfd65a25e20a5b444c18840e7e113ee06c464eae4964974ba716e24344663fa",
+      "git_blob_sha1": "4648a901f70d990f09f4bb7b5f69d59221597d62",
+      "bytes": 812
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/10.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/10.svg",
+      "sha256": "d4a818ec0bdf78b90584f90815fcb5c720626fd1867a208ac9b85f843f50185b",
+      "git_blob_sha1": "2eae1296d08ef493341e38f8f44cef6b173a4fdb",
+      "bytes": 854
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/11.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/11.svg",
+      "sha256": "40aed1824842f5d3cacef7ba0f4e73a43709723caacbd14ee581f425ebd4c2fb",
+      "git_blob_sha1": "a7abf1eea16c1ad6d0e017dfa5c442793745a2a1",
+      "bytes": 910
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/12.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/12.svg",
+      "sha256": "bc70631c62ad2e5879ce056bd9cb5a3b4b478a5979152a268dd58f3e888dcc29",
+      "git_blob_sha1": "23f78a1ec7bfafe9d1baef6a3d0c16fe6598b00e",
+      "bytes": 1022
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/13.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/13.svg",
+      "sha256": "3609871976e15e45a358c67f4958bd963262a8efb1232eaf580cb1f0e993b296",
+      "git_blob_sha1": "eaf5bc8ce4160d4737c08c73c6ecfac0e713c98b",
+      "bytes": 1090
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/14.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/14.svg",
+      "sha256": "00e5e2dda86ffd9a3e4b45af557fe9c1355903ad425d746d30b46d58c91ec120",
+      "git_blob_sha1": "a8fafc9c7403b752dae6e590be9174c284db5a7b",
+      "bytes": 1620
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/15.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/15.svg",
+      "sha256": "87c30aefa231108633b2484a6dbd10c5356ffbf90a6dd4343fbead7e84b479bd",
+      "git_blob_sha1": "9f5c74937cfea9302ce17588bfdd50df5dde0176",
+      "bytes": 1466
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/16.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/16.svg",
+      "sha256": "00d341de29c2c3e3a476c6ff8dfe5819d8db9c85f36ac41283000676ad99cd4e",
+      "git_blob_sha1": "f2b6c3d76b3d9421aa10ae653a3616a8d7eba669",
+      "bytes": 1508
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/17.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/17.svg",
+      "sha256": "94d5b658c829c87be6a8155240160d8d3a19e4efb92ff1c0110f4f99753a7676",
+      "git_blob_sha1": "31ad4712a3efacfee4abcd86be7e88e2f18ffd9c",
+      "bytes": 1576
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/18.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/18.svg",
+      "sha256": "9f581d8c6d9ff87e32ce5222074ea1cd015ca7f792fbbb9abfb7618dd76f3567",
+      "git_blob_sha1": "e33a4d5f115eb25ac7beb29de041fcd36c6d1131",
+      "bytes": 1870
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/19.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/19.svg",
+      "sha256": "1e299c8c7c9de1f987cc81e9e5152a7026a930713088f882086b120298912e7c",
+      "git_blob_sha1": "f00787d2c48389b5d8d24b0b6ed94a4b742aca6b",
+      "bytes": 2444
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/20.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/20.svg",
+      "sha256": "54cfa8f944c479fe0955e6e7776b9ebcbbeba68ce6c1f38cc631a4042c64a24f",
+      "git_blob_sha1": "bd3998f43f64b6171632871691fec3eba31c273b",
+      "bytes": 1876
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/21.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/21.svg",
+      "sha256": "01b6631f9fdc0ba41c41c41fbfbe4c9f604eb7f9388d1044c88a46fddde45374",
+      "git_blob_sha1": "7d7a1139d016475ab455060eef8e944aab1e4db8",
+      "bytes": 1666
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/22.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/22.svg",
+      "sha256": "82c6ddfe1add07c48cdcb01affa1edc121ebd752b3a1cfac17f90f1cf9b96ff0",
+      "git_blob_sha1": "d4157482beb4ec812090da230633a43d52c0eb60",
+      "bytes": 1384
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/23.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/23.svg",
+      "sha256": "04bbcf80fd2d4b47a2b9041fc71c6a77a7acb38dcf07f22de455e6a151219f7a",
+      "git_blob_sha1": "674f862142f74aed4960e15d639e47acc8abac81",
+      "bytes": 1480
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/24.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/24.svg",
+      "sha256": "d68d78dc3c5e00d88d8ff0c81feede5aa3b967ae374a8efc4440928d3e9d86f8",
+      "git_blob_sha1": "5b8c73d000f4630d05554566ae028312b36005b3",
+      "bytes": 1282
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/25.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/25.svg",
+      "sha256": "c45fe697a1cc5590b12653efcfb15588ef93dcdc65e1cac559adec8dbcd4dfc5",
+      "git_blob_sha1": "6764459f0b713700dab722e9d5fa3538710262e5",
+      "bytes": 960
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/26.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/26.svg",
+      "sha256": "dae4d638f510eb6aeaf641150b5a3b96165241c86786261d048da425749f46e0",
+      "git_blob_sha1": "492a1c8ac66d92d8530a5e7f1f07021da7de78b0",
+      "bytes": 1058
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/27.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/27.svg",
+      "sha256": "2082363ab779d44456fa900fd651249208645fc43fd46507cb31319ea2101217",
+      "git_blob_sha1": "161bd39db4489b3c6fae8c52391cd3360f7d89f2",
+      "bytes": 1044
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/28.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/28.svg",
+      "sha256": "211f2af25875ec9e76a74d6f3a2fc7ba75c272c9b6868aa080403f10fb9e25d7",
+      "git_blob_sha1": "6651b282520d094961eb07b554ff50695c91fa09",
+      "bytes": 988
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/29.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/29.svg",
+      "sha256": "f7c000b5a7d5a9b4384c021bd55cc90c1c7953f61274b5d8b5509632277d4dab",
+      "git_blob_sha1": "fec75e422b12462ce15db617972d458c3509d6e6",
+      "bytes": 974
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/30.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/30.svg",
+      "sha256": "48947ca35e1c3ab7aac46ecf5e4083f8f7b777c45f988116ed58e57d39094785",
+      "git_blob_sha1": "77e8943f10c71786da4b38db968149219e9fd5f9",
+      "bytes": 974
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/31.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/31.svg",
+      "sha256": "ac2b1053840c3d00b5610d57180eca2ca2e9d0faacf97c48ac6580277f3e18e2",
+      "git_blob_sha1": "06f7fc1510afee3428636e3b926da10540f3aa45",
+      "bytes": 974
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/32.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/32.svg",
+      "sha256": "4777fbb7aec27a9da7263995a95e93487129c096fab15063cf0e39a069c3bea0",
+      "git_blob_sha1": "edc4956bc46170e09caacf10397e88fbcf4d6f63",
+      "bytes": 988
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/33.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/33.svg",
+      "sha256": "7fb7f52e714ef5b36da3775c0dff294388a8c0ff75c7f19101df41c5998afc65",
+      "git_blob_sha1": "96da2049009d04e24349a2853a931447b46a0f60",
+      "bytes": 974
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/34.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/34.svg",
+      "sha256": "016d9b7293cf754854666f393df4588ae3252534720d8d2dcd742fe250e200b4",
+      "git_blob_sha1": "59da8242e4e180977eedcf34bde992771e782189",
+      "bytes": 890
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/35.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/35.svg",
+      "sha256": "3fb891fc129f009b20ed4a4bc1d503809ed672c464d3a086e9d23d0950bf3132",
+      "git_blob_sha1": "958ecdf7ce030912738ef9352afb46ed129a0b53",
+      "bytes": 862
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/36.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/36.svg",
+      "sha256": "508538b5ddecedb48554c5e1be2844e06afc034cb546084229479722cd87c022",
+      "git_blob_sha1": "88b421613c4643fae50ecbde827f017ed9a3e1d5",
+      "bytes": 666
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/37.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/37.svg",
+      "sha256": "a686b3a4ee084c21fd0349dd67c7b279194489f473e88364e0abf4a03271413c",
+      "git_blob_sha1": "3a24680d23bbf4b8d39c5d0f838212d7b2be513c",
+      "bytes": 526
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/layers/38.svg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/layers/38.svg",
+      "sha256": "d31cb36cb5789cc5da43f4fb0ba03965e18896caadeea6dbc5008f61ffdf9f1a",
+      "git_blob_sha1": "a0ff3ac0a0ab5d36ab7e1be12b172a3ed5e2dfdd",
+      "bytes": 346
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/maquette.jpg": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/maquette.jpg",
+      "sha256": "bc42ce8937858df957ef67eef9707a8e421ac5af07b78e9e6c6e78d5969c437d",
+      "git_blob_sha1": "a718a8c174cbd97509819f558c46e404e53a195a",
+      "bytes": 99245
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/maquette.py": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/maquette.py",
+      "sha256": "dc3fbbbd13743cd9b45a889f732e429c6946f515e94e3ff4585343f95ff0a2e0",
+      "git_blob_sha1": "98df0140688e00c4fe18ad947a094e2fe820d998",
+      "bytes": 6924
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/mask-0.png": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/mask-0.png",
+      "sha256": "7b9fa83b3d927ca8dc69e74787ae1d25b823461168697f1e4fdf58830c7d7702",
+      "git_blob_sha1": "dddcee8f4b3fb0c2d7851b53ae1d4cae351bb64c",
+      "bytes": 1160
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/mask-1.png": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/mask-1.png",
+      "sha256": "224ceb212974faac1c5675006ea101d4c111c9b64e524f1cb2cb6a4522e762a4",
+      "git_blob_sha1": "333da9abf19aa45d10e0e259fc13441f549406cd",
+      "bytes": 2451
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/projection-0.png": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/projection-0.png",
+      "sha256": "b236b76dcbc11196a82cfc4003df917dfe843371b9d8c8c0344b67dc37587033",
+      "git_blob_sha1": "5a0ef27ef2bbf1bc7d271dd60957463b06acbbcb",
+      "bytes": 957
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/projection-1.png": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/projection-1.png",
+      "sha256": "d5d0f108ff7b8210a3b89f5744a074ebbee1cbed4d786b62e0b597887f388cb7",
+      "git_blob_sha1": "c19928c89ebec805c711bf887f45b3b57205944b",
+      "bytes": 1110
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/render.py": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/render.py",
+      "sha256": "30a8f956eb215ee7317daecb9e029fae50bcae2fb1b66f4de60f25343d2b5bb3",
+      "git_blob_sha1": "6b72800bc81c4e764e9e20e36a4402aa77281535",
+      "bytes": 5164
+    },
+    "experiments/el-mismo-volumen-dos-luces-20261228/maquette/results.json": {
+      "archive": "clay-world-dos-luces-maquette-20261228-1506.zip",
+      "archive_sha256": "da18d638b3e3dfe3138fcb119427d367851332385729c95c4c6970b7419e523b",
+      "member": "public-port/results.json",
+      "sha256": "ac7e032fa26d99ad8f93844f46a146d0bf7baed427de8b531b12f97b75cb6f6f",
+      "git_blob_sha1": "498ed9648b194194584251cc49450b1a26940a93",
+      "bytes": 5277
+    },
+    "experiments/la-frecuencia-ausente-20261228/README.md": {
+      "archive": "clay-world-la-frecuencia-ausente-20261228-1606.zip",
+      "archive_sha256": "4ff9188415c54a004b384f3729019481517c6f8f9c10b3ae64b732b191a6c645",
+      "member": "public-port/README.md",
+      "sha256": "909a8843601064590d07abdcdb7d4bf6d3efb37682b63414005b65a76b7c8104",
+      "git_blob_sha1": "ccc2c65ae1b220487b9f3d1048a05d721b11fdd0",
+      "bytes": 315
+    },
+    "experiments/la-frecuencia-ausente-20261228/audio.mp3": {
+      "archive": "clay-world-la-frecuencia-ausente-20261228-1606.zip",
+      "archive_sha256": "4ff9188415c54a004b384f3729019481517c6f8f9c10b3ae64b732b191a6c645",
+      "member": "public-port/audio.mp3",
+      "sha256": "10ee4203ac7e8497ad656f8c9986db39815f5fb903971b72adc9b353209cce27",
+      "git_blob_sha1": "c97c83f8916bed972894cd293c179cb139a9da01",
+      "bytes": 1969884
+    },
+    "experiments/la-frecuencia-ausente-20261228/build.py": {
+      "archive": "clay-world-la-frecuencia-ausente-20261228-1606.zip",
+      "archive_sha256": "4ff9188415c54a004b384f3729019481517c6f8f9c10b3ae64b732b191a6c645",
+      "member": "public-port/build.py",
+      "sha256": "78b1e4cfa6815bca8d061ccfe94f9da3d639b18b8973a92dd461d4acf694e8fa",
+      "git_blob_sha1": "0d84edeff543ff6e3eb3e56e787ed9fb3907ed24",
+      "bytes": 4873
+    },
+    "experiments/la-frecuencia-ausente-20261228/index.html": {
+      "archive": "clay-world-la-frecuencia-ausente-20261228-1606.zip",
+      "archive_sha256": "4ff9188415c54a004b384f3729019481517c6f8f9c10b3ae64b732b191a6c645",
+      "member": "public-port/index.html",
+      "sha256": "5e5e1486f32f25e08cbaaf623ad54e04ca44205b391d91fcb35e01bd488d8410",
+      "git_blob_sha1": "5006854c2dec9935fa5d498fc188fb8599d1d7dc",
+      "bytes": 2627339
+    },
+    "experiments/antes-de-apagar-20261228/README.md": {
+      "archive": "clay-world-antes-de-apagar-20261228-1705.zip",
+      "archive_sha256": "65f03774700f77cfa7585717012513161eec173b5c1ca7bf4091ce0d87bb27ba",
+      "member": "public-port/README.md",
+      "sha256": "ece7928dbc682b6b1c37fa76bd3491d646f012aa26ae36d1d4369e4330177912",
+      "git_blob_sha1": "a22dfd9ba4ac132058512faaba1c68ba35e719b7",
+      "bytes": 456
+    },
+    "experiments/antes-de-apagar-20261228/index.html": {
+      "archive": "clay-world-antes-de-apagar-20261228-1705.zip",
+      "archive_sha256": "65f03774700f77cfa7585717012513161eec173b5c1ca7bf4091ce0d87bb27ba",
+      "member": "public-port/index.html",
+      "sha256": "55c3173a82c06a5f95b0a53968c8e1e7baede2fe68d554957033de291a98911a",
+      "git_blob_sha1": "5b71a1700a74f45c30e06ee66026418fa62ad13e",
+      "bytes": 8462
+    },
+    "experiments/hasta-que-cede-20261228/README.md": {
+      "archive": "clay-world-hasta-que-cede-20261228-1805.zip",
+      "archive_sha256": "51a7ffb751a1df4beb3fcc310c1a159e75c83ddc36bf4ae9319f0f96deb3fe31",
+      "member": "public-port/README.md",
+      "sha256": "4977115a32cc2f8ab842d5f85e80f149da30d2fe2f2aa0d881d25cbe957f4626",
+      "git_blob_sha1": "faa0b49dc4a41307bb4a98bd2cd312322716a583",
+      "bytes": 524
+    },
+    "experiments/hasta-que-cede-20261228/index.html": {
+      "archive": "clay-world-hasta-que-cede-20261228-1805.zip",
+      "archive_sha256": "51a7ffb751a1df4beb3fcc310c1a159e75c83ddc36bf4ae9319f0f96deb3fe31",
+      "member": "public-port/index.html",
+      "sha256": "8956fd9b42b3519c243370db079636d607a7fe9c8c32cf84ad3fe1b4e6bdd51f",
+      "git_blob_sha1": "e3c3b09b773fc9f31d10acdf627c2bca568dac06",
+      "bytes": 5715
+    },
+    "experiments/la-segunda-mano-20261228/README.md": {
+      "archive": "clay-world-la-segunda-mano-20261228-1905.zip",
+      "archive_sha256": "0b97393163801f85103b5dc5518a1ba4b22851d30fd5ab58997dd6d06a9e13ae",
+      "member": "public-port/README.md",
+      "sha256": "5ad7988cc0d91babd0cedc790e75372bf01a19d04f38781ec0fa419b2ba5eaaa",
+      "git_blob_sha1": "ab4a95565be51313bdd999da9c2ebe3f07934518",
+      "bytes": 440
+    },
+    "experiments/la-segunda-mano-20261228/index.html": {
+      "archive": "clay-world-la-segunda-mano-20261228-1905.zip",
+      "archive_sha256": "0b97393163801f85103b5dc5518a1ba4b22851d30fd5ab58997dd6d06a9e13ae",
+      "member": "public-port/index.html",
+      "sha256": "f72d11718127f0d92af003100f07bef6d97871609541acff3b540b342809e164",
+      "git_blob_sha1": "33ce724602a0b9f34f0a9bb945581078f98bdf5b",
+      "bytes": 6662
+    },
+    "experiments/tres-maneras-de-caer-20261228/README.md": {
+      "archive": "clay-world-tres-maneras-de-caer-20261228-2005.zip",
+      "archive_sha256": "e0c4935f82a9f225f2a1762c35c04ec4190b11e79423423b44505447cb5e3a91",
+      "member": "public-port/README.md",
+      "sha256": "45e7b6115b4d0dff810a5ca8447222809a4c1bda51cf5941d0dafb9273fc551d",
+      "git_blob_sha1": "8c629047f1af9feda672873bae92e80b44d23418",
+      "bytes": 387
+    },
+    "experiments/tres-maneras-de-caer-20261228/audio.mp3": {
+      "archive": "clay-world-tres-maneras-de-caer-20261228-2005.zip",
+      "archive_sha256": "e0c4935f82a9f225f2a1762c35c04ec4190b11e79423423b44505447cb5e3a91",
+      "member": "public-port/audio.mp3",
+      "sha256": "88a1b01e247c390f7fe6673a2b4849d61c06f032757d2dc62e59273d779ae25c",
+      "git_blob_sha1": "dff5a302228b120c726f5df4edcc9cd451305881",
+      "bytes": 2257649
+    },
+    "experiments/tres-maneras-de-caer-20261228/build.py": {
+      "archive": "clay-world-tres-maneras-de-caer-20261228-2005.zip",
+      "archive_sha256": "e0c4935f82a9f225f2a1762c35c04ec4190b11e79423423b44505447cb5e3a91",
+      "member": "public-port/build.py",
+      "sha256": "cc8339a1352c81d6605a7a33159953dfeab9d7d8865e73e6d69ccf426039b4eb",
+      "git_blob_sha1": "375c539e56593d8cb412d060ba62f9208eb04ed2",
+      "bytes": 4965
+    },
+    "experiments/tres-maneras-de-caer-20261228/index.html": {
+      "archive": "clay-world-tres-maneras-de-caer-20261228-2005.zip",
+      "archive_sha256": "e0c4935f82a9f225f2a1762c35c04ec4190b11e79423423b44505447cb5e3a91",
+      "member": "public-port/index.html",
+      "sha256": "90a95c7c8e56e15d0eb4dd2ff717d45f94286b8f6eac1ee89984b4ef7e03d3f5",
+      "git_blob_sha1": "f9145d63275179bc508370e7b17dab0a36f68626",
+      "bytes": 3010923
+    },
+    "experiments/tres-maneras-de-caer-20261228/score.json": {
+      "archive": "clay-world-tres-maneras-de-caer-20261228-2005.zip",
+      "archive_sha256": "e0c4935f82a9f225f2a1762c35c04ec4190b11e79423423b44505447cb5e3a91",
+      "member": "public-port/score.json",
+      "sha256": "de80a6fd3ae7ff62b0457bbefe0336ea3de8d3ecfc5d27e7e532438f16b27cd0",
+      "git_blob_sha1": "837439fcc7f8c55bbca1b4da61504eaf61b0533b",
+      "bytes": 20358
+    },
+    "experiments/mientras-no-esta-20261228/README.md": {
+      "archive": "clay-world-mientras-no-esta-20261228-2106.zip",
+      "archive_sha256": "158f5ae4512e8a34fdd43f572f8765507d2c2056b41d25cd355500a60ffcf4f3",
+      "member": "public-port/README.md",
+      "sha256": "245c66e055f05a651f1741c8fddb2069e665fc591becff489626882d027ab04c",
+      "git_blob_sha1": "bca4c2e1e2fe347016f86f10fd02c8b8822e8d35",
+      "bytes": 470
+    },
+    "experiments/mientras-no-esta-20261228/index.html": {
+      "archive": "clay-world-mientras-no-esta-20261228-2106.zip",
+      "archive_sha256": "158f5ae4512e8a34fdd43f572f8765507d2c2056b41d25cd355500a60ffcf4f3",
+      "member": "public-port/index.html",
+      "sha256": "0ef848401b955205301bc6cbd460e3c92abe30f5eed0d27fc5cd09fffd202977",
+      "git_blob_sha1": "5bba2fcd71ff68972aaa3797c0aebe02a8117d98",
+      "bytes": 4834
+    },
+    "experiments/el-intervalo-duracion-20261225/README.md": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/el-intervalo-duracion-20261225/README.md",
+      "sha256": "05ccb3113be7664e2312130696f35e500a1efdbaa3a7d8729c0bcf2b8446fd00",
+      "git_blob_sha1": "3fc58503b60325eea6d612f9324b9b9badd872f0",
+      "bytes": 807
+    },
+    "experiments/el-intervalo-duracion-20261225/build.py": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/el-intervalo-duracion-20261225/build.py",
+      "sha256": "99bf56daa9c4c860a005491630162465344c26f300ae77e89be33895d1884323",
+      "git_blob_sha1": "e15150a0a1c9f2cf9078496e6f79ed5abac20168",
+      "bytes": 118
+    },
+    "experiments/el-intervalo-duracion-20261225/preview.html": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/el-intervalo-duracion-20261225/preview.html",
+      "sha256": "a281d3e533c147afeaa39fac7896107ab95c7e058451b8f43dff4aeaa9e42242",
+      "git_blob_sha1": "934ef6f06c32318b0fbbb89d1fc65d02d6466208",
+      "bytes": 6799
+    },
+    "experiments/el-intervalo-duracion-20261225/test_browser.py": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/el-intervalo-duracion-20261225/test_browser.py",
+      "sha256": "0dc39ed0dbb1a9249d2b8d423e7f6fcc2c6e8a81e968807c1bf46c4b81bf8fd8",
+      "git_blob_sha1": "b1258b5cf0ee69b4e9756de0d2432254d24f6580",
+      "bytes": 3611
+    },
+    "experiments/el-intervalo-duracion-20261225/work.html": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/el-intervalo-duracion-20261225/work.html",
+      "sha256": "a281d3e533c147afeaa39fac7896107ab95c7e058451b8f43dff4aeaa9e42242",
+      "git_blob_sha1": "934ef6f06c32318b0fbbb89d1fc65d02d6466208",
+      "bytes": 6799
+    },
+    "experiments/la-talla-20261225/README.md": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/README.md",
+      "sha256": "0d1ccf56035cba50359626f01dd9f29eb421e98710dc52b59abc76de4c09a8a5",
+      "git_blob_sha1": "c183af1f3640367b2c12045d736663d4926d8871",
+      "bytes": 728
+    },
+    "experiments/la-talla-20261225/build.py": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/build.py",
+      "sha256": "6c65aa999b25b699f0b5668e2329211f615af6c3064ace76b96fc349f8449238",
+      "git_blob_sha1": "3ae1159c908bdb1ab963dbd94ca8cb930003e1f0",
+      "bytes": 431
+    },
+    "experiments/la-talla-20261225/preview.html": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/preview.html",
+      "sha256": "25716885b287b46ab53af89592a65c869c5ebd6bf1288d9254af3e0c9c4735bf",
+      "git_blob_sha1": "2a32a28d4809b76c7094acf41146eb0c3c1264a7",
+      "bytes": 8817
+    },
+    "experiments/la-talla-20261225/story.txt": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/story.txt",
+      "sha256": "c489773e3295084717608a389b1c0d436173e3e5e725442d5199f0ae41db74e4",
+      "git_blob_sha1": "953ef22eb4324dfee28d0d6b181bf5efb9942fc7",
+      "bytes": 6736
+    },
+    "experiments/la-talla-20261225/template.html": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/template.html",
+      "sha256": "7ade56cc2b00b3405163877e83015c6d4db1d972e0c45510dbad50c8dc951dd6",
+      "git_blob_sha1": "d78702d16e2a24f351ad3cbdc3770d21c5e7a4b6",
+      "bytes": 1081
+    },
+    "experiments/la-talla-20261225/test_browser.py": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/test_browser.py",
+      "sha256": "0d2b72de5bb5bedac82caa3c6aec37b8100bc5fee9412d5c470f6e176e662440",
+      "git_blob_sha1": "5cac3fe5a2c223f30f4e73db393772f65b0df004",
+      "bytes": 1493
+    },
+    "experiments/la-talla-20261225/test_model.py": {
+      "archive": "clay-world-two-prebuilt-gallery-ports-20261225-1255.zip",
+      "archive_sha256": "107bf66e3098d24eb666c5d4b500392750e175bfced669d1ecea78c9fcfe6273",
+      "member": "experiments/la-talla-20261225/test_model.py",
+      "sha256": "2b074fee5cfb6b30f1ae70916738bf9a21f04f13680e980ebf9eba80a74825a0",
+      "git_blob_sha1": "f70d29469330aa4ff76eb9ed271aec1ccda46e97",
+      "bytes": 797
+    },
+    "experiments/el-cuerpo-de-la-frase-20261228/source/build.py": {
+      "archive": "clay-world-el-cuerpo-de-la-frase-20261228-1106.zip",
+      "archive_sha256": "18e24921886121c971bd846d0aeab7e8202f86c4558e3eecaf9fab3e5ea0f168",
+      "member": "build.py",
+      "sha256": "93a66cb053076b5c7fe4ef3f2369456f537e6c69d9ee85f42e714013e5fbd538",
+      "git_blob_sha1": "376e19bedb0166a51207e029175ea4c4105613e5",
+      "bytes": 6658
+    },
+    "experiments/el-cuerpo-de-la-frase-20261228/source/score.csv": {
+      "archive": "clay-world-el-cuerpo-de-la-frase-20261228-1106.zip",
+      "archive_sha256": "18e24921886121c971bd846d0aeab7e8202f86c4558e3eecaf9fab3e5ea0f168",
+      "member": "score.csv",
+      "sha256": "3a9dfd705d39457fe0fd654276e0df5d486ca1ecb5bb7cc1bce448e8b7b16615",
+      "git_blob_sha1": "24f11c853827d8b2c3e608b35b29e8f33ec344f1",
+      "bytes": 4721
+    },
+    "experiments/la-materia-que-queda-20261228/README.md": {
+      "archive": "clay-world-la-materia-que-queda-20261228-2206.zip",
+      "archive_sha256": "408f89048f8e1a1886ba964b56ee0629741ad3580c2ccbf3afe9e8f4de068a34",
+      "member": "public-port/README.md",
+      "sha256": "e1665f97454b288a55c8b137c9a6d157c78122f66a67bee851993463f62c5e61",
+      "git_blob_sha1": "187fbfbe375e4ff1d4c7247f5803bcac5b1ac298",
+      "bytes": 440
+    },
+    "experiments/la-materia-que-queda-20261228/index.html": {
+      "archive": "clay-world-la-materia-que-queda-20261228-2206.zip",
+      "archive_sha256": "408f89048f8e1a1886ba964b56ee0629741ad3580c2ccbf3afe9e8f4de068a34",
+      "member": "public-port/index.html",
+      "sha256": "515f994284fdcc4a5e3828a42f6875b8051f70aa69c1f6130058eab1b496670f",
+      "git_blob_sha1": "4fbab75a7d84a0314164e81c9e1c95e40014efef",
+      "bytes": 5722
+    },
+    "experiments/parte-de-escucha-20261226/README.md": {
+      "archive": "clay-world-parte-de-escucha-20261226-0005.zip",
+      "archive_sha256": "90486635bf4ada8be90f27796f64560eaaf95830ea977e36573896aab9cb1b71",
+      "member": "public-port/experiments/parte-de-escucha-20261226/README.md",
+      "sha256": "e65a4ef84325ec83ec90cfb14f04eb267302c2778cfe319d6b0e9f30faa1df55",
+      "git_blob_sha1": "c0133bc5a3413ed94d9f21c6ef7f8db8b0b59064",
+      "bytes": 1291
+    },
+    "experiments/parte-de-escucha-20261226/build.py": {
+      "archive": "clay-world-parte-de-escucha-20261226-0005.zip",
+      "archive_sha256": "90486635bf4ada8be90f27796f64560eaaf95830ea977e36573896aab9cb1b71",
+      "member": "public-port/experiments/parte-de-escucha-20261226/build.py",
+      "sha256": "00bc688e997a8e6a82c93f995ff42b4edad2d1bda68b8749ad6bfbc1406d41f7",
+      "git_blob_sha1": "d96b649be11a41c09aacc942376a307bb3c632bb",
+      "bytes": 3284
+    },
+    "experiments/parte-de-escucha-20261226/player.html": {
+      "archive": "clay-world-parte-de-escucha-lab-switching-20261226-0023.zip",
+      "archive_sha256": "f19b82916e439941a1ba46f5caa5243361bf467ede88df73ff8ee1cdbb7fb631",
+      "member": "alternative-source/player.html",
+      "sha256": "ac792c1ab4ed3d59962c7067c1e1bf344c8cc75a658fa2708ea8a5b224beb799",
+      "git_blob_sha1": "d9abe04535619ff09ef7932f2a999c97d4bdd0ac",
+      "bytes": 4394
+    },
+    "experiments/parte-de-escucha-20261226/score.json": {
+      "archive": "clay-world-parte-de-escucha-20261226-0005.zip",
+      "archive_sha256": "90486635bf4ada8be90f27796f64560eaaf95830ea977e36573896aab9cb1b71",
+      "member": "public-port/experiments/parte-de-escucha-20261226/score.json",
+      "sha256": "db24d79440165d7576e05b11b7a86be1b4e4a11e8560b53f8261db384c402651",
+      "git_blob_sha1": "be7341d126c5687f55d072ef4d6488ff8894fb11",
+      "bytes": 931
+    },
+    "experiments/parte-de-escucha-20261226/preview.html": {
+      "archive": "clay-world-parte-de-escucha-20261226-0005.zip",
+      "archive_sha256": "90486635bf4ada8be90f27796f64560eaaf95830ea977e36573896aab9cb1b71",
+      "sha256": "12728bcf3d96120974af7b7bf80ef3b642a2b159ae203a6bdfb22aca43f89ccb",
+      "git_blob_sha1": "c0c591561df84cafeb0f8f9240e439ce8bdcf113",
+      "bytes": 11808387,
+      "note": "Exact selected preview reproduced from approved player and original rendered audio, verified against Development reference. No private evidence files transferred."
+    }
+  },
+  "packing": "Large and binary reviewed files use the existing restore_assets.py format; restored bytes are exact. Preview paths refer to reviewed standalone HTML. No private archives or logs."
+}

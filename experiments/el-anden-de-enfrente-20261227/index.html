@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>El andén de enfrente</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171b1b;color:#d3d3c7;font:14px system-ui,sans-serif}main{max-width:1280px;margin:0 auto;padding:clamp(12px,3vw,42px)}h1{font-weight:400;letter-spacing:.04em;font-size:clamp(16px,2vw,23px);margin:0 0 18px}canvas{display:block;width:100%;height:auto;aspect-ratio:12/7;background:#343936}footer{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}button{font:inherit;color:inherit;background:transparent;border:1px solid #555e59;padding:8px 13px;border-radius:2px;min-width:82px}button:focus-visible,input:focus-visible{outline:2px solid #cfbb87;outline-offset:4px}input{flex:1;min-width:80px;accent-color:#9da49a}output{font-variant-numeric:tabular-nums;color:#a6aba0}small{display:block;color:#a6aba0;margin-top:18px;line-height:1.5}
+</style></head><body><main><h1>El andén de enfrente</h1><canvas id="film" width="1200" height="700" role="img" aria-label="Un tren detenido frente a un andén nocturno. A través de sus ventanas se ven pasajeros. El tren se aleja lentamente y deja a la vista el andén."></canvas><footer><button id="play">Ver</button><input id="seek" type="range" min="0" max="76" step="0.1" value="0" aria-label="Posición en la película"><output id="time">0:00 / 1:16</output></footer><small>Película silenciosa · 76 segundos</small></main><script>
+'use strict';
+const c=document.querySelector('canvas'),g=c.getContext('2d'),W=1200,H=700,D=76;
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function path(pts,col){g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(p=>g.lineTo(...p));g.closePath();g.fillStyle=col;g.fill()}
+function line(pts,col,w=1){g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(p=>g.lineTo(...p));g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()}
+function ellipse(x,y,rx,ry,col,rot=0){g.beginPath();g.ellipse(x,y,rx,ry,rot,0,Math.PI*2);g.fillStyle=col;g.fill()}
+function grad(x,y,x2,y2,stops){let q=g.createLinearGradient(x,y,x2,y2);stops.forEach(([p,col])=>q.addColorStop(p,col));return q}
+let seed=37219;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+// Fixed ink grain, independently generated, not camera noise.
+const grain=document.createElement('canvas');grain.width=W;grain.height=H;let gg=grain.getContext('2d');let im=gg.createImageData(W,H);for(let i=0;i<im.data.length;i+=4){let v=rnd()<.48?8:238;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=Math.floor(rnd()*15)}gg.putImageData(im,0,0);
+function platform(t){
+ rect(0,0,W,H,grad(0,0,0,H,[[0,'#1c2629'],[.42,'#59615a'],[.8,'#323c3b'],[1,'#161f22']]));
+ // Far wall: enamel tiles in deep shadow, station lights reflected irregularly.
+ rect(0,90,W,330,grad(0,90,0,420,[[0,'#2e3d3d'],[.35,'#828375'],[.72,'#636c62'],[1,'#3b4b49']]));
+ for(let y=114;y<420;y+=25)line([[0,y],[W,y]],'#495650',.65);
+ for(let x=-20;x<W;x+=48)line([[x,94],[x,420]],'#53605a',.7);
+ // Three broad pools of light, deliberately unlike each other.
+ [120,605,1100].forEach((x,i)=>{let q=g.createRadialGradient(x,131,10,x,180,260);q.addColorStop(0,'rgba(241,210,142,.24)');q.addColorStop(1,'rgba(241,210,142,0)');rect(x-270,78,540,350,q);rect(x-55,96,110,5,'#e6d9ad');rect(x-59,92,118,3,'#a1a79a')});
+ rect(0,64,W,20,'#1c282b');rect(0,84,W,5,'#92988a');rect(0,418,W,12,'#a0a08a');rect(0,430,W,48,'#666b5f');rect(0,478,W,8,'#d0bc83');rect(0,486,W,12,'#424d47');
+ for(let x=25;x<W;x+=52){line([[x,438],[x-8,478]],'#505a52',1)}
+ // Poster and its torn corner; no invented real station name.
+ rect(825,162,127,186,'#383f39');rect(830,167,117,176,'#c6bb90');path([[830,167],[947,167],[947,252],[890,234],[830,272]],'#9d594a');path([[844,280],[936,257],[936,325],[844,325]],'#68796b');path([[925,343],[947,322],[947,343]],'#666b5f');
+ for(let i=0;i<4;i++)rect(845,288+i*7,49+(i%2)*23,2,'#bcbda5');
+ // Fixed bench and a lone waiting figure beyond the train.
+ rect(407,352,178,13,'#263b3a');rect(400,332,191,11,'#31433f');rect(418,361,7,56,'#263430');rect(568,361,7,56,'#263430');
+ // The waiting passenger takes a seat only after the carriage clears.
+ let walk=smooth((t-61)/7),sit=smooth((t-68.5)/2.8),x=676-134*walk;
+ let stepping=(walk>0&&walk<1)?Math.sin((t-61)*5.5)*9:0,tilt=Math.sin(t*.42)*1.1;
+ g.save();g.translate(x,0);ellipse(-3,417,30+sit*5,5,'#45514b');
+ let hip=342+sit*18, knee=383+sit*4;
+ path([[-13,hip],[12,hip],[15-22*sit,knee],[7+stepping-14*sit,415],[-2+stepping-14*sit,415],[-5-12*sit,knee],[-12-stepping-29*sit,416],[-22-stepping-29*sit,416],[-19-21*sit,knee]],'#293a3a');
+ g.translate(-7*sit,18*sit);path([[-19,295],[-8,281],[10,282],[25,311],[17,353],[-20,352]],'#827562');ellipse(tilt,270,14,19,'#b19a77',-.1);
+ path([[-16,270],[-17,257],[-9,248],[8,249],[15,258],[13,269],[6,257],[-8,258]],'#303938');line([[-12,307],[-22,329],[-8,340]],'#625d50',7);line([[18,311],[26,332],[13,337]],'#6c6656',7);rect(-9,327,23,13,'#555e55');g.restore();
+ // Pillars and shadows behind the train, not moving with it.
+ for(let x of [34,752,1175]){rect(x,86,28,337,'#283a39');rect(x+2,86,6,337,'#829083');rect(x+28,86,6,337,'#46534d');path([[x,419],[x+32,419],[x+72,476],[x+4,476]],'#535e54')}
+ // Tracks under foreground train.
+ rect(0,498,W,202,grad(0,498,0,700,[[0,'#2c3633'],[1,'#151e21']]));
+ for(let i=-40;i<W;i+=77)path([[i,548],[i+27,548],[i+42,635],[i+6,635]],'#424741');rect(0,546,W,7,'#8b8d7f');rect(0,554,W,9,'#394541');rect(0,626,W,9,'#92968a');rect(0,636,W,8,'#283332');
+}
+function person(x,y,kind,t){g.save();g.translate(x,y);let nod=Math.sin(t*.6+x)*1.1;
+ if(kind===0){ // Sleeper, head tipped toward the glass.
+ path([[-43,84],[-36,27],[-18,11],[12,16],[33,47],[42,91]],'#52564c');path([[-22,16],[-2,8],[13,22],[15,50],[-9,62]],'#6b705e');g.save();g.translate(-10,0);g.rotate(-.24+nod*.008);ellipse(0,0,17,22,'#bf9e76');path([[-18,2],[-19,-13],[-6,-24],[13,-18],[17,-4],[7,-12],[-7,-10],[-11,2]],'#3b4139');line([[-7,3],[-1,4]],'#695c4b',1.3);g.restore();line([[28,55],[5,71],[-19,65]],'#434d44',12);
+ }else if(kind===1){ // Reader: shoulders and paper form a single angular silhouette.
+ path([[-36,86],[-26,30],[-10,13],[14,14],[34,42],[38,86]],'#694e48');ellipse(2,0,17,22,'#c0a284',.08);path([[-16,-1],[-18,-14],[-10,-23],[7,-23],[17,-10],[17,4],[10,-12],[-6,-14]],'#48443c');line([[-10,9],[0,12]],'#786a55',1.2);line([[-25,42],[-9,64],[8,61]],'#8a6a57',9);line([[25,46],[34,61],[19,70]],'#896956',9);path([[-12,48],[7,56],[34,48],[29,80],[9,85],[-15,77]],'#d8cba6');line([[7,56],[9,85]],'#a99f82',1);for(let i=0;i<3;i++){line([[-8,58+i*5],[3,62+i*5]],'#a79c83',.8);line([[13,61+i*5],[28,55+i*5]],'#a79c83',.8)}
+ }else if(kind===2){ // Speaker leaning over an aisle.
+ path([[-29,92],[-24,24],[-8,7],[20,14],[42,52],[38,93]],'#3d6563');ellipse(5,0,16,22,'#a77d5e',.17);path([[-11,1],[-13,-12],[-4,-22],[14,-21],[21,-10],[20,2],[12,-11],[-4,-10]],'#293a36');let a=smooth((Math.sin(t*.68)+1)/2);line([[20,38],[43,53],[63,40-16*a]],'#8c6a54',9);ellipse(65,40-16*a,6,4,'#ba9673',-.4);
+ }else if(kind===3){ // Listener, still, profile toward speaker.
+ path([[-34,91],[-28,31],[-9,14],[14,14],[37,49],[40,91]],'#9b8155');ellipse(0,0,16,23,'#c49e7c',-.12);path([[-18,4],[-19,-9],[-13,-23],[8,-24],[17,-16],[18,6],[9,-9],[-4,-11],[-7,8]],'#45443b');path([[-15,-4],[-22,5],[-13,8]],'#c49e7c');line([[-24,42],[-11,64],[8,71]],'#79684d',11);
+ }else{ // A standing passenger in a long coat, partly cut by the door frame.
+ path([[-33,123],[-29,34],[-17,12],[15,11],[30,32],[40,123]],'#475450');ellipse(0,0,16,22,'#b39a7d');path([[-17,0],[-17,-15],[-7,-24],[13,-20],[18,-5],[7,-12],[-7,-10]],'#353d37');line([[-24,43],[-34,67],[-25,94]],'#39443f',9);line([[24,43],[26,62],[12,79]],'#39443f',10);rect(8,79,28,35,'#806c50');line([[12,79],[17,65],[28,79]],'#806c50',3);
+ }g.restore()}
+function windowPane(x,y,w,h,i,t){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();rect(x,y,w,h,grad(x,y,x,y+h,[[0,'#9b997c'],[.25,'#c0b795'],[.68,'#918d71'],[1,'#5b6457']]));
+ // Interior: repeating structural elements with individually composed occupants.
+ rect(x,y+5,w,9,'#e5d6a8');rect(x,y+18,w,6,'#8c967f');rect(x,y+54,w,4,'#566a60');rect(x,y+58,w,1,'#a8ac91');
+ for(let j=0;j<3;j++){let q=x+21+j*(w-42)/2;line([[q,y+24],[q,y+43]],'#777f6b',2);ellipse(q,y+44,4,5,'#b3b39b')}
+ rect(x+7,y+h-56,w-14,45,'#52685e');rect(x+7,y+h-58,w-14,3,'#a8ad93');
+ const u=y+h-98;if(i===0)person(x+w*.38,u,0,t);if(i===1)person(x+w*.58,u+1,1,t);if(i===2){person(x+w*.29,u+4,2,t);person(x+w*.78,u+3,3,t)}if(i===3){rect(x+w*.22,y+h-47,w*.26,27,'#6d6652');line([[x+w*.25,y+h-47],[x+w*.3,y+h-62],[x+w*.43,y+h-62],[x+w*.46,y+h-47]],'#6d6652',4)}if(i===4)person(x+w*.77,u-30,4,t);if(i===5)person(x+w*.57,u+7,0,t);if(i===6){person(x+w*.2,u,3,t);person(x+w*.79,u+4,1,t)}
+ // Reflections remain attached to glass. They obscure rather than illuminate faces.
+ path([[x+9,y],[x+42,y],[x+w*.57,y+h],[x+w*.43,y+h]],'rgba(213,228,205,.10)');path([[x+w*.67,y],[x+w*.79,y],[x+w,y+h*.61],[x+w,y+h*.9]],'rgba(227,221,181,.095)');rect(x,y,w,4,'rgba(28,45,43,.6)');g.restore();line([[x,y+h],[x,y],[x+w,y],[x+w,y+h]],'#192f31',7);line([[x,y+h],[x+w,y+h]],'#809085',3)}
+function train(t){
+ // One continuous move, with acceleration at departure and a long platform hold.
+ let u=clamp((t-14)/45),dist=2250*(u*u*(1.55-.55*u));let off= -dist;
+ g.save();g.translate(off,Math.sin(t*2.3)*.35*smooth(u*8));const X=-115,Y=177,TW=2285;
+ ellipse(X+TW*.48,551,TW*.49,22,'rgba(13,22,24,.46)');rect(X,489,TW,45,'#222f31');
+ for(let j=0;j<8;j++){ellipse(X+85+j*270,524,35,31,'#222b2e');ellipse(X+85+j*270,524,18,17,'#43504d')}
+ // Carriage body, rightmost tail with a gently rounded end.
+ g.beginPath();g.moveTo(X,Y+26);g.lineTo(X+TW-52,Y+26);g.quadraticCurveTo(X+TW,Y+26,X+TW,Y+74);g.lineTo(X+TW,Y+303);g.quadraticCurveTo(X+TW,Y+337,X+TW-36,Y+337);g.lineTo(X,Y+337);g.closePath();g.fillStyle=grad(0,Y,0,Y+337,[[0,'#4b6662'],[.13,'#6f8980'],[.42,'#47736e'],[.77,'#335e5e'],[1,'#263d40']]);g.fill();
+ rect(X,Y+18,TW-54,10,'#263b3c');rect(X,Y+32,TW-18,3,'#a4a998');rect(X,Y+246,TW-4,9,'#b3a37b');rect(X,Y+259,TW-4,4,'#203c3e');rect(X,Y+314,TW-14,4,'#6d8074');
+ for(let i=0;i<7;i++){let x=38+i*306;windowPane(x,235,240,157,i,t);if(i===1||i===4){let dx=x+253;rect(dx,221,42,251,'#365c5b');line([[dx,221],[dx,472],[dx+42,472],[dx+42,221]],'#253f41',2);rect(dx+10,244,22,112,'#858b72');rect(dx+13,248,16,104,'#b1ad91');rect(dx+7,377,5,25,'#b7b9a5')}else {rect(x+251,238,2,220,'#365f5c')}}
+ rect(X+TW-38,246,17,100,'#233e3f');rect(X+TW-28,403,11,9,'#b95848');rect(X+TW-27,418,9,5,'#754b42');
+ // Surface scuffs, deterministic and very faint.
+ seed=950;for(let i=0;i<310;i++){let x=X+rnd()*(TW-20),y=Y+268+rnd()*42;rect(x,y,2+rnd()*24,.6,'rgba(181,190,166,.09)')}
+ g.restore();
+}
+function render(t){platform(t);train(t); // nearest glass/frame stays fixed.
+ rect(0,0,W,24,'#111b1d');rect(0,H-16,W,16,'#111b1d');rect(0,0,13,H,'#111b1d');rect(W-13,0,13,H,'#111b1d');
+ let v=g.createRadialGradient(600,350,240,600,350,690);v.addColorStop(0,'rgba(10,18,20,0)');v.addColorStop(1,'rgba(10,18,20,.28)');rect(0,0,W,H,v);g.drawImage(grain,0,0);
+}
+let pos=0,playing=false,start=0,frame=0;const play=$('#play'),seek=$('#seek'),out=$('#time');function update(){render(pos);seek.value=pos;out.textContent=`${Math.floor(pos/60)}:${String(Math.floor(pos%60)).padStart(2,'0')} / 1:16`}
+function tick(now){if(!playing)return;pos=clamp((now-start)/1000,0,D);update();if(pos>=D){playing=false;play.textContent='Volver a ver';return}frame=requestAnimationFrame(tick)}
+play.onclick=()=>{if(playing){playing=false;cancelAnimationFrame(frame);play.textContent='Continuar';return}if(pos>=D)pos=0;playing=true;start=performance.now()-pos*1000;play.textContent='Pausa';frame=requestAnimationFrame(tick)};
+seek.oninput=()=>{pos=+seek.value;start=performance.now()-pos*1000;update();if(pos>=D){playing=false;cancelAnimationFrame(frame);play.textContent='Volver a ver'}else if(!playing)play.textContent=pos?'Continuar':'Ver'};update();
+</script></body></html>

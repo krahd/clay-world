@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "archive_sha256": "d8a878ce2f6abfe8dbaa93966f649782f5ad9df678abc58191fec1653a70ca1f",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 1650000,
+      "sha256": "0588400a6e17e9e25049d7e1e93f622acf673090c090c27443a68fcf3ad554ba"
+    },
+    {
+      "name": "part-01.bin",
+      "bytes": 1650000,
+      "sha256": "b998d42d76cd4e55c57eaa264120d58ff53f3c62d5dc96f3e061af3fe5102734"
+    },
+    {
+      "name": "part-02.bin",
+      "bytes": 1019330,
+      "sha256": "db4802d341c70f1f3186dbd4121d7bc22d5a3c2f99c01cb72b8e7fe9d7969f3b"
+    }
+  ],
+  "files": [
+    {
+      "path": "audio.mp3",
+      "bytes": 2221287,
+      "sha256": "215991b99dff96e2d69aa5c1681b8a6a38ca56f1910e7896e4954da1890ae287",
+      "git_blob": "cf7ff61e65a876d9587ea9be2e4a3ad933e0f51d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2962558,
+      "sha256": "733d246e616057874ded5b5f9f6bdfef7b406d2bcf3c8305ed7a7fadc70a4ff4",
+      "git_blob": "02a98ae349de90dac31ba9ff44f242c50e13112e"
+    }
+  ]
+}

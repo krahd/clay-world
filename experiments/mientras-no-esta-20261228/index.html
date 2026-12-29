@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Mientras no está</title>
+<style>
+*{box-sizing:border-box}html{background:#eae6db;color:#302e29;font-family:Georgia,serif}body{margin:0}main{max-width:720px;margin:auto;padding:24px 24px 32px}header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:17px}h1{font-size:19px;font-weight:400;margin:0;letter-spacing:.02em}header span{font-size:11px;color:#605e54;font-family:system-ui,sans-serif;letter-spacing:.10em;text-transform:uppercase}canvas{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:transparent}p{font-size:14px;line-height:1.55;margin:15px auto 0;max-width:490px;color:#514e45;text-align:center}small{display:block;margin:9px auto 0;font:11px/1.4 system-ui,sans-serif;color:#6c685e;text-align:center} @media(max-width:420px){main{padding:18px 13px}header{margin-bottom:13px}h1{font-size:17px}canvas{max-height:66vh}} 
+</style></head><body><main><header><h1>Mientras no está</h1><span>2026</span></header><canvas id="surface" width="960" height="1120" role="img" aria-label="Una superficie de papel con una pequeña incisión oscura."></canvas><p>Deje esta página abierta y vaya a otra. Vuelva cuando quiera.</p><small>La superficie se modifica al regresar. No se conserva ningún dato al cerrar o recargar.</small></main>
+<script>
+'use strict';
+const c=document.getElementById('surface'), ctx=c.getContext('2d'), W=c.width,H=c.height;
+// One persistent surface per page. The only input is elapsed hidden time.
+// No storage, network, device sensors, clock-of-day or user identification.
+function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+const random=rng(4187);
+ctx.fillStyle='#d8d1be';ctx.fillRect(0,0,W,H);
+// Paper grain: material, not a decorative UI texture.
+const pix=ctx.getImageData(0,0,W,H);for(let i=0;i<pix.data.length;i+=4){let a=(random()+random()+random()-1.5)*14;pix.data[i]+=a;pix.data[i+1]+=a;pix.data[i+2]+=a*.82;}ctx.putImageData(pix,0,0);
+// Asymmetric cross section: contours share a geological fault, not independent rings.
+const N=480;
+function shape(t,r){let f=1+.13*Math.sin(3*t+.8)+.095*Math.sin(5*t-1.6)+.045*Math.sin(9*t+2)+.035*Math.sin(17*t-1.2);let fault=.16*Math.exp(-Math.pow(Math.atan2(Math.sin(t-2.05),Math.cos(t-2.05))/.22,2));let rr=r*(f-fault);return [460+Math.cos(t)*rr*390+32*r*r+18*Math.sin(2*t)*r,566+Math.sin(t)*rr*455-36*r*r+42*Math.cos(2*t+.5)*r];}
+function contour(r,reverse=false,offset=0){for(let i=0;i<=N;i++){let t=(reverse?N-i:i)/N*Math.PI*2;let p=shape(t,r+offset*Math.sin(31*t+17*r));if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);}ctx.closePath();}
+function line(r,color,width,offset=0){ctx.beginPath();contour(r,false,offset);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+let radius=.018, hiddenAt=document.hidden?performance.now():null, layers=0;
+ctx.fillStyle='#252d30';ctx.beginPath();contour(radius);ctx.fill();line(radius,'#33342e',1.2);
+const palette=['#6c7876','#a5a393','#855e4b','#b4ab92','#4c6264','#d4c4a1','#867c64','#65726c','#a18161'];
+function deposit(seconds){if(!(seconds>0))return;let start=radius;let delta=(1-start)*(1-Math.exp(-.085*Math.log1p(seconds/1.5)));let end=Math.min(.986,start+delta);if(end<=start)return;
+ const rr=rng(881+layers*137), col=palette[layers%palette.length];
+ ctx.beginPath();contour(end);contour(start,true);ctx.fillStyle=col;ctx.fill('evenodd');
+ // Fine intermittent tool marks, restricted to this newly deposited stratum.
+ ctx.save();ctx.beginPath();contour(end);contour(start,true);ctx.clip('evenodd');
+ const count=Math.ceil((end-start)*2300)+35;
+ for(let k=0;k<count;k++){let t=rr()*Math.PI*2,r=start+rr()*(end-start),p=shape(t,r),q=shape(t+.005+rr()*.019,r+.0005*(rr()-.5));ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.strokeStyle=rr()<.47?'rgba(33,42,39,.32)':'rgba(240,231,203,.31)';ctx.lineWidth=.3+rr()*.75;ctx.stroke();}
+ let bands=Math.max(1,Math.floor((end-start)*170));for(let k=1;k<=bands;k++){let r=start+(end-start)*k/(bands+1);line(r,k%3===0?'rgba(26,33,34,.39)':'rgba(234,221,190,.25)',.65+rr()*.6,.0009);}
+ ctx.restore();line(end,'rgba(33,36,35,.77)',1.05,.0006);radius=end;layers++;
+ c.setAttribute('aria-label','Superficie de papel con '+layers+(layers===1?' estrato depositado':' estratos depositados')+' durante las ausencias de esta página.');
+}
+document.addEventListener('visibilitychange',()=>{let now=performance.now();if(document.hidden){if(hiddenAt===null)hiddenAt=now;}else if(hiddenAt!==null){let elapsed=Math.max(0,(now-hiddenAt)/1000);hiddenAt=null;deposit(elapsed);}});
+</script></body></html>

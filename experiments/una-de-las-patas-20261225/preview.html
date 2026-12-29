@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Una de las patas</title>
+<style>
+:root {color-scheme:light; background:#f8f5ed;color:#26251f;font-family:Georgia,'Times New Roman',serif;font-size:100%;}
+*{box-sizing:border-box} body{margin:0} main{max-width:68rem;margin:0 auto;padding:clamp(1.1rem,5vw,5rem) clamp(0.8rem,5vw,4.4rem) 4rem}
+h1{font-size:clamp(1.5rem,3.1vw,2.15rem);font-weight:normal;letter-spacing:-.045em;line-height:1.1;margin:0 0 clamp(2.5rem,7vw,6rem)}
+.poem{font-size:clamp(1rem,1.65vw,1.28rem);line-height:1.55;display:grid;gap:clamp(.85rem,1.8vw,1.45rem)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(1.4rem,7vw,6rem);align-items:baseline;break-inside:avoid}
+.pair p{margin:0;overflow-wrap:break-word;hyphens:auto;max-width:24em}
+.pair p+ p{color:#514b42;}
+.controls{margin-top:4rem;padding-top:.8rem;font: .8rem/1.6 system-ui,sans-serif;color:#5b574e}
+.controls button{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid transparent;padding:.1rem .25rem;cursor:pointer}
+.controls button[aria-pressed=true]{border-bottom-color:currentColor;color:#26251f}
+button:focus-visible{outline:2px solid #625945;outline-offset:3px}
+.poem[data-mode=left] .pair,.poem[data-mode=right] .pair{grid-template-columns:minmax(0,1fr)}
+.poem[data-mode=left] .pair p+ p,.poem[data-mode=right] .pair p:first-child{display:none}
+.poem[data-mode=right] .pair p+ p{color:#26251f}
+.poem[data-mode=left],.poem[data-mode=right]{max-width:31rem}
+@media(max-width:420px){.pair{column-gap:1rem}.poem{line-height:1.45}h1{margin-bottom:2.4rem}}
+@media print{ :root{background:white;color:black;font-size:10pt} main{max-width:none;padding:0} h1{font-size:18pt;margin:0 0 24pt}.poem{font-size:10pt;gap:8pt;line-height:1.35}.pair{column-gap:26pt}.pair p+p{color:#333}.controls{display:none} @page{size:A4;margin:17mm 18mm} }
+</style></head><body><main>
+<h1>Una de las patas</h1>
+<section id="poem" class="poem" data-mode="both" aria-label="Poema a dos voces"><div class="pair"><p>El sábado levanté la mesa de una punta.</p><p>El domingo comí de pie.</p></div>
+<div class="pair"><p>Había que sacar la alfombra sin correr el aparador.</p><p>La mesa se movía cuando apoyaba el cuchillo.</p></div>
+<div class="pair"><p>Del lado de la ventana cayó un papel doblado.</p><p>Era un recibo que había encontrado en el bolsillo de tu saco.</p></div>
+<div class="pair"><p>Lo dejé encima, junto con las monedas.</p><p>Decía que habías comprado dos metros de cable.</p></div>
+<div class="pair"><p>Me llevé el saco puesto.</p><p>En el cajón de abajo está el cable.</p></div>
+<div class="pair"><p>En el taxi me di cuenta de que todavía tenía la llave.</p><p>No cambié la cerradura.</p></div>
+<div class="pair"><p>Volví el lunes temprano.</p><p>El lunes tenía que salir antes de las siete.</p></div>
+<div class="pair"><p>La puse en el buzón de la puerta.</p><p>Oí caer la llave cuando me agaché a atarme los cordones.</p></div>
+<div class="pair"><p>Me quedé un rato en el pasillo.</p><p>Tenía el otro zapato en la mano.</p></div>
+<div class="pair"><p>No toqué el timbre.</p><p>Cuando abrí no había nadie.</p></div>
+<div class="pair"><p>El ascensor estaba en planta baja.</p><p>Dejé el zapato en el piso y fui a la cocina.</p></div>
+<div class="pair"><p>Bajé por la escalera.</p><p>Busqué el recibo entre las monedas.</p></div>
+<div class="pair"><p>En el descanso del primero había una ventana abierta.</p><p>Lo doblé dos veces más.</p></div>
+<div class="pair"><p>Se oía el ruido del agua en alguna parte.</p><p>Tuve que levantar la mesa con la rodilla.</p></div>
+<div class="pair"><p>En la calle busqué la llave en el bolsillo.</p><p>Me senté.</p></div></section>
+<nav class="controls" aria-label="Forma de lectura"><button type="button" aria-pressed="true" data-mode="both">ambas</button> · <button type="button" aria-pressed="false" data-mode="left">izquierda</button> · <button type="button" aria-pressed="false" data-mode="right">derecha</button></nav>
+</main><script>
+const poem=document.getElementById('poem'); const buttons=[...document.querySelectorAll('button[data-mode]')];
+for(const button of buttons) button.addEventListener('click',()=>{poem.dataset.mode=button.dataset.mode;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});
+</script></body></html>

@@ -1,0 +1,2 @@
+# Acta de entrega
+Original Spanish-language stage piece for four performers. Standalone reading edition. No third-party assets, network calls, or sibling dependencies. From this directory run `python -B build.py OUTPUT.html` (Python standard library). Public source is work.txt, build.py and this README. The work is a fictional scene, not an actual meeting transcript. Gallery slug candidate: acta-de-entrega-20261226. Human performance has not been evaluated.

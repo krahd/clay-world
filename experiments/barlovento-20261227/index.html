@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barlovento</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#202522;color:#dfdbce}body{font:14px Georgia,serif;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,1100px)}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#344847}footer{display:flex;align-items:center;gap:14px;margin:12px 0 0;flex-wrap:wrap}h1{font-size:17px;font-weight:normal;margin:0;letter-spacing:.04em}button{font:inherit;color:inherit;background:transparent;border:1px solid #a9ae9f;padding:8px 13px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #edc88d;outline-offset:3px}input{accent-color:#bfad8f;flex:1;min-width:65px}output{font:12px system-ui;font-variant-numeric:tabular-nums;color:#b8b9aa} @media(max-width:480px){body{padding:8px}footer{gap:8px}h1{width:100%}}
+</style></head><body><main><canvas id="painting" width="960" height="720" role="img" aria-label="Paisaje de estuario, con juncos, restos de una cerca, agua oscura y una franja de arena que descubre y cubre la marea."></canvas><footer><h1>Barlovento</h1><button id="play">Ver</button><input id="seek" aria-label="Tiempo de la obra" type="range" min="0" max="108" step="0.1" value="0"><output id="clock">0:00 / 1:48</output></footer></main>
+<script>
+'use strict';
+const W=960,H=720,D=108,cv=document.querySelector('canvas'),c=cv.getContext('2d');
+const play=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock');
+const tau=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const r=rng(40276), rand=(a,b)=>a+(b-a)*r();
+function layer(){let e=document.createElement('canvas');e.width=W;e.height=H;return e}
+const ground=layer(),g=ground.getContext('2d'),grain=layer(),gg=grain.getContext('2d');
+function path(ctx,pts,fill){ctx.beginPath();for(let i=0;i<pts.length;i++)i?ctx.lineTo(...pts[i]):ctx.moveTo(...pts[i]);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function stroke(ctx,pts,color,w=1){ctx.beginPath();for(let i=0;i<pts.length;i++)i?ctx.lineTo(...pts[i]):ctx.moveTo(...pts[i]);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+// A low viewpoint over a silty estuary. No photographic inputs.
+const sky=g.createLinearGradient(0,0,0,252);sky.addColorStop(0,'#343f45');sky.addColorStop(.55,'#697779');sky.addColorStop(1,'#b5a18a');g.fillStyle=sky;g.fillRect(0,0,W,H);
+for(let i=0;i<450;i++){let y=rand(8,239),x=rand(-120,950),l=rand(25,230);g.fillStyle=`rgba(${y>130?'208,188,151':'132,151,151'},${rand(.008,.055)})`;g.fillRect(x,y,l,rand(.25,2.8))}
+function ridge(y,amp,seed,col){const rr=rng(seed),pts=[[0,H]];let yy=y;for(let x=0;x<=W+10;x+=8){yy+= (y-yy)*.12+(rr()-.5)*amp;pts.push([x,yy+5*Math.sin(x*.012+seed)+3*Math.sin(x*.033)])}pts.push([W,H]);path(g,pts,col)}
+ridge(240,7,11,'#62665e');ridge(250,5,22,'#4b5552');ridge(260,4,32,'#384948');
+// Distant bank, pale seam, then the water's ground.
+g.fillStyle='#34494b';g.fillRect(0,266,W,H-266);g.fillStyle='#a79d82';g.fillRect(0,266,W,1);
+const sand=g.createLinearGradient(0,290,0,H);sand.addColorStop(0,'#726f62');sand.addColorStop(.45,'#9d8467');sand.addColorStop(1,'#a98764');
+g.fillStyle=sand;g.fillRect(0,270,W,H-270);
+// Sediment: the water masks this fixed drawing rather than generating a new beach.
+for(let i=0;i<18500;i++){const y=rand(271,H),x=rand(0,W),z=(y-265)/455;let q=rand(0,1);let len=(.7+z*15)*rand(.4,1.8);const hue=q<.22?'51,49,43':q<.55?'213,188,144':'112,88,65';stroke(g,[[x,y],[x+len,y+rand(-.7,.7)*(1+z)]],`rgba(${hue},${rand(.04,.24)})`,rand(.25,.9+z))}
+// Scattered shells and small stones, placed in the intertidal band.
+for(let i=0;i<210;i++){const y=rand(410,730),z=(y-260)/460,x=rand(60,960),s=rand(.35,3.1)*z*z;g.fillStyle=i%5===0?'#c5ac87':'#5b5950';g.beginPath();g.ellipse(x,y,s*1.7,s,rand(-1,1),0,tau);g.fill();g.fillStyle='#c5b18e';g.fillRect(x-s,y-s,s*1.25,.5)}
+// Film grain is spatially fixed, not video noise.
+let pix=gg.createImageData(W,H);for(let j=0;j<pix.data.length;j+=4){let v=r()<.5?0:255;pix.data[j]=pix.data[j+1]=pix.data[j+2]=v;pix.data[j+3]=Math.floor(rand(0,18))}gg.putImageData(pix,0,0);
+// The shore crosses the frame obliquely; the tide itself changes nonlinearly.
+function shore(x,t){let n=x/W;return 425+214*n+23*Math.sin(n*6.8+.7)+13*Math.sin(n*15.5+1.4)+8*Math.sin(n*27+1.8)+44*Math.sin(t/D*Math.PI*1.65-.75)+5*Math.sin(t*.32+n*7)+2*Math.sin(t*.69+n*19)}
+function seam(ctx,t,offset){ctx.beginPath();for(let x=-2;x<=W+3;x+=5){let y=shore(x,t)+offset;x===-2?ctx.moveTo(x,y):ctx.lineTo(x,y)}}
+const waterLines=[];
+for(let i=0;i<2400;i++){let u=r(),v=r(),z=v*v;waterLines.push({x:rand(-100,1060),v:z,l:rand(5,55),p:rand(0,tau),q:rand(0,1),s:rand(.4,1.5)})}
+// A remnant of a fence, its posts fixed in the silt as the water moves.
+const posts=[{x:293,y:483,h:89,w:11,lean:-13},{x:351,y:504,h:53,w:9,lean:6},{x:416,y:526,h:103,w:14,lean:-9},{x:474,y:550,h:28,w:9,lean:-2},{x:548,y:576,h:75,w:13,lean:18}];
+function reflection(t){c.save();seam(c,t,0);c.lineTo(W,265);c.lineTo(0,265);c.closePath();c.clip();
+for(const p of posts){if(p.y>shore(p.x,t))continue;let surface=p.y-Math.min(p.h-5,Math.max(0,shore(p.x,t)-p.y)*.36);for(let j=2;j<p.h*.88;j+=2.7){let y=surface+j,x=p.x+p.lean*(j/p.h)+Math.sin(y*.34+t*.65)*Math.min(7,j*.15),w=p.w*(.35+.6*Math.sin(j*.11+t*.32)**2);stroke(c,[[x-w,y],[x+w,y]],'rgba(22,35,35,.31)',1.8)}}c.restore()}
+function fence(t){for(const p of posts){const wet=p.y<shore(p.x,t),bottom=wet?p.y-Math.min(p.h-5,Math.max(0,shore(p.x,t)-p.y)*.36):p.y;let x=p.x+p.lean*(p.y-bottom)/p.h,y=p.y-p.h,top=p.x+p.lean,w=p.w;
+if(!wet){path(c,[[x-3,bottom],[x+8,bottom+1],[x+30,bottom+7],[x+60,bottom+14],[x+56,bottom+19]],'rgba(56,49,43,.20)')}
+path(c,[[x-w*.52,bottom],[top-w*.55,y+3],[top-w*.14,y],[top+w*.37,y+4],[top+w*.51,y+1],[x+w*.47,bottom]],'#4a4235');
+path(c,[[x-w*.48,bottom],[top-w*.47,y+4],[top-w*.12,y+2],[x-w*.08,bottom]],'#948163');
+stroke(c,[[top+w*.15,y+10],[x+w*.24,bottom-5]],'rgba(181,159,116,.56)',.8);
+stroke(c,[[top-w*.24,y+4],[top-w*.1,y+23],[x-w*.19,bottom-9]],'rgba(56,45,34,.75)',.65);
+if(wet){for(let j=0;j<3;j++){let rx=9+j*7,yy=bottom+j*2.7;c.beginPath();c.ellipse(x+2,yy,rx,1.7+j*.85,0,0,Math.PI);c.strokeStyle='rgba(168,185,165,.25)';c.lineWidth=.8;c.stroke()}}
+}}
+const stems=[];
+function tuft(cx,cy,n,scale,spread){for(let i=0;i<n;i++){let x=cx+rand(-spread,spread),y=cy+rand(-7,8);let h=rand(65,230)*scale;stems.push({x,y,h,b:rand(-45,78)*scale,p:rand(0,tau),w:rand(.55,2.3)*scale,head:r()<.24,leaf:r()<.7,shade:Math.floor(rand(0,4))})}}
+tuft(57,744,47,1.18,71);tuft(130,727,21,.84,48);tuft(237,748,12,.74,36);tuft(878,746,34,1.03,67);tuft(950,711,22,.77,43);tuft(770,754,9,.62,24);
+function water(t){c.save();seam(c,t,0);c.lineTo(W,265);c.lineTo(0,265);c.closePath();c.clip();
+const grad=c.createLinearGradient(0,265,0,H);grad.addColorStop(0,'#526161');grad.addColorStop(.27,'#3a5559');grad.addColorStop(.69,'#29464a');grad.addColorStop(1,'#456366');c.fillStyle=grad;c.fillRect(0,265,W,H-265);
+// Undulating discontinuous marks, denser at the far bank, open in front.
+for(const a of waterLines){let y=269+a.v*425;let z=(y-265)/455;let x=a.x+Math.sin(t*.11+a.p)*z*12+t*.11*z;x=((x+140)%1240)-140;let wave=Math.sin(x*.012+y*.067+t*.53+a.p*.25);y+=wave*(.7+z*6);let l=a.l*(.18+z*1.65);let alpha=(.09+z*.27)*a.s;let col=a.q<.15?'202,170,129':a.q<.51?'154,176,167':a.q<.84?'24,47,49':'91,126,124';stroke(c,[[x,y],[x+l*.45,y+wave*.7],[x+l,y+.6*Math.sin(a.p+t*.4)]],`rgba(${col},${alpha})`,.45+z*1.1)}
+// A reflection of the lighter opening in the sky; not a drawn sun.
+for(let j=0;j<115;j++){let z=j/114,y=276+z*333;let w=12+z*145,xx=542+Math.sin(j*.43+t*.35)*(7+z*36);let s=.025+.15*Math.pow(.5+.5*Math.sin(j*1.91+t*.6),2);stroke(c,[[xx-w*.5,y],[xx+w*.5,y+Math.sin(j)*.8]],`rgba(205,178,136,${s})`,.8+z*1.8)}
+c.restore();
+reflection(t);
+// Wet sand retains a soft dark band at the edge, drawn on top of the fixed sediment.
+for(let k=18;k>=1;k--){seam(c,t,k*.8);c.strokeStyle=`rgba(56,61,54,${.014+(18-k)*.0018})`;c.lineWidth=2.5;c.stroke()}
+for(let j=0;j<4;j++){seam(c,t,-j*4.4);c.strokeStyle=`rgba(178,184,158,${[.65,.16,.10,.07][j]})`;c.lineWidth=j===0?1.2:1;c.stroke()}
+// Small white tongues of foam along the edge, not a continuous outline.
+for(let j=0;j<46;j++){let x=(j*83.72+17*Math.sin(t*.1+j))%W;let y=shore(x,t)-1.5;let len=5+13*(.5+.5*Math.sin(j*7.9+t*.28));if(Math.sin(j*3.7+t*.22)>.06)stroke(c,[[x,y],[x+len*.5,shore(x+len*.5,t)-2.4],[x+len,shore(x+len,t)-1]],'rgba(224,219,189,.45)',1.5)}
+}
+function reeds(t){let colors=['#252e2a','#41443a','#605342','#776347'];for(const s of stems){let w=s.b+(8+20*s.h/230)*Math.sin(t*.78+s.p)+7*Math.sin(t*.29+s.x*.012);let tipx=s.x+w,tipy=s.y-s.h;
+// Rooted stroke, bending chiefly in its upper third.
+c.beginPath();c.moveTo(s.x,s.y);c.bezierCurveTo(s.x+2,s.y-s.h*.38,s.x+w*.18,s.y-s.h*.75,tipx,tipy);c.lineWidth=s.w;c.strokeStyle=colors[s.shade];c.stroke();
+if(s.leaf){let k=.5+.12*Math.sin(s.p),x=s.x+w*k*k,y=s.y-s.h*k,dir=s.p>3?-1:1;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+dir*18,y-22,x+dir*(25+s.h*.18)+w*.32,y-26-s.h*.11);c.lineWidth=s.w*.72;c.stroke();}
+if(s.head){c.beginPath();c.moveTo(tipx,tipy);c.quadraticCurveTo(tipx+w*.09,tipy-9,tipx+w*.15+2,tipy-22);c.lineWidth=s.w*2.5;c.strokeStyle='#4d4637';c.stroke();}}
+}
+function draw(t){c.drawImage(ground,0,0);water(t);fence(t);reeds(t);c.drawImage(grain,0,0);const v=c.createRadialGradient(W*.53,H*.43,H*.25,W*.5,H*.47,H*.79);v.addColorStop(0,'rgba(16,24,23,0)');v.addColorStop(1,'rgba(16,24,23,.25)');c.fillStyle=v;c.fillRect(0,0,W,H)}
+let time=0,playing=false,start=0,raf=0;
+function fmt(x){let k=Math.floor(x+.001);return `${Math.floor(k/60)}:${String(k%60).padStart(2,'0')}`}
+function show(t){time=clamp(t,0,D);draw(time);seek.value=String(time);clock.value=fmt(time)+' / 1:48';play.textContent=playing?'Pausa':time>=D?'Volver a ver':time===0?'Ver':'Continuar'}
+function tick(now){if(!playing)return;const t=(now-start)/1000;if(t>=D){playing=false;show(D);return}show(t);raf=requestAnimationFrame(tick)}
+play.addEventListener('click',()=>{if(playing){playing=false;cancelAnimationFrame(raf);show(time)}else{if(time>=D)time=0;playing=true;start=performance.now()-time*1000;raf=requestAnimationFrame(tick)}});
+seek.addEventListener('input',()=>{let t=Number(seek.value);if(playing){start=performance.now()-t*1000;if(t>=D){playing=false;cancelAnimationFrame(raf)}}show(t)});
+show(0);
+</script></body></html>

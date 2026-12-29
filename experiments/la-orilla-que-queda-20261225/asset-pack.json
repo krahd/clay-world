@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "archive_sha256": "a9172fb20f2f8e1c6bbd0f6de436311fdd74831d7f53b8127c159a516c765362",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 48211,
+      "sha256": "a9172fb20f2f8e1c6bbd0f6de436311fdd74831d7f53b8127c159a516c765362"
+    }
+  ],
+  "files": [
+    {
+      "path": "preview.html",
+      "bytes": 629621,
+      "sha256": "94687945bf70a903fb80b2f79ce90e9230cd26b712293c5da8a257a309e4aa84",
+      "git_blob": "69faece137a7dd755a479a0bd72dd61af831e34b"
+    }
+  ]
+}

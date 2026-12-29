@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La hora de salir</title><style>
+*{box-sizing:border-box}html{background:#292925;color:#dedad1;color-scheme:dark}body{margin:0;min-height:100svh;display:grid;place-items:center;font:13px/1.5 system-ui,sans-serif}main{width:min(960px,100%);padding:clamp(8px,2vw,20px)}canvas{display:block;width:100%;height:auto;background:#c7bca2}footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}h1{font-size:13px;font-weight:400;letter-spacing:.04em;margin:0 auto 0 0}button{font:inherit;color:inherit;background:transparent;border:1px solid #817e73;padding:5px 10px;border-radius:2px;cursor:pointer}button:focus-visible{outline:2px solid #f2d4a2;outline-offset:2px}output{font-variant-numeric:tabular-nums;color:#bbb6aa;min-width:5em;text-align:right}details{font-size:12px;color:#bbb6aa;max-width:65ch}summary{cursor:pointer}p{margin:.5em 0}
+</style><main><canvas width="960" height="640" aria-label="Dibujo animado de una explanada vista desde arriba. Personas atraviesan el espacio, esperan y se encuentran. Las sombras se extienden hacia abajo y a la derecha."></canvas><footer><h1>La hora de salir</h1><button id="play">Pausa</button><button id="restart">Volver al comienzo</button><output id="clock">0:00 / 1:36</output></footer><details><summary>Sobre la pieza</summary><p>Dibujo animado, 96 segundos, sin sonido. Las figuras, sus recorridos y sus sombras son dibujados por código. No se registran datos ni se usan imágenes externas.</p></details></main><script>
+'use strict';
+const c=document.querySelector('canvas'),g=c.getContext('2d'),W=960,H=640,D=96;
+const play=document.querySelector('#play'),restart=document.querySelector('#restart'),clock=document.querySelector('#clock');
+const rng=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const R=rng(82026);const ground=document.createElement('canvas');ground.width=W;ground.height=H;const b=ground.getContext('2d');
+b.fillStyle='#c7bba2';b.fillRect(0,0,W,H);
+// Uneven paper/paving tone; no photographed material.
+for(let j=0;j<220;j++){let x=R()*W,y=R()*H,r=35+R()*170;let q=b.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,R()<.5?'rgba(91,73,45,.035)':'rgba(253,243,209,.055)');q.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=q;b.fillRect(x-r,y-r,2*r,2*r)}
+for(let j=0;j<38000;j++){let x=R()*W,y=R()*H;b.fillStyle=R()<.57?'rgba(68,55,38,.075)':'rgba(255,244,216,.16)';b.fillRect(x,y,.5+R()*1.1,.45+R()*.8)}
+// Sparse expansion joints, with small irregular offsets and accumulated grit.
+for(let k=0;k<5;k++){let y=64+k*142;b.beginPath();b.moveTo(0,y);for(let x=48;x<=W;x+=48)b.lineTo(x,y+(R()-.5)*1.1);b.strokeStyle='rgba(80,67,49,.23)';b.lineWidth=.75;b.stroke();for(let j=0;j<110;j++){let x=R()*W;b.fillStyle='rgba(74,58,40,.11)';b.fillRect(x,y+(R()-.5)*5,R()*2+.4,.65)}}
+for(let k=0;k<5;k++){let x=116+k*212;for(let j=0;j<4;j++){let y=64+j*142,xx=x+(j%2)*80;b.strokeStyle='rgba(80,67,49,.14)';b.lineWidth=.65;b.beginPath();b.moveTo(xx,y);b.lineTo(xx+.5,y+142);b.stroke()}}
+// A building just beyond the upper edge casts a broad, static shadow.
+b.fillStyle='rgba(60,62,54,.21)';b.beginPath();b.moveTo(0,0);b.lineTo(393,0);b.lineTo(565,104);b.lineTo(0,104);b.closePath();b.fill();
+b.fillStyle='rgba(70,62,48,.13)';b.fillRect(0,0,W,12);b.fillStyle='rgba(250,239,208,.28)';b.fillRect(0,12,W,1);
+// The score is in seconds and absolute scene coordinates; stationary waypoints are intentional.
+const paths=[
+// A woman waits near the upper edge, changes her position, then leaves with another person.
+{tone:'#62483c',size:1.02,bag:1,p:[[0,208,123],[7,221,135],[25,221,135],[28,233,147],[48,233,147],[53,242,157],[59,290,204],[76,578,364],[94,1000,472]]},
+{tone:'#39434a',size:1.06,bag:0,p:[[27,1050,60],[36,800,99],[52,294,154],[57,246,149],[60,276,180],[77,583,353],[95,1006,459]]},
+// Early transverse passers, deliberately unrelated to one another.
+{tone:'#4c4a3d',size:.97,bag:1,p:[[-2,-32,280],[5,138,272],[16,404,265],[30,727,247],[42,1010,232]]},
+{tone:'#77664a',size:1.03,bag:0,p:[[2,1010,530],[17,662,455],[27,435,408],[44,-65,352]]},
+{tone:'#42433c',size:.92,bag:0,p:[[7,370,-45],[20,403,185],[34,502,426],[46,563,694]]},
+{tone:'#71634d',size:1.05,bag:1,p:[[10,402,-35],[23,438,179],[36,530,416],[49,602,691]]},
+{tone:'#363e3c',size:1.01,bag:0,p:[[15,1000,170],[25,766,194],[39,510,251],[50,268,348],[61,-50,412]]},
+{tone:'#85664c',size:.94,bag:1,p:[[17,815,685],[29,702,486],[45,645,218],[54,618,-41]]},
+// Three people come out of the building, stay talking; their arrivals and departures differ.
+{tone:'#4f5750',size:1.05,bag:0,p:[[19,115,-35],[26,151,149],[31,172,185],[54,172,185],[61,153,191],[65,148,245],[77,158,410],[91,67,691]]},
+{tone:'#504742',size:.97,bag:1,p:[[22,88,-40],[30,144,187],[34,146,199],[50,146,199],[55,129,196],[66,-40,264]]},
+{tone:'#90765a',size:1.02,bag:0,p:[[25,204,-37],[34,195,204],[47,195,204],[52,186,211],[68,186,211],[76,226,352],[91,386,680]]},
+// The lower diagonal offers a counter-rhythm.
+{tone:'#4d4b44',size:1.09,bag:0,p:[[31,-45,582],[43,206,500],[56,458,433],[72,755,408],[84,1010,386]]},
+{tone:'#6f6552',size:.96,bag:1,p:[[33,-41,598],[46,212,516],[59,479,444],[74,762,426],[86,1010,404]]},
+{tone:'#394645',size:1.02,bag:0,p:[[37,853,-36],[48,778,186],[63,704,372],[79,611,680]]},
+{tone:'#78634c',size:1.04,bag:0,p:[[48,1010,290],[60,754,285],[74,474,272],[79,357,261],[86,195,288],[96,-37,310]]},
+{tone:'#4e4640',size:.99,bag:1,p:[[51,-50,378],[63,219,375],[74,426,364],[88,713,323],[100,1000,294]]},
+// A pair crosses paths with people who have already been waiting.
+{tone:'#575a50',size:.98,bag:0,p:[[60,289,-42],[70,306,163],[77,333,260],[85,420,386],[96,610,690]]},
+{tone:'#88664c',size:1.01,bag:1,p:[[65,1000,641],[77,765,523],[87,575,442],[101,276,340]]},
+{tone:'#404841',size:1.08,bag:0,p:[[68,707,-36],[77,675,140],[85,650,222],[100,615,500]]},
+{tone:'#716b54',size:.93,bag:1,p:[[72,680,-37],[82,652,155],[88,621,236],[104,588,505]]},
+{tone:'#4e4940',size:1.02,bag:0,p:[[80,-40,160],[89,164,168],[100,384,184]]},
+{tone:'#76634b',size:1.01,bag:1,p:[[83,1012,110],[94,786,124],[106,522,163]]}
+];
+const ease=x=>x*x*(3-2*x);
+function sample(a,t){let p=a.p;if(t<p[0][0]||t>p.at(-1)[0])return null;let i=0;while(i<p.length-2&&t>p[i+1][0])i++;let u=p[i],v=p[i+1],s=(t-u[0])/(v[0]-u[0]),dx=v[1]-u[1],dy=v[2]-u[2],dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);if(dist<.01){let prev=p[Math.max(0,i-1)];angle=Math.atan2(u[2]-prev[2],u[1]-prev[1]);if(i===0||Math.hypot(u[1]-prev[1],u[2]-prev[2])<.01)angle=1.2;}let startStop=i===0||Math.hypot(u[1]-p[i-1][1],u[2]-p[i-1][2])<.01;let endStop=i===p.length-2||Math.hypot(v[1]-p[i+2][1],v[2]-p[i+2][2])<.01;let f=s; // short acceleration near pauses, avoiding a whole-segment ease
+const ramp=.16;if(startStop&&s<ramp)f=s*s/(2*ramp);else if(startStop)f=s-ramp/2;if(endStop&&s>1-ramp)f-=Math.pow(s-(1-ramp),2)/(2*ramp);f/=1-(startStop?ramp/2:0)-(endStop?ramp/2:0);let speed=dist/(v[0]-u[0]);if(startStop)speed*=Math.min(1,s/ramp);if(endStop)speed*=Math.min(1,(1-s)/ramp);return {x:u[1]+f*dx,y:u[2]+f*dy,angle,speed};}
+// A separate score for attention: people can face somewhere other than their next destination.
+// Radians refer to the same image plane as walking. The score eases into and out of each gesture.
+const attention={
+0:[[7,25,-.25,.18],[28,48,-.12,.38],[48,53,.30,.55]],
+8:[[31,54,1.05,.18]],
+9:[[34,50,-.22,.14]],
+10:[[34,47,-2.36,.17],[52,68,-2.03,.24]]
+};
+function angleMix(a,b,x){return a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*x;}
+function facing(a,q,i,t){
+  // Anticipate a turn slightly instead of snapping at the exact waypoint.
+  let before=sample(a,t-.32),after=sample(a,t+.32),ang=q.angle;
+  if(before&&after&&Math.hypot(after.x-before.x,after.y-before.y)>.8)ang=Math.atan2(after.y-before.y,after.x-before.x);
+  for(const [u,v,dir,amplitude] of attention[i]||[]){
+    if(t<u||t>v)continue;
+    let envelope=ease(Math.min(1,(t-u)/1.5,(v-t)/1.5));
+    let glance=dir+amplitude*Math.sin((t-u)*.48+i*.9)+.055*Math.sin(t*1.7+i);
+    ang=angleMix(ang,glance,envelope);
+  }
+  return ang;
+}
+function ellipse(x,y,rx,ry,fill){g.fillStyle=fill;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
+function drawPerson(a,q,i,t){const {x,y,speed}=q,angle=facing(a,q,i,t),s=a.size,walk=Math.min(1,speed/14),phase=t*(5.5+(i%5)*.28)+i*1.7,step=Math.sin(phase)*4.0*walk;const shift=Math.sin(t*.7+i)*.5*(1-walk);
+// Projected shadow: body head and legs share an oblique afternoon light direction.
+const sx=35*s,sy=25*s;g.save();g.translate(x,y);g.rotate(Math.atan2(sy,sx));g.scale(s,s);g.fillStyle='rgba(50,49,39,.20)';g.beginPath();g.moveTo(-1,-3.0);g.lineTo(12,-4.2);g.lineTo(22,-6.0);g.quadraticCurveTo(29,-7,34,-3.6);g.lineTo(36,-3.2);g.bezierCurveTo(36,-7.2,45,-6.5,46,-1);g.bezierCurveTo(48,4,40,8,36,3.2);g.lineTo(34,3.7);g.quadraticCurveTo(28,7,22,6.1);g.lineTo(12,4.3);g.lineTo(1,3.0);g.lineTo(10,0.4);g.closePath();g.fill();if(a.bag){g.fillStyle='rgba(50,49,39,.12)';g.fillRect(18,3.6,9,5.2)}g.restore();
+g.save();g.translate(x+shift,y);g.rotate(angle);g.scale(s*1.10,s*1.10);
+// Paired foot marks, asymmetric arm and bag positions; a small overhead cut-paper figure.
+ellipse(-1+step,-3.6,3.5,1.9,'#403b31');ellipse(-1-step,3.6,3.5,1.9,'#403b31');
+ellipse(-.6,-5.2,4.5,2.0,a.tone);ellipse(-.6,5.2,4.5,2.0,a.tone);ellipse(-.6,0,5.0,6.2,a.tone);
+if(a.bag){g.fillStyle=i%2?'#887651':'#514b3b';g.fillRect(-5.5,5.2,7.1,4.4);g.strokeStyle='#5b5041';g.lineWidth=.65;g.beginPath();g.moveTo(-4.4,5.6);g.lineTo(0,1.2);g.stroke()}
+const quiet=1-walk, headTurn=quiet*(.17*Math.sin(t*.61+i*1.23)+.10*Math.sin(t*1.33+i));
+const hx=2*Math.cos(headTurn),hy=2*Math.sin(headTurn);
+ellipse(hx,hy,3.7,3.9,i%4===0?'#9e8968':'#5b5040');ellipse(hx+.7,hy-.9,2.2,1.9,i%4===0?'#b39c7a':'#726047');g.restore();}
+function render(t){g.drawImage(ground,0,0);let active=paths.map((a,i)=>({a,i,q:sample(a,t)})).filter(z=>z.q).sort((a,b)=>a.q.y-b.q.y);for(const z of active)drawPerson(z.a,z.q,z.i,t);let sec=Math.floor(t);clock.value=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / 1:36`;}
+let time=0,last=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;function sync(){play.textContent=playing?'Pausa':time>=D?'Reproducir':'Continuar'}function frame(ms){if(playing){if(last!==null)time=Math.min(D,time+Math.min(.1,(ms-last)/1000));if(time>=D){playing=false;sync()}render(time)}last=ms;requestAnimationFrame(frame)}play.addEventListener('click',()=>{if(time>=D)time=0;playing=!playing;last=null;sync();render(time)});restart.addEventListener('click',()=>{time=0;last=null;render(time);sync()});document.addEventListener('visibilitychange',()=>{last=null});
+// Local deterministic sampling for preservation and review; no network or persistence.
+window.clayReview={render:t=>{playing=false;time=Math.max(0,Math.min(D,t));sync();render(time)},sample:(i,t)=>sample(paths[i],t),facing:(i,t)=>{let q=sample(paths[i],t);return q?facing(paths[i],q,i,t):null},count:paths.length,duration:D};render(0);sync();requestAnimationFrame(frame);
+</script></html>

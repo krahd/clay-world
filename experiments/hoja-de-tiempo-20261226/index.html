@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoja de tiempo</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;background:#d8d5cc;color:#282720}body{margin:0;min-height:100svh;display:grid;place-items:center;font:14px system-ui,sans-serif}main{width:min(1080px,100%);padding:clamp(12px,3vw,36px)}header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font:normal 22px Georgia,serif;margin:0 0 12px}canvas{width:100%;height:auto;display:block;background:#eee7d7;box-shadow:0 5px 25px #332c2020}footer{margin-top:16px}button{font:inherit;color:inherit;background:transparent;border:1px solid #756e60;padding:9px 13px;border-radius:2px;cursor:pointer}button:hover{background:#e6e1d6}button:focus-visible{outline:2px solid #8d402a;outline-offset:3px}#state{font-variant-numeric:tabular-nums;color:#5f584c}#controls{display:flex;gap:8px;flex-wrap:wrap}p{font:13px Georgia,serif;color:#615b50;margin:14px 0 0;max-width:60ch} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main><header><h1>Hoja de tiempo</h1><span id="state" aria-live="polite">I</span></header><canvas id="paper" width="1000" height="700" role="img" aria-label="Estampa de dos hojas suspendidas, impresa por una abertura que recorre la imagen."></canvas><footer><div id="controls"><button id="start">Imprimir</button><button id="direction">De izquierda a derecha</button><button id="finish">Ver estampa</button></div><span>64 segundos · sin sonido</span></footer><p>Dos hojas se mueven durante la impresión. La abertura recoge un lugar distinto en cada instante. El mismo movimiento queda repartido en el papel en sentidos contrarios.</p></main>
+<script>
+'use strict';
+const W=1000,H=700,N=250,DURATION=64,step=W/N;
+const canvas=document.getElementById('paper'),c=canvas.getContext('2d');
+const scratch=document.createElement('canvas');scratch.width=W;scratch.height=H;const s=scratch.getContext('2d');
+const state=document.getElementById('state'),start=document.getElementById('start'),dir=document.getElementById('direction'),finish=document.getElementById('finish');
+let direction=1, count=0, run=false, started=0, frame=0, elapsed=0;
+const mix=(a,b,t)=>Math.round(a+(b-a)*t);
+const color=(a,b,t)=>`rgb(${a.map((v,i)=>mix(v,b[i],Math.max(0,Math.min(1,t)))).join(',')})`;
+// Orthographic projection with a small oblique vertical component. All sheets share the same space.
+function project(p){return [500+p[0]+.10*p[2],353+p[1]-.18*p[2]];}
+function sheet(id,u,v,t){
+ const a=t*Math.PI*2;
+ const yaw=id===0 ? -.55+a+.28*Math.sin(a-.65) : .88-a+.24*Math.sin(2*a+.58);
+ const twist=id===0 ? .48*Math.sin(a*2+.6) : -.54*Math.sin(a*2-.4);
+ const lean=id===0 ? -.14+.21*Math.sin(a+.3) : .18+.24*Math.sin(a-1.1);
+ const w=id===0?304:320,h=id===0?455:397;
+ const x=(u-.5)*w, y=(v-.5)*h;
+ const angle=yaw+twist*(v-.5);
+ const curl=(id===0?31:43)*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)*(1+.6*Math.sin(a+(id?1:0)));
+ const xx=x*Math.cos(angle)-curl*Math.sin(angle), zz=x*Math.sin(angle)+curl*Math.cos(angle);
+ const cx=(id===0?-157:152)+(id===0?76:-92)*Math.sin(a+id*1.6);
+ return [cx+xx*Math.cos(lean)-y*Math.sin(lean), (id===0?-18:33)+xx*Math.sin(lean)+y*Math.cos(lean),zz+(id===0?-10:22)+24*Math.sin(a+id)];
+}
+function path(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();}
+function line(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}
+function paper(ctx){ctx.fillStyle='#eee7d7';ctx.fillRect(0,0,W,H);}
+function scene(t){
+ paper(s);
+ // A single register line, invariant under the scan, anchors the shifting sheets.
+ s.strokeStyle='#8f8877';s.lineWidth=.75;line(s,[[94,90],[906,90]]);
+ s.strokeStyle='#b3aa97';line(s,[[94,610],[906,610]]);
+ const cells=[],U=24,V=36;
+ for(let id=0;id<2;id++){
+  const grid=Array.from({length:V+1},(_,j)=>Array.from({length:U+1},(_,i)=>sheet(id,i/U,j/V,t)));
+  for(let j=0;j<V;j++)for(let i=0;i<U;i++){
+   const pts=[grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i]];
+   const a=pts[0],b=pts[1],d=pts[3];
+   const nx=(b[1]-a[1])*(d[2]-a[2])-(b[2]-a[2])*(d[1]-a[1]);
+   const nz=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);
+   const norm=Math.hypot(nx,nz)||1;
+   const face=nz>=0;
+   const light=.44+.43*Math.abs((nz*.85-nx*.52)/norm);
+   const base=id===0?(face?[204,202,177]:[147,158,146]):(face?[196,104,68]:[144,77,54]);
+   const shade=color(base,id===0?[249,243,220]:[238,180,135],light);
+   cells.push({pts:pts.map(project),z:pts.reduce((acc,p)=>acc+p[2],0)/4,id,i,j,shade,face});
+  }
+ }
+ cells.sort((a,b)=>a.z-b.z);
+ for(const q of cells){
+  const {pts,id,i,j,shade,face}=q;path(s,pts);s.fillStyle=shade;s.fill();s.strokeStyle=shade;s.lineWidth=.65;s.stroke();
+  // The drawing is ruled on the material, not composited in screen coordinates.
+  s.lineWidth=id===0?.65:.7;s.strokeStyle=id===0?'rgba(37,57,52,.72)':'rgba(75,31,20,.64)';
+  if(j%2===0)line(s,[pts[0],pts[1]]);
+  if(i===3||i===20||i===0||i===23){s.lineWidth=i===0||i===23?1:.85;line(s,i===23?[pts[1],pts[2]]:[pts[0],pts[3]]);}
+  if(j===0||j===35){s.lineWidth=1;line(s,j===0?[pts[0],pts[1]]:[pts[3],pts[2]]);}
+  if(id===0&&i===12){s.strokeStyle='#a64b36';s.lineWidth=1.6;line(s,[pts[0],pts[3]]);}
+  if(id===1&&j===18){s.strokeStyle='#eec99c';s.lineWidth=2.1;line(s,[pts[0],pts[1]]);}
+ }
+}
+function blank(){paper(c);c.strokeStyle='#b5a992';c.lineWidth=.7;line(c,[[94,90],[906,90]]);line(c,[[94,610],[906,610]]);count=0;elapsed=0;}
+function add(k){const x=(direction===1?k:N-1-k)*step;scene((k+.5)/N);c.drawImage(scratch,x,0,step,H,x,0,step,H);}
+function advance(target){target=Math.min(N,Math.max(count,target));while(count<target){add(count++);}}
+function update(now){if(!run)return;elapsed=Math.min(DURATION,(now-started)/1000);advance(Math.floor(elapsed/DURATION*N));if(elapsed>=DURATION){advance(N);run=false;start.textContent='Reimprimir';state.textContent=direction===1?'I · completa':'II · completa';return;}frame=requestAnimationFrame(update);}
+function stop(){run=false;cancelAnimationFrame(frame);}
+function begin(){stop();blank();run=true;started=performance.now();start.textContent='Pausa';state.textContent=direction===1?'I':'II';frame=requestAnimationFrame(update);}
+start.onclick=()=>{if(run){stop();start.textContent='Continuar';}else if(elapsed>0&&count<N){run=true;started=performance.now()-elapsed*1000;start.textContent='Pausa';frame=requestAnimationFrame(update);}else begin();};
+dir.onclick=()=>{stop();direction*=-1;blank();dir.textContent=direction===1?'De izquierda a derecha':'De derecha a izquierda';start.textContent='Imprimir';state.textContent=direction===1?'I':'II';};
+finish.onclick=()=>{stop();advance(N);elapsed=DURATION;start.textContent='Reimprimir';state.textContent=direction===1?'I · completa':'II · completa';};
+blank();
+// Sampled initial print, not an autoplay or a separate image.
+advance(N);elapsed=DURATION;start.textContent='Imprimir';state.textContent='I · completa';
+</script></html>

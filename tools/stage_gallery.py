@@ -96,8 +96,19 @@ def stage(qualified, site, sha, run):
                 continue
             if prebuilt is not None:
                 assert prebuilt in ('preview.html', 'index.html')
-                assert hashlib.sha256((source / prebuilt).read_bytes()).hexdigest() == expected
-                publish_preview(source / prebuilt, gallery, slug, expected, record, cache)
+                preview = source / prebuilt
+                if preview.is_file():
+                    assert hashlib.sha256(preview.read_bytes()).hexdigest() == expected
+                    publish_preview(preview, gallery, slug, expected, record, cache)
+                else:
+                    # Large reviewed standalone previews may reside in exact asset packs.
+                    with tempfile.TemporaryDirectory() as directory:
+                        work = Path(directory) / slug
+                        shutil.copytree(source, work)
+                        restore_assets(work, ROOT / 'experiments' / 'asset-packs')
+                        preview = work / prebuilt
+                        assert hashlib.sha256(preview.read_bytes()).hexdigest() == expected
+                        publish_preview(preview, gallery, slug, expected, record, cache)
                 entries.append(record)
                 continue
             with tempfile.TemporaryDirectory() as directory:

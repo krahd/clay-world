@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "archive_sha256": "9e03de256f506f72404ea6ef521643ffef0fd0db00a6bbd3e6f89c08abf02d9c",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 929510,
+      "sha256": "9e03de256f506f72404ea6ef521643ffef0fd0db00a6bbd3e6f89c08abf02d9c"
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 232277,
+      "sha256": "99066b493a164b027e56e13cc20388498533b3ceaf658d34b99c23d3004480b2",
+      "git_blob": "a2665c4a6594b95cb85e247869bdf44ab7b2c2d4"
+    },
+    {
+      "path": "installation.jpg",
+      "bytes": 173288,
+      "sha256": "3deba4714fdb6611457342be712112364cfe060feeeacf40913af32547813048",
+      "git_blob": "c01fb4bd129aea8158a0a51d681f731463d202f5"
+    },
+    {
+      "path": "maquette/index.html",
+      "bytes": 133308,
+      "sha256": "c55501b3cdfd772ba2bc8b49d67f82646b97a7c77d054f4ac7ba24ffcfdc7bca",
+      "git_blob": "b2a222cd9235409673d754a3f94da329e761db8c"
+    },
+    {
+      "path": "maquette/maquette.jpg",
+      "bytes": 99245,
+      "sha256": "bc42ce8937858df957ef67eef9707a8e421ac5af07b78e9e6c6e78d5969c437d",
+      "git_blob": "a718a8c174cbd97509819f558c46e404e53a195a"
+    },
+    {
+      "path": "maquette/mask-0.png",
+      "bytes": 1160,
+      "sha256": "7b9fa83b3d927ca8dc69e74787ae1d25b823461168697f1e4fdf58830c7d7702",
+      "git_blob": "dddcee8f4b3fb0c2d7851b53ae1d4cae351bb64c"
+    },
+    {
+      "path": "maquette/mask-1.png",
+      "bytes": 2451,
+      "sha256": "224ceb212974faac1c5675006ea101d4c111c9b64e524f1cb2cb6a4522e762a4",
+      "git_blob": "333da9abf19aa45d10e0e259fc13441f549406cd"
+    },
+    {
+      "path": "maquette/projection-0.png",
+      "bytes": 957,
+      "sha256": "b236b76dcbc11196a82cfc4003df917dfe843371b9d8c8c0344b67dc37587033",
+      "git_blob": "5a0ef27ef2bbf1bc7d271dd60957463b06acbbcb"
+    },
+    {
+      "path": "maquette/projection-1.png",
+      "bytes": 1110,
+      "sha256": "d5d0f108ff7b8210a3b89f5744a074ebbee1cbed4d786b62e0b597887f388cb7",
+      "git_blob": "c19928c89ebec805c711bf887f45b3b57205944b"
+    },
+    {
+      "path": "mask-0.png",
+      "bytes": 1160,
+      "sha256": "7b9fa83b3d927ca8dc69e74787ae1d25b823461168697f1e4fdf58830c7d7702",
+      "git_blob": "dddcee8f4b3fb0c2d7851b53ae1d4cae351bb64c"
+    },
+    {
+      "path": "mask-1.png",
+      "bytes": 2451,
+      "sha256": "224ceb212974faac1c5675006ea101d4c111c9b64e524f1cb2cb6a4522e762a4",
+      "git_blob": "333da9abf19aa45d10e0e259fc13441f549406cd"
+    },
+    {
+      "path": "sculpture.obj",
+      "bytes": 2632685,
+      "sha256": "1645cfe9aeee76424488f4aabc57705381317c5029cc918d1a561396c0c58383",
+      "git_blob": "d0a47541e6d870562d367794ccc6d81a9406769d"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Antes de apagar</title>
+<style>
+:root{--paper:#eae6dc;--ink:#292823;--muted:#716e64;--rule:#b8b3a7;--blue:#2f5264;--rust:#8c4b39}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}main{max-width:1150px;margin:auto;padding:clamp(18px,5vw,64px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:14px}h1{font-size:clamp(25px,4vw,40px);font-weight:400;margin:0;letter-spacing:-.045em}.meta,.label,.clock,.kind,.controls,.status,.time{font:11px/1.5 system-ui,sans-serif;letter-spacing:.08em}.meta{color:var(--muted);text-align:right}.stage{display:grid;grid-template-columns:1fr 88px 1fr;gap:18px;margin-top:42px}.station{min-width:0;min-height:430px}.station-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--rule)}.clock{font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:0}.status{margin:10px 0 14px;color:var(--muted);font-size:10px}.closed .status{color:var(--rust)}.entry{min-height:72px;border-bottom:1px solid #d4cfc3;padding:9px 0 13px;display:grid;grid-template-columns:44px 1fr;gap:9px;align-items:baseline}.entry:last-child{border-bottom:0}.entry .kind{font-size:9px;color:var(--muted);letter-spacing:.04em}.entry p{font-size:clamp(17px,2.1vw,25px);line-height:1.28;margin:0;overflow-wrap:anywhere;letter-spacing:-.025em}.entry.rx p{color:var(--blue)}.entry.old{opacity:.76}.closed .entries{opacity:.30}.channel{position:relative;align-self:start;height:60px;margin-top:49px;display:grid;align-items:center}.channel svg{width:100%;overflow:visible;display:block}.channel-note{position:absolute;top:43px;text-align:center;width:100%;font:10px/1.4 system-ui,sans-serif;color:var(--muted)}.controls{display:flex;gap:14px;align-items:center;border-top:1px solid var(--rule);padding-top:14px;margin-top:28px;letter-spacing:0}.controls button{font:inherit;color:var(--ink);border:1px solid var(--rule);border-radius:0;background:transparent;min-height:38px;padding:7px 13px;cursor:pointer}.controls button:hover,.controls button:focus-visible{background:#dcd7ca}.controls input{accent-color:var(--ink);width:100%;min-width:40px}.time{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}details{margin-top:35px;color:var(--muted);font:12px/1.6 system-ui,sans-serif}summary{cursor:pointer}.transcript{max-width:680px}.transcript p{margin:5px 0}
+@media(max-width:650px){main{padding:18px}.stage{grid-template-columns:1fr;gap:13px;margin-top:23px}.station{min-height:0}.station-head{padding-bottom:6px}.status{margin:5px 0 4px}.entry{min-height:44px;padding:6px 0;grid-template-columns:40px 1fr}.entry p{font-size:17px}.entry:nth-last-child(n+3){display:none}.channel{height:44px;margin-top:0;max-width:100px;width:100%;justify-self:center}.channel-note{top:34px}.controls{margin-top:18px;gap:8px}.controls button{padding:5px 10px}.meta{font-size:10px}details{margin-top:20px}}
+</style>
+<main><header><h1>Antes de apagar</h1><div class="meta">Dos estaciones<br>11,5 segundos de trayecto</div></header>
+<div class="stage" aria-label="Conversaci&oacute;n entre dos estaciones">
+<section class="station" id="a" aria-label="Estaci&oacute;n uno"><div class="station-head"><span class="label">ESTACI&Oacute;N 01</span><span class="clock" id="ca">17:58:20</span></div><div class="status" id="sa">ENLACE ABIERTO</div><div class="entries" id="ea"></div></section>
+<div class="channel" aria-hidden="true"><svg viewBox="0 0 100 34"><path d="M3 10H97 M3 24H97" stroke="#b8b3a7" fill="none" stroke-width=".7"/><g id="signals"></g></svg><div class="channel-note">11,5 s</div></div>
+<section class="station" id="b" aria-label="Estaci&oacute;n dos"><div class="station-head"><span class="label">ESTACI&Oacute;N 02</span><span class="clock" id="cb">17:58:20</span></div><div class="status">ENLACE ABIERTO</div><div class="entries" id="eb"></div></section></div>
+<div class="controls"><button id="play">Comenzar</button><input id="seek" type="range" min="0" max="120" step="0.1" value="0" aria-label="Posici&oacute;n temporal"><span class="time" id="time">0:00 / 2:00</span></div>
+<details><summary>Transcripci&oacute;n completa (incluye el final)</summary><div class="transcript" id="transcript"></div></details></main>
+<script>
+const delay=11.5,cut=100,duration=120;
+const score=[
+[0,'a','Ya empezaron a desarmar la antena chica.'],
+[4,'b','Ac\u00e1 se apag\u00f3 el sol hace un rato.'],
+[8,'a','Me dejan usar \u00e9sta hasta las seis.'],
+[14,'b','\u00bfY la placa que estaba abajo?'],
+[19,'a','Ac\u00e1 todav\u00eda hay luz. Ya lleg\u00f3 la gente del turno de noche.'],
+[28,'a','La placa est\u00e1 boca abajo en el piso.'],
+[33,'b','Hab\u00edan escrito mal mi apellido.'],
+[42,'b','\u00bfLa pod\u00e9s dar vuelta?'],
+[46,'a','Me acuerdo. Le faltaba una erre.'],
+[50,'b','Dej\u00e1. No vale la pena.'],
+[56,'a','Hay que levantarla entre dos. Fui a buscar a alguien.'],
+[60,'b','No era por el nombre. Quer\u00eda saber si hab\u00edan puesto el a\u00f1o.'],
+[64,'a','Dice el muchacho que no se puede tocar.'],
+[70,'b','Bueno. Dej\u00e1la como est\u00e1.'],
+[74,'a','\u00bfEl a\u00f1o de qu\u00e9?'],
+[79,'b','El a\u00f1o en que empezamos a escuchar.'],
+[84,'a','Tengo que apagar esto.'],
+[88,'b','No importa, no era para anotarlo.'],
+[92,'a','\u00bfMe o\u00eds?'],
+[97,'b','Esper\u00e1.'],
+[105,'b','S\u00ed, desde el principio.']
+];
+const $=id=>document.getElementById(id),other=s=>s==='a'?'b':'a';
+const events=score.flatMap(([t,s,words],i)=>[{t,s,words,i,type:'tx'},...(other(s)==='a'&&t+delay>=cut?[]:[{t:t+delay,s:other(s),words,i,type:'rx'}])]).sort((a,b)=>a.t-b.t);
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function clock(t){let k=17*3600+58*60+20+Math.floor(t);return [Math.floor(k/3600),Math.floor(k/60)%60,k%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function makeEntry(e,old){let row=document.createElement('div');row.className=`entry ${e.type}${old?' old':''}`;row.dataset.event=`${e.i}-${e.type}`;let kind=document.createElement('span');kind.className='kind';kind.textContent=e.type==='tx'?'DICE':'RECIBE';let p=document.createElement('p');p.textContent=e.words;row.append(kind,p);return row}
+let lastKey={a:null,b:null},current=0,started=false,playing=false,prev=null,raf=0;
+function paint(t){current=t;const closed=t>=cut;for(const s of ['a','b']){const local=started?events.filter(e=>e.s===s&&e.t<=t).slice(-4):[];let key=local.map(e=>e.i+e.type).join(',');if(key!==lastKey[s]){$('e'+s).replaceChildren(...local.map((e,i)=>makeEntry(e,i<local.length-1)));lastKey[s]=key;}$('c'+s).textContent=clock(t)}
+$('a').classList.toggle('closed',closed);$('sa').textContent=closed?'RECEPTOR APAGADO':'ENLACE ABIERTO';
+let nodes=[];if(started)for(const [start,s] of score){const f=(t-start)/delay;if(f>=0&&f<1){let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',s==='a'?3+94*f:97-94*f);c.setAttribute('cy',s==='a'?10:24);c.setAttribute('r','2.4');c.setAttribute('fill',s==='a'?'#8c4b39':'#2f5264');nodes.push(c)}}$('signals').replaceChildren(...nodes);$('seek').value=t;$('time').textContent=`${fmt(t)} / 2:00`}
+function stop(){playing=false;cancelAnimationFrame(raf);prev=null;$('play').textContent=current>=duration?'Repetir':'Continuar'}
+function tick(now){if(!playing)return;if(prev!==null)paint(Math.min(duration,current+(now-prev)/1000));prev=now;if(current>=duration){stop();return}raf=requestAnimationFrame(tick)}
+$('play').addEventListener('click',()=>{if(playing){stop();return}if(current>=duration)current=0;started=true;paint(current);playing=true;prev=null;$('play').textContent='Pausa';raf=requestAnimationFrame(tick)});
+$('seek').addEventListener('input',e=>{started=true;paint(Number(e.target.value));prev=null;if(current>=duration)stop();else if(!playing)$('play').textContent='Continuar'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+for(const [t,s,words] of score){let p=document.createElement('p');let arrival=t+delay;let lost=other(s)==='a'&&arrival>=cut;p.textContent=`${clock(t)} \u00b7 ${s==='a'?'01':'02'}: ${words} [${lost?'sin recepci\u00f3n':`recibido ${clock(arrival)}`}]`;$('transcript').append(p)}
+paint(0);
+</script></html>

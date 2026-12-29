@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>La última trama</title><style>
+*{box-sizing:border-box}body{margin:0;background:#242421;color:#d4d0c5;font:13px system-ui,sans-serif}main{width:min(100%,1120px);margin:auto;padding:clamp(12px,2.4vw,30px)}header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}h1{font:400 19px Georgia,serif;letter-spacing:.025em;margin:0}small{color:#aaa69c}canvas{width:100%;height:auto;display:block;background:#1e1e1b}nav{display:flex;gap:12px;align-items:center;margin-top:14px}button{background:transparent;color:inherit;border:1px solid #77746b;padding:7px 12px;font:inherit;cursor:pointer;border-radius:2px}input{flex:1;min-width:0;accent-color:#b9a68e}output{font-variant-numeric:tabular-nums;min-width:39px;text-align:right}button:focus-visible,input:focus-visible{outline:2px solid #f1d09f;outline-offset:3px}footer{margin-top:13px;color:#aaa69c;font-size:12px} @media(max-width:450px){header{align-items:start}nav{gap:7px}button{padding:7px}small{font-size:11px}}
+</style></head><body><main><header><h1>La última trama</h1><small>82 s · sin sonido</small></header><canvas id="cloth" width="960" height="760" role="img" aria-label="Un tejido rojo, azul y crudo suspendido; sus hilos horizontales se retiran gradualmente, dejando colgar la urdimbre."></canvas><nav aria-label="Reproducción"><button id="play" type="button">Comenzar</button><input id="seek" aria-label="Tiempo" type="range" min="0" max="82" step="0.1" value="0"><output id="time">0:00</output><button id="reset" type="button" aria-label="Volver al principio">↶</button></nav><footer>Una película tejida. 2026.</footer></main><script>'use strict';
+const C=document.querySelector('#cloth'),W=960,H=760,N=151,M=122,dx=3.54,dy=4.24,x0=188,y0=84,bottom=y0+(M-1)*dy;
+let ctx=C.getContext('2d');
+const seek=document.querySelector('#seek'),play=document.querySelector('#play'),time=document.querySelector('#time');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+function noise(i,j=0){let n=Math.imul(i+113,0x45d9f3b)^Math.imul(j+53,0x119de1f3);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296;}
+const variant=false;
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;const b=bg.getContext('2d');
+const g=b.createRadialGradient(410,282,70,445,355,690);g.addColorStop(0,'#46453d');g.addColorStop(.56,'#363630');g.addColorStop(1,'#20211e');b.fillStyle=g;b.fillRect(0,0,W,H);
+const img=b.getImageData(0,0,W,H);for(let i=0;i<W*H;i++){const d=(noise(i,7)-.5)*10;for(let k=0;k<3;k++)img.data[i*4+k]+=d}b.putImageData(img,0,0);
+function warpColor(i){if(i>109&&i<116)return [53,66,71];if(i===29||i===30||i===31)return [118,78,53];return [188+noise(i)*31,172+noise(i)*29,139+noise(i)*29];}
+function weftColor(r,i){const x=i/(N-1),y=r/(M-1);const boundary=.66+.065*Math.sin(x*6.6)+.034*Math.sin(x*16+2);if(variant){if(r>38&&r<86)return [148,54,38];}else if(y>.25+.035*Math.sin(x*8)&&y<boundary&&x>.10+.018*Math.sin(r*.16)&&x<.86+.02*Math.sin(r*.13))return [151+14*noise(r),51+9*noise(r),36+7*noise(r)];if(r<13||r>91&&r<102||r===17||r===19||r===106)return [39,60,67];return [183+18*noise(r),165+15*noise(r),132+13*noise(r)];}
+function col(rgb,d){return `rgb(${rgb.map(v=>Math.round(clamp(v+d,0,255))).join(',')})`}
+const rowY=r=>y0+r*dy+.46*Math.sin(r*.58);
+function wx(i,y){return x0+i*dx+.65*Math.sin(y*.028+i*.53)+.4*Math.sin(y*.09+i*.13)+(i/(N-1)-.5)*Math.sin(y*.011)*5;}
+function wy(r,i){return rowY(r)+.63*Math.sin(i*.10+r*.035)+.24*Math.sin(i*.47+r*.71)}
+function drawLine(points,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();for(let k=0;k<points.length;k++){let [x,y]=points[k];if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
+function removed(t){return 11*smooth((t-5)/24)+21*smooth((t-32)/25)+20*smooth((t-60)/13)}
+function drawRow(r,a,z){
+    for(let i=a;i<=z;i++){
+      let y=wy(r,i),x=wx(i,y),p=weftColor(r,i),v=(noise(i,r)-.5)*20;
+      let xr=i===N-1?x+2.5:wx(i+1,wy(r,i+1));let xl=i===0?x-2.5:wx(i-1,wy(r,i-1));
+      let lo=Math.max(x-2.4,(xl+x)/2-.6),hi=Math.min(x+2.4,(xr+x)/2+.6);
+      drawLine([[lo,y+.3],[x,y],[hi,y+.3]],col(p,-49+v),3.6);
+      drawLine([[lo,y-.13],[x,y-.42],[hi,y-.13]],col(p,v),2.6);
+      if((r+i)%2===0){let q=warpColor(i);drawLine([[x,y-2.1],[x+.12,y],[x,y+2.1]],col(q,-42+v),2.65);drawLine([[x-.2,y-1.8],[x-.05,y],[x-.2,y+1.8]],col(q,10+v),1.65)}else{drawLine([[lo+.3,y-.65],[hi-.3,y-.65]],col(p,25+v),.65)}
+    }
+}
+const rowCache=[];
+for(let r=0;r<M;r++){const c=document.createElement("canvas");c.width=W;c.height=12;const y=Math.floor(rowY(r))-5,main=ctx;ctx=c.getContext("2d");ctx.translate(0,-y);drawRow(r,0,N-1);ctx=main;rowCache.push({c,y})}
+function render(t){
+  ctx.drawImage(bg,0,0);let rm=removed(t),gone=Math.floor(rm),frac=rm-gone,last=M-1-gone,edge=rowY(last);const left=x0-5,right=x0+(N-1)*dx+5;
+  // Suspension shadow; the support remains when the weave disappears.
+  ctx.save();ctx.shadowColor='#11110e';ctx.shadowBlur=22;ctx.shadowOffsetX=10;ctx.shadowOffsetY=12;ctx.fillStyle='#292720';ctx.fillRect(left-1,y0,right-left+2,Math.max(1,edge-y0));ctx.restore();
+  // Continuous warp threads. Once released, their tails separate and bow.
+  for(let i=0;i<N;i++){
+    const rgb=warpColor(i),end=bottom+26+noise(i,17)*45,points=[];let loose=Math.max(0,rm*dy);
+    for(let y=y0-16-noise(i,8)*8;y<end+1;y+=4){let f=clamp((y-edge)/(end-edge),0,1),curl=(noise(i,32)-.5)*Math.min(30,loose*.21)*f*f+Math.sin(f*3.8+i*.64+t*.39)*Math.min(5,loose*.04)*f;points.push([wx(i,y)+curl,y+f*f*4*Math.sin(i*.9)])}
+    drawLine(points,col(rgb,-64),3.2);drawLine(points,col(rgb,-9+noise(i,12)*13),2.06);
+    // Broken highlights rather than a uniformly illuminated plastic cord.
+    for(let y=edge+4;y<end-3;y+=15){let f=clamp((y-edge)/(end-edge),0,1),curl=(noise(i,32)-.5)*Math.min(30,loose*.21)*f*f+Math.sin(f*3.8+i*.64+t*.39)*Math.min(5,loose*.04)*f;drawLine([[wx(i,y)+curl-.45,y],[wx(i,y+2)+curl-.45,y+3]],col(rgb,22),.55)}
+  }
+  // Each weft is a separate dyed length. The last row is withdrawn from one side.
+  const dir=gone%2===0?1:-1,cut=dir===1?Math.floor((1-frac)*(N-1)):Math.ceil(frac*(N-1));
+  for(let r=0;r<last;r++){const q=rowCache[r];ctx.drawImage(q.c,0,q.y)}
+  if(last>=0)drawRow(last,dir===-1?cut:0,dir===1?cut:N-1);
+  // A single loosened length, not a simulated continuous shuttle yarn.
+  if(frac>.005&&last>=0){let startX=wx(cut,wy(last,cut)),startY=wy(last,cut),side=dir===1?right:left,p=weftColor(last,cut),reach=side+dir*(25+frac*82);let tail=[];for(let k=0;k<=70;k++){let u=k/70;let x=startX+(reach-startX)*u,y=startY+Math.sin(u*Math.PI)*(-6-14*frac)+Math.pow(u,3)*(23+frac*30);tail.push([x,y])}drawLine(tail,col(p,-39),3.3);drawLine(tail,col(p,4),2.1)}
+  // Subtle original suspension, visible above the cloth.
+  drawLine([[left-15,y0-19],[right+17,y0-19]],'#27251f',5);drawLine([[left-15,y0-20],[right+17,y0-20]],'#80705a',1.7);
+  return {remaining:last+1,fraction:frac};
+}
+let t=0,running=false,raf=0,origin=0,prior=0;function show(){render(t);seek.value=t;time.value=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;play.textContent=running?'Pausa':t===0?'Comenzar':t>=82?'Repetir':'Continuar';}
+function stop(){running=false;cancelAnimationFrame(raf);show()}
+function loop(now){if(!running)return;if(now-prior<65){raf=requestAnimationFrame(loop);return}prior=now;t=Math.min(82,(now-origin)/1000);if(t>=82){stop();return}show();raf=requestAnimationFrame(loop)}
+play.addEventListener('click',()=>{if(running){stop();return}if(t>=82)t=0;running=true;origin=performance.now()-t*1000;prior=0;play.textContent='Pausa';raf=requestAnimationFrame(loop)});
+seek.addEventListener('input',()=>{t=Number(seek.value);if(running){origin=performance.now()-t*1000;if(t>=82)stop();}show()});document.querySelector('#reset').addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);t=0;show()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+window.artworkState=()=>({t,running,removed:removed(t),remaining:M-Math.floor(removed(t))});show();
+</script></body></html>

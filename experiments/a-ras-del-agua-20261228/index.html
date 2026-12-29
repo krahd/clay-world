@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A ras del agua</title>
+<style>
+*{box-sizing:border-box}html{background:#171a1a;color:#e3e0d6}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 14px;font:14px Georgia,serif}main{width:min(100%,960px)}canvas{display:block;width:100%;height:auto;background:#a3a79c;outline:none}footer{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-top:16px}h1{font-size:17px;font-weight:normal;margin:0;letter-spacing:.035em}small{color:#b0b2a9;display:block;margin-top:5px}button{background:transparent;color:inherit;border:1px solid #747872;border-radius:0;padding:8px 14px;font:inherit;cursor:pointer;min-width:100px}button:focus-visible,input:focus-visible{outline:2px solid #ddd6a7;outline-offset:3px}.controls{display:flex;gap:12px;align-items:center}input{width:100px;accent-color:#c4c8b5}@media(max-width:480px){footer{gap:8px;align-items:flex-start;flex-direction:column}.controls{width:100%}input{flex:1}body{padding:12px}} 
+</style><main><canvas id="film" width="960" height="600" role="img" aria-label="Una fachada y dos figuras vistas únicamente en su reflejo sobre el agua."></canvas><footer><div><h1>A ras del agua</h1><small>2026 · 54 s · sin sonido</small></div><div class="controls"><button id="play">Reproducir</button><input id="seek" type="range" min="0" max="54" step="0.1" value="0" aria-label="Posición de la película"><output id="clock">0:00</output></div></footer></main>
+<script>
+'use strict';
+const W=960,H=600,D=54, canvas=document.querySelector('#film'),c=canvas.getContext('2d',{alpha:false});
+const layer=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const town=layer(W,H),s=town.getContext('2d');const scene=layer(W,H),a=scene.getContext('2d');
+let seed=22791;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}function range(lo,hi){return lo+(hi-lo)*rnd()}
+function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}function line(g,x1,y1,x2,y2,col,weight=1){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=weight;g.strokeStyle=col;g.stroke()}
+function poly(g,pts,col){g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.closePath();g.fillStyle=col;g.fill()}
+// The source scene is never shown directly. Waterline at y=584; reflection reads rows upward.
+let sky=s.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#aab5b6');sky.addColorStop(.52,'#c7c8b9');sky.addColorStop(1,'#e0cfaf');s.fillStyle=sky;s.fillRect(0,0,W,H);
+for(let i=0;i<150;i++){let y=range(15,400),x=range(-100,W),len=range(30,330);line(s,x,y,x+len,y+range(-2,2),`rgba(232,222,194,${range(.012,.065)})`,range(1,7))}
+const B=584;
+// Distant blocks behind the river front.
+for(let x=-35;x<W;){let w=range(24,100),h=range(50,190);rect(s,x,B-h-70,w,h,'#aaa99c');rect(s,x+2,B-h-73,w-4,3,'#8c9290');x+=w+range(1,7)}
+const houses=[[-24,158,257,'#858d85','#656e6b'],[134,146,322,'#b3a88d','#8b8677'],[280,102,238,'#a1a493','#777e76'],[382,202,352,'#c0ad8c','#958977'],[584,154,286,'#9c9d88','#777e71'],[738,116,249,'#b3a78b','#827d70'],[854,130,309,'#8c958b','#646f69']];
+for(const [x,w,h,base,edge] of houses){const y=B-h-32;rect(s,x,y,w,h,base);rect(s,x,y,w,6,edge);rect(s,x+2,y+11,w-4,2,'#d0c4a7');rect(s,x+w-5,y+5,5,h-5,edge);rect(s,x,y+h-15,w,15,edge);
+  // Weathered stucco: small, sparse, irregular scratches.
+  for(let j=0;j<w*h/72;j++){let px=x+range(4,w-7),py=y+range(15,h-16);line(s,px,py,px+range(1,9),py+range(-.8,.8),rnd()<.5?'rgba(70,76,69,.09)':'rgba(246,222,171,.13)',range(.4,1.4))}
+  const floors=Math.floor(h/69),cols=Math.max(2,Math.round(w/48)),dx=w/(cols+.45);
+  for(let f=0;f<floors;f++){let yy=y+30+f*62;line(s,x+2,yy+43,x+w-3,yy+43,'rgba(76,79,69,.22)',2);
+    for(let j=0;j<cols;j++){let xx=x+dx*(j+.42),ww=Math.min(27,dx*.57),hh=34+range(-4,6);rect(s,xx-3,yy-4,ww+6,hh+8,'#d1c5a9');rect(s,xx,yy,ww,hh,'#394d4c');rect(s,xx+2,yy+2,ww-4,hh-4,rnd()<.18?'#b7ab82':'#586965');line(s,xx+ww/2,yy,xx+ww/2,yy+hh,'#343f3e',2);line(s,xx,yy+hh*.46,xx+ww,yy+hh*.46,'#3d4947',1);rect(s,xx-4,yy+hh+1,ww+8,3,edge);
+      if(rnd()<.34){rect(s,xx-8,yy,6,hh,'#717e70');rect(s,xx+ww+2,yy,6,hh,'#717e70');}
+    }
+  }
+  // parapet and roof structures
+  rect(s,x-2,y-5,w+4,6,edge);if(w>140){let rx=x+w*.52;rect(s,rx,y-26,w*.23,21,edge);rect(s,rx-2,y-29,w*.23+4,4,'#767a70')}
+}
+// Long quay and broken wall. A faint rust door interrupts the central building.
+rect(s,432,478,31,74,'#665d50');rect(s,435,481,25,68,'#83745b');line(s,447,483,447,548,'#4d4c43',2);
+rect(s,0,552,W,5,'#6f7770');rect(s,0,557,W,23,'#a4a18a');rect(s,0,580,W,5,'#626e67');
+for(let x=0;x<W;x+=18){line(s,x,560,x+range(-2,2),578,'rgba(61,78,70,.2)',1)}
+line(s,0,564,W,564,'#bcb69b',2);line(s,0,571,W,571,'#8c9180',1);
+// Railings, with a gap at the landing.
+for(let x=-8;x<W;x+=24){if(x>468&&x<530)continue;line(s,x,549,x,573,'#4f6058',2);line(s,x,550,x+23,550,'#52645a',2);line(s,x,561,x+23,561,'#627068',1)}
+function walker(g,x,t,dir,coat){const y=575,phase=t*7.8,sw=Math.sin(phase)*5;g.save();g.translate(x,y);g.scale(dir,1);line(g,0,-15,sw,0,'#424a44',3);line(g,1,-15,-sw,0,'#424a44',3);poly(g,[[-5,-33],[3,-33],[6,-14],[-6,-14]],coat);g.beginPath();g.arc(0,-38,4.6,0,Math.PI*2);g.fillStyle='#6d6857';g.fill();line(g,3,-30,sw*.7+4,-17,'#514d40',2);g.restore()}
+// Surface texture is fixed in water coordinates, not in the reflected image.
+const flecks=Array.from({length:900},()=>[range(0,W),range(0,H),range(3,22),range(.025,.15),range(0,Math.PI*2)]);
+const wavelets=Array.from({length:24},()=>[range(0,W),range(0,H),range(14,120),range(0,Math.PI*2),range(.03,.12)]);
+const fronts=Array.from({length:120},()=>[range(-180,W),range(350,H),range(12,95),range(0,Math.PI*2),range(.06,.24)]);
+function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function frame(t){
+  a.drawImage(town,0,0);if(t>4&&t<43)walker(a,-24+(t-4)*26.2,t,1,'#584c43');if(t>19&&t<53)walker(a,985-(t-19)*30.1,t+.5,-1,'#a36e53');
+  // A gust crosses the water from left to right and then subsides. The strongest
+  // disturbance is not tied to a figure or to a user's input.
+  c.fillStyle='#aeb8ac';c.fillRect(0,0,W,H);
+  const gust=smooth((t-13)/7)*(1-smooth((t-29)/13));
+  for(let y=0;y<H;y+=2){const z=y/H;const src=B-y*.969;
+    const wave=(1+18*z*z)*(0.5+gust*2.9);
+    const mag=1+.025*z+.025*gust*Math.sin(y*.032+t*.5);
+    // Local surface normals vary along each row as well as down the image.
+    // Adjacent source intervals share exact boundaries, so the water does not tear at tile edges.
+    const boundary=x=>W/2+(x-W/2)/mag-wave*(Math.sin(y*.071-t*1.9+x*.006)+.53*Math.sin(y*.193+t*2.7-x*.012)+.25*Math.sin(y*.409-t*3.8+x*.019));
+    for(let x=0;x<W;x+=48){const x2=Math.min(W,x+48),mid=(x+x2)*.5;
+      const sy=Math.max(0,Math.min(H-2,src+(1+z*7)*(.25+gust*.8)*Math.sin(mid*.018+y*.045-t*1.2)));
+      const lo=boundary(x),hi=boundary(x2);const L=Math.max(0,lo),R=Math.min(W,hi);
+      if(R>L){let scale=(x2-x)/(hi-lo);c.drawImage(scene,L,sy,R-L,2,x+(L-lo)*scale,y,(R-L)*scale+.3,2.1)}
+    }
+  }
+  // Overlaid water colour darkens the near field, as deeper viewing angles change.
+  const wash=c.createLinearGradient(0,0,0,H);wash.addColorStop(0,'rgba(70,102,96,.15)');wash.addColorStop(.45,'rgba(76,112,105,.12)');wash.addColorStop(1,'rgba(38,78,77,.49)');c.fillStyle=wash;c.fillRect(0,0,W,H);
+  for(const [x0,y0,len,alpha,p] of flecks){const x=(x0+t*(1.2+y0*.004)+W)%W;const y=y0+1.2*Math.sin(t*.8+p);const intensity=(.3+.7*Math.pow(.5+.5*Math.sin(t*1.1+p),2));line(c,x,y,x+len*(.5+y/H),y,`rgba(219,221,192,${alpha*intensity*(.4+gust*.9)})`,.65)}
+  for(const [x,y,len,p,alpha] of wavelets){let xx=x+18*Math.sin(t*.24+p);let yy=(y+t*3.1)%H;line(c,xx,yy,xx+len,yy,`rgba(44,77,72,${alpha*(.5+gust)})`,1.3)}
+  // Wind also crosses the otherwise empty reflection of the sky. Small broken
+  // crests pass through it, brightest on the advancing edge of the gust.
+  for(const [x0,y0,len,p,alpha] of fronts){const x=(x0+180+t*14)%(W+180)-90;const y=y0+3*Math.sin(t*.45+p);const local=smooth((t-12-x/W*5)/5)*(1-smooth((t-30-x/W*4)/10));
+    const k=alpha*(.12+.88*local)*(.65+.35*Math.sin(t*.7+p));
+    line(c,x,y,x+len*.62,y+.3,`rgba(220,223,197,${k})`,1.1);line(c,x+len*.71,y+.2,x+len,y+.4,`rgba(220,223,197,${k*.62})`,.8);line(c,x+3,y+2,x+len*.62,y+2,`rgba(35,67,65,${k*.5})`,.8);
+  }
+  // Upper edge: narrow strip of actual water, no direct view of the quay.
+  rect(c,0,0,W,3,'#515c55');
+}
+let t=0,playing=false,last=0,raf=0;const play=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock');
+function update(){frame(t);seek.value=t;clock.value='0:'+String(Math.floor(t)).padStart(2,'0')}
+function loop(now){if(!playing)return;if(last)t=Math.min(D,t+(now-last)/1000);last=now;update();if(t>=D){playing=false;play.textContent='Repetir';return}raf=requestAnimationFrame(loop)}
+function stop(){playing=false;cancelAnimationFrame(raf);play.textContent=t>=D?'Repetir':'Reproducir'}
+play.addEventListener('click',()=>{if(playing){stop();return}if(t>=D)t=0;playing=true;last=0;play.textContent='Pausa';raf=requestAnimationFrame(loop)});
+seek.addEventListener('input',()=>{t=Number(seek.value);last=0;update();if(t>=D)stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});update();
+</script></html>

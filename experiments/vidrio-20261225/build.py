@@ -1,0 +1,3 @@
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_bytes(Path(__file__).with_name('work.html').read_bytes())

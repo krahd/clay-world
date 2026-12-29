@@ -1,0 +1,137 @@
+# El cilindro
+
+Una pieza para dos intérpretes y una puerta.
+
+@Personajes
+MARTA, encargada de la limpieza de un salón de usos múltiples.
+NELSON, cerrajero. Trabaja por su cuenta.
+
+@Espacio
+Son las seis y cuarto de la tarde. Una puerta abierta divide el espacio en dos. Del lado de adentro, el piso está recién lavado. Del lado de afuera hay un banco bajo. Sobre el banco, una caja de herramientas. El marco y la puerta pueden ser livianos; no hace falta una cerradura funcional si las acciones y los sonidos se ejecutan con precisión. Las acotaciones no se leen en voz alta.
+
+!Nelson mide el canto de la puerta. Marta, del otro lado, sostiene el picaporte para que no se mueva.
+NELSON|Ahí está. No me la cierres.
+MARTA|No la estoy cerrando.
+NELSON|Sí, pero la estás llevando.
+MARTA|Porque hace fuerza para acá. Está torcida desde que la pusieron.
+NELSON|Soltá un poquito.
+!Marta suelta. La puerta se mueve. Nelson vuelve a poner la cinta métrica.
+NELSON|Treinta, treinta y cinco.
+MARTA|¿Eso qué quiere decir?
+NELSON|Que me vendieron mal el repuesto.
+MARTA|Ah. Bueno.
+!Nelson busca en su caja. Saca un cilindro, lo mira, saca otro.
+NELSON|No. Tengo. Lo que pasa es que este lo tenía para otra cosa.
+MARTA|¿Vas a demorar?
+NELSON|Cinco minutos, si no me hablás.
+MARTA|Dale.
+!Nelson afloja un tornillo en el canto. Marta espera. Se oye el tornillo caer al piso de adentro.
+MARTA|No pises.
+NELSON|Es el tornillo.
+MARTA|Ya sé. No pises que está mojado.
+!Ella trae el tornillo sobre un trapo. Nelson extiende la mano y Marta le pone el trapo entero en la palma.
+MARTA|Tenés que poner algo abajo. La otra vez me dejaron un montón de viruta acá.
+NELSON|Yo no fui.
+MARTA|Ya sé que no fuiste vos.
+!Nelson extiende el trapo sobre el banco. Extrae el cilindro viejo con ayuda de la llave que Marta lleva en un cordón al cuello.
+NELSON|¿Esta sola llave tenés?
+MARTA|Tengo la de la reja también.
+NELSON|No, de esta.
+MARTA|Sí.
+NELSON|Bueno. Esa ya no te sirve.
+MARTA|No, me imaginé.
+!Nelson deja la llave vieja sobre el trapo. Marta extiende la mano.
+MARTA|Dame una de las nuevas, entonces.
+NELSON|¿A nombre de quién?
+MARTA|Marta.
+NELSON|No, digo, ¿vos sos la que me recibe el trabajo?
+MARTA|Yo soy la que te abrió.
+NELSON|Ah. Porque me dijeron que las tres llaves iban para administración.
+MARTA|¿Y yo cómo entro mañana?
+NELSON|Hablá con administración.
+MARTA|Administración abre a las nueve. Yo entro a las seis.
+NELSON|Y a mí me dijeron que tenía que venir hoy antes de las seis. Mirá la hora. Estamos todos haciendo lo que podemos.
+!Marta mira el reloj. Luego mira el piso.
+MARTA|Yo a las siete tengo que estar en el Prado.
+NELSON|¿Vivís ahí?
+MARTA|No. Trabajo ahí.
+!Nelson prueba introducir el cilindro nuevo. No entra. Lo retira, gira ligeramente la llave y vuelve a intentarlo.
+MARTA|¿Te ayudo?
+NELSON|No, esto tiene una vuelta.
+!El cilindro entra. Nelson busca el tornillo que había dejado sobre el trapo. Marta lo encuentra primero y se lo ofrece.
+NELSON|Ese no. El otro.
+MARTA|No hay otro.
+!Nelson vacía un compartimento pequeño de la caja. Ordena tres tornillos por longitud.
+NELSON|Ahí va.
+!Marta toma su llave vieja y la frota contra el trapo. Nelson termina de ajustar.
+MARTA|¿La puedo guardar?
+NELSON|¿Cuál?
+MARTA|Esta.
+NELSON|Sí, claro. Es tuya. Te la dieron a vos, ¿no?
+MARTA|La pagué yo. La de la reja también.
+NELSON|¿Cómo la pagaste vos?
+MARTA|Cuando empecé había una sola y la muchacha que estaba antes no me la podía dejar. Venía los miércoles a hacer gimnasia.
+NELSON|Pero te habrán devuelto la plata.
+MARTA|No les dije nada. Fueron ciento veinte pesos.
+NELSON|Ah. Ahora sale más.
+MARTA|Ya sé.
+!Nelson acciona la llave con la puerta abierta. El cerrojo entra y sale.
+NELSON|Probame de tu lado.
+!Le alcanza una llave. Marta la introduce por dentro. No gira.
+MARTA|No va.
+NELSON|Pará, que tengo la mía puesta.
+!Retira su llave. Marta vuelve a probar. Gira.
+MARTA|Ahora sí.
+NELSON|Bueno. Cerrala.
+!Marta cierra. Nelson queda afuera. Hay una pausa. Él golpea suavemente la puerta.
+NELSON|¿Cierra bien?
+MARTA|Sí.
+NELSON|Abrime.
+!Marta abre. Nelson recoge la llave que ella le devuelve, y las tres llaves quedan sobre el trapo.
+MARTA|¿La de mañana me la dejás?
+NELSON|Te explico. Si yo entrego dos llaves, me falta una. Si me falta una, no me firman el recibo. Si no me firman el recibo, para cobrar tengo que ir de vuelta.
+MARTA|Yo te firmo.
+NELSON|¿Y vos podés firmar?
+MARTA|¿Qué dice el papel?
+!Nelson saca una hoja doblada del bolsillo trasero. Marta se acerca al umbral para leerla. No sale.
+MARTA|Dice «recibí conforme».
+NELSON|Sí.
+MARTA|No dice que tenga que ser administración.
+NELSON|No, pero el que me mandó es un tal Federico.
+MARTA|Federico viene los martes.
+NELSON|¿Vos lo conocés?
+MARTA|Tiene una taza que dice Federico. Si le lavás la taza y se la ponés en el escurridor, la busca en el escritorio y se enoja. Sí, lo conozco.
+!Nelson mira la hoja. Mira su teléfono. Lo guarda sin marcar.
+NELSON|A ver, yo te dejo una. Las otras dos, ¿dónde las pongo?
+MARTA|En el buzón de la oficina.
+NELSON|No sé dónde queda.
+MARTA|Al fondo. Pero no pases.
+!Marta extiende la mano. Nelson separa dos llaves del aro. Le entrega las dos y se queda con la tercera.
+NELSON|Y poneme acá que te llevaste las tres. Si las ponés en el buzón es cosa tuya.
+MARTA|No me llevé las tres.
+NELSON|Bueno, las tres quedan acá.
+MARTA|Poné eso.
+!Nelson apoya la hoja sobre la caja y busca una lapicera. Marta va al fondo con las dos llaves. Se oye un ruido metálico, dos golpes muy juntos.
+!Nelson escribe. Marta regresa.
+MARTA|¿Qué pusiste?
+NELSON|Una llave en poder de Marta. Dos en buzón de oficina.
+MARTA|¿Y el apellido?
+NELSON|Decímelo.
+MARTA|Pereira. Con i.
+!Nelson escribe. Marta firma con cuidado. Él dobla la hoja. Ella mira el cordón que le cuelga del cuello.
+MARTA|¿Me das la nueva?
+!Nelson mira su mano. Tiene la llave apretada entre el pulgar y el índice.
+NELSON|Ah, la tenía yo.
+!Se la da. Marta introduce la nueva en el aro de su cordón. Le cuesta separar las dos vueltas del metal.
+NELSON|Dame, tengo una pinza.
+!Marta le alcanza el cordón. Nelson abre el aro con la pinza. Marta saca la llave vieja antes de que él vuelva a cerrarlo. Nelson se la ofrece junto al cordón.
+MARTA|Esa ponela en la caja tuya. Por si te sirve.
+NELSON|Es de la otra cerradura.
+MARTA|Sí, pero llevate la otra cerradura también. A mí me ocupa espacio.
+!Nelson envuelve el cilindro viejo y su llave en el trapo. Cierra la caja. Marta advierte el trapo justo antes de que él baje la tapa.
+MARTA|El trapo no.
+!Nelson abre la caja otra vez. Devuelve el trapo. Marta lo recoge por una esquina, lo sacude sobre el piso de afuera y desaparece hacia el fondo.
+!Nelson espera un instante con la caja en la mano. Marta vuelve con una bolsa y la luz del salón se apaga. Sale y cierra la puerta. Prueba el picaporte. Introduce la llave nueva, da una vuelta, la retira. Vuelve a probar el picaporte.
+NELSON|¿Ta?
+MARTA|Ta.
+!Salen en direcciones distintas.

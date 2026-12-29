@@ -1,0 +1,3 @@
+# El sitio de una piedra
+
+Interactive powder drawing, 26 December 2026. Open `index.html` in a browser, no build, server, assets or network dependencies. Two prior passages form the initial drawing; the visitor moves the invisible stone and displaces existing material. The surface can be saved as a PNG. Reset restores the initial score. Arrow keys move the pressure point; space presses in place. The height field is a numerical relief, not a physical simulation of granular friction. It preserves total height by transferring removed material to its rim, including at boundaries. No data collection or storage. All source and imagery are original procedural material.

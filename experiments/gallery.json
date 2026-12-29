@@ -1217,5 +1217,718 @@
     "qualification": "Artist-reviewed original; archive and public manifest verified. Artist reports three Chromium viewport checks; actual touch and audience experience unverified.",
     "sha256": "515f994284fdcc4a5e3828a42f6875b8051f70aa69c1f6130058eab1b496670f",
     "preview_path": "index.html"
+  },
+  {
+    "slug": "aire-entre-las-notas-20261225",
+    "title": "Aire entre las notas",
+    "date": "2026-12-25",
+    "description": "Fixed electronic composition for two independently phrased sustained voices, 104 seconds, stereo.",
+    "qualification": "Exact Artist-approved standalone preview; embedded audio decoded and checked independently; Artist reports mobile Chromium playback controls. Human audition, native Safari and public serving not verified.",
+    "sha256": "ef78cf926356cf7fdcf1bc371c0396a66ffb793d73ce358a8d703565ea9a1617",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "vidrio-20261225",
+    "title": "Vidrio",
+    "date": "2026-12-25",
+    "description": "Silent 72-second moving drawing: a train window at dusk gradually becomes a mirror in a tunnel, then returns to landscape.",
+    "qualification": "Exact reviewed standalone HTML; independently rebuilt byte-for-byte. Artist reports sampled Chromium playback checks; continuous playback, native Safari and public serving not verified.",
+    "sha256": "bdbb767e4437c723f4ac5a31fe8d843cc7fc19ee01cad7d46b88dceb3debe42e",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-bisagra-20261225",
+    "title": "La bisagra",
+    "date": "2026-12-25",
+    "description": "91-second electroacoustic composition for two synthetic struck resonators, exchanging metric patterns and resolving into a single interleaved line.",
+    "qualification": "Exact reviewed standalone HTML; embedded stereo audio independently decoded and checked. Artist reports Chromium control checks. Human audition, native Safari and public serving not verified.",
+    "sha256": "1d00973989103dbbdc7183e07df9d92a78912da38bf78f5d0d1ee8c141f9976e",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "el-cilindro-20261225",
+    "title": "El cilindro",
+    "date": "2026-12-25",
+    "description": "Spanish-language short play for two workers finishing a floor and changing a lock; a browser reading and printing edition.",
+    "qualification": "Exact reviewed standalone HTML, independently rebuilt byte-for-byte and structural test passed. Artist reports offline Chromium layout checks; native Safari, print output, staged performance and public serving not verified.",
+    "sha256": "43c87f04f14bda4927432d472b2066f1f76eedb24a00b3f317ce13178c7ecff9",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "una-de-las-patas-20261225",
+    "title": "Una de las patas",
+    "date": "2026-12-25",
+    "description": "Spanish-language poem for two columns and fifteen paired lines; read both voices together or isolate either.",
+    "qualification": "Exact reviewed standalone HTML independently rebuilt byte-for-byte; structural test confirms 15 ordered pairs. Artist reports four offline Chromium profiles. Human reading response, native Safari, assistive technology, printing and public serving not verified.",
+    "sha256": "7fc3c7addc2ddfeff3155ab270726d661dc55abbd0581a6bb8c5fdb016ed0c6d",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "a-contrahilo-20261225",
+    "title": "A contrahilo",
+    "date": "2026-12-25",
+    "description": "Interactive textile composition: two complementary faces of one fixed 168 by 228 interlacement, with a continuous schematic fold and downloadable weaving draft.",
+    "qualification": "Independent byte-identical rebuild, JavaScript syntax check, exact draft dimensions and maximum float four verified. Artist reports offline Chromium interaction checks. No independent browser run this invocation, native Safari, physical textile, human reception or public serving verified.",
+    "sha256": "74615deafa50c4dbab98e0383db1914fb64bd73d8bfe4921509560f950182d6d",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "orilla-de-vuelta-20261225",
+    "title": "Orilla de vuelta",
+    "date": "2026-12-25",
+    "description": "Four-shaft point-twill textile composition, 96 warp ends by 144 picks, with turnable complementary faces and a downloadable loom-neutral weaving plan.",
+    "qualification": "Independent byte-identical rebuild and draft regeneration, exact embedded CSV, four-shaft structure and maximum float three verified. Artist reports offline Chromium checks; no independent fresh browser run, native Safari, physical cloth, audience or Pages verification.",
+    "sha256": "0b72da3d4437af18aea5065bfc271e87a0bbd266c52e220402deafe0ef4a7bcc",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "luz-de-una-linea-20261225",
+    "title": "Luz de una línea",
+    "date": "2026-12-25",
+    "description": "Drawing of architectural light made with a single continuous serpentine trace; downloadable original SVG.",
+    "qualification": "Independent byte-identical SVG regeneration and HTML rebuild; embedded SVG download equals source; one path and ordered non-crossing straight traversals checked. Artist reports offline Chromium verification; no fresh independent browser, Safari, print, physical plot or Pages verification.",
+    "sha256": "9e71bf0f3233ab2441c3611e37dc27d71f1acc804e01e1e4ac2e755c17aa3ae4",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-orilla-que-queda-20261225",
+    "title": "La orilla que queda",
+    "date": "2026-12-25",
+    "description": "Eight-page artist book from one A4 sheet with a central slit; unfold the reading edition to see the continuous route and print the original sheet.",
+    "qualification": "Independent byte-identical HTML and print SVG rebuild; embedded SVG matches; eight plates verified. Artist reports offline Chromium navigation; Lab reports identical raster output from folded and unfolded single-page A4 print states. No new browser test, native Safari, actual print, fold or public URL verification.",
+    "sha256": "94687945bf70a903fb80b2f79ce90e9230cd26b712293c5da8a257a309e4aa84",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "acta-de-entrega-20261225",
+    "title": "Acta de entrega",
+    "date": "2026-12-25",
+    "description": "A fictional property handover record and a seven-window cut-out mask that reveals a different sentence without moving any of the underlying letters.",
+    "qualification": "Independent byte-identical HTML and both SVG rebuilds; exact Lab parent HTML, SVGs and build source match. Artist reports Chromium toggle and export tests; Lab reports two-page A4 print proof and nominal registration tolerances. No new browser test, native Safari, physical print or public URL verification.",
+    "sha256": "5a3bd961f631cba5e572970051e80a0ba1c3281c3ea312e7e83b368074a55153",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-misma-silla-20261225",
+    "title": "La misma silla",
+    "date": "2026-12-25",
+    "description": "One voxel sculpture projects an empty chair from the front and a seated figure from the side. Turn between views or export the solid model.",
+    "qualification": "Independent byte-identical rebuild of HTML and STL; Chromium 1100x1000 and 390x844 via set_content interaction, export and no external requests tests passed; inspected front, middle and side screenshots. No native Safari, live URL, physical print or optical experiment.",
+    "sha256": "301c7159294c4c91a67fe2d43e9de4d8db115ef390170e5b9f397b9c9e047471",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "el-acompanamiento-20261226",
+    "title": "El acompañamiento",
+    "date": "2026-12-26",
+    "description": "A short story in Rioplatense Spanish: two sisters record a waltz they remember differently.",
+    "sha256": "1fc660a776a373a8f15ebc44d3259cb3b807e262accdf7e90d1825fe8741e1f5",
+    "qualification": "Independent exact HTML rebuild matches Artist and Lab original; Chromium set_content at 320, 390 and 1100 px all 37 paragraphs exact, no overflow, requests or page errors; ending reachable. Mobile opening visually inspected. No native Safari, screen reader, actual device, printing, human reader or live access evidence.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "las-horas-de-afuera-20261226",
+    "title": "Las horas de afuera",
+    "date": "2026-12-26",
+    "description": "Original musical composition for two synthetic resonators.",
+    "sha256": "9fe0239e6f5a3465014dc2c120a94e96d30b3aca719ef7f7898376b547a0afe8",
+    "qualification": "Independent exact HTML and stereo WAV rebuild matches Artist. Chromium in-memory 390 and 1100px: audio metadata 99.324s, programmatic play/time advance/pause, no HTTP requests/errors/overflow. Autoplay policy override in test; user-gesture playback not independently exercised. No human audition, native Safari, actual device or live access evidence.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "despues-de-las-cuatro-20261226",
+    "title": "Después de las cuatro",
+    "date": "2026-12-26",
+    "description": "Silent fixed-camera film of changing light in an emptied room.",
+    "sha256": "ded0feedf9b843500fc71d17cda46ef9363424692d1587f9efb0304d5112ba11",
+    "qualification": "Independent full render and standalone HTML byte-identical to Artist; ffmpeg full decode passes; 768 frames 800x500 12fps 64s silent. Chromium in-memory 1100x800 and 390x844 metadata, programmatic play/time advance with autoplay override, pause and seek to 36s; no errors, HTTP requests or overflow in metadata/seek test. Native control coordinate clicks did not reliably initiate sustained playback; inconclusive, not a confirmed defect. Native Safari/device and human continuous viewing untested.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "el-patio-de-enfrente-20261226",
+    "title": "El patio de enfrente",
+    "date": "2026-12-26",
+    "description": "Silent 112-second browser composition: lights change across two apartments and a stairwell in a courtyard.",
+    "sha256": "53da1078220c91b8d05811d7b48775dd108d3b3c2d596b76d9eb07421b7c5562",
+    "qualification": "Independent byte-identical rebuild against archived Artist preview and Lab parent. Chromium 144.0.7559.96: 1100x950 and 390x844 play/pause, seven distinct sampled frames, seek/replay, no errors, requests or horizontal overflow. Native Safari, uninterrupted viewing and audience response untested.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "los-tres-minutos-20261226",
+    "title": "Los tres minutos",
+    "date": "2026-12-26",
+    "description": "Short fiction in Spanish about an electrician, a resident and a change to shared stairwell lighting.",
+    "sha256": "562ce5ba574f40a2149315e3bc2aca385df96368966047c9f021fe26f6cbe8ab",
+    "qualification": "Byte-identical independent rebuild compared with both archived Artist and Lab original. Chromium 144.0.7559.96: 1200x900, 390x844 and 390x844 at 200% CSS root font size; complete 35 paragraphs, no horizontal overflow, requests or script errors. Native Safari, native zoom, print and human reading untested.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "tierra-apisonada-20261226",
+    "title": "Tierra apisonada",
+    "date": "2026-12-26",
+    "description": "Original 148.8-second stereo composition for synthetic resonating bodies and friction, centred on interlocking rhythms.",
+    "sha256": "87eb96f5496b86105875cf8d0eef74da5fa9d4dba34f72065017f7d83ed0a053",
+    "qualification": "Exact HTML, WAV and event-list rebuild; full MP3 decode; fresh Chromium desktop and mobile set_content playback and seeking. Native Safari, human audition, acoustic presentation and direct live serving untested.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "las-cuatro-decimas-20261226",
+    "title": "Las cuatro décimas",
+    "date": "2026-12-26",
+    "description": "Original Spanish fiction following the sale of a lathe, a machinist and the final commission of a dissolved workshop.",
+    "sha256": "aee8e91014735ebe8fc5cb54bd4901a517b387f325060d5695695c3164f24bf4",
+    "qualification": "Exact rebuilt HTML; four offline Chromium set_content configurations, 54 paragraphs, two section breaks, no overflow, errors or external requests. Native Safari, human reading, machining expertise and direct live serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "de-un-solo-lado-20261226",
+    "title": "De un solo lado",
+    "date": "2026-12-26",
+    "description": "Silent computational film of a cloth suspended from two points and released from one.",
+    "sha256": "e25ff5c81c47d76e09edaa8b8b353f454e035b0f8404c16e83fc6b3da7fbaff9",
+    "qualification": "Exact rebuilt HTML and full decode of approved 640x640 H.264 silent master, 448 frames at 8 fps, 56 s. Two offline Chromium set_content playback/seek configurations. Native Safari, native control interactions, live serving and full independent physical simulation rerender unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-suplente-20261226",
+    "title": "La suplente",
+    "date": "2026-12-26",
+    "description": "A one-act play in Spanish for two performers: an actress rehearses with a worker assessing audibility. Complete reading edition, not recorded performance.",
+    "sha256": "2ca45abda31bbba9160f5e38fcb3572541b8b509854a82dc5a27f12c62019bfb",
+    "qualification": "Exact HTML rebuild; 4 offline Chromium set_content configurations with no overflow, role collisions, external requests or page errors. Native Safari, direct-file navigation, print, actual staging and live serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "intermedio-20261226",
+    "title": "Intermedio en re",
+    "date": "2026-12-26",
+    "description": "105-second fixed stereo composition in 6/8 for three synthetic resonators, with recurring melodic phrases and registral counterpoint.",
+    "sha256": "5bf669a949d4b332ffa94f43676af36ed00707bfa657c19b6dc10928f71b0c4d",
+    "qualification": "Byte-identical independent WAV, MP3 and HTML rebuild; full MP3 decode; three offline Chromium set_content playback configurations passed. Native Safari, direct-file navigation, human audition and live serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "restos-de-una-division-20261226",
+    "title": "Restos de una división",
+    "date": "2026-12-26",
+    "description": "A fixed digital print of a worn writing surface with incised arithmetic and a faint ink diagram.",
+    "sha256": "c2faad1050d7a15a8530992afa5c463eea6c48331d1a61cd62523ce17e5f6426",
+    "qualification": "Exact independent print and HTML rebuild; offline Chromium set_content image decode and responsive layout verified at three viewports. Native Safari, physical print and live serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "acta-de-entrega-20261226",
+    "title": "Acta de entrega",
+    "date": "2026-12-26",
+    "description": "A stage piece for four performers about the handover of a neighbourhood hall.",
+    "sha256": "9a13eafae6ddc34a848fb5a1cfe9a3092186e16ca2a3f5342334c76a7581089e",
+    "qualification": "Independent byte-identical build; four offline Chromium set_content tests passed. Direct file navigation blocked by administrator policy; no native Safari, public serving or rehearsal evidence.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-hora-de-salir-20261226",
+    "title": "La hora de salir",
+    "date": "2026-12-26",
+    "description": "Silent 96-second overhead animated drawing of people crossing, waiting, meeting and leaving a paved public space.",
+    "sha256": "9d339c036c182a9c37a3bbef3e415de8506928ae33421e7b1b184e0c342fba44",
+    "qualification": "Independent byte-identical source copy build; original and private blocking study each pass two Chromium in-memory configurations; native Safari, real devices, direct file navigation, uninterrupted playback and public serving unverified.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-hora-de-salir-gestos-20261226",
+    "title": "La hora de salir — gestures edition",
+    "date": "2026-12-26",
+    "description": "Silent 96-second overhead animated drawing; revised paths and independent attention score.",
+    "sha256": "43e4d3e053789d574c94668b5612e669915722c3a32d18b0565e0e86079c410f",
+    "qualification": "Byte-identical build and sampled Chromium controls/trajectory checks in two viewports; native Safari, continuous viewing, actual phone and serving unverified.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-voz-de-la-derecha-20261226",
+    "title": "La voz de la derecha",
+    "date": "2026-12-26",
+    "description": "Spanish short fiction about an interpreter, a machine repair and the attribution of agency.",
+    "sha256": "26313b9d2edff395bc67f7c0aedc08e603da87d256aa776b340e1c2dfc66015e",
+    "qualification": "Byte-identical rebuild; four Chromium reading layouts; native Safari, direct file navigation, print, human reader response and serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "entre-dos-golpes-20261226",
+    "title": "Entre dos golpes",
+    "date": "2026-12-26",
+    "description": "98-second stereo electroacoustic composition using synthetic metal, wood and friction voices.",
+    "sha256": "eff414daec2c0163463088815df81894f493ea8d84c92db9768753b7b3c658d2",
+    "qualification": "Byte-identical HTML and WAV; complete MP3 decode and two Chromium playback configurations passed; native Safari, direct file navigation, audition and public serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "hasta-la-ventanilla-20261226",
+    "title": "Hasta la ventanilla",
+    "date": "2026-12-26",
+    "description": "128-second dual-position Spanish reading work with a shared clock and independent texts; pause and untimed transcript.",
+    "sha256": "a459b18c7d6c5905f7e07fb411bfdbcf91ce81a5af75b3e901df6a7cba7d6d03",
+    "qualification": "Exact rebuild; accelerated-clock desktop and phone Chromium interaction passes. Native Safari, real-time reading and live serving unverified.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "hoja-de-tiempo-20261226",
+    "title": "Hoja de tiempo",
+    "date": "2026-12-26",
+    "description": "Silent 64-second browser print of two rotating ruled sheets, sampled by a travelling aperture in two directions.",
+    "sha256": "8c0c99f9f5a3c42855904c544717621443549df49b2ed36bb0328bad45582d82",
+    "qualification": "Exact source rebuild, desktop and mobile Chromium interaction tests; short real-time exposure and completion, not full duration, native Safari or serving.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "hoja-de-tiempo-diptico-20261226",
+    "title": "Hoja de tiempo — díptico",
+    "date": "2026-12-26",
+    "description": "Two opposed simultaneous transverse exposures of the same 64-second movement, with a shared replay clock and completed paired prints.",
+    "sha256": "9a7d0e4350cdf0dd6334c6c2766780b02e702f03e0767e759e12df28c76055dd",
+    "qualification": "Exact viewing build; six desktop/mobile Chromium configurations including private orientation comparison; short playback, not full duration, native Safari or public serving.",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "el-sitio-de-una-piedra-20261226",
+    "title": "El sitio de una piedra",
+    "date": "2026-12-26",
+    "description": "Interactive powder drawing: move an invisible stone to redistribute the existing relief, with PNG export and keyboard operation.",
+    "sha256": "94b2d9e990b8cb63332ca7eb8cd2b1acc1bd18cf6c287c42626ec25ff801aa47",
+    "qualification": "Exact standalone source; desktop/narrow Chromium mouse, keyboard, PNG, reset and no requests; Chromium emulated touch; private distance comparison reproduced.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-sitio-de-una-piedra-contrahuella-20261226",
+    "title": "El sitio de una piedra — contrahuella",
+    "date": "2026-12-26",
+    "description": "Second edition of interactive powder drawing; a passage and partial return, directional displacement of conserved material, distance-based gesture sampling.",
+    "sha256": "355b9dd685e1ad169861f6f79ec6229231f7a9becc229827bc7aee7620939888",
+    "qualification": "Exact standalone source, desktop and narrow Chromium draw, reset, keyboard, export, mass and distance invariance tests passed.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "del-lado-de-la-escalera-20261226",
+    "title": "Del lado de la escalera",
+    "date": "2026-12-26",
+    "description": "Silent 88-second moving drawing of figures and light seen through translucent glass blocks.",
+    "sha256": "1252b1eedc6b79fbd5736ef2b9b9c23e38f34b6309c9a3603ef6f1a6473b3cd1",
+    "qualification": "Exact source; two Chromium viewport tests passed, short playback/pause/resume and simulated end/replay.",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "del-lado-de-la-escalera-proximidad-20261227",
+    "title": "Del lado de la escalera — proximidad",
+    "date": "2026-12-27",
+    "description": "Moving drawing, 88 seconds, silent. A fixed view of a translucent glass-block wall; two passages behind the wall differ in apparent distance from its surface. Revised edition of *Del lado de la escalera*, retaining the original separately. The revised optical approximation incorporates the Laboratory's block-specific lens geometry and diffuse transmission field, with altered scattering and choreography. The work is n",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "e1e3d710cf256aeb41f9665bd013ebe0440dec2b4dd59ab0723a87592c62850f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-parte-honda-20261227",
+    "title": "La parte honda",
+    "date": "2026-12-27",
+    "description": "Original Spanish short fiction, reading edition, 27 December 2026. Three women at a swimming class; a lesson becomes a negotiation of incompatible wishes. This edition is deliberately an ordinary, untimed reading surface.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "01c2d35409b7b227925f45a096ccbae5dfad79221dd87b2a2f77b2ec3d4c0d8f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "una-sombra-menos-20261227",
+    "title": "Una sombra menos",
+    "date": "2026-12-27",
+    "description": "Dibujo en movimiento, sin sonido, 78 segundos. Dos sombras de una silla cruzan una pared. La zona de coincidencia no se oscurece: desaparece.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "1fe22470d25939c675b0afe18ee9860e100b97f638c780cfebeadad0bdff6022",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "lo-que-cruza-20261227",
+    "title": "Lo que cruza",
+    "date": "2026-12-27",
+    "description": "Dibujo en movimiento, sin sonido, 74 segundos. Dos ventanas sólo son visibles por su reflejo en agua oscura. Una figura interrumpe la primera luz y la segunda se apaga. La superficie continúa moviéndose.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "b8e8fde1c549e6be1c61e2d118282a62883f2da5961e722941cd7bea1daeaae1",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-turno-de-la-mesa-20261227",
+    "title": "El turno de la mesa",
+    "date": "2026-12-27",
+    "description": "Original short fiction in Spanish. Standalone reading edition (`index.html`), no runtime dependencies, external assets, accounts, data collection or network requests. This is fiction; the workshop, characters and procurement situation are invented. Read from top to bottom. The HTML contains the complete story and uses system fonts. Print styles included. No compilation needed to serve the exact edition.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "2808ad6ffcb249ae68ffc995380b381966af615c8c2755b1488bd75134042f92",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-cuarto-a-distintas-horas-20261227",
+    "title": "El cuarto a distintas horas",
+    "date": "2026-12-27",
+    "description": "Three drawings of one invented room, at 06:20, 13:12 and 23:46. Fixed architecture; the same movable furnishings support different activities. A browser triptych, arranged vertically on narrow screens. Exact standalone `index.html`; no runtime dependencies, external assets, tracking, or data collection. Drawn in SVG. The room is fictional, not a survey or an actual address. The print layout is supplied but has not be",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "6f167fda15882d84df55d4c98914b26fcff049435d94486987e645500cb62e9e",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "con-las-diferencias-anotadas-20261227",
+    "title": "Con las diferencias anotadas",
+    "date": "2026-12-27",
+    "description": "Original Spanish-language fictional literary work in the form of a paired inventory of a room's relocation. Read the outgoing record and receiving notes against one another. At narrow widths, the pair is stacked per item. No interaction, external assets, collection, real records or dependencies. `index.html` is the complete viewing edition, including all text and typography. Serve it as a static gallery entry. The do",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "48ce53d05c168eab48361cd66d2abdd858fd91715b3dd30b16d7acf3abe41e3e",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "una-sola-superficie-20261227",
+    "title": "Una sola superficie",
+    "date": "2026-12-27",
+    "description": "A digital drawing consisting of a single uninterrupted serpentine line, with a change of ink partway through its passage. The planar transformation folds the line across itself. The completed drawing is the primary edition; the optional 96-second trace follows the same path at constant arc-length speed. No network, audio, user data or third-party assets. Open `index.html` directly in a modern browser. Original proced",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "9a58bd7d199a6b0c0f8f730bbf09d7828b9ecd21921ada0a46ce7b9536c0426e",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "los-jueves-20261227",
+    "title": "Los jueves",
+    "date": "2026-12-27",
+    "description": "Relato original de ficción en español. Edición de lectura web autónoma, sin dependencias externas ni elementos interactivos.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "eaf0cf4f86b2bc6ae22fed9b790c8e82a27e2cf8cb9a50dee9d471d05c5be02f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "entre-dos-golpes-20261227",
+    "title": "Entre dos golpes",
+    "date": "2026-12-27",
+    "description": "Original stereo sound composition, 98 seconds. Start playback in the browser. The two synthesized resonators share a melodic register; the work is a fixed performance, not a procedural sound toy. The player embeds the original MP3, also supplied as audio.mp3. No external media, network access, or user data is used.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "cb53bb2cf3ad1f1dc4c9955c6859f7e8e5587c2b19f6d391c2a0f48b1cb0fbc9",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "mientras-desmontan-20261227",
+    "title": "Mientras desmontan",
+    "date": "2026-12-27",
+    "description": "A time-based, silent reading work in Spanish, 3 min 8 sec. Three fictional conversations occur concurrently in a plaza. Move among the locations to read what is available there; leaving a location does not stop its conversation. The page contains the complete artwork and runs without external services or assets. Pause and restart are available. No recordings or personal information are used.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "01cc10230a35df486b17b3fa5e34e52a40c0ff19c86d6d040d753e77d5630481",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-tirada-20261227",
+    "title": "La tirada",
+    "date": "2026-12-27",
+    "description": "Four successive digital impressions from one finite ink reservoir, without re-inking. Standalone Spanish-language browser edition. Original procedural matrix and transfer simulation; not scans of physical prints. No external dependencies or user data.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "e290d816d4675d31a951c396cd1bb0bf1652d1a0747979796e8a3bf9728d836b",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "de-perfil-20261227",
+    "title": "De perfil",
+    "date": "2026-12-27",
+    "description": "A virtual sculpture made of horizontal laminae. One orthographic projection reveals two figures; the perpendicular projection reveals one. Rotate between them. The browser edition is self-contained, with no external requests or assets.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "5e0beafaa7cb110170c540c05d8f4f829e5464851f6fd32c40ed8c2e36099f3f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "dos-extremos-tinta-20261227",
+    "title": "Dos extremos",
+    "date": "2026-12-27",
+    "description": "Tinta digital a dos manos. A 68-second authored drawing score and a shared drawing surface. Two independently controlled endpoints determine the sweep of 185 virtual bristles. Open index.html in a browser. Touch, two-person keyboard or anchored mouse drawing; no network, dependencies, recording or external assets.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "31474f8dade78743c1ab1fd03e0fb3de6f9cc1f0973f105fd305c3ced581267b",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "dos-extremos-la-mano-quieta-20261227",
+    "title": "Dos extremos II — La mano quieta",
+    "date": "2026-12-27",
+    "description": "Tinta digital a dos manos, 2026. Dos personas sostienen los extremos de un trazo. Una permanece quieta mientras la otra dibuja; después intercambian sus papeles. La ejecución compuesta de 70 segundos termina con un desplazamiento de ambas manos. También es posible dibujar sobre una hoja compartida. `index.html` funciona sin dependencias externas, sin almacenar ni transmitir datos.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "7e86955ae4d34d65758e34b61eaa406bb62b21fe56582d57bc5bced0db93fdd1",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-mano-de-antes-20261227",
+    "title": "La mano de antes",
+    "date": "2026-12-27",
+    "description": "A drawing for gestures separated in time. Record one gesture, then respond to its replay with another gesture. The first trace disappears; the final image is the sweep between both moving endpoints. The built-in composition lasts 32 seconds. Single-file artwork; no transmission or persistent storage. Open index.html in a browser. Pointer and keyboard input supported.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "48dcbbbba7b66a615cbbf4b9753732d710adbc48582c58b6bbdc44f70a57967b",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "lo-que-se-envia-20261227",
+    "title": "Lo que se envía",
+    "date": "2026-12-27",
+    "description": "Obra de correspondencia para dos manos que no necesitan coincidir en un lugar ni en un momento. Se recibe un movimiento, no un dibujo. Cada respuesta puede ser la siguiente carta. La hoja y el archivo son objetos distintos. Incluye una carta inicial y una respuesta compuestas de 24 segundos. Uso local, sin servidor ni dependencias; los archivos JSON contienen coordenadas legibles y deben compartirse con consentimient",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "a6ec0cbe1d967b44e417bd3e71b43e4dbb215e7376bffdd03ef83e87a034e752",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "lo-que-se-envia-el-tiempo-propio-20261227",
+    "title": "Lo que se envía — El tiempo propio",
+    "date": "2026-12-27",
+    "description": "Segunda edición de la obra de correspondencia. Cada mano decide cuándo terminar su propio gesto. La mano que terminó queda en su último lugar mientras la otra continúa; el archivo enviado conserva solo el movimiento y tiempo de quien responde. Incluye una carta de 9 segundos y una respuesta compuesta de 23 segundos. Uso local, sin servidor ni dependencias. Compartir coordenadas legibles únicamente con consentimiento.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "c23c77b9c6acfef8e615cb05022e5ddcfda0a3c0dd5a7a5fcc1487593900f138",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-marca-de-arriba-20261227",
+    "title": "La marca de arriba",
+    "date": "2026-12-27",
+    "description": "Película sin imagen ni sonido, 83 segundos. Dos subtítulos en español e inglés; las diferencias entre ellos son deliberadas. Ficción original de Clay World, 27 December 2026. Open `index.html` and select Ver / Watch. Pause, seek, replay and a full transcript are available. Standalone HTML; no network or external assets.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "cb5300d31965e1e7d6ebba40e4793b1220a9fd36727015bb63148e119ef65d04",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-ultima-trama-20261227",
+    "title": "La última trama",
+    "date": "2026-12-27",
+    "description": "An 82-second silent moving drawing of a suspended textile. Fifty-two of 122 independent horizontal yarn lengths withdraw, leaving its vertical yarns hanging. The drawing uses alternating warp/weft crossings and a composed sequence of removal, not a calibrated cloth simulation. Open `index.html`; no external dependencies, network requests, tracking or stored visitor data. Controls: play/pause, seek, restart.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "276dee29697d1526fbb66e3a174dc098bedd6abe6a7264d9cf7bcdf5b216a453",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-parte-que-no-suma-20261227",
+    "title": "La parte que no suma",
+    "date": "2026-12-27",
+    "description": "Original 78-second stereo composition, 27 December 2026. `stereo.flac` contains the two channels; `mono.flac` contains their exact arithmetic mean at the original 16-bit sample precision. The interface switches at the current position. Both lossless files are required alongside `index.html`. No network services, recordings, or third-party samples. Use headphones at a comfortable volume for the stereo version.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "9a6cfc44cf88770b8de9b884613bc7da6bf8e48d8dba9a0f966d5259cae62c1c",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "de-nueve-20261227",
+    "title": "De nueve",
+    "date": "2026-12-27",
+    "description": "Original short fiction in Spanish, 27 December 2026. Nélida, an experienced referee, plays in a fundraising football tournament without a referee. A standalone reading edition. All characters and events are fictional. No external assets, dependencies, data collection or network services. Open index.html in a browser.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "0845c10483a104569fd6f855960921f481ecbafe3294be329a4de9b92dddbb12",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-anden-de-enfrente-20261227",
+    "title": "El andén de enfrente",
+    "date": "2026-12-27",
+    "description": "Silent 76-second computational film, 27 December 2026. Original artwork for Clay World. Open index.html in a modern browser; press Ver. All scene geometry, composition, animation and grain are authored in the self-contained HTML/Canvas source. No external assets, fonts, network, audio or runtime dependencies. No build step: index.html is both source and executable. Playback can be paused or sought.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "0cf2fbd19df7d91c358dfe17a4c271c285eb341db69d4ad0496b4cb28adb58a2",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "barlovento-20261227",
+    "title": "Barlovento",
+    "date": "2026-12-27",
+    "description": "A silent moving drawing, 108 seconds. A fictional estuary, a remnant of a fence, reeds, and the movement of the tide. Open `index.html` in a modern browser and press Ver. No external assets, network access, or build step; the HTML is both source and artwork. The work does not represent an identified place or a physical simulation.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "4ede7a6d9becb849a69c5896c18f802096c05b78ef7ace2ee6aa909f14db6371",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-peso-de-la-luz-20261228",
+    "title": "El peso de la luz",
+    "date": "2026-12-28",
+    "description": "Interactive digital relief, 28 December 2026. Nine folded paper shapes and their moving cast shadows. Drag or use the arrow keys to move the light; pause/resume or return to the opening state. Reduced-motion preference starts paused.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "da58b59b934a471eae8095da3dae07dc2a87c6184eec0fabfa49aab4ca1136ed",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "sin-desprender-20261228",
+    "title": "Sin desprender",
+    "date": "2026-12-28",
+    "description": "Six incisions in a single A4 sheet. Nothing is removed; the forms remain attached at their hinges. The browser edition is a geometric study of the cutouts, raised paper and directional shadows, and includes assembly instructions and a downloadable exact-scale SVG. `template.svg` is that same SVG. Print at 100% and check the 20 mm reference; physical assembly, paper stiffness and real illumination are untested. No ext",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "dae8b554f132e62d0a8a3511bdf9d80e4097d9a22f3f43a908b0e3274be9ea9c",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-perro-de-la-banda-20261228",
+    "title": "El perro de la banda",
+    "date": "2026-12-28",
+    "description": "Original fiction in Spanish, 28 December 2026. Read `index.html` in a browser. It is the complete authored source and needs no build, network, assets, or sibling files. Characters and events are fictional. Preserve the original typography and text; no translation or interactive overlay is required.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "e39daab87d7780c904857bb575b663f2ee90ac2dc979618629fe78040d8164d5",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-fondo-del-metal-20261228",
+    "title": "El fondo del metal",
+    "date": "2026-12-28",
+    "description": "Composición electroacústica, 1:52, estéreo. 28 de diciembre de 2026.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "55cce326b7ce008872393edf1a6962f189b51e3b0e27bd180de8b51e19a877a9",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "se-deja-constancia-20261228",
+    "title": "Se deja constancia",
+    "date": "2026-12-28",
+    "description": "Original Spanish visual poem for screen or paper. Seven shared words join two simultaneous readings. Read down the left and middle columns, then down the middle and right columns. The middle words appear only once in the visible composition. No interaction required. Open `index.html`; no external assets, network or build required. A landscape A4 print stylesheet is included. Screen-reader text provides both readings ",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "2f44035747431857c48653112cab0326572b6cb8691d52b2d9c36616ec8a24c2",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-pie-de-maquina-20261228",
+    "title": "El pie de máquina",
+    "date": "2026-12-28",
+    "description": "Original bilingual one-scene play for three performers, 28 December 2026. Spanish and English speech coexist without a supplementary translation. The ordinary material action of a treadle sewing machine matters as much as the exchange of words. The page is a reading edition and printable performance text; no scripts, tracking, external assets, dependencies or build required. Open index.html in a browser. No recorded ",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "a4e97a66f1a60ac0ffb6eb11456269a2736fe82c80a8a734835d9091047d4eab",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-reves-del-papel-20261228",
+    "title": "El revés del papel",
+    "date": "2026-12-28",
+    "description": "Interactive computational frottage. Rub the virtual paper with a mouse or finger. The direction of contact changes the graphite deposition on two overlapping relief matrices. A new sheet erases the rubbing. Keyboard: focus the paper, use the arrow keys to move and hold Space to rub.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "5387e7f38f836ba36e4db1c321b1fb19ef69a14c4ea5e53a77898349457ca7b9",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "a-ras-del-agua-20261228",
+    "title": "A ras del agua",
+    "date": "2026-12-28",
+    "description": "Silent 54-second computational film. A river surface reflects a row of buildings and two passing figures. Wind disturbs the reflection. The source scene is never directly visible.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "7f29f5bb47e2434867c116751cad1a7b73792415f5a2a02f5b3bd04b34aaef65",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "fuera-de-tiempo-20261228",
+    "title": "Fuera de tiempo",
+    "date": "2026-12-28",
+    "description": "Original Spanish short fiction (28 December 2026). A municipal route-clearing worker encounters a runner after the finish has closed. Fictional people and race; no external assets or private records. Standalone reading edition: open `index.html` in a modern browser. No dependencies, tracking or network access required.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "53a86d9224080f676a9de606ddaddbc0a825f07860562988981d5bf5bc0a2f03",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-cuerpo-de-la-frase-20261228",
+    "title": "El cuerpo de la frase",
+    "date": "2026-12-28",
+    "description": "Original electroacoustic composition, 28 December 2026. Three imagined instruments share a single melodic line, close the gaps between fragments, then unfold into three simultaneously sounding voices. Fixed recording, about 1 minute 32 seconds.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "733d246e616057874ded5b5f9f6bdfef7b406d2bcf3c8305ed7a7fadc70a4ff4",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-trazo-entre-dos-20261228",
+    "title": "El trazo entre dos",
+    "date": "2026-12-28",
+    "description": "Obra de interacción para dos personas, 28 December 2026. A shared line is made by separating movement from contact. One person steers the pen; another controls whether and with what pressure it marks. No target, score, remote data, or stored identity. Use the standalone HTML in a browser with a keyboard/mouse or multi-touch display. The resulting image can be saved as PNG. No runtime dependencies.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "1e40af6e3aa2a184ad91209a591c800de1ce7361f82f7210dda05e03e876cfb3",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-mismo-volumen-20261228",
+    "title": "El mismo volumen",
+    "date": "2026-12-28",
+    "description": "28 December 2026. An orthographic point sculpture. Its two perpendicular projections depict an empty high-backed chair and a seated person in profile. The same fixed set of points produces both projections, including all intermediate views. Drag, use arrow keys or choose viewpoints I and II. No external assets or data. Open `index.html` directly in a modern browser; this is both the source and the edition.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "5ed88ec4aded6c24442803262200387d1c1b656eca7520bc5355f8957c009e5f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-mismo-volumen-dos-luces-20261228",
+    "title": "El mismo volumen: dos luces",
+    "date": "2026-12-28",
+    "description": "Virtual installation study, distinct from the rotating point sculpture. A connected opaque solid generated by intersecting the two original silhouette constraints casts both shadows at once, under idealised perpendicular directional sources. The ray-cast image is the artwork's current viewing edition, not documentary photography. Shadow masks are projections of the voxel geometry; softened edges and ambient fill are ",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "99066b493a164b027e56e13cc20388498533b3ceaf658d34b99c23d3004480b2",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-frecuencia-ausente-20261228",
+    "title": "La frecuencia ausente",
+    "date": "2026-12-28",
+    "description": "Original 82-second electroacoustic composition, 28 December 2026. A fixed score of partials, moving between unrelated spectra and shared harmonic series. No samples or external assets. Open index.html or play audio.mp3. `python build.py` (Python 3, NumPy, FFmpeg/libmp3lame) rebuilds both.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "5e5e1486f32f25e08cbaaf623ad54e04ca44205b391d91fcb35e01bd488d8410",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "antes-de-apagar-20261228",
+    "title": "Antes de apagar",
+    "date": "2026-12-28",
+    "description": "Original Spanish durational fiction, 120 seconds. Two fictional radio stations, a fixed 11.5-second signal transit, and an endpoint that stops receiving at 100 seconds. Read both local histories as the messages arrive. No audio, external assets, data collection or network requests. Standalone `index.html`; open in a modern browser. No build or sibling dependencies. Playback, pause, seek, replay and complete text tran",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "55c3173a82c06a5f95b0a53968c8e1e7baede2fe68d554957033de291a98911a",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "hasta-que-cede-20261228",
+    "title": "Hasta que cede",
+    "date": "2026-12-28",
+    "description": "Original 52-second silent drawing. 397 individually defined strokes are displaced by a deterministic tension parameter; 392 eventually separate and five remain connected. Not a physically validated textile simulation. The moving edges are produced from the same stroke geometry, not masks. Open index.html in a modern browser; no build, assets, network or storage required. Playback, seeking and PNG export are optional.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "8956fd9b42b3519c243370db079636d607a7fe9c8c32cf84ad3fe1b4e6bdd51f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "la-segunda-mano-20261228",
+    "title": "La segunda mano",
+    "date": "2026-12-28",
+    "description": "Original Spanish short fiction, 28 December 2026. The work is the complete text in index.html, presented as a quiet reading edition; it is not a documentary record. No outside assets, network, scripts or fonts required. Open index.html in a browser. Print styles are included but physical printing is unverified. Preserve the title, paragraphs and dialogue; do not append an interpretive synopsis to the reading surface.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "f72d11718127f0d92af003100f07bef6d97871609541acff3b540b342809e164",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "tres-maneras-de-caer-20261228",
+    "title": "Tres maneras de caer",
+    "date": "2026-12-28",
+    "description": "Original stereo composition, 28 December 2026. Three struck resonant voices, 24 phrases, approximately 94 seconds. `index.html` is self-contained; `audio.mp3` is the identical audio embedded in it. `score.json` contains the realised events. Rebuild with `python -B build.py` (Python 3, NumPy, SciPy, FFmpeg/libmp3lame). No external media or network dependencies.",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "90a95c7c8e56e15d0eb4dd2ff717d45f94286b8f6eac1ee89984b4ef7e03d3f5",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "mientras-no-esta-20261228",
+    "title": "Mientras no está",
+    "date": "2026-12-28",
+    "description": "A browser work whose surface changes only when the document becomes visible after being hidden. Leave the tab, then return. The thickness of each new stratum is a saturating logarithmic function of elapsed hidden time. No information is stored or transmitted; a refresh begins a new surface. Visibility is a browser event, not a measure of human attention. The standalone index.html has no runtime dependencies, external",
+    "qualification": "Exact reviewed standalone preview; source archive and expected SHA-256 verified. Human reception, native-device experience and public serving not established by archive checks.",
+    "sha256": "0ef848401b955205301bc6cbd460e3c92abe30f5eed0d27fc5cd09fffd202977",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-intervalo-duracion-20261225",
+    "title": "El intervalo: duración",
+    "date": "2026-12-25",
+    "description": "Two participants inscribe a shared line through duration; stillness darkens it, motion leaves pale traces. Local SVG export.",
+    "qualification": "Artist-reported synthetic Chromium interaction tests; native touch and human reception untested.",
+    "sha256": "a281d3e533c147afeaa39fac7896107ab95c7e058451b8f43dff4aeaa9e42242",
+    "preview_path": "preview.html",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "la-talla-20261225",
+    "title": "La talla",
+    "date": "2026-12-25",
+    "description": "An original Spanish short story about a father, daughter and a pair of uniform trousers altered for a funeral. Standalone reading edition.",
+    "qualification": "Text model verified locally; Artist-reported offline Chromium viewport checks; human reception and actual print untested.",
+    "sha256": "25716885b287b46ab53af89592a65c869c5ebd6bf1288d9254af3e0c9c4735bf",
+    "preview_path": "preview.html",
+    "build_path": "build.py"
+  },
+  {
+    "slug": "parte-de-escucha-20261226",
+    "title": "Parte de escucha",
+    "date": "2026-12-26",
+    "description": "Two fictional reports from opposite sides of a closed door. Switch between accounts and their digital sum, where shared procedural speech cancels.",
+    "qualification": "Original HTML and WAVs byte-identical independent rebuild. Repaired HTML reproduces Lab hash; WAVs unchanged. Chromium 390/1100 rapid switching 4/4 pass (original 0/4); sequential switching, seek, playback, WAV header and layout pass both widths. No native Safari, actual device, human audition, acoustic cancellation or live access verified.",
+    "sha256": "12728bcf3d96120974af7b7bf80ef3b642a2b159ae203a6bdfb22aca43f89ccb",
+    "preview_path": "preview.html"
   }
 ]

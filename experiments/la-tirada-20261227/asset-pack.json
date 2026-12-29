@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "archive_sha256": "5a87d96ceb4f837924042b56be323bf0ce84be10882b6adc7f629beb9df44121",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 1650000,
+      "sha256": "60639e1c718d818734f4fd312243015a226cb747fa7f72af8a6c581bbf10a3b4"
+    },
+    {
+      "name": "part-01.bin",
+      "bytes": 350240,
+      "sha256": "8293bedf59793fda13d5a3de5494c9293133b6b8e6acbf01aced271ef256f9d6"
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 2640559,
+      "sha256": "e290d816d4675d31a951c396cd1bb0bf1652d1a0747979796e8a3bf9728d836b",
+      "git_blob": "7c0fb3877e68c63698acd6e673b8702e96102266"
+    }
+  ]
+}

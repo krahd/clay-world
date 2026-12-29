@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoja de tiempo — díptico</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;background:#d8d5cc;color:#282720}body{margin:0;min-height:100svh;display:grid;place-items:center;font:14px system-ui,sans-serif}main{width:min(1440px,100%);padding:clamp(14px,3vw,44px)}h1{font:normal 24px Georgia,serif;margin:0 0 22px}figure{margin:0;min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,28px)}canvas{width:100%;height:auto;display:block;background:#eee7d7;box-shadow:0 5px 25px #332c2018}figcaption{font:14px Georgia,serif;text-align:center;margin:10px 0 0;color:#635b4e}footer{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button{font:inherit;color:inherit;background:transparent;border:1px solid #756e60;padding:10px 14px;border-radius:2px;cursor:pointer}button:hover{background:#e6e1d6}button:focus-visible{outline:2px solid #8d402a;outline-offset:3px}#controls{display:flex;gap:8px;flex-wrap:wrap}#state{font-variant-numeric:tabular-nums;color:#5f584c}p{font:14px/1.5 Georgia,serif;color:#615b50;margin:15px 0 0;max-width:65ch}@media(max-width:680px){.pair{grid-template-columns:1fr;gap:14px}h1{margin-bottom:14px}figcaption{margin-top:5px}footer{margin-top:16px}}
+</style>
+<main><h1>Hoja de tiempo — díptico</h1><div class="pair"><figure><canvas id="paper" width="1000" height="700" role="img" aria-label="Estampa I, de arriba hacia abajo."></canvas><figcaption>I</figcaption></figure><figure><canvas id="paper2" width="1000" height="700" role="img" aria-label="Estampa II, de abajo hacia arriba."></canvas><figcaption>II</figcaption></figure></div><footer><div id="controls"><button id="start">Imprimir</button><button id="finish">Ver díptico</button></div><span id="state" aria-live="polite">64 segundos · sin sonido</span></footer><p>Dos estampas del mismo movimiento. En cada instante se imprime una línea en cada hoja de papel, desde extremos opuestos.</p></main>
+<script>
+'use strict';
+const W=1000,H=700,N=350,DURATION=64,step=H/N;
+const canvas=document.getElementById('paper'),canvas2=document.getElementById('paper2'),c=canvas.getContext('2d'),c2=canvas2.getContext('2d');
+const start=document.getElementById('start'),finish=document.getElementById('finish'),state=document.getElementById('state');
+const masters=[new Image(),new Image()];
+let count=0,run=false,started=0,elapsed=0,frame=0,ready=false;
+function blank(){for(const ctx of [c,c2]){ctx.fillStyle='#eee7d7';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#b5a992';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(94,90);ctx.lineTo(906,90);ctx.moveTo(94,610);ctx.lineTo(906,610);ctx.stroke();}count=0;elapsed=0;}
+function advance(target){target=Math.min(N,Math.max(count,target));if(target===count)return;const a=count*step,h=(target-count)*step,b=H-target*step;c.drawImage(masters[0],0,a,W,h,0,a,W,h);c2.drawImage(masters[1],0,b,W,h,0,b,W,h);count=target;}
+function stop(){run=false;cancelAnimationFrame(frame);}
+function complete(){if(!ready)return;stop();advance(N);elapsed=DURATION;start.textContent='Reimprimir';state.textContent='64 segundos · sin sonido';}
+function update(now){if(!run)return;elapsed=Math.min(DURATION,(now-started)/1000);advance(Math.floor(elapsed/DURATION*N));if(elapsed>=DURATION){complete();return;}frame=requestAnimationFrame(update);}
+function begin(){stop();blank();run=true;started=performance.now();start.textContent='Pausa';state.textContent='Impresión en curso';frame=requestAnimationFrame(update);}
+start.onclick=()=>{if(!ready)return;if(run){stop();elapsed=Math.min(DURATION,(performance.now()-started)/1000);advance(Math.floor(elapsed/DURATION*N));start.textContent='Continuar';state.textContent='En pausa';}else if(elapsed>0&&count<N){run=true;started=performance.now()-elapsed*1000;start.textContent='Pausa';state.textContent='Impresión en curso';frame=requestAnimationFrame(update);}else begin();};
+finish.onclick=complete;
+blank();start.disabled=finish.disabled=true;
+Promise.all(masters.map((image,i)=>new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=i?'__MASTER_II__':'__MASTER_I__';}))).then(()=>{ready=true;complete();start.textContent='Imprimir';start.disabled=finish.disabled=false;}).catch(()=>{state.textContent='No se pudo cargar la estampa.';});
+</script></html>

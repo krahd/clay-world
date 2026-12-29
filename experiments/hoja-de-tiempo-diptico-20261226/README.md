@@ -1,0 +1,5 @@
+# Hoja de tiempo — díptico
+
+Two opposite vertical exposures of the same 64-second movement, shown together. Each time sample contributes a two-pixel row to both prints at opposite heights. The paired format derives from the Artist's Hoja de tiempo and the Laboratory's transverse study of 26 December 2026. The motion score is unchanged; the aperture is narrower and the exposures simultaneous. The completed diptych appears first; Imprimir restarts both prints, Pausa/Continuar controls their common clock, and Ver díptico completes them. No sound, network, external assets or sibling dependencies.
+
+`python -B build.py OUTPUT.html` (Python standard library) from this directory embeds the two exact raster masters in the standalone viewing edition. `python -B render.py` regenerates both masters from `render.html` using Python Playwright and Chromium at `/usr/bin/chromium`; raster output may vary between engines. Replay exposes the precomputed two-pixel bands at their original sample times rather than recomputing the scene on every viewing. Original edition remains distinct.

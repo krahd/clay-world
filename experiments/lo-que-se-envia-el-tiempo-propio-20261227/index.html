@@ -1,0 +1,91 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo que se envía — El tiempo propio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e2d9;color:#34352d;font:16px/1.5 Georgia,serif}main{width:min(94vw,760px,max(360px,calc(100svh - 190px)));margin:20px auto 36px}h1{font-size:26px;font-weight:400;margin:0 0 14px}#sheet{position:relative;aspect-ratio:1/1;background:#f4efe1;box-shadow:0 3px 22px #322a2419;touch-action:none}canvas{position:absolute;inset:0;width:100%;height:100%}#ink{pointer-events:none}#surface{touch-action:none;cursor:crosshair}nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}button{border:1px solid #88877a;background:none;color:inherit;padding:8px 12px;font:13px system-ui;cursor:pointer}button:focus-visible,#surface:focus-visible{outline:2px solid #835c39;outline-offset:3px}button[hidden]{display:none}#state{font:13px system-ui;color:#55574e}#note{font-size:15px;max-width:62ch;color:#535449;margin:8px 0}#save{margin-left:auto}nav{gap:7px}#state{flex-basis:100%;min-height:1.5em}#privacy{font:12px/1.5 system-ui;color:#626057;max-width:72ch}button:disabled{opacity:.48;cursor:default}@media(max-width:480px){h1{font-size:23px}main{margin-top:12px}#save{margin-left:0}}
+</style><main><h1>Lo que se envía — El tiempo propio</h1><div id="sheet"><canvas id="ink" width="900" height="900" role="img" aria-label="Dibujo de tinta producido por dos gestos en momentos distintos"></canvas><canvas id="surface" width="900" height="900" tabindex="0" aria-label="Hoja de dibujo"></canvas></div><nav><button id="answer" hidden>Responder</button><button id="send" hidden>Guardar mi gesto</button><button id="receive">Recibir otro gesto</button><input type="file" id="letter" accept="application/json,.json" hidden><button id="new">Dejar un gesto nuevo</button><button id="initial">Carta inicial</button><button id="show">Ver una respuesta compuesta</button><button id="save" hidden>Guardar dibujo</button><span id="state" role="status"></span></nav><p id="note">Una mano llega sin dibujo. La otra responde durante su propio tiempo.</p><p id="privacy">Los archivos contienen posiciones y duración legibles, no nombres ni dibujos. Los gestos nuevos duran entre un cuarto de segundo y 45 segundos. La página no transmite datos ni guarda archivos de forma persistente. El movimiento queda en memoria mientras usás la hoja. Compartí el archivo solamente con consentimiento. Guardar tu respuesta no incluye el movimiento que recibiste.</p></main>
+<script>
+'use strict';
+const W=900,H=900, c=document.querySelector('#ink'),ctx=c.getContext('2d'),surface=document.querySelector('#surface'),oc=surface.getContext('2d');
+const show=document.querySelector('#show'), fresh=document.querySelector('#new'),answer=document.querySelector('#answer'),save=document.querySelector('#save'),state=document.querySelector('#state'),note=document.querySelector('#note');
+const send=document.querySelector('#send'),receive=document.querySelector('#receive'),letter=document.querySelector('#letter'),initial=document.querySelector('#initial');
+let own=false,readEpoch=0,replyEnd=null,origin=0;
+const paper='#f4efe1', DT=1/60, spacing=2.4, maxDuration=45;
+let raw=null,residual=0,last=null,sample=0,mode='print',raf=0,start=0,t=0,record=[],current={x:450,y:450},pointer=null,keys=new Set(),first=[],second=[];
+function grain(n){let z=(n*1664525+1013904223)>>>0;z^=z>>>16;z=Math.imul(z,2246822519)>>>0;z^=z>>>13;return(z>>>0)/4294967296;}
+const bristles=Array.from({length:185},(_,i)=>({u:(i+.36+.3*grain(i+900))/185,alpha:.045+.13*grain(i+1400),width:.45+1.15*grain(i+1800),skip:grain(i+1900)<.105}));
+function mix(a,b,u){return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u}}
+function mark(a,b){if(last){const span=Math.hypot(a.x-b.x,a.y-b.y);for(let i=0;i<bristles.length;i++){const q=bristles[i];if(q.skip&&grain(sample*199+i+7)<.78)continue;let p=mix(last[0],last[1],q.u),r=mix(a,b,q.u);const v=q.u;ctx.strokeStyle=`rgba(${Math.round(38+46*v)},${Math.round(49-12*v)},${Math.round(43-12*v)},${q.alpha*(.65+.35*grain(sample*211+i))})`;ctx.lineWidth=q.width*Math.min(1.35,.72+span/280);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(r.x,r.y);ctx.stroke()}sample++;}last=[{...a},{...b}]}
+function lift(){last=null;raw=null;residual=0}
+function feed(a,b){const next=[{...a},{...b}];if(!raw){raw=next;mark(...next);return}const from=raw,dist=Math.hypot(next[0].x-from[0].x,next[0].y-from[0].y,next[1].x-from[1].x,next[1].y-from[1].y);if(dist<1e-8)return;let d=spacing-residual;while(d<=dist+1e-8){let u=Math.min(1,d/dist);mark(mix(from[0],next[0],u),mix(from[1],next[1],u));d+=spacing}residual=Math.max(0,dist-(d-spacing));if(residual>=spacing-1e-8)residual=0;raw=next}
+function blank(){ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);oc.clearRect(0,0,W,H);sample=0;lift()}
+function cubic(a,b,c,d,u){return .5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u)}
+// Original composed performance. First hand crosses its own previous path; the reply hesitates, then closes around it.
+const LETTER_DURATION=9, DURATION=23;
+const scoreA=[[0,186,648],[2,166,358],[4,341,196],[6,628,259],[8,584,440],[9,460,417]];
+const scoreB=[[0,704,671],[3,650,728],[6,388,707],[9,280,570],[12,247,310],[15,414,200],[18,669,286],[20,727,510],[23,502,650]];
+function spline(score,s){let j=0;while(j<score.length-2&&score[j+1][0]<s)j++;const a=score[Math.max(0,j-1)],b=score[j],c=score[j+1],d=score[Math.min(score.length-1,j+2)],u=Math.max(0,Math.min(1,(s-b[0])/(c[0]-b[0])));return{x:cubic(a[1],b[1],c[1],d[1],u),y:cubic(a[2],b[2],c[2],d[2],u)}}
+function at(path,s){if(!path.length)return{x:450,y:450};let j=Math.min(path.length-1,Math.max(0,Math.floor(s/DT))),k=Math.min(j+1,path.length-1);return mix(path[j],path[k],Math.max(0,Math.min(1,s/DT-j)))}
+function dot(p,color){oc.beginPath();oc.arc(p.x,p.y,6,0,2*Math.PI);oc.fillStyle=color;oc.fill()}
+function guide(a,b){oc.clearRect(0,0,W,H);if(a&&b){oc.strokeStyle='#73685785';oc.lineWidth=1;oc.beginPath();oc.moveTo(a.x,a.y);oc.lineTo(b.x,b.y);oc.stroke()}if(a)dot(a,'#466153');if(b)dot(b,'#9c5539')}
+function stop(){cancelAnimationFrame(raf);raf=0;pointer=null;keys.clear();lift()}
+function controls(label){state.textContent=label;answer.hidden=mode!=='waiting';send.hidden=!(mode==='done'||(mode==='waiting'&&own));save.hidden=!(mode==='print'||mode==='done');const busy=['record','reply','demo'].includes(mode);receive.disabled=busy;initial.disabled=busy;fresh.disabled=busy;show.disabled=busy;}
+function composed(){stop();mode='print';blank();for(let i=0;i<=DURATION*60;i++)feed(spline(scoreA,i*DT),spline(scoreB,i*DT));lift();controls('');note.textContent='Una carta de 9 segundos recibió una respuesta de 23. Podés volver a la hoja vacía y responder de otra manera.'}
+function demo(){stop();mode='demo';blank();start=0;t=0;controls('');note.textContent='Carta de 9 segundos. Respuesta de 23 segundos.';function tick(now){if(mode!=='demo')return;if(!start)start=now;const end=Math.min(DURATION,(now-start)/1000);while(t<=end+1e-8){feed(spline(scoreA,t),spline(scoreB,t));t+=DT}guide(spline(scoreA,end),spline(scoreB,end));state.textContent=Math.floor(end)+' s';if(end<DURATION)raf=requestAnimationFrame(tick);else{composed()}}raf=requestAnimationFrame(tick)}
+function prepare(){readEpoch++;own=true;stop();mode='ready';blank();record=[];first=[];second=[];current={x:450,y:450};guide(current,null);controls('Primer gesto');note.textContent='Arrastrá un dedo o el ratón sobre la hoja y soltá al terminar (máximo 45 segundos). Con teclado: flechas para mover, espacio para empezar y terminar. El gesto se borrará de la hoja.';surface.focus({preventScroll:true});}
+function wait(){stop();mode='waiting';first=record.slice();blank();controls('La hoja queda vacía.');note.textContent=own?'Guardá el movimiento y mandáselo a alguien, o respondé vos. El archivo no contiene un dibujo.':'Llegó un movimiento. Respondé cuando quieras. No hay una figura que completar.';answer.focus({preventScroll:true})}
+function readyReply(){stop();replyEnd=null;mode='reply-ready';blank();current={x:450,y:450};guide(first[0],current);controls('Segundo gesto');note.textContent='Empezá a arrastrar desde cualquier punto. Soltá cuando quieras terminar tu propio gesto. Cada mano conserva su último lugar mientras la otra sigue. Con teclado: flechas y espacio. Cada carta dura lo que dura su propio gesto.';surface.focus({preventScroll:true})}
+function moveKeys(dt){let x=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),y=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));current={x:Math.max(0,Math.min(W,current.x+x*dt*.32)),y:Math.max(0,Math.min(H,current.y+y*dt*.32))}}
+// Both clocks start at the encounter. An endpoint rests after its own gesture ends.
+// A reply's file contains only its own actual recorded time, never the other's tail.
+function sampleTo(kind,end){
+ const n=Math.min(2700,Math.max(0,Math.floor(end/DT+1e-7)));
+ if(kind==='record'){
+  while(record.length<=n){const q=record.at(-1);ctx.strokeStyle='#57706075';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(current.x,current.y);ctx.stroke();record.push({...current})}
+ }else{
+  while(t<=end+1e-8){const i=Math.round(t/DT);if(replyEnd===null&&i<=2700)second[i]={...current};feed(at(first,t),replyEnd===null?current:second.at(-1));t+=DT}
+ }
+}
+function endOwn(kind,now=performance.now()){
+ if(mode!==kind||(kind==='reply'&&replyEnd!==null))return;
+ const elapsed=Math.min(maxDuration,Math.max(0,(now-origin)/1000));
+ // Preserve the final endpoint at the next 60 Hz sample.
+ const end=Math.min(maxDuration,Math.max(DT,Math.ceil(elapsed/DT-1e-7)*DT));
+ sampleTo(kind,end);
+ const path=kind==='record'?record:second;
+ while(path.length<2)path.push({...current});
+ path[path.length-1]={...current};
+ if(kind==='record'){if(end<.25){prepare();state.textContent='Gesto demasiado breve. Volvé a intentarlo.';return}wait();return}
+ if(end<.25){readyReply();state.textContent='Gesto demasiado breve. Volvé a responder.';return}
+ replyEnd=(second.length-1)*DT;
+ keys.clear();
+ if(replyEnd>=(first.length-1)*DT){finish();return}
+ state.textContent='Tu mano quedó quieta. La otra sigue.';
+}
+function run(kind){cancelAnimationFrame(raf);mode=kind;origin=performance.now();t=0;let prev=origin;controls(kind==='record'?'Primer gesto':'Segundo gesto');if(kind==='record')record=[{...current}];else{second=[];replyEnd=null;}
+ function tick(now){if(mode!==kind)return;
+  if(kind==='record'||replyEnd===null)moveKeys(Math.min(40,Math.max(0,now-prev)));prev=now;
+  const elapsed=Math.max(0,(now-origin)/1000),letterEnd=(first.length-1)*DT;
+  const limit=kind==='record'||replyEnd===null?maxDuration:Math.max(replyEnd,letterEnd);
+  const end=Math.min(limit,elapsed);sampleTo(kind,end);
+  guide(kind==='record'?current:at(first,end),kind==='record'?null:replyEnd===null?current:second.at(-1));
+  state.textContent=kind==='reply'&&replyEnd!==null?'Tu mano quedó quieta · '+Math.floor(end)+' s':Math.floor(end)+' s';
+  if(elapsed>=limit){if(kind==='record'||replyEnd===null)endOwn(kind,origin+limit*1000);else finish()}
+  if(mode===kind)raf=requestAnimationFrame(tick);
+ }raf=requestAnimationFrame(tick)
+}
+function finish(){stop();mode='done';oc.clearRect(0,0,W,H);controls('');note.textContent='El dibujo queda acá. Si guardás tu gesto, otra persona recibirá solamente tu movimiento y podrá responder con el suyo.'}
+function point(e){let r=surface.getBoundingClientRect();return{x:Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width)),y:Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height))}}
+surface.addEventListener('pointerdown',e=>{if(pointer!==null||!['ready','reply-ready'].includes(mode))return;e.preventDefault();pointer=e.pointerId;surface.setPointerCapture(pointer);current=point(e);run(mode==='ready'?'record':'reply')});
+surface.addEventListener('pointermove',e=>{if(pointer===e.pointerId)current=point(e)});
+function release(e){if(e.pointerId!==pointer)return;if(e.type==='pointerup')current=point(e);pointer=null;if(mode==='record'||mode==='reply')endOwn(mode)}
+surface.addEventListener('pointerup',release);surface.addEventListener('pointercancel',release);surface.addEventListener('lostpointercapture',release);
+surface.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&['ready','reply-ready','record','reply'].includes(mode)){e.preventDefault();if(mode==='reply'&&replyEnd!==null)return;keys.add(e.key);if(mode==='ready'||mode==='reply-ready'){moveKeys(40);guide(mode==='ready'?current:first[0],mode==='ready'?null:current)}}if(e.code==='Space'&&!e.repeat){e.preventDefault();if(mode==='ready'||mode==='reply-ready')run(mode==='ready'?'record':'reply');else if(mode==='record'||mode==='reply')endOwn(mode)}});
+window.addEventListener('keyup',e=>keys.delete(e.key));window.addEventListener('blur',()=>{keys.clear();pointer=null;if(mode==='record'||mode==='reply')endOwn(mode)});
+// Correspondence is local and explicit. No upload or persistent storage.
+const FORMAT='clay-world/gesture/1';
+function encode(path){return JSON.stringify({format:FORMAT,hz:60,points:path.map(p=>[p.x,p.y])})}
+function decode(str){if(str.length>200000)throw Error('Archivo demasiado grande');const v=JSON.parse(str);if(!v||v.format!==FORMAT||v.hz!==60||!Array.isArray(v.points)||v.points.length<2||v.points.length>2702)throw Error('Formato o duración no válidos');return v.points.map(p=>{if(!Array.isArray(p)||p.length!==2||!p.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=900))throw Error('Coordenadas no válidas');return {x:p[0],y:p[1]}})}
+function seed(){readEpoch++;own=false;record=Array.from({length:LETTER_DURATION*60+1},(_,i)=>spline(scoreA,i*DT));second=[];wait();state.textContent='Carta inicial · 9 s';note.textContent='Una mano dejó este movimiento. Respondé sobre la hoja vacía, durante el tiempo que necesites.'}
+send.onclick=()=>{const path=mode==='done'?second:mode==='waiting'&&own?first:null;if(!path||path.length<2){state.textContent='Movimiento demasiado breve.';return}const url=URL.createObjectURL(new Blob([encode(path)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='gesto.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);state.textContent='El archivo contiene solamente tu movimiento.'};
+receive.onclick=()=>{letter.value='';letter.click()};letter.onchange=async()=>{const f=letter.files[0];if(!f)return;const epoch=++readEpoch;try{if(f.size>200000)throw Error('Archivo demasiado grande');const path=decode(await f.text());if(epoch!==readEpoch||['record','reply','demo'].includes(mode))return;own=false;record=path;second=[];wait();state.textContent='Llegó una mano · '+((path.length-1)*DT).toFixed(1)+' s'}catch(e){if(epoch===readEpoch)state.textContent='No se pudo abrir el gesto: '+e.message}};
+show.onclick=()=>{readEpoch++;demo()};initial.onclick=seed;fresh.onclick=prepare;answer.onclick=()=>{readEpoch++;readyReply()};save.onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='el-tiempo-propio.png';a.click()};seed();
+</script></html>

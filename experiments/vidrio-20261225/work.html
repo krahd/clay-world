@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vidrio</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#171716;color:#c5c1b5;font:14px Georgia,serif}body{min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(1050px,100%)}canvas{width:100%;display:block;aspect-ratio:1000/610;background:#141718}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;letter-spacing:.12em}button{color:inherit;background:transparent;border:1px solid #65635c;padding:9px 15px;font:inherit;letter-spacing:0;cursor:pointer}button:focus-visible{outline:2px solid #eee}#clock{font:12px monospace;letter-spacing:0;color:#9f9c92} .controls{display:flex;gap:10px;align-items:center}@media(max-width:500px){body{padding:8px}footer{font-size:12px}button{padding:8px}}
+</style><main><canvas width="1000" height="610" id="frame" role="img" aria-label="Vista nocturna desde un tren: casas y paisaje en movimiento; al entrar en un túnel aparece el reflejo del interior."></canvas><footer><span>VIDRIO</span><div class="controls"><span id="clock">0:00 / 1:12</span><button id="play">Ver</button><button id="restart">Volver</button></div></footer></main><script>
+'use strict';const cv=document.querySelector('canvas'), c=cv.getContext('2d'), W=1000,H=610,D=72;
+const rnd=(i,j=0)=>{let n=Math.imul(i|0,374761393)+Math.imul(j|0,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const smooth=(a,b,x)=>{let q=clamp((x-a)/(b-a));return q*q*(3-2*q)};
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function path(points,col){c.beginPath();c.moveTo(...points[0]);for(let p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=col;c.fill()}
+function line(p,col,w=1){c.beginPath();c.moveTo(...p[0]);for(let q of p.slice(1))c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function grad(x0,y0,x1,y1,stops){let g=c.createLinearGradient(x0,y0,x1,y1);for(let [p,v] of stops)g.addColorStop(p,v);return g}
+function curve(fill,fn){c.beginPath();fn(c);c.closePath();c.fillStyle=fill;c.fill()}
+// Fixed glass texture, no flashing frame-to-frame noise.
+let noise=document.createElement('canvas');noise.width=W;noise.height=H;let nc=noise.getContext('2d'),im=nc.createImageData(W,H);for(let i=0;i<W*H;i++){let v=rnd(i,991);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v>.5?210:10;im.data[i*4+3]=Math.floor(10*Math.abs(v-.5)*2)}nc.putImageData(im,0,0);
+function landscape(t){
+ rect(0,0,W,H,grad(0,0,0,H,[[0,'#17262e'],[.43,'#394347'],[.67,'#56544a'],[1,'#262928']]));
+ // Thin cloud banks and hills at three depths.
+ for(let k=0;k<3;k++){let off=t*(2.2+k*2),base=310+k*28;let p=[[-20,H]];for(let x=-20;x<=1020;x+=10){let u=x+off;p.push([x,base+13*Math.sin(u*.008+k)+8*Math.sin(u*.019+k*2)+4*Math.cos(u*.037)])}p.push([1020,H]);path(p,['#353d3e','#2d3636','#262f30'][k]);}
+ // A distant settlement: small warm lit openings below the horizon.
+ for(let i=Math.floor(t*11/38)-1;i<Math.floor((t*11+W)/38)+2;i++){let x=i*38-t*11, h=8+rnd(i,8)*23,y=363-h;rect(x,y,20+rnd(i,9)*17,h,'#343837');if(rnd(i,2)>.48)rect(x+8,y+5,2.8,2.2,'#a99870')}
+ // The near town moves past the glass.
+ let off=t*48;for(let i=Math.floor(off/137)-2;i<Math.floor((off+W)/137)+2;i++){let x=i*137-off;let present=rnd(i,2);if(present<.18)continue;let bw=66+rnd(i,4)*66,bh=45+rnd(i,5)*115,y=436-bh;let shade=['#252c2d','#303432','#343735','#292f30'][Math.floor(rnd(i,6)*4)];rect(x,y,bw,bh,shade);let roof=rnd(i,3);if(roof>.35)path([[x-4,y],[x+bw*.48,y-15-rnd(i,11)*19],[x+bw+5,y],[x+bw,y+4],[x,y+4]],'#232b2c');else rect(x-3,y-5,bw+6,6,'#252a2a');rect(x+bw-8,y,8,bh,'#242b2b');for(let j=0;j<5;j++){let xx=x+4+rnd(i,j+151)*(bw-15);rect(xx,y+6,1+rnd(i,j+166)*3,bh-8,'rgba(17,23,23,.07)')}
+  for(let row=0;row<Math.floor((bh-14)/28);row++)for(let col=0;col<Math.floor((bw-12)/23);col++){let px=x+10+col*23,py=y+15+row*28,lit=rnd(i,row*17+col+19);rect(px,py,10,13,'#192326');if(lit>.65){rect(px+1,py+1,8,11,['#a68f60','#b2a084','#7e7964'][Math.floor(rnd(i,col+row*3+94)*3)]);rect(px+4.5,py,1,13,'#47473d');} }
+  if(roof<.35){for(let n=0;n<4;n++)line([[x+4,y+bh-12-n*7],[x+bw-11,y+bh-12-n*7]],'#3b3e39',.7)}
+ }
+ rect(0,437,W,H-437,grad(0,437,0,610,[[0,'#343837'],[.26,'#242b2b'],[1,'#1d2425']]));
+ // Trackside grass, ballast and retaining wall, high parallax.
+ let near=t*112;for(let i=Math.floor(near/18)-2;i<Math.floor((near+W)/18)+2;i++){let x=i*18-near,y=455+rnd(i,13)*29;line([[x,y+13],[x+3,y-4-rnd(i,14)*15],[x+7,y+9]],'#41443b',.8+rnd(i,3));}
+ rect(0,492,W,7,'#343735');rect(0,499,W,4,'#171e20');rect(0,536,W,8,'#3d403a');rect(0,544,W,4,'#181d1f');for(let i=Math.floor(near/58)-1;i<Math.floor((near+W)/58)+2;i++){let x=i*58-near;path([[x,502],[x+9,502],[x-14,539],[x-24,539]],'#303331')}
+ // Quiet catenary silhouettes rather than a hard strobe.
+ let pole=t*93;for(let i=Math.floor(pole/410)-1;i<Math.floor((pole+W)/410)+2;i++){let x=i*410-pole;rect(x,100,7,382,'#283030');rect(x+2,112,2,365,'#3c4140');line([[x,135],[x+68,168],[x+68,183]],'#333a3b',2);}
+ line([[0,165],[W,180]],'#303a3b',1.3);line([[0,199],[W,204]],'#343d3e',.8);
+}
+function tunnel(t){let a=smooth(23,31,t)*(1-smooth(47,56,t));c.save();c.globalAlpha=a;rect(0,0,W,H,grad(0,0,0,H,[[0,'#101716'],[.6,'#141b1b'],[1,'#161b1b']]));let off=t*80;for(let i=Math.floor(off/300)-1;i<Math.floor((off+W)/300)+2;i++){let x=i*300-off;rect(x,0,6,H,'#1c2322');rect(x+7,0,1,H,'#252a26');rect(x+115,222,9,22,'#5f6048');rect(x+116,224,7,3,'#7d7854')}line([[0,405],[W,412]],'#1e2726',3);c.restore();return a}
+function reflection(a,t){
+ // Reflected carriage is fixed relative to the glass, not to exterior scenery.
+ c.save();c.globalAlpha=.075+.80*a;
+ // Ceiling and ceiling light.
+ curve('#343a35',p=>{p.moveTo(0,0);p.lineTo(1000,0);p.lineTo(1000,102);p.quadraticCurveTo(622,75,0,136);p.closePath()});
+ curve('#77766b',p=>{p.moveTo(120,24);p.quadraticCurveTo(420,5,755,30);p.lineTo(748,45);p.quadraticCurveTo(411,24,116,43);p.closePath()});
+ curve('#c3bda4',p=>{p.moveTo(128,29);p.quadraticCurveTo(430,12,747,33);p.lineTo(744,38);p.quadraticCurveTo(429,20,126,36);p.closePath()});
+ // Opposite seat, oblique upholstery and polished edge.
+ curve(grad(675,175,850,550,[[0,'#686d60'],[.4,'#414b44'],[1,'#252d29']]),p=>{p.moveTo(716,180);p.quadraticCurveTo(780,150,858,183);p.quadraticCurveTo(879,194,887,231);p.lineTo(917,449);p.quadraticCurveTo(919,487,887,503);p.lineTo(719,516);p.quadraticCurveTo(686,508,688,471);p.lineTo(683,234);p.quadraticCurveTo(686,195,716,180)});
+ curve('#313d37',p=>{p.moveTo(710,220);p.quadraticCurveTo(785,195,856,218);p.lineTo(877,445);p.quadraticCurveTo(791,459,711,456);p.closePath()});
+ line([[721,224],[721,450]],'#576258',1.8);line([[847,220],[870,446]],'#576258',1.8);for(let y=232;y<449;y+=5)line([[725,y],[865-(449-y)*.06,y-1]],'rgba(157,163,143,.13)',.7);
+ curve('#555c50',p=>{p.moveTo(714,478);p.quadraticCurveTo(792,465,888,474);p.lineTo(953,555);p.quadraticCurveTo(875,580,714,564);p.lineTo(672,529);p.quadraticCurveTo(679,494,714,478)});
+ curve('#343d36',p=>{p.moveTo(672,529);p.quadraticCurveTo(790,542,953,555);p.lineTo(950,577);p.quadraticCurveTo(804,594,688,575);p.closePath()});
+ // Reflected passenger: back of head, neck and coat on the left; no face.
+ const dy=1.3*Math.sin(t*.6);c.translate(0,dy);
+ curve(grad(190,250,440,590,[[0,'#54584e'],[.45,'#333c36'],[1,'#202b29']]),p=>{p.moveTo(95,610);p.lineTo(109,468);p.quadraticCurveTo(121,413,208,382);p.lineTo(249,362);p.lineTo(321,368);p.lineTo(385,393);p.quadraticCurveTo(430,413,449,483);p.lineTo(468,610);p.closePath()});
+ curve('#55564a',p=>{p.moveTo(249,312);p.lineTo(244,368);p.quadraticCurveTo(278,392,320,365);p.lineTo(316,311);p.closePath()});
+ curve(grad(220,170,335,350,[[0,'#696b5b'],[.4,'#484f43'],[1,'#282f2a']]),p=>{p.moveTo(228,253);p.bezierCurveTo(209,198,245,157,291,162);p.bezierCurveTo(336,166,358,207,349,255);p.quadraticCurveTo(345,295,321,321);p.quadraticCurveTo(280,344,250,317);p.quadraticCurveTo(230,291,228,253)});
+ // An uneven hairline and low-contrast strands, not a blank face.
+ curve(grad(220,165,335,300,[[0,'#393c33'],[.7,'#30372e'],[1,'#42463a']]),p=>{p.moveTo(228,257);p.bezierCurveTo(210,207,233,164,276,161);p.bezierCurveTo(318,151,349,186,350,228);p.lineTo(344,259);p.lineTo(330,245);p.quadraticCurveTo(330,287,309,299);p.quadraticCurveTo(278,315,249,294);p.lineTo(237,268);p.closePath()});
+ for(let i=0;i<32;i++){let x=237+rnd(i,201)*99,y=179+rnd(i,202)*86;let q=(x-286)**2/2500+(y-232)**2/3600;if(q>.84)continue;line([[x,y],[x-2,y+6],[x-5,y+12]],'rgba(122,124,105,.10)',.8)}
+ // The small ear and collar establish a turned-away figure without portrait detail.
+ curve('#69675a',p=>{p.moveTo(342,253);p.quadraticCurveTo(355,245,354,263);p.quadraticCurveTo(350,280,341,275);p.closePath()});
+ curve('#242e2b',p=>{p.moveTo(228,367);p.lineTo(251,350);p.quadraticCurveTo(283,380,320,350);p.lineTo(344,373);p.quadraticCurveTo(288,408,228,367)});
+ line([[188,407],[172,463],[167,610]],'#62665a',1.4);line([[365,406],[386,471],[398,610]],'#222e2b',2.5);
+ c.restore();
+}
+function render(t){c.save();c.clearRect(0,0,W,H);landscape(t);let a=tunnel(t);reflection(a,t);c.drawImage(noise,0,0);rect(0,0,8,H,'rgba(11,16,15,.55)');rect(W-7,0,7,H,'rgba(11,16,15,.4)');let vign=c.createRadialGradient(500,285,110,500,305,610);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(7,11,10,.55)');rect(0,0,W,H,vign);c.restore();}
+let time=0,running=false,last=0,raf=0;const play=document.querySelector('#play'),clock=document.querySelector('#clock');function show(){render(time);clock.textContent=`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')} / 1:12`;play.textContent=running?'Pausa':time>=D?'Repetir':time===0?'Ver':'Continuar';}function tick(now){if(!running)return;time=Math.min(D,time+(now-last)/1000);last=now;if(time>=D)running=false;show();if(running)raf=requestAnimationFrame(tick)}play.onclick=()=>{if(running){running=false;cancelAnimationFrame(raf);show();return}if(time>=D)time=0;running=true;last=performance.now();show();raf=requestAnimationFrame(tick)};document.querySelector('#restart').onclick=()=>{running=false;cancelAnimationFrame(raf);time=0;show()};window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(raf)});show();
+</script></html>
