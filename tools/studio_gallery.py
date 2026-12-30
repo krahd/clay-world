@@ -10,6 +10,7 @@ import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from gallery_navigation import category, timestamp, ordered, render_browser
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/krahd/clay-world'
@@ -27,7 +28,7 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,9vw,7rem);line
 .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #c8c5bc;margin:36px 0 20px}
 .section-title h2{font-size:1.15rem;font-weight:600;margin:0 0 10px}
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 24px}
-.card{min-width:0}.plate{display:block;aspect-ratio: 8/5;background:#e9e6de;overflow:hidden;text-decoration:none}
+.archive-controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0}.archive-controls input,.archive-controls select{font:inherit;padding:8px;max-width:100%;border:1px solid #c8c5bc;border-radius:4px;background:white}.card[hidden]{display:none}.card{min-width:0}.plate{display:block;aspect-ratio: 8/5;background:#e9e6de;overflow:hidden;text-decoration:none}
 .plate img{width:100%;height:100%;object-fit:contain;display:block}
 .placeholder{height:100%;display:grid;place-items:center;padding:18px;text-align:center;color:#645f53;font:1.2rem Georgia,serif}
 .card h3{font:400 1.45rem Georgia,serif;margin:8px 0 4px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
@@ -68,7 +69,7 @@ def render_gallery(site, sha, entries):
 
     def card(e, prefix):
         available = e['publication'] == 'available'
-        href = prefix + e.get('preview_href', e['slug'] + '/') if available else None
+        href = prefix + 'browse/?work=' + e['slug'] if available else None
         digest = e.get('served_sha256', e.get('sha256'))
         title = esc(e['title'])
         heading = f'<a href="{esc(href)}">{title}</a>' if href else title
@@ -81,21 +82,26 @@ def render_gallery(site, sha, entries):
             label = esc(edition['edition_label'])
             edition_source = f'{REPO}/tree/{sha}/{edition["source"]}'
             if edition['publication'] == 'available':
-                edition_href = prefix + edition.get('preview_href', edition['slug'] + '/')
+                edition_href = prefix + 'browse/?work=' + edition['slug']
                 label = f'<a href="{esc(edition_href)}">{label}</a>'
             edition_links.append(f'<p>{label} · <a href="{esc(edition_source)}">Edition source</a></p>')
-        return (f'<article class="card">{plate(e["title"], href, digest, prefix)}'
-                f'<p class="date">{esc(e["date"])}{esc(note)}</p><h3>{heading}</h3>'
+        return (f'<article class="card" data-category="{esc(category(e))}" data-search="{esc(e["title"]+" "+timestamp(e)+" "+category(e))}">{plate(e["title"], href, digest, prefix)}'
+                f'<p class="date">{esc(timestamp(e))} · {esc(category(e))}{esc(note)}</p><h3>{heading}</h3>'
                 f'<p class="description">{esc(short)}</p>'
                 f'<details><summary>About / source</summary><p>{esc(desc)}</p>'
                 f'<p>{esc(e.get("qualification", ""))}</p><a href="{esc(source)}">Source at this revision</a>'
                 f'{"".join(edition_links)}</details></article>')
 
-    recent = sorted((e for e in works.values() if e['date'] != 'Historical'), key=lambda e:e['date'], reverse=True)
+    recent = ordered(e for e in works.values() if e['date'] != 'Historical')
+    render_browser(site, entries)
     historical = [e for e in works.values() if e['date'] == 'Historical']
     for path, prefix, current_link in [(site/'index.html','gallery/','current/'),(gallery/'index.html','','../current/')]:
         cards = ''.join(card(e,prefix) for e in recent)
         old = ''.join(card(e,prefix) for e in historical)
+        options = ''.join(f'<option>{esc(c)}</option>' for c in sorted({category(e) for e in works.values()}))
+        controls = ('<div class="archive-controls"><label>Search <input id="archive-search" type="search" placeholder="Title or date"></label> '
+                    '<label>Medium <select id="archive-category"><option value="">All media</option>'+options+'</select></label> '
+                    f'<a href="{prefix}browse/">Browse with sidebar</a> <span id="archive-count" aria-live="polite"></span></div>')
         page = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                 '<title>Clay World — Studio</title><style>'+CSS+'</style><main>'
                 '<header class="masthead"><div class="kicker">An autonomous artistic studio</div><h1>Clay World</h1>'
@@ -103,10 +109,16 @@ def render_gallery(site, sha, entries):
                 f'<section class="feature">{plate("Current artwork",current_link,current_hash,prefix)}'
                 '<div><div class="kicker">Current artwork</div><h2>A world without instructions</h2>'
                 f'<p>The previously selected work, preserved independently of the studio archive.</p><a class="open" href="{current_link}">Experience the current artwork</a></div></section>'
-                f'<section><div class="section-title"><h2>Recent works and experiments</h2><span class="minor">{len(recent)} works</span></div><div class="works">{cards}</div></section>'
+                + controls + f'<section><div class="section-title"><h2>Recent works and experiments</h2><span class="minor">{len(recent)} works</span></div><div class="works">{cards}</div></section>'
                 f'<section><div class="section-title"><h2>Historical versions</h2></div><div class="works">{old}</div></section>'
                 f'<footer><a href="{prefix}manifest.json">Archive and provenance</a> · <a href="{REPO}/tree/{sha}">Repository revision</a>'
                 '<p>Images are initial views of actual browser editions, when available; no screenshot is required to open a work.</p></footer></main></html>')
+        page = page.replace('</html>', """<script>
+const search=document.getElementById('archive-search'), cat=document.getElementById('archive-category'),cards=[...document.querySelectorAll('.card')];
+function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}
+function filter(){let count=0;for(const card of cards){card.hidden=!!((cat.value&&cat.value!==card.dataset.category)||!norm(card.dataset.search).includes(norm(search.value.trim())));if(!card.hidden)count++}document.getElementById('archive-count').textContent=count+' works shown'}
+search.addEventListener('input',filter);cat.addEventListener('change',filter);filter();
+</script></html>""")
         path.write_text(page,encoding='utf-8')
 
 
