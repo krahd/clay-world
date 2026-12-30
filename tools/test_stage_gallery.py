@@ -52,8 +52,8 @@ class StagingTest(unittest.TestCase):
             self.assertEqual((site/'current/index.html').read_bytes(), current)
             home = (site/'index.html').read_text()
             self.assertIn('href="current/"', home)
-            self.assertIn('href="gallery/failed-test/">Original edition</a>', home)
-            self.assertNotIn('<h3><a href="gallery/failed-test/"', home)
+            self.assertIn('href="gallery/browse/?work=failed-test">Original edition</a>', home)
+            self.assertNotIn('<h3><a href="gallery/browse/?work=failed-test"', home)
             records = {x['slug']: x for x in json.loads((site/'gallery/manifest.json').read_text())['entries']}
             for slug in ['good', 'failed-test', 'the-weight-of-a-trace-20261222', 'after-failure', 'root-builder']:
                 self.assertEqual(records[slug]['publication'], 'available')
@@ -62,8 +62,8 @@ class StagingTest(unittest.TestCase):
                 self.assertEqual(records[slug]['publication'], 'unavailable')
                 self.assertFalse((site/'gallery'/slug/'index.html').exists())
             index = (site/'gallery/index.html').read_text()
-            self.assertIn('href="failed-test/">Original edition</a>', index)
-            self.assertNotIn('<h3><a href="failed-test/"', index)
+            self.assertIn('href="browse/?work=failed-test">Original edition</a>', index)
+            self.assertNotIn('<h3><a href="browse/?work=failed-test"', index)
             rebuilt = records['wrong-hash']
             self.assertEqual(rebuilt['publication'], 'available')
             self.assertEqual(rebuilt['served_sha256'], digest)

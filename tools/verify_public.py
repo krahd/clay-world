@@ -26,8 +26,14 @@ else:
     raise SystemExit('Pages has not served ' + sha)
 
 home = fetch('').decode()
+browser = fetch('gallery/browse/').decode()
+data = browser.split('<script type="application/json" id="data">', 1)[1].split('</script>', 1)[0]
+rows = json.loads(data)
+targets = {row['slug']: row['href'] for row in rows}
 assert hashlib.sha256(fetch('current/')).hexdigest() == build['sha256']
 entries = {e['slug']: e for e in manifest['entries']}
+assert len(entries) == len(manifest['entries']) == len(rows)
+assert targets.keys() == entries.keys()
 for item in json.loads(Path('experiments/gallery.json').read_text()):
     assert entries[item['slug']]['sha256'] == item['sha256']
 
@@ -35,9 +41,11 @@ for item in json.loads(Path('experiments/gallery.json').read_text()):
 def check(e):
     href = e.get('preview_href', e['slug'] + '/')
     try:
-        assert e['publication'] == 'available' and href in home
+        assert e['publication'] == 'available', 'preview unavailable'
+        assert f'href="gallery/browse/?work={e["slug"]}"' in home, 'missing browser link'
+        assert targets[e['slug']] == '../' + href, 'wrong browser target'
         digest = hashlib.sha256(fetch('gallery/' + href)).hexdigest()
-        assert digest == e.get('served_sha256', e['sha256'])
+        assert digest == e.get('served_sha256', e['sha256']), 'preview hash mismatch'
     except Exception as error:
         print('Check failed', href, repr(error))
         return False

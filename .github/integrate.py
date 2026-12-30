@@ -59,6 +59,13 @@ for path in paths:
 for item in git('ls-files', '-s', '-z').decode().split('\0')[:-1]:
     if item.split('\t', 1)[1] in paths:
         require(item.startswith(('100644 ', '100755 ')), 'Unexpected file type')
+        oid = item.split()[1]
+        size = int(git('cat-file', '-s', oid))
+        require(size <= 100 * 1024 * 1024, 'File exceeds GitHub blob limit')
+        if size <= 1024:
+            require(not git('cat-file', 'blob', oid).startswith(
+                (b'version https://git-lfs.github.com/spec/', b'version https://hawser.github.com/spec/')),
+                'Git LFS pointers cannot be published')
 
 entries = []
 for slug in sorted(editions):
