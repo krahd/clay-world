@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Deshacer el rojo</title>
+<style>
+:root{font-family:Georgia,serif;color:#38322d;background:#e9e4da}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(100%,760px);padding:16px 18px 22px}canvas{width:100%;max-height:calc(100svh - 115px);height:auto;object-fit:contain;display:block;margin:auto;aspect-ratio:960/1060}footer{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:620px;margin:12px auto 0}h1{font-size:clamp(15px,2.4vw,21px);font-weight:normal;margin:0;white-space:nowrap}.controls{display:flex;align-items:center;gap:12px}button{font:inherit;font-size:14px;color:inherit;border:1px solid #a8a092;border-radius:0;background:transparent;min-height:36px;padding:5px 10px;min-width:85px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #893d29;outline-offset:4px}input{width:clamp(55px,15vw,120px);accent-color:#853d37}output{font:12px system-ui;min-width:32px;font-variant-numeric:tabular-nums} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:470px){footer{flex-wrap:wrap;gap:10px;justify-content:center}h1{width:100%;text-align:center}main{padding:10px 12px}canvas{max-height:calc(100svh - 135px)}}
+</style></head><body><main><canvas id="work" width="960" height="1060" role="img" aria-label="Un tejido de lana azul y roja. Al retirar lentamente los hilos rojos de la trama quedan expuestos los hilos verticales de la urdimbre."></canvas><footer><h1>Deshacer el rojo</h1><div class="controls"><button id="play">Comenzar</button><label class="sr" for="seek">Tiempo</label><input id="seek" type="range" min="0" max="76" step="0.1" value="0"><output id="time">0:00</output></div></footer><noscript>Esta obra requiere JavaScript.</noscript></main>
+<script>
+'use strict';
+const W=960,H=1060,X=193,Y=137,CW=554,CH=753,COLS=121,ROWS=142,D=76;
+const canvas=document.querySelector('#work'), ctx=canvas.getContext('2d'), btn=document.querySelector('#play'),seek=document.querySelector('#seek'),out=document.querySelector('#time');
+function surface(){let c=document.createElement('canvas');c.width=W;c.height=H;return c;}
+let seed=19717;function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}function jitter(n){return (rnd()-.5)*n;}
+function clamp(x,a=0,b=1){return Math.min(b,Math.max(a,x));}function smooth(x){x=clamp(x);return x*x*(3-2*x);}
+function rgb(c,k=0){return `rgb(${c.map(v=>Math.round(clamp(v+k,0,255))).join(',')})`;}
+const wall=surface(), wc=wall.getContext('2d');
+let g=wc.createRadialGradient(250,170,50,510,510,740);g.addColorStop(0,'#e8e1d4');g.addColorStop(1,'#cfc5b4');wc.fillStyle=g;wc.fillRect(0,0,W,H);
+// Fine, uncorrelated support grain; no imported texture or photographs.
+let pixels=wc.getImageData(0,0,W,H);for(let i=0;i<pixels.data.length;i+=4){let k=jitter(5);for(let c=0;c<3;c++)pixels.data[i+c]+=k;}wc.putImageData(pixels,0,0);
+const warp=surface(), a=warp.getContext('2d'), cloth=surface(), b=cloth.getContext('2d');
+const dx=CW/COLS,dy=CH/ROWS;
+const xs=Array.from({length:COLS},(_,i)=>X+(i+.5)*dx+jitter(.85));
+const ys=Array.from({length:ROWS},(_,i)=>Y+(i+.5)*dy+jitter(.7));
+const warpColors=xs.map((x,i)=>{let base= i<5||i>115?[51,63,62]: i>=36&&i<52?[166,145,108]:i>=86&&i<90?[199,179,139]:i>=56&&i<76?[91,110,113]:[56,75,89]; return base.map(v=>v+jitter(12));});
+function yarn(c,x1,y1,x2,y2,w,color,bulge=0){
+  const vx=x2-x1,vy=y2-y1,len=Math.hypot(vx,vy)||1,nx=-vy/len,ny=vx/len;
+  const grd=c.createLinearGradient(x1+nx*w/2,y1+ny*w/2,x1-nx*w/2,y1-ny*w/2);
+  grd.addColorStop(0,rgb(color,-29));grd.addColorStop(.28,rgb(color,-3));grd.addColorStop(.52,rgb(color,17));grd.addColorStop(.75,rgb(color,4));grd.addColorStop(1,rgb(color,-24));
+  c.lineWidth=w;c.strokeStyle=grd;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo((x1+x2)/2+nx*bulge,(y1+y2)/2+ny*bulge,x2,y2);c.stroke();
+}
+// The warp is continuous and remains after every removable pick has left.
+for(let i=0;i<COLS;i++){
+ let x=xs[i],color=warpColors[i];
+ a.save();a.shadowColor='rgba(61,41,22,.23)';a.shadowBlur=2.2;a.shadowOffsetX=2.5;a.shadowOffsetY=1;
+ a.strokeStyle=rgb(color,-12);a.lineWidth=2.5+jitter(.5);a.lineCap='round';a.beginPath();a.moveTo(x+jitter(1),Y-14-rnd()*11);
+ for(let j=0;j<=ROWS;j+=5){let yy=Y+j*dy; a.lineTo(x+Math.sin(i*.52+j*.19)*.58,yy);}
+ a.lineTo(x+jitter(2.4),Y+CH+12+rnd()*16);a.stroke();a.restore();
+ yarn(a,x,Y-9,x,Y+CH+9,1.5,color,Math.sin(i)*.65);
+}
+// Woven picks. Two red fields separated by a small undyed band.
+const rows=ys.map((y,j)=>{
+ let red=(j>=25&&j<76)||(j>=84&&j<119);
+ let base=red?(j<76?[151,45,38]:[177,61,43]):(j>=76&&j<84?[185,165,126]:[43,59,75]);
+ if(!red&&[8,9,17,122,123,135].includes(j))base=[139,121,93];
+ const color=base.map(v=>v+jitter(red?17:10));
+ let group=j<76?0:1;
+ // The two fields open from different edges, with irregular neighbouring withdrawals.
+ let phase=group===0?(76-j)/51:(j-84)/35;
+ return {y,j,red,color,start:6+group*8+phase*44+jitter(7),duration:6.0+rnd()*9};
+});
+// Draw each horizontal band into one canvas. Every row has its own irregular yarn and over-under order.
+for(const row of rows){let {y,j,color}=row;
+ b.save();b.beginPath();b.rect(X-4,Y+j*dy,CW+8,dy+.12);b.clip();
+ yarn(b,X-1+jitter(2),y,X+CW+1+jitter(2),y+jitter(.35),dy*.88+jitter(.3),color,jitter(.3));
+ for(let i=0;i<COLS;i++){
+  const x=xs[i];
+  if((i+j)%2===0){yarn(b,x,y-dy*.44,x+jitter(.4),y+dy*.44,dx*.61+jitter(.3),warpColors[i],jitter(.34));}
+  else {yarn(b,x-dx*.51,y+jitter(.36),x+dx*.51,y+jitter(.36),dy*.80+jitter(.35),color,jitter(.28));}
+  if(rnd()<.75){b.strokeStyle=`rgba(${rnd()<.5?'239,224,194':'25,19,17'},${.035+rnd()*.10})`;b.lineWidth=.55;b.beginPath();let xx=x+jitter(dx), yy=y+jitter(dy*.65);b.moveTo(xx,yy);b.lineTo(xx+jitter(3.2),yy+jitter(2));b.stroke();}
+ }
+ b.restore();
+}
+let t=0,playing=false,last=null,frame=0;
+function draw(at){
+ ctx.drawImage(wall,0,0);ctx.drawImage(warp,0,0);
+ // A woven part casts its own soft shadow. The shadow is omitted from open bands.
+ ctx.save();ctx.shadowColor='rgba(62,43,26,.18)';ctx.shadowBlur=9;ctx.shadowOffsetX=5;ctx.shadowOffsetY=5;
+ ctx.fillStyle='rgba(61,43,27,.08)';
+ for(const row of rows){const p=row.red?smooth((at-row.start)/row.duration):0;let cut=Math.floor(p*(CW+8));if(cut<CW+8)ctx.fillRect(X-4+cut,Y+row.j*dy,CW+8-cut,dy);}
+ ctx.restore();
+ // Remove each weft pick from its left end as its right end is pulled out of the image.
+ for(const row of rows){let {j,y,red,color,start,duration}=row;let p=red?smooth((at-start)/duration):0;let cut=Math.floor(p*(CW+8)),left=X-4+cut,top=Math.floor(Y+j*dy),bot=Math.floor(Y+(j+1)*dy);
+  if(cut<CW+8){let right=X+CW+5;ctx.drawImage(cloth,left,top,right-left,bot-top,left,top,right-left,bot-top);}
+  if(p>0&&p<1){ctx.save();ctx.strokeStyle=rgb(color);ctx.lineWidth=1.65;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X+CW,y);let exit=Math.min(W+25,X+CW+12+p*CW);ctx.bezierCurveTo(X+CW+33,y+jitterFor(j,at)*3,exit-14,y+Math.sin(j*.8+at*.3)*12,exit,y+Math.sin(j*.5)*7);ctx.stroke();ctx.restore();}
+ }
+ out.value=`${Math.floor(at/60)}:${String(Math.floor(at%60)).padStart(2,'0')}`;seek.value=at;
+}
+function jitterFor(j,t){return Math.sin(j*1.95+t*.45);}
+function step(now){if(!playing)return;if(last===null)last=now;t=Math.min(D,t+(now-last)/1000);last=now;draw(t);if(t>=D){playing=false;btn.textContent='Repetir';return;}frame=requestAnimationFrame(step);}
+function pause(){playing=false;cancelAnimationFrame(frame);last=null;btn.textContent=t>=D?'Repetir':t===0?'Comenzar':'Continuar';}
+btn.addEventListener('click',()=>{if(playing){pause();return;}if(t>=D)t=0;playing=true;last=null;btn.textContent='Pausa';frame=requestAnimationFrame(step);});
+seek.addEventListener('input',()=>{t=Number(seek.value);last=null;draw(t);if(!playing)btn.textContent=t>=D?'Repetir':t===0?'Comenzar':'Continuar';});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});
+draw(0);
+</script></body></html>

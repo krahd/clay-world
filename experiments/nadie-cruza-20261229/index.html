@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nadie cruza</title><style>
+*{box-sizing:border-box}body{margin:0;background:#121618;color:#b3b7b8;font:13px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(1100px,100%);padding:clamp(12px,3vw,34px)}figure{margin:0}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#111719}figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}h1{font-weight:400;font-size:14px;margin:0;letter-spacing:.06em}button{border:1px solid #586063;background:transparent;color:#d0d3d3;border-radius:2px;padding:7px 12px;font:inherit;min-width:85px}button:focus-visible,input:focus-visible{outline:2px solid #ddd;outline-offset:4px}input{width:100%;accent-color:#a2a9a8;display:block;margin:14px 0 0}output{font-variant-numeric:tabular-nums;white-space:nowrap} .controls{display:flex;align-items:center;gap:12px} @media(max-width:400px){figcaption{align-items:flex-start;flex-wrap:wrap}}
+</style></head><body><main><figure><canvas width="1200" height="800" aria-label="Lluvia iluminada en la oscuridad; una figura aparece sólo por las gotas que oculta."></canvas><figcaption><h1>Nadie cruza</h1><div class="controls"><button id="play" type="button">Comenzar</button><output id="time">0:00 / 1:12</output></div></figcaption></figure><input type="range" min="0" max="72" step="0.05" value="0" aria-label="Posición temporal" id="seek"></main>
+<script>
+'use strict';
+const W=1200,H=800,D=72,c=document.querySelector('canvas'),ctx=c.getContext('2d'),play=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#time');
+function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}}const random=rng(801229);
+function layer(){const e=document.createElement('canvas');e.width=W;e.height=H;return e;}
+const ground=layer(),g=ground.getContext('2d'),mid=layer(),m=mid.getContext('2d');
+function smooth(a,b,t){let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
+function mod(x,n){return ((x%n)+n)%n}
+// Backplate: an indistinct night field, with reflected light below the horizon.
+const field=g.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ const i=(x+y*W)*4,beam=Math.exp(-(((x-710)/440)**2)-(((y-410)/510)**2)),amber=Math.exp(-(((x-1020)/240)**2)-(((y-630)/105)**2)),edge=Math.exp(-(((y-677)/40)**2)),grain=(random()-.5)*4;
+ field.data[i]=12+12*beam+8*amber+2*edge+grain;field.data[i+1]=16+17*beam+2*amber+2*edge+grain;field.data[i+2]=19+19*beam-2*amber+edge+grain;field.data[i+3]=255;
+}g.putImageData(field,0,0);
+const sets=[];for(const [count,span,speed,alpha,wide] of [[850,16,190,.10,.6],[4700,24,345,.66,.92],[180,49,610,.22,1.45]]){let a=[];for(let i=0;i<count;i++)a.push({x:random()*(W+340)-170,y:random()*(H+160)-80,l:span*(.35+random()*1.55),v:speed*(.58+random()*.72),a:alpha*(.19+random()*.81),w:wide*(.55+random()*.9),phase:random()*6.283,shade:random()});sets.push(a);}
+function rain(target,particles,t,density,depth){target.lineCap='round';for(const p of particles){
+ const x=mod(p.x+(-.235*p.v)*t+170+9*Math.sin(t*.22+p.phase),W+340)-170,y=mod(p.y+p.v*t+80,H+160)-80;
+ const illumination=.22+.85*Math.exp(-(((x-700)/390)**2)-(((y-350)/480)**2)),f=.72+.28*Math.sin(t*.73+p.phase),alpha=p.a*illumination*density*f;
+ if(alpha<.008)continue;const warm=Math.exp(-(((x-1000)/210)**2)-(((y-625)/130)**2));target.strokeStyle=`rgba(${Math.floor(169+55*warm+p.shade*22)},${Math.floor(194-25*warm+p.shade*12)},${Math.floor(202-68*warm+p.shade*9)},${alpha})`;target.lineWidth=p.w;target.beginPath();target.moveTo(x,y);target.lineTo(x-p.l*.235,y+p.l);target.stroke();}}
+// The person is not rendered into the image. This path is used exclusively to remove middle-distance rain.
+function silhouette(t){const transit=Math.max(0,Math.min(1,(t-25)/21)),x=-100+1400*transit,base=672,scale=1.12,walk=(t-25)*3.8,amp=Math.sin(Math.PI*transit)**.6,step=Math.sin(walk)*23*amp,bob=Math.sin(walk*2)*2.4*amp;
+ m.save();m.translate(x,base+bob);m.scale(scale,scale);m.globalCompositeOperation='destination-out';m.fillStyle='rgba(0,0,0,.95)';m.beginPath();
+ // Slender side-on head and coat, with a slightly forward shoulder.
+ m.moveTo(-13,-278);m.bezierCurveTo(-22,-293,-18,-314,-6,-321);m.bezierCurveTo(8,-329,23,-321,26,-305);m.lineTo(29,-295);m.lineTo(24,-291);m.bezierCurveTo(25,-279,18,-274,12,-273);m.lineTo(10,-265);m.bezierCurveTo(25,-262,32,-249,31,-228);m.bezierCurveTo(32,-209,38,-183,34,-164);m.lineTo(23,-145);m.lineTo(-25,-145);m.bezierCurveTo(-35,-172,-35,-208,-31,-237);m.bezierCurveTo(-29,-251,-23,-260,-11,-264);m.closePath();m.fill();
+ // Legs have different phases and the same coat masks their junction.
+ m.beginPath();m.moveTo(-23,-155);m.bezierCurveTo(-28,-111,-24-step*.33,-78,-20-step*.7,-52);m.lineTo(-25-step, -5);m.quadraticCurveTo(-12-step,0,2-step,-2);m.lineTo(0-step,-11);m.lineTo(-1-step*.65,-54);m.lineTo(9,-139);m.closePath();m.fill();
+ m.beginPath();m.moveTo(1,-155);m.bezierCurveTo(15,-115,12+step*.32,-82,13+step*.68,-53);m.lineTo(9+step,-8);m.quadraticCurveTo(20+step,-2,38+step,-3);m.lineTo(36+step,-11);m.lineTo(32+step*.68,-58);m.lineTo(25,-152);m.closePath();m.fill();
+ // Narrow swing of the near arm.
+ m.beginPath();m.moveTo(-13,-247);m.bezierCurveTo(0,-252,9,-239,8,-218);m.lineTo(1+step*.38,-190);m.lineTo(10+step*.55,-165);m.quadraticCurveTo(8+step*.55,-155,-1+step*.55,-162);m.lineTo(-14+step*.35,-188);m.lineTo(-19,-222);m.closePath();m.fill();m.restore();}
+function render(t){ctx.drawImage(ground,0,0);const density=.65+.32*smooth(0,13,t)-.18*smooth(62,72,t);rain(ctx,sets[0],t,density,0);m.clearRect(0,0,W,H);rain(m,sets[1],t,density,1);silhouette(t);ctx.drawImage(mid,0,0);rain(ctx,sets[2],t,density,2);}
+let time=0,playing=false,prev=0,frame=0;
+function format(x){const s=Math.floor(x);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function update(t){time=Math.max(0,Math.min(D,t));seek.value=time;clock.value=format(time)+' / 1:12';render(time);}
+function stop(){playing=false;cancelAnimationFrame(frame);play.textContent=time>=D?'Repetir':'Continuar';}
+function tick(now){if(!playing)return;const dt=Math.min(.15,(now-prev)/1000);prev=now;update(time+dt);if(time>=D)stop();else frame=requestAnimationFrame(tick)}
+play.onclick=()=>{if(playing){stop();return}if(time>=D)update(0);playing=true;prev=performance.now();play.textContent='Pausa';frame=requestAnimationFrame(tick)};
+seek.oninput=()=>{stop();update(Number(seek.value));play.textContent=time===0?'Comenzar':time>=D?'Repetir':'Continuar'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});update(0);
+</script></body></html>

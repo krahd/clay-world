@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo que tocaba la pared</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#ded8c8;color:#4d4942;font:14px Georgia,serif}main{max-width:1050px;margin:auto;padding:clamp(12px,3vw,34px);min-height:100svh;display:grid;align-content:center;gap:12px}header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:18px;font-weight:normal;margin:0;letter-spacing:.025em}p{margin:0}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;box-shadow:0 2px 12px #493b282c;outline-offset:4px}button{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid #8a8072;padding:4px 0;cursor:pointer}button+button{margin-left:18px}small{font-size:12px;color:#605a50}@media(max-width:500px){main{padding:12px}h1{font-size:16px}}
+</style></head><body><main><header><h1>Lo que tocaba la pared</h1><small>Frottage digital</small></header><canvas id="paper" width="1200" height="850" tabindex="0" aria-label="Papel para frottage. Arrastre para frotar. Con teclado use las flechas y espacio para dejar una huella."></canvas><footer><p>Frote el papel. <small>Flechas y espacio con teclado.</small></p><div><button id="save">Guardar la hoja</button><button id="reset">Otra hoja</button></div></footer></main><script>
+'use strict';
+const c=document.querySelector('#paper'), ctx=c.getContext('2d',{alpha:false});const W=c.width,H=c.height,N=W*H;
+let seed=91471;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}function gauss(){return (rand()+rand()+rand()+rand()-2)*1.7}function smooth(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)}
+const relief=new Float32Array(N),grain=new Float32Array(N),ink=new Float32Array(N),paper=new Uint8ClampedArray(N*4);let img=ctx.createImageData(W,H);
+// Surface is authored as a fragment of a plaster wall: a shallow rectangular impression,
+// broken stepped edging, a row of fastener holes, oblique trowel strokes and fine cracking.
+// No visible source image. Contact, not an opacity mask over a finished picture, produces marks.
+function ridge(d,w){return Math.exp(-d*d/(2*w*w))}
+function segment(x,y,ax,ay,bx,by){let dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-dx*t,y-ay-dy*t)}
+const cracks=[[[74,260],[163,287],[251,278],[333,320],[378,391],[446,416],[484,483],[521,501]],[[333,320],[383,283],[410,218]],[[484,483],[448,559],[475,626],[445,707]],[[1037,63],[975,182],[996,247],[930,299],[946,352],[876,418],[844,489],[765,557],[745,650],[673,716],[661,809]],[[930,299],[856,285],[827,235]],[[844,489],[918,532],[957,610]]];
+// Fine irregularities in the fracture without adding another source image.
+const segments=cracks.flatMap(p=>p.slice(1).flatMap((b,i)=>{let a=p[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),n=Math.ceil(len/11),last=a,out=[];for(let k=1;k<=n;k++){let f=k/n,j=k===n?0:2.4*Math.sin(k*2.1+i*3.7)+1.1*Math.cos(k*4.6+i);let q=[a[0]+dx*f-dy/len*j,a[1]+dy*f+dx/len*j];out.push([...last,...q]);last=q}return out}));
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ const i=y*W+x,j=i*4;const n=gauss();grain[i]=rand();const fx=x+5*Math.sin(y*.029)+2.4*Math.sin(y*.118),fy=y+3*Math.sin(x*.033);let h=.13+.07*Math.sin(x*.018+y*.012)+.035*Math.cos(x*.093-y*.14)+.043*n;
+ // A long, imperfect scar left by a removed wooden fitting; raised rim and grain inside.
+ const xx=fx-587,yy=fy-415,angle=-.035,u=xx*Math.cos(angle)+yy*Math.sin(angle),v=-xx*Math.sin(angle)+yy*Math.cos(angle);const d=Math.max(Math.abs(u)-305,Math.abs(v)-126);
+ const inside=1-smooth(-11,4,d);const rim=ridge(d,2.4)*(.36+.15*Math.sin(u*.041+v*.068))*(.45+.55*smooth(-.4,.3,Math.sin(u*.031+v*.044)+.8*Math.cos(u*.061-v*.013)));h+=rim-.065*inside;
+ h+=inside*(.10*ridge(Math.sin(v*.27+1.4*Math.sin(u*.023)),.23)+.055*Math.sin(v*.61+u*.009));
+ // broken areas of plaster along the lower edge
+ if(u>-292&&u<305){let b=126+11*Math.sin(u*.061)+4*Math.sin(u*.27);h+=.28*ridge(v-b,3.6)*smooth(-.5,.38,Math.sin(u*.033)+.38*Math.cos(u*.14));}
+ for(const [a,b] of [[-270,-94],[270,-94],[-270,94],[270,94]]){let r=Math.hypot(u-a,v-b);h+=.43*ridge(r-6.5,1.7)-.32*Math.exp(-r*r/22)}
+ // Dried ridges of the trowel, discontinuous and almost parallel, not a tiled texture.
+ const t=y+.37*x+12*Math.sin(x*.014),band=(Math.sin(t*.086+Math.sin(x*.019))+.23*Math.sin(t*.23));h+=.12*smooth(.45,1.05,band)*(.24+.76*smooth(-.2,.9,Math.sin(x*.013-y*.009)));
+ let dc=1e6;for(const s of segments){if(fx<Math.min(s[0],s[2])-8||fx>Math.max(s[0],s[2])+8||fy<Math.min(s[1],s[3])-8||fy>Math.max(s[1],s[3])+8)continue;dc=Math.min(dc,segment(fx,fy,...s));}h+=.26*ridge(dc-1.9,.9)-.22*ridge(dc,1.2);
+ relief[i]=Math.max(.015,Math.min(.99,h));let shade=2.3*n+2*Math.sin(x*.006+y*.005)+.8*Math.sin(y*2.5);paper[j]=242+shade;paper[j+1]=237+shade;paper[j+2]=222+shade;paper[j+3]=255;
+}
+function repaint(x0=0,y0=0,x1=W,y1=H){for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){let i=y*W+x,j=i*4,a=ink[i];img.data[j]=paper[j]*(1-a)+49*a;img.data[j+1]=paper[j+1]*(1-a)+45*a;img.data[j+2]=paper[j+2]*(1-a)+41*a;img.data[j+3]=255}ctx.putImageData(img,0,0,x0,y0,x1-x0,y1-y0)}repaint();
+let px=W/2,py=H/2,active=null;
+function rub(x,y,pressure=.55){const rx=54,ry=38, x0=Math.max(0,Math.floor(x-rx-2)),x1=Math.min(W,Math.ceil(x+rx+2)),y0=Math.max(0,Math.floor(y-ry-2)),y1=Math.min(H,Math.ceil(y+ry+2)); if(x1<=x0||y1<=y0)return;
+ for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){let i=yy*W+xx,dx=(xx-x)/rx,dy=(yy-y)/ry,rr=dx*dx+dy*dy;if(rr>=1)continue;let edge=(1-rr)**.65,contact=smooth(.11-.045*pressure,.48-.10*pressure,relief[i]);let tooth=.28+.72*smooth(.10,.80,grain[i]);let streak=.72+.28*Math.sin(yy*1.31+Math.sin(xx*.09));let add=(.004+.11*contact)*tooth*edge*streak*(.48+.8*pressure);ink[i]+=(1-ink[i])*add;}
+ repaint(x0,y0,x1,y1);
+}
+function xy(e){let r=c.getBoundingClientRect();return [Math.max(0,Math.min(W-1,(e.clientX-r.left)*W/r.width)),Math.max(0,Math.min(H-1,(e.clientY-r.top)*H/r.height))]}
+function travel(x,y,p){let dx=x-px,dy=y-py,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/8));for(let i=1;i<=n;i++)rub(px+dx*i/n,py+dy*i/n,p);px=x;py=y}
+c.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0)return;e.preventDefault();active=e.pointerId;c.setPointerCapture(active);[px,py]=xy(e);rub(px,py,e.pointerType==='pen'?e.pressure:.55)});c.addEventListener('pointermove',e=>{if(e.pointerId===active){let [x,y]=xy(e);travel(x,y,e.pointerType==='pen'?e.pressure:.55)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,e=>{if(active===e.pointerId)active=null});
+c.addEventListener('keydown',e=>{let d={ArrowUp:[0,-18],ArrowDown:[0,18],ArrowLeft:[-18,0],ArrowRight:[18,0]}[e.key];if(d){e.preventDefault();travel(Math.min(W-1,Math.max(0,px+d[0])),Math.min(H-1,Math.max(0,py+d[1])),.48)}else if(e.code==='Space'){e.preventDefault();rub(px,py,.55)}});
+document.querySelector('#reset').onclick=()=>{ink.fill(0);repaint()};document.querySelector('#save').onclick=()=>{const a=document.createElement('a');a.download='lo-que-tocaba-la-pared.png';a.href=c.toDataURL('image/png');a.click()};
+</script></body></html>

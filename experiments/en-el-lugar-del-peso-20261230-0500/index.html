@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>En el lugar del peso</title>
+<style>
+:root{color-scheme:dark;background:#171615;color:#c8c3b6;font:14px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(100%,1180px,max(320px,calc((100svh - 145px)*1.6)));padding:clamp(12px,3vw,36px)}h1{font-size:13px;font-weight:400;letter-spacing:.08em;margin:0 0 14px;color:#b8b0a1}canvas{width:100%;height:auto;display:block;background:#100f0e;aspect-ratio:16/10}nav{display:flex;gap:14px;align-items:center;margin-top:12px}button{font:inherit;background:transparent;border:1px solid #716b60;color:inherit;padding:9px 14px;border-radius:2px;min-width:88px}button:focus-visible,input:focus-visible{outline:2px solid #c4b28c;outline-offset:3px}input{min-width:0;flex:1;accent-color:#a99c86}output{font-size:12px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}footer{margin-top:14px;color:#a29b8d;font-size:11px;letter-spacing:.04em}button:hover{background:#252321}@media(max-width:480px){main{padding:12px}nav{gap:8px}button{min-width:72px;padding:8px 10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main><h1>En el lugar del peso</h1><canvas id="field" width="1152" height="720" role="img" aria-label="Una tela tensa se deforma lentamente bajo dos presiones que se encuentran y se retiran.">Una tela bajo dos presiones sucesivas.</canvas><nav aria-label="Reproducción"><button id="play" type="button">Comenzar</button><input id="time" type="range" min="0" max="84" step="0.1" value="0" aria-label="Posición temporal"><output id="clock">0:00</output></nav><footer>2026 · 1 min 24 s · sin sonido</footer></main>
+<script>
+'use strict';
+const canvas=document.querySelector('#field'),ctx=canvas.getContext('2d',{alpha:false}),play=document.querySelector('#play'),seek=document.querySelector('#time'),clock=document.querySelector('#clock');
+const W=1152,H=720,NX=112,NY=80,DURATION=84;
+const xx=new Float64Array((NX+1)*(NY+1)),yy=new Float64Array(xx.length),zz=new Float64Array(xx.length),px=new Float64Array(xx.length),py=new Float64Array(xx.length);
+const idx=(i,j)=>j*(NX+1)+i;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
+function smooth(a,b,x){const q=clamp((x-a)/(b-a),0,1);return q*q*(3-2*q)}
+function path(t,points){let j=0;while(j<points.length-2&&t>points[j+1][0])j++;let a=points[j],b=points[j+1],q=smooth(a[0],b[0],t);return [mix(a[1],b[1],q),mix(a[2],b[2],q)]}
+function hash(i,j){let n=Math.imul(i+131,374761393)^Math.imul(j+937,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
+// The woven lattice has permanent irregularities rather than new random noise each frame.
+for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){
+ const k=idx(i,j),u=i/NX,v=j/NY,edge=Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+ xx[k]=(u-.5)*2+edge*(hash(i,0)-.5)*.0025;
+ yy[k]=(v-.5)*2+edge*(hash(0,j)-.5)*.003;
+}
+function pressure(x,y,cx,cy,rx,ry,angle,amp,phase){
+ const ca=Math.cos(angle),sa=Math.sin(angle),dx=x-cx,dy=y-cy,u=(dx*ca+dy*sa)/rx,v=(-dx*sa+dy*ca)/ry;
+ const a=Math.atan2(v,u),r=Math.hypot(u,v)*(1+.095*Math.cos(3*a+phase)+.06*Math.sin(5*a-phase));
+ // Broad mass, with a tighter shoulder and a small depression around its contact zone.
+ return amp*(.68*Math.exp(-r*r*.88)+.32*Math.exp(-Math.pow(r,4)*.78)-.10*Math.exp(-Math.pow((r-1.6)/.38,2)));
+}
+function frame(t){
+ const a=path(t,[[0,-.70,.33],[10,-.65,.28],[24,-.32,.05],[40,.01,.00],[49,.18,-.07],[63,.40,-.24],[77,.73,-.43],[84,.80,-.45]]);
+ const b=path(t,[[0,.76,-.45],[26,.68,-.43],[40,.32,-.16],[49,.19,-.05],[61,-.12,.19],[73,-.54,.37],[84,-.70,.43]]);
+ const A=.65*smooth(4,15,t)*(1-smooth(62,78,t)),B=.52*smooth(23,38,t)*(1-smooth(67,81,t));
+ const crease=smooth(42,55,t)*.09;
+ for(let k=0;k<xx.length;k++){
+  const x=xx[k],y=yy[k],edge=Math.pow(Math.max(0,Math.cos(Math.PI*x/2)*Math.cos(Math.PI*y/2)),.45);
+  const p=pressure(x,y,a[0],a[1],.34,.47,-.43+.17*Math.sin(t*.09),A,.8)+pressure(x,y,b[0],b[1],.29,.38,.65,B,2.4);
+  const seam=x-.14-.22*y;
+  const residual=crease*Math.exp(-Math.pow(seam/.085,2)-Math.pow((y+.01)/.63,2))*Math.sin(17*y+2.7);
+  const folds=.010*Math.sin(27*x+3.8*y+12*p)*Math.exp(-Math.pow((y+.18)/.8,2))+.006*Math.sin(45*y-5*x+9*p);
+  zz[k]=edge*(p+residual+folds+.009*Math.sin(13*x+8*y));
+  // Orthographic oblique camera: the raised region interrupts the apparent weave.
+  const z=zz[k];px[k]=W/2+404*x+66*y+10*z;py[k]=H/2+236*y-22*x-52*z;
+ }
+ ctx.fillStyle='#100f0e';ctx.fillRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W*.45,H*.40,20,W*.5,H*.50,620);g.addColorStop(0,'#211e19');g.addColorStop(1,'#100f0e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // Far-to-near ordering for an approximately oblique sheet. The thin edge is a dark backing, not a picture frame.
+ ctx.beginPath();ctx.moveTo(px[idx(0,0)]+8,py[idx(0,0)]+13);ctx.lineTo(px[idx(NX,0)]+8,py[idx(NX,0)]+13);ctx.lineTo(px[idx(NX,NY)]+8,py[idx(NX,NY)]+13);ctx.lineTo(px[idx(0,NY)]+8,py[idx(0,NY)]+13);ctx.closePath();ctx.fillStyle='#090908';ctx.fill();
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){
+  let k=idx(i,j),r=k+1,d=idx(i,j+1),s=d+1;
+  const dx=(zz[r]+zz[s]-zz[k]-zz[d])*.25*NX,dy=(zz[d]+zz[s]-zz[k]-zz[r])*.25*NY;
+  const n=Math.hypot(dx,dy,1),light=clamp((.58*dx+.44*dy+.53)/n,-.1,1);
+  // raking light, warm flax colour and stable yarn irregularities.
+  const fleck=hash(i,j),l=clamp(.17+.68*Math.max(0,light)+.065*(fleck-.5),.08,.92);
+  const red=Math.round(43+149*l),green=Math.round(39+128*l),blue=Math.round(32+102*l);
+  ctx.fillStyle=`rgb(${red},${green},${blue})`;
+  ctx.beginPath();ctx.moveTo(px[k],py[k]);ctx.lineTo(px[r]+.4,py[r]);ctx.lineTo(px[s]+.4,py[s]+.4);ctx.lineTo(px[d],py[d]+.4);ctx.closePath();ctx.fill();
+ }
+ // Fine warp and weft, with alternating yarns. Segments are local to the surface and shaded with it.
+ ctx.lineWidth=.52;
+ for(let j=0;j<=NY;j++){
+  ctx.strokeStyle=j%2?'rgba(24,19,13,.21)':'rgba(242,219,174,.16)';ctx.beginPath();
+  for(let i=0;i<=NX;i++){let k=idx(i,j);if(i===0)ctx.moveTo(px[k],py[k]);else ctx.lineTo(px[k],py[k]);}ctx.stroke();
+ }
+ ctx.lineWidth=.64;
+ for(let i=0;i<=NX;i++){
+  ctx.strokeStyle=i%3===0?'rgba(248,230,192,.18)':'rgba(23,18,13,.20)';ctx.beginPath();
+  for(let j=0;j<=NY;j++){let k=idx(i,j);if(j===0)ctx.moveTo(px[k],py[k]);else ctx.lineTo(px[k],py[k]);}ctx.stroke();
+ }
+ // Thread ends, nearly imperceptible, retain the rectangular material boundary.
+ ctx.lineWidth=.8;ctx.strokeStyle='rgba(175,151,107,.55)';ctx.beginPath();for(let i=0;i<=NX;i++){let k=idx(i,NY);ctx.moveTo(px[k],py[k]);ctx.lineTo(px[k]+.35,py[k]+2.2+4*hash(i,99));}ctx.stroke();
+}
+let t=0,running=false,last=0,raf=0,lastRender=-1;
+function show(value){t=clamp(value,0,DURATION);frame(t);lastRender=t;seek.value=t;clock.value=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;}
+function stop(){running=false;cancelAnimationFrame(raf);play.textContent=t>=DURATION?'Repetir':'Continuar'}
+function tick(now){if(!running)return;let dt=Math.max(0,(now-last)/1000);last=now;t=Math.min(DURATION,t+dt);if(t-lastRender>=1/24||t>=DURATION)show(t);if(t>=DURATION){stop();return}raf=requestAnimationFrame(tick)}
+play.addEventListener('click',()=>{if(running){stop();return}if(t>=DURATION)show(0);running=true;last=performance.now();play.textContent='Pausa';raf=requestAnimationFrame(tick)});
+seek.addEventListener('input',()=>{if(running)stop();show(Number(seek.value));play.textContent=t>=DURATION?'Repetir':t===0?'Comenzar':'Continuar'});
+// No autoplay. Explicit play makes the temporal work available without unsolicited motion.
+show(0);
+</script></body></html>
