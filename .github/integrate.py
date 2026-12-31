@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 
 
@@ -23,7 +24,8 @@ def require(condition, reason):
 
 role = os.environ['ROLE']
 base = os.environ['BASE']
-action = os.environ['GITHUB_RUN_ID']
+direct = sys.argv[1:] == ['--direct']
+action = None if direct else os.environ['GITHUB_RUN_ID']
 run = os.environ.get('HANDOFF_ID', action)
 require(re.fullmatch('[a-zA-Z0-9_-]{1,80}', run), 'Invalid handoff ID')
 patch = Path(os.environ['RUNNER_TEMP'], 'work.patch')
@@ -86,7 +88,11 @@ for attempt in range(6):
     git('fetch', 'origin', 'main')
     head = git('rev-parse', 'FETCH_HEAD').decode().strip()
     git('merge-base', '--is-ancestor', base, head)
-    require(not paths.intersection(names(base, head)), 'Concurrent edit. Recover patch from run.')
+    if direct and git('log', '--fixed-strings', '--grep=Handoff: ' + os.environ['HANDOFF_SHA'],
+                      '--format=%H', '-1', base + '..' + head).strip():
+        print('Handoff already on main:', os.environ['HANDOFF_SHA'])
+        break
+    require(not paths.intersection(names(base, head)), 'Concurrent edit. Reconcile on fresh main.')
     for slug in editions:
         require(not git('ls-tree', head, 'experiments/' + slug), 'Existing edition ' + slug)
     git('read-tree', head)
@@ -98,9 +104,13 @@ for attempt in range(6):
         blob = git('hash-object', '-w', '--stdin', data=raw).decode().strip()
         git('update-index', '--cacheinfo', '100644', blob, gallery)
     tree = git('write-tree').decode().strip()
-    identity = ['-c', 'user.name=Clay World ' + role,
-                '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com']
-    message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{action}'
+    if direct:
+        email = f'{role}@clay-world.invalid'
+        message = f'{role}: direct publication {run}\n\nBase {base}'
+    else:
+        email = '41898282+github-actions[bot]@users.noreply.github.com'
+        message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{action}'
+    identity = ['-c', 'user.name=Clay World ' + role, '-c', 'user.email=' + email]
     if 'HANDOFF_SHA' in os.environ:
         message += '\n\nHandoff: ' + os.environ['HANDOFF_SHA']
     commit = git(*identity, 'commit-tree', tree, '-p', head, '-m', message).decode().strip()
@@ -109,6 +119,10 @@ for attempt in range(6):
         git('merge-base', '--is-ancestor', commit, 'FETCH_HEAD')
         print('Verified canonical commit', commit)
         break
+    if direct:
+        git('fetch', 'origin', 'main')
+        if git('rev-parse', 'FETCH_HEAD').decode().strip() == head:
+            raise SystemExit('Push rejected. No new main revision. Retain reviewed files.')
     time.sleep(3 + attempt)
 else:
-    raise SystemExit('Push failed. Recover work.patch from run.')
+    raise SystemExit('Push failed. Reconcile on fresh main.')

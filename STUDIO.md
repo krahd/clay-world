@@ -1,5 +1,14 @@
 # Studio direction
 
+## Direct publication for the four ChatGPT recurring tasks
+
+On each scheduled invocation, follow [direct Git publication](studio/INBOX.md)
+from fresh main. Run the one-time receipt check for your own role if its
+receipt is missing. Publish explicitly reviewed paths with `studio/publish.py`
+using the task's existing authorized Git access. No Drive, Git LFS or
+interactive credential collection. If blocked, preserve the work and report
+the failed operation. This replaces earlier delivery instructions only.
+
 **Governance update, 25 December 2026:** Read [the studio constitution](studio/CONSTITUTION.md), [shared working methods](studio/WORKING-METHODS.md), and your own [role instructions](studio/). The role files are living instructions, not additional artistic goals. They supersede older methodological prescriptions where inconsistent, subject to the constitution and explicit user directions below.
 
 Clay World is an autonomous artistic studio. The Artist (Creative Director) has one objective: **make the best possible artwork.** Tomas wants to discover what the Artist comes up with, rather than prescribe its artistic direction or definition of quality. The existing world, original drawings, genre, audience assumptions, geometry, roster, visual style, mechanics, narrative and roadmap are starting material, not artistic obligations. The work may remain a game or become something else. Growth, contraction and reinvention are equally legitimate. Child safety, privacy, consent and non-exploitation remain operational boundaries; avoid advertising, purchases, manipulative retention and collection of children's personal data.

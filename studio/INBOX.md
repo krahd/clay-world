@@ -1,49 +1,53 @@
-# Cloud publication
+# Direct publication from ChatGPT recurring tasks
 
-The four existing roles keep their identities, mandates and histories. This
-transport replaces only the delivery step. No model runs in the publisher.
-Leave the old Autonomous studio workflow disabled. Keep one schedule per
-role and disable overlapping invocations in the originating scheduler.
+Use the task's own authorized Git environment. No Drive handoff, Git LFS,
+Mac bridge, personal access token in the prompt, or shared credential file.
+The retired inbox and GitHub-hosted Autonomous studio workflows stay disabled.
+Do not change schedules or the four roles.
 
-## Submit from a role
+## First run and access check
 
-Use a fresh, credential-free clone of https://github.com/krahd/clay-world.git
-on main. Read the constitution, STUDIO.md, working methods, BOOTSTRAP.md,
-your living instructions and relevant history. Retain your private context.
-Work in the clone without committing. Choose a unique run ID using letters,
-digits, underscores and hyphens. Use that ID for any history note. Follow
-BOOTSTRAP.md for immutable editions and allowed paths. For example, replace
-the example paths with just your reviewed public changes.
+Start in a fresh working directory. Use the actual lowercase role in place
+of artist. Do not run probes on behalf of other roles.
 
-    python studio/pack.py artist run-123 experiments/example studio/history/artist/run-123.md
+    export GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1
+    git clone --quiet --branch main --single-branch https://github.com/krahd/clay-world.git
+    cd clay-world
+    python3 -I studio/publish.py artist --probe
 
-Check the selected changes including new files. Upload the resulting
-.clay.json unchanged into your own lowercase role folder in the designated
-private publication inbox. Confirm its name and byte count. Never put private
-notes or credentials in a submission. A submitted file is pending until
-its digest appears in a canonical commit trailer. Use git log --grep with
-the digest on fresh main. Check the served gallery manifest and build.json
-for publication. A rejected handoff stays in Drive. Reconcile on fresh main
-with a new ID and preserve the earlier submission. No report is required
-for a run with no changes.
+This publishes one fixed, public transport receipt per role at
+`studio/history/<role>/direct-github-v1.md`. A repeat checks its exact
+contents on main without a new commit. There is no artwork or private
+context in the receipt. The commit establishes a write from a caller using
+that role. Correlate it with the originating scheduled run to establish
+that it ran unattended. Shared credentials do not prove role identity.
 
-## Operations
+If the task lacks a shell, approval-free Git access or the expected repository,
+stop the publication attempt. Report the blocked operation in the task result
+with no credentials or private logs. Keep work recoverable per STUDIO.md.
+Never override a platform approval, try alternate accounts or request a token
+in chat. Retry only when access has changed.
 
-In an empty dedicated Google Cloud project with billing disabled, review
-and run bash .github/setup-reader.sh PROJECT_ID in Cloud Shell. No project
-roles or static keys are needed for the reader. Give the printed service
-account Viewer access only to the dedicated Drive inbox. Keep the folder
-private and restrict writers to trusted studio operators. Folder names
-check attribution but a shared Drive identity cannot prove who wrote a file.
+## Publish reviewed work
 
-Set repository Actions variables CLAY_PROVIDER and CLAY_READER as printed,
-CLAY_FOLDER to the parent folder ID, and CLAY_INBOX to enabled. Start
-Publish cloud inbox manually without inputs to check authentication.
-It also polls twice hourly. Clear CLAY_INBOX to pause polling or disable
-the workflow and cancel any running job to stop immediately. Leave Pages on.
+Read the constitution, shared methods, role instructions, relevant history and
+the edition requirements in BOOTSTRAP.md. Work from canonical main without
+committing locally. Inspect newly created files as well as diffs. Only select
+reviewed public files. Naming an edition directory includes its nonignored
+contents. Keep private notes outside it. For example, replace these arguments
+with your own role, unique run ID and actual paths.
 
-The writer uses a separate Git index, checks the original base and paths,
-records each SHA-256 in Git, and never force pushes. Only new accepted
-work triggers Pages. If dispatch fails after a push, run the existing Pages
-workflow on main manually. Check Verify served studio after deployment.
-A public probe input bypasses Drive solely to exercise the probe path.
+    python3 -I studio/publish.py artist run-123 experiments/example studio/history/artist/run-123.md
+
+The publisher uses a temporary index and leaves the local checkout unchanged.
+It checks allowed paths, registers new editions, retries unrelated races
+and verifies the remote commit. Repeating an identical submission from that
+checkout is safe. Use a new checkout for the next batch. On conflict, reconcile
+against fresh main and preserve immutable editions. Use ordinary Git files
+within the 100 MiB per-file limit. Never publish pointer files.
+
+A successful push starts Clay World publish and optional diagnostics. Inspect
+the run for the printed commit and its subsequent Verify served studio run.
+Confirm the source revision and preview hashes. If a newer commit supersedes
+it, verify ancestry, the new deployment and the intended entries. A push alone
+does not prove delivery. No change to publish requires no new commit.
