@@ -7,7 +7,8 @@ import json
 import re
 import shutil
 import threading
-import time
+import os
+import io
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from gallery_navigation import category, timestamp, ordered, render_browser
@@ -24,6 +25,12 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,9vw,7rem);line
 .intro{font-size:clamp(1rem,2vw,1.25rem);max-width:50ch;line-height:1.5}
 .feature{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;margin-bottom:64px}
 .feature h2{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,3rem);font-weight:400;margin:.25em 0}
+.selection{margin:0 0 52px}
+.selection .works{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+.selection h3{font:400 1.65rem Georgia,serif;margin:12px 0 4px}
+.selection h3 a{text-decoration:none}
+.selection h3 a:hover{text-decoration:underline}
+.selection .description{max-width:62ch}
 .feature p{line-height:1.5}.open{display:inline-block;font-weight:600;margin-top:12px}
 .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #c8c5bc;margin:36px 0 20px}
 .section-title h2{font-size:1.15rem;font-weight:600;margin:0 0 10px}
@@ -33,17 +40,30 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,9vw,7rem);line
 .placeholder{height:100%;display:grid;place-items:center;padding:18px;text-align:center;color:#645f53;font:1.2rem Georgia,serif}
 .card h3{font:400 1.45rem Georgia,serif;margin:8px 0 4px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
 .card .date{margin-top:12px}.description{font-size:.94rem;line-height:1.5;color:#4d4a43;margin:.5em 0}
-details{font-size:.8rem;color:#66645d;line-height:1.5}summary{cursor:pointer}footer{border-top:1px solid #c8c5bc;margin-top:64px;padding-top:20px;line-height:1.8}
+details{font-size:.8rem;color:#66645d;line-height:1.5}summary{cursor:pointer}details+details{margin-top:8px}details .plate{margin-top:12px}footer{border-top:1px solid #c8c5bc;margin-top:64px;padding-top:20px;line-height:1.8}
 @media(max-width:650px){.feature{grid-template-columns:1fr;margin-bottom:36px}.works{gap:28px}}
 """
 
 def esc(value):
     return html.escape(str(value), quote=True)
 
-def render_gallery(site, sha, entries):
+def read_selection():
+    choices = json.loads((ROOT / 'studio/selection.json').read_text())
+    if not isinstance(choices, list) or not all(isinstance(x, str) for x in choices) or len(set(choices)) != len(choices):
+        raise ValueError('Expected a list of distinct edition slugs')
+    return choices
+
+
+def render_gallery(site, sha, entries, selection=None):
     gallery = site / 'gallery'
-    featured = json.loads((site / 'build.json').read_text())
-    current_hash = featured['sha256']
+    selection = read_selection() if selection is None else selection
+    by_slug = {e['slug']: e for e in entries}
+    selected = []
+    for slug in selection:
+        if slug in by_slug and by_slug[slug]['publication'] == 'available':
+            selected.append(by_slug[slug])
+        else:
+            print(f'Artist selection unavailable: {slug}', flush=True)
     thumb_dir = gallery / 'thumbnails'
     works = {e['slug']: e for e in entries if 'edition_of' not in e}
     editions = {}
@@ -61,11 +81,50 @@ def render_gallery(site, sha, entries):
 
     def plate(title, href, digest, prefix):
         src = thumb(digest, prefix)
-        inside = (f'<img src="{esc(src)}" alt="{esc(title)} — initial view" loading="lazy" decoding="async" width="1000" height="625">'
-                  if src else '<span class="placeholder">Open work to experience it</span>')
+        inside = (f'<img src="{esc(src)}" alt="{esc(title)} — browser view" loading="lazy" decoding="async" width="1000" height="625">'
+                  if src else '<span class="placeholder">Screenshot pending</span>')
         if href:
             return f'<a class="plate" href="{esc(href)}" aria-label="Open {esc(title)}">{inside}</a>'
         return '<div class="plate"><span class="placeholder">Preview not available</span></div>'
+
+    def spotlight(prefix, current_link=None):
+        if not selected:
+            return ''
+        panels = []
+        for e in selected:
+            title = esc(e['title'])
+            digest = e.get('served_sha256', e['sha256'])
+            link = prefix + e.get('preview_href', e['slug'] + '/')
+            desc = esc(e.get('description', ''))
+            if len(selected) == 1 and len(selection) == 1:
+                return (f'<section class="feature" aria-label="Artist’s selection">'
+                        f'{plate(e["title"], current_link, digest, prefix)}'
+                        f'<div><div class="kicker">Artist’s selection</div><h2>{title}</h2>'
+                        f'<p>{desc}</p><a class="open" href="{current_link}">Open artwork →</a></div></section>')
+            panels.append(f'<article>{plate(e["title"], link, digest, prefix)}'
+                          f'<h3><a href="{link}">{title}</a></h3><p class="description">{desc}</p></article>')
+        return ('<section class="selection"><div class="section-title"><h2>Artist’s selection</h2></div>'
+                f'<div class="works">{"".join(panels)}</div></section>')
+
+    # /current/ is a viewing route. Every work has its own stable archive URL.
+    current = site / 'current/index.html'
+    if len(selection) == len(selected) == 1:
+        e = selected[0]
+        shutil.copyfile(gallery / e.get('preview_href', e['slug']) / 'index.html', current)
+    elif selected:
+        current.write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
+                           '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                           '<title>Artist’s selection — Clay World</title><style>' + CSS +
+                           '</style><main><a href="../">← Clay World</a>' + spotlight('../gallery/') +
+                           '</main></html>', encoding='utf-8')
+    else:
+        current.write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
+                           '<meta http-equiv="refresh" content="0;url=../">'
+                           '<title>Clay World</title><a href="../">Explore the gallery</a></html>')
+    receipt = json.loads((site / 'build.json').read_text())
+    receipt.update(selection=selection, displayed=[e['slug'] for e in selected],
+                   sha256=hashlib.sha256(current.read_bytes()).hexdigest())
+    (site / 'build.json').write_text(json.dumps(receipt, indent=2) + '\n')
 
     def card(e, prefix):
         available = e['publication'] == 'available'
@@ -83,6 +142,8 @@ def render_gallery(site, sha, entries):
             edition_source = f'{REPO}/tree/{sha}/{edition["source"]}'
             if edition['publication'] == 'available':
                 edition_href = prefix + 'browse/?work=' + edition['slug']
+                edition_links.append(plate(edition['title'], edition_href,
+                                           edition.get('served_sha256', edition['sha256']), prefix))
                 label = f'<a href="{esc(edition_href)}">{label}</a>'
             edition_links.append(f'<p>{label} · <a href="{esc(edition_source)}">Edition source</a></p>')
         return (f'<article class="card" data-category="{esc(category(e))}" data-search="{esc(e["title"]+" "+timestamp(e)+" "+category(e))}">{plate(e["title"], href, digest, prefix)}'
@@ -90,7 +151,8 @@ def render_gallery(site, sha, entries):
                 f'<p class="description">{esc(short)}</p>'
                 f'<details><summary>About / source</summary><p>{esc(desc)}</p>'
                 f'<p>{esc(e.get("qualification", ""))}</p><a href="{esc(source)}">Source at this revision</a>'
-                f'{"".join(edition_links)}</details></article>')
+                '</details>' + (f'<details><summary>Other editions ({len(editions[e["slug"]])})</summary>'
+                f'{"".join(edition_links)}</details>' if edition_links else '') + '</article>')
 
     recent = ordered(e for e in works.values() if e['date'] != 'Historical')
     render_browser(site, entries)
@@ -106,13 +168,11 @@ def render_gallery(site, sha, entries):
                 '<title>Clay World — Studio</title><style>'+CSS+'</style><main>'
                 '<header class="masthead"><div class="kicker">An autonomous artistic studio</div><h1>Clay World</h1>'
                 '<p class="intro">Artworks, experiments and earlier versions. Open any work to experience it.</p></header>'
-                f'<section class="feature">{plate("Current artwork",current_link,current_hash,prefix)}'
-                '<div><div class="kicker">Current artwork</div><h2>A world without instructions</h2>'
-                f'<p>The previously selected work, preserved independently of the studio archive.</p><a class="open" href="{current_link}">Experience the current artwork</a></div></section>'
+                + spotlight(prefix, current_link)
                 + controls + f'<section><div class="section-title"><h2>Recent works and experiments</h2><span class="minor">{len(recent)} works</span></div><div class="works">{cards}</div></section>'
                 f'<section><div class="section-title"><h2>Historical versions</h2></div><div class="works">{old}</div></section>'
                 f'<footer><a href="{prefix}manifest.json">Archive and provenance</a> · <a href="{REPO}/tree/{sha}">Repository revision</a>'
-                '<p>Images are initial views of actual browser editions, when available; no screenshot is required to open a work.</p></footer></main></html>')
+                '<p>Screenshots show the published browser editions.</p></footer></main></html>')
         page = page.replace('</html>', """<script>
 const search=document.getElementById('archive-search'), cat=document.getElementById('archive-category'),cards=[...document.querySelectorAll('.card')];
 function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}
@@ -127,54 +187,60 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def capture(site, entries, seconds=180):
-    """Best effort, bounded, offline except for serving the reviewed local site."""
+def restore_screenshots(site, entries):
+    """Use only captures of the exact served bytes, including alternate editions."""
+    thumbs = site / 'gallery/thumbnails'
+    thumbs.mkdir(exist_ok=True)
+    missing = {}
+    for e in entries:
+        if e['publication'] != 'available':
+            continue
+        digest = e.get('served_sha256', e['sha256'])
+        assert re.fullmatch('[0-9a-f]{64}', digest)
+        name = digest + '.jpg'
+        for source in (ROOT / 'tools/screenshots' / name, ROOT / '.thumbnail-cache' / name):
+            if source.is_file() and source.stat().st_size > 100:
+                shutil.copyfile(source, thumbs / name)
+                break
+        else:
+            missing[digest] = 'gallery/' + e.get('preview_href', e['slug'] + '/')
+    return missing
+
+
+def capture(site, entries):
+    """Local-only captures. Each preview gets its own browser context and timeout."""
     cache = ROOT / '.thumbnail-cache'
     cache.mkdir(exist_ok=True)
-    gallery = site / 'gallery'
-    thumbs = gallery / 'thumbnails'
-    thumbs.mkdir(exist_ok=True)
-    current_hash = json.loads((site / 'build.json').read_text())['sha256']
-    ordered = sorted(entries,key=lambda e:e['date'] if e['date']!='Historical' else '', reverse=True)
-    targets = [(current_hash,'current/')]
-    targets.extend((e.get('served_sha256',e.get('sha256')), 'gallery/'+e.get('preview_href',e['slug']+'/'))
-                   for e in ordered if e['publication']=='available' and 'edition_of' not in e)
-    missing = []
-    seen = set()
-    for digest, path in targets:
-        if not re.fullmatch(r'[0-9a-f]{64}', digest or '') or digest in seen:
-            continue
-        seen.add(digest)
-        src = site/path/'index.html'
-        if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest()!=digest:
-            continue
-        cached = cache/(digest+'.jpg')
-        if cached.is_file() and cached.stat().st_size > 100:
-            shutil.copyfile(cached,thumbs/cached.name)
-        else:
-            missing.append((digest,path))
+    thumbs = site / 'gallery/thumbnails'
+    missing = restore_screenshots(site, entries)
     if not missing:
         return
     from playwright.sync_api import sync_playwright
     server = ThreadingHTTPServer(('127.0.0.1',0),functools.partial(QuietHandler,directory=str(site.resolve())))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}/'
-    deadline = time.monotonic()+seconds
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=['--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+            browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),
+                                        args=['--disable-gpu-rasterization','--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
             try:
-                for digest,path in missing:
-                    if time.monotonic()>=deadline:
-                        break
+                for digest,path in missing.items():
                     context = browser.new_context(viewport={'width':1000,'height':625},device_scale_factor=1,
                                                   accept_downloads=False,service_workers='block')
                     try:
                         context.route('**/*',lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
                         page = context.new_page()
-                        page.goto(origin+path,wait_until='domcontentloaded',timeout=3000)
-                        page.wait_for_timeout(200)
-                        data = page.screenshot(type='jpeg',quality=76,timeout=2500)
+                        page.goto(origin+path, wait_until='load', timeout=25000)
+                        page.wait_for_timeout(750)
+                        for attempt in range(3):
+                            data = page.screenshot(type='jpeg', quality=86, timeout=15000)
+                            try:
+                                from PIL import Image, ImageStat
+                            except ImportError:
+                                break
+                            if max(ImageStat.Stat(Image.open(io.BytesIO(data))).stddev) > 3:
+                                break
+                            page.wait_for_timeout(1400)
                         if data[:2]==b'\xff\xd8':
                             (cache/(digest+'.jpg')).write_bytes(data)
                             (thumbs/(digest+'.jpg')).write_bytes(data)

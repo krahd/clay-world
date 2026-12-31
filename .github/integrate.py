@@ -33,6 +33,7 @@ require(role in ('artist', 'development', 'laboratory', 'overseer', 'probe'), 'U
 require(re.fullmatch('[0-9a-f]{40}', base), 'Invalid base')
 history = f'studio/history/{role}/{run}.md'
 gallery = 'experiments/gallery.json'
+selection = 'studio/selection.json'
 git('merge-base', '--is-ancestor', base, 'HEAD')
 git('read-tree', base)
 git('apply', '--cached', str(patch))
@@ -46,6 +47,8 @@ for path in paths:
     if path in new and path == history:
         continue
     require(role != 'probe', path)
+    if role == 'artist' and path == selection:
+        continue
     if path == f'studio/{role.upper()}.md' or (
             role == 'overseer' and path == 'studio/WORKING-METHODS.md'):
         require(git('show', ':' + path).strip(), path)
@@ -72,13 +75,18 @@ for item in git('ls-files', '-s', '-z').decode().split('\0')[:-1]:
 entries = []
 for slug in sorted(editions):
     prefix = 'experiments/' + slug + '/'
-    require(slug not in ('workshop', 'island', 'pavilion', 'asset-packs'), slug)
+    require(slug not in ('workshop', 'island', 'pavilion', 'asset-packs', 'a-world-without-instructions'), slug)
     if prefix + 'edition.json' not in paths:
         require(prefix + 'README.md' in paths, 'Explain source-only handoff in README.md')
         continue
     meta = json.loads(git('show', ':' + prefix + 'edition.json'))
     entry = {key: meta[key] for key in ('title', 'description', 'date', 'qualification')}
     require(all(isinstance(v, str) for v in entry.values()), slug)
+    if 'edition_of' in meta or 'edition_label' in meta:
+        parent, label = meta.get('edition_of'), meta.get('edition_label')
+        require(isinstance(parent, str) and isinstance(label, str) and label.strip(),
+                'A linked edition needs a parent slug and label')
+        entry.update(edition_of=parent, edition_label=label)
     html = git('show', ':' + prefix + 'preview.html')
     require(re.search(rb'<(?:!doctype\s+html|html)\b', html, re.I), slug)
     entries.append(dict(entry, slug=slug, sha256=hashlib.sha256(html).hexdigest(),
@@ -97,12 +105,23 @@ for attempt in range(6):
         require(not git('ls-tree', head, 'experiments/' + slug), 'Existing edition ' + slug)
     git('read-tree', head)
     git('apply', '--cached', str(patch))
+    originals = {'a-world-without-instructions', 'workshop', 'island', 'pavilion'}
     if entries:
         catalog = json.loads(git('show', head + ':' + gallery))
         require(not editions.intersection(e['slug'] for e in catalog), 'Duplicate slug')
+        parents = originals | {e['slug'] for e in catalog + entries if 'edition_of' not in e}
+        require(all(e['edition_of'] in parents for e in entries if 'edition_of' in e),
+                'Linked editions must reference an existing gallery card')
         raw = (json.dumps(catalog + entries, ensure_ascii=False, indent=2) + '\n').encode()
         blob = git('hash-object', '-w', '--stdin', data=raw).decode().strip()
         git('update-index', '--cacheinfo', '100644', blob, gallery)
+    if selection in paths:
+        choices = json.loads(git('show', ':' + selection))
+        allowed = originals.copy()
+        allowed.update(e['slug'] for e in json.loads(git('show', ':' + gallery)))
+        require(isinstance(choices, list) and
+                all(isinstance(x, str) and x in allowed for x in choices) and
+                len(set(choices)) == len(choices), 'Expected an ordered list of distinct edition slugs')
     tree = git('write-tree').decode().strip()
     if direct:
         email = f'{role}@clay-world.invalid'

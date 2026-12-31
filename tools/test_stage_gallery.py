@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import stage_gallery as gallery
+import studio_gallery
 
 class StagingTest(unittest.TestCase):
     def test_independent_previews(self):
@@ -46,7 +47,7 @@ class StagingTest(unittest.TestCase):
                                 build_recipe='preview.svg', model_args=['html', 'extra']))
             (experiments / 'gallery.json').write_text(json.dumps(entries))
             site = root / 'site'
-            with patch.object(gallery, 'ROOT', root), patch.object(gallery, 'ARCHIVES',
+            with patch.object(studio_gallery, 'read_selection', return_value=['a-world-without-instructions']), patch.object(gallery, 'ROOT', root), patch.object(gallery, 'ARCHIVES',
                 {'missing-archive': ('Missing', digest)}), patch.object(gallery, 'restore_assets'):
                 gallery.stage(qualified, site, 'a'*40, 'test')
             self.assertEqual((site/'current/index.html').read_bytes(), current)
@@ -70,6 +71,22 @@ class StagingTest(unittest.TestCase):
             self.assertTrue(rebuilt['preview_href'].startswith('wrong-hash/reconstructed-'))
             self.assertEqual((site/'gallery'/rebuilt['preview_href']/'index.html').read_bytes(), preview)
             self.assertFalse((site/'gallery/wrong-hash/index.html').exists())
+
+            original = site/'gallery/a-world-without-instructions/index.html'
+            self.assertEqual(original.read_bytes(), current)
+            for choices in ([], ['good'], ['failed-test', 'good']):
+                studio_gallery.render_gallery(site, 'a'*40, list(records.values()), choices)
+                home = (site/'index.html').read_text()
+                route = (site/'current/index.html').read_bytes()
+                self.assertEqual(json.loads((site/'build.json').read_text())['displayed'], choices)
+                self.assertEqual('Artist’s selection' in home, bool(choices))
+                self.assertEqual(original.read_bytes(), current)
+                if len(choices) == 1:
+                    self.assertEqual(route, preview)
+                elif choices:
+                    self.assertLess(route.index(b'../gallery/failed-test/'), route.index(b'../gallery/good/'))
+                else:
+                    self.assertIn(b'url=../', route)
 
 if __name__ == '__main__':
     unittest.main()

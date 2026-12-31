@@ -72,6 +72,40 @@ class PublicationTest(unittest.TestCase):
         self.write(slug+'/preview.html', html+'changed')
         self.publish('laboratory', 'b', slug, error='Concurrent edit')
 
+    def test_selection_belongs_to_artist(self):
+        selection = 'studio/selection.json'
+        self.write(selection, '[]')
+        for role in ('development', 'overseer', 'laboratory'):
+            self.publish(role, 'test', selection, error=selection)
+        for invalid in ('["missing"]', '["workshop","workshop"]', '"island"'):
+            self.write(selection, invalid)
+            self.publish('artist', 'test', selection, error='Expected an ordered list')
+        self.write(selection, '["new-work", "island"]')
+        self.write('experiments/new-work/edition.json', json.dumps(dict(
+            title='New work', date='2026-12-31', description='Test', qualification='Test')))
+        self.write('experiments/new-work/preview.html', '<html>test</html>')
+        self.publish('artist', 'test', selection, 'experiments/new-work')
+        self.assertEqual(json.loads(self.git('show', 'origin/main:' + selection)), ['new-work', 'island'])
+        self.git('update-ref', 'HEAD', 'origin/main')
+        self.git('read-tree', 'HEAD')
+        self.write(selection, '[]')
+        self.publish('artist', 'clear', selection)
+        self.assertEqual(self.git('show', 'origin/main:' + selection), b'[]')
+
+    def test_linked_edition(self):
+        path = 'experiments/revisit'
+        self.write(path+'/preview.html', '<html>revisit</html>')
+        meta = dict(title='Study', date='2026-12-31', description='Test',
+                    qualification='test', edition_of='missing', edition_label='Second edition')
+        self.write(path+'/edition.json', json.dumps(meta))
+        self.publish('artist', 'rev', path, error='existing gallery card')
+        meta['edition_of'] = 'island'
+        self.write(path+'/edition.json', json.dumps(meta))
+        self.publish('artist', 'rev', path)
+        entry, = json.loads(self.git('show', 'origin/main:experiments/gallery.json'))
+        self.assertEqual(entry['edition_of'], 'island')
+        self.assertEqual(entry['edition_label'], 'Second edition')
+
     def test_rejections(self):
         path = 'studio/history/artist/test.md'
         self.write(path, 'version https://git-lfs.github.com/spec/v1\n')

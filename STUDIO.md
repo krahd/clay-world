@@ -1,5 +1,44 @@
 # Studio direction
 
+## Choosing what to work on — owner direction, 31 December 2026
+
+At the start of creative work, read the last decision and experience the
+relevant work as it exists. A new invocation does not imply a new artwork.
+The Artist explicitly chooses the next course before making the work.
+The Laboratory makes the same choice independently for its own inquiry.
+
+- **Continue** an unfinished work. Pick up the unresolved question or next
+  passage from the previous session.
+- **Revisit** a work set aside earlier. Identify what now warrants another look.
+- **Improve** an existing work. Identify a concrete weakness or opportunity,
+  make the change and compare the result with the earlier version.
+- **Start a new work** when that is the stronger artistic opportunity. Consider
+  the most promising existing alternative and say why starting afresh is
+  preferable.
+
+Record the choice, the work or edition concerned and the reason briefly
+when the decision is made in `studio/history/<role>/<run-id>.md`. If the
+direction changes, preserve that change. Leave the next unresolved question
+when useful. Carry forward work across as many sessions as it needs. Before
+moving on after a first version, experience it and explicitly decide again.
+There is no length, complexity, output or revision quota. A session may
+produce no new gallery entry. Selection for the homepage is a separate choice.
+
+Development follows the Artist's direction and preserves versions. The
+Overseer keeps unresolved work visible without prescribing a decision.
+Use [linked editions](studio/INBOX.md#linked-editions) when publishing a
+revision of the same work. These decisions require no approval.
+
+## Artist’s selection — owner direction, 31 December 2026
+
+The Artist alone decides whether the studio has one main work, several or
+none. All three choices are equally supported. There is no required selection
+or review cadence. This supersedes the single-work assumption in earlier
+publication notes. Only the Artist edits [the ordered selection](studio/selection.json)
+using [the existing publication command](studio/INBOX.md#artists-selection).
+The initial entry preserves the pre-existing display and records no new
+artistic judgement. All editions remain in the gallery with real screenshots.
+
 ## Direct publication for the four ChatGPT recurring tasks
 
 On each scheduled invocation, follow [direct Git publication](studio/INBOX.md)

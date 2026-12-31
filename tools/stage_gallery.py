@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -10,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 from restore_assets import restore_assets
-from studio_gallery import render_gallery
+from studio_gallery import render_gallery, restore_screenshots
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/krahd/clay-world'
@@ -57,12 +58,17 @@ def stage(qualified, site, sha, run):
     assert b'@@MODULE@@' not in current and b'@@IMPORTMAP@@' not in current
     site.mkdir()
     (site / 'current').mkdir()
-    (site / 'current' / 'index.html').write_bytes(current)
     (site / '.nojekyll').touch()
     (site / 'build.json').write_text(json.dumps(dict(source_sha=sha, publication_run=run, validation='build only; full diagnostics optional', sha256=hashlib.sha256(current).hexdigest()), indent=2)+'\n')
     gallery = site / 'gallery'
     gallery.mkdir()
-    entries = []
+    original = 'a-world-without-instructions'
+    (gallery / original).mkdir()
+    (gallery / original / 'index.html').write_bytes(current)
+    entries = [dict(slug=original, title='A world without instructions', date='Historical',
+                    description='Explore the original Clay World in your browser.',
+                    qualification='Standalone build from the studio source.', source='src',
+                    sha256=hashlib.sha256(current).hexdigest(), publication='available')]
     for slug, (title, digest) in ARCHIVES.items():
         record = dict(slug=slug, title=title, date='Historical', description='Exact historical reconstruction.', qualification='Archive: not a current qualified release.', source='archive/'+slug, sha256=digest, publication='unavailable')
         try:
@@ -74,7 +80,7 @@ def stage(qualified, site, sha, run):
         entries.append(record)
     previews = json.loads((ROOT / 'experiments/gallery.json').read_text())
     assert isinstance(previews, list)
-    used = set(ARCHIVES)
+    used = set(ARCHIVES) | {original}
     vendor = ROOT / 'vendor/three'
     cache = ROOT / '.preview-cache'
     for entry in previews:
@@ -141,9 +147,13 @@ def stage(qualified, site, sha, run):
             record['publication_error'] = type(exc).__name__
         entries.append(record)
     (gallery / 'manifest.json').write_text(json.dumps(dict(source_sha=sha, entries=entries), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    missing = restore_screenshots(site, entries)
+    print(f'Screenshots remaining: {len(missing)}')
     render_gallery(site, sha, entries)
     assert all((gallery / e.get('preview_href', e['slug']) / 'index.html').is_file() == (e['publication'] == 'available') for e in entries)
     print(f'Gallery: {sum(e["publication"] == "available" for e in entries)}/{len(entries)} previews published', flush=True)
+
+    return len(missing)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
@@ -152,4 +162,7 @@ if __name__ == '__main__':
     p.add_argument('sha')
     p.add_argument('run')
     a = p.parse_args()
-    stage(a.qualified, a.site, a.sha, a.run)
+    remaining = stage(a.qualified, a.site, a.sha, a.run)
+    if 'GITHUB_OUTPUT' in os.environ:
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print(f'missing={remaining}', file=out)
