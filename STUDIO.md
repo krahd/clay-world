@@ -2,6 +2,9 @@
 
 ## Choosing what to work on — owner direction, 31 December 2026
 
+At the beginning of each role’s invocation, use the [current role brief](studio/INBOX.md#start-each-run).
+Read the [latest Artist decision](studio/history/artist/README.md) and, where
+relevant, the [Laboratory decision](studio/history/laboratory/README.md).
 At the start of creative work, read the last decision and experience the
 relevant work as it exists. A new invocation does not imply a new artwork.
 The Artist explicitly chooses the next course before making the work.
@@ -17,7 +20,8 @@ The Laboratory makes the same choice independently for its own inquiry.
   preferable.
 
 Record the choice, the work or edition concerned and the reason briefly
-when the decision is made in `studio/history/<role>/<run-id>.md`. If the
+when the decision is made in `studio/history/<role>/<run-id>.md` using
+the [decision format](studio/INBOX.md#creative-choices). If the
 direction changes, preserve that change. Leave the next unresolved question
 when useful. Carry forward work across as many sessions as it needs. Before
 moving on after a first version, experience it and explicitly decide again.

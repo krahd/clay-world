@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -14,17 +15,26 @@ CHECK = 'direct-github-v1'
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('role', choices=['artist', 'laboratory', 'development', 'overseer', 'probe'])
+    parser.add_argument('--brief', metavar='RUN_ID', help='read current guidance before starting this run')
     parser.add_argument('--probe', action='store_true', help='publish one fixed receipt per role')
     parser.add_argument('run', nargs='?')
     parser.add_argument('paths', nargs='*')
     args = parser.parse_args()
-    if args.probe:
+    if args.brief is not None:
+        if args.probe or args.run or args.paths or args.role == 'probe':
+            parser.error('use ROLE --brief RUN_ID without other arguments')
+        args.run = args.brief
+    elif args.probe:
         if args.run or args.paths:
             parser.error('probe takes no run ID or paths')
         args.run = CHECK
     elif not args.run or not args.paths or args.run == CHECK:
         parser.error('provide a unique run ID and reviewed paths')
 
+    if not re.fullmatch('[a-zA-Z0-9_-]{1,80}', args.run) or args.run.lower() == 'readme':
+        parser.error('choose a run ID with 1 to 80 letters, digits, underscores or hyphens')
+    if not args.probe and args.run == CHECK:
+        parser.error('reserved probe ID')
     root = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GH_PROMPT_DISABLED='1',
@@ -37,6 +47,33 @@ def main():
             if git('remote', 'get-url', *flags, '--all', 'origin').decode().splitlines() != [ORIGIN]:
                 raise SystemExit('Expected only ' + ORIGIN + ' as origin')
         base = git('rev-parse', 'HEAD').decode().strip()
+        if not args.probe and args.role != 'probe':
+            # Local only. Never stage or assert a human or model has understood the text.
+            state = Path(git('rev-parse', '--absolute-git-dir').decode().strip())
+            marker = state / 'studio-briefs' / args.role / args.run
+            if args.brief:
+                git('fetch', '--quiet', 'origin', 'main')
+                if git('rev-parse', 'FETCH_HEAD').decode().strip() != base:
+                    raise SystemExit('Start from a fresh main checkout. Preserve any work in this one.')
+                files = ['studio/CONSTITUTION.md', 'AGENTS.md', 'STUDIO.md', 'studio/BOOTSTRAP.md',
+                         'studio/WORKING-METHODS.md', f'studio/{args.role.upper()}.md',
+                         'studio/INBOX.md', 'studio/selection.json',
+                         'studio/history/artist/README.md']
+                if args.role in ('laboratory', 'overseer'):
+                    files.append('studio/history/laboratory/README.md')
+                for path in files:
+                    print(f'\n--- {path} at {base} ---')
+                    print(git('show', base + ':' + path).decode())
+                print('Recent public activity:')
+                print(git('log', '-8', '--format=%h %as %s', base, '--', 'studio/history',
+                          'experiments', 'studio/selection.json').decode(), flush=True)
+                marker.parent.mkdir(parents=True, exist_ok=True)
+                marker.write_text(base)
+                return
+            if not marker.is_file() or marker.read_text() != base:
+                raise SystemExit(f'Read current instructions first: python3 -I studio/publish.py '
+                                 f'{args.role} --brief {args.run}')
+            env['STUDIO_BRIEF'] = base
         git('read-tree', base)
         if args.probe:
             path = f'studio/history/{args.role}/{CHECK}.md'

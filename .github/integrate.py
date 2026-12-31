@@ -32,6 +32,11 @@ patch = Path(os.environ['RUNNER_TEMP'], 'work.patch')
 require(role in ('artist', 'development', 'laboratory', 'overseer', 'probe'), 'Unknown role')
 require(re.fullmatch('[0-9a-f]{40}', base), 'Invalid base')
 history = f'studio/history/{role}/{run}.md'
+latest = f'studio/history/{role}/README.md'
+require(run.lower() != 'readme', 'Reserved run ID')
+brief = direct and role != 'probe' and run != 'direct-github-v1'
+if brief:
+    require(os.environ.get('STUDIO_BRIEF') == base, 'Read the current role brief first')
 gallery = 'experiments/gallery.json'
 selection = 'studio/selection.json'
 git('merge-base', '--is-ancestor', base, 'HEAD')
@@ -72,6 +77,29 @@ for item in git('ls-files', '-s', '-z').decode().split('\0')[:-1]:
                 (b'version https://git-lfs.github.com/spec/', b'version https://hawser.github.com/spec/')),
                 'Git LFS pointers cannot be published')
 
+# The access probe is transport evidence only. Publication and homepage
+# selection alone never supply a creative decision on behalf of a role.
+decision = None
+if direct and role != 'probe' and not brief:
+    require(paths == {history} and git('show', ':' + history) ==
+            f'Direct Git publication check for {role}. No artwork changes.\n'.encode(),
+            'Only a fixed receipt can bypass the brief')
+if brief and role in ('artist', 'laboratory'):
+    note = git('show', ':' + history).decode() if history in new else ''
+    if editions or re.search(r'^Decision:', note, re.M | re.I):
+        fields = {}
+        for line in note.splitlines():
+            key, sep, value = line.partition(':')
+            if sep and key.lower() in ('decision', 'work', 'reason', 'alternative'):
+                fields[key.lower()] = value.strip()
+        decision = fields.get('decision', '').lower()
+        require(decision in ('continue', 'revisit', 'improve', 'start new') and
+                fields.get('work') and fields.get('reason'),
+                f'Include {history} with Decision: continue/revisit/improve/start new, '
+                'Work: and Reason: on separate lines. See studio/INBOX.md.')
+        if decision == 'start new':
+            require(fields.get('alternative'), 'Name the existing alternative considered in Alternative:')
+
 entries = []
 for slug in sorted(editions):
     prefix = 'experiments/' + slug + '/'
@@ -100,6 +128,15 @@ for attempt in range(6):
                       '--format=%H', '-1', base + '..' + head).strip():
         print('Handoff already on main:', os.environ['HANDOFF_SHA'])
         break
+    if brief:
+        relevant = ['AGENTS.md', 'STUDIO.md', 'studio/BOOTSTRAP.md', 'studio/CONSTITUTION.md',
+                    'studio/WORKING-METHODS.md', f'studio/{role.upper()}.md',
+                    'studio/INBOX.md', 'studio/publish.py', '.github/integrate.py']
+        if decision:
+            relevant.append(latest)
+        require(not git('diff', '--name-only', base, head, '--', *relevant),
+                'Instructions or prior decision changed. Keep your work, read the fresh brief '
+                'and reconcile before publishing.')
     require(not paths.intersection(names(base, head)), 'Concurrent edit. Reconcile on fresh main.')
     for slug in editions:
         require(not git('ls-tree', head, 'experiments/' + slug), 'Existing edition ' + slug)
@@ -122,6 +159,15 @@ for attempt in range(6):
         require(isinstance(choices, list) and
                 all(isinstance(x, str) and x in allowed for x in choices) and
                 len(set(choices)) == len(choices), 'Expected an ordered list of distinct edition slugs')
+    if decision:
+        # Copy the public note, including its rationale and any next step. The
+        # immutable run note is authoritative. No inference from titles or dates.
+        summary = (f'# Latest decision from the {role}\n\n'
+                   f'[Run {run}](./{run}.md) · [Instructions used]'
+                   f'(https://github.com/krahd/clay-world/blob/{base}/STUDIO.md)\n\n'
+                   + note)
+        oid = git('hash-object', '-w', '--stdin', data=summary.encode()).decode().strip()
+        git('update-index', '--add', '--cacheinfo', '100644', oid, latest)
     tree = git('write-tree').decode().strip()
     if direct:
         email = f'{role}@clay-world.invalid'
@@ -130,6 +176,10 @@ for attempt in range(6):
         email = '41898282+github-actions[bot]@users.noreply.github.com'
         message = f'{role}: studio run {run}\n\nBase {base}\nhttps://github.com/krahd/clay-world/actions/runs/{action}'
     identity = ['-c', 'user.name=Clay World ' + role, '-c', 'user.email=' + email]
+    if brief:
+        message += f'\n\nStudio-brief: {base}'
+        if decision:
+            message += f'\nDecision: {decision}'
     if 'HANDOFF_SHA' in os.environ:
         message += '\n\nHandoff: ' + os.environ['HANDOFF_SHA']
     commit = git(*identity, 'commit-tree', tree, '-p', head, '-m', message).decode().strip()

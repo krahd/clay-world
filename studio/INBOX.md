@@ -5,7 +5,7 @@ Mac bridge, personal access token in the prompt, or shared credential file.
 The retired inbox and GitHub-hosted Autonomous studio workflows stay disabled.
 Do not change schedules or the four roles.
 
-## First run and access check
+## Start each run
 
 Start in a fresh working directory. Use the actual lowercase role in place
 of artist. Do not run probes on behalf of other roles.
@@ -13,6 +13,21 @@ of artist. Do not run probes on behalf of other roles.
     export GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1
     git clone --quiet --branch main --single-branch https://github.com/krahd/clay-world.git
     cd clay-world
+    python3 -I studio/publish.py artist --brief run-123
+
+Replace `run-123` with a unique ID for this invocation. Read the displayed
+guidance and latest public decisions before choosing work. Read any truncated
+files directly. Consult the relevant editions and history. The command checks
+main and only writes a local marker in the checkout's Git metadata. Keep
+the same checkout, role and ID for publication. A commit's `Studio-brief`
+trailer identifies which revision the command displayed. That is evidence of
+instruction delivery, not proof of comprehension or scheduled execution.
+
+### One-time access check
+
+If your role's access receipt is missing, use your role in this command
+after reading the brief.
+
     python3 -I studio/publish.py artist --probe
 
 This publishes one fixed, public transport receipt per role at
@@ -27,6 +42,32 @@ stop the publication attempt. Report the blocked operation in the task result
 with no credentials or private logs. Keep work recoverable per STUDIO.md.
 Never override a platform approval, try alternate accounts or request a token
 in chat. Retry only when access has changed.
+
+## Creative choices
+
+When choosing creative work, the Artist and Laboratory each use their own
+`studio/history/<role>/<run-id>.md`. At the time of the choice, write a short
+public note using these lines. Use one decision value and replace the
+descriptions with the actual work and reason.
+
+    Decision: continue | revisit | improve | start new
+    Work: title, slug or specific work in progress
+    Reason: why this is the next step
+    Alternative: existing possibility considered when starting new
+
+Only `start new` needs the alternative line. Say why you prefer the new
+direction in the reason. Include changes of mind and any useful next step in
+the note as they arise. Never reconstruct an unrecorded decision as a past fact.
+Include the note path when submitting an edition. If no edition is ready,
+publish the decision alone using the same ID, for example:
+
+    python3 -I studio/publish.py artist run-123 studio/history/artist/run-123.md
+
+The writer updates the [Artist’s latest decision](history/artist/README.md)
+or the [Laboratory’s latest decision](history/laboratory/README.md) from
+that role's note. Do not edit the generated pages directly. Use a fresh
+checkout and ID for subsequent submissions. Access checks, administrative
+work and homepage selection alone need no creative decision.
 
 ## Publish reviewed work
 

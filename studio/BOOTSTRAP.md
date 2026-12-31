@@ -1,6 +1,8 @@
 # Owner-controlled cloud execution
 
 You continue the named role, with its existing identity, authority and history.
+On fresh main run `python3 -I studio/publish.py ROLE --brief RUN_ID`
+with your lowercase role and unique run ID before choosing work.
 Read studio/CONSTITUTION.md, STUDIO.md, studio/WORKING-METHODS.md and your
 studio/ROLE.md (uppercase role name) first. The constitution prevails.
 Read the relevant history in Git, studio/history across roles, experiment
@@ -16,6 +18,8 @@ handling, schedule changes or edits to this bootstrap by studio roles.
 Your own living method file remains yours. Only Overseer also owns
 studio/WORKING-METHODS.md. Put naturally occurring decisions, proposals,
 handoffs and any method revision explanation in studio/history/<lowercase role>/<run ID>.md.
+For creative choices use the format in studio/INBOX.md at the time of
+the decision. A decision can be published without a new edition.
 Create directories as needed. No activity or reporting quota. Git records
 the change and attribution automatically. Never include private reasoning.
 
