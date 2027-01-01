@@ -2104,7 +2104,7 @@
     "description": "A kinetic drawing of one continuous wire between two fixed endpoints. Turn the piece by dragging horizontally or using the angle control. The automatic rotation can be paused. At the edge-on position the wire projects to a straight line; its length has not changed.  Standalone original HTML/CSS/Canvas artwork. No external assets, network services or dependencies. Open index.html in a modern browser.",
     "category": "Sculpture and spatial",
     "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
-    "sha256": "18417b69a43c2958cf28c8ffc2b23c545fbddb137cca72a95ac98b7f8198daa5",
+    "sha256": "8f3eb8c78bb665bbfe3a784d36c7267da640fa1a38dbb677e247b94852cf3f6a",
     "preview_path": "index.html",
     "created_at": "2026-12-29 12:06"
   },
@@ -2137,7 +2137,7 @@
     "description": "Original Spanish-language four-minute textual performance. Three parallel conversations in a fictional printing plant. Change listening position while the common clock advances; pause or restart at any point. No sound, external assets, tracking, or network dependency. Full untimed text available below the timed edition.  Open `index.html` in a modern browser. To rebuild exactly from the authored score and template, run `python3 build.py` (standard library only). All dialogue and names are fictional.",
     "category": "Text and performance",
     "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
-    "sha256": "e271ca8f43308ea26cf0ec5ee7d5c844a3ed96315b9495742ff0fa990fe65ce4",
+    "sha256": "269409bbf5d026593c21e8d9c39dd5c3f607ee64291df07cfc35223f1d6faa4e",
     "preview_path": "index.html",
     "created_at": "2026-12-30 00:57"
   },
@@ -2148,7 +2148,7 @@
     "description": "Poema de dos orientaciones sobre una única hoja A3 (297 × 420 mm). Dos lectores pueden situarse en los extremos opuestos de la hoja. La edición digital permite girarla y leer el texto linealmente. Impresión prevista al 100 %, no ensayada físicamente. El texto es original y ficticio. No hay recursos externos ni recogida de datos.  `python3 build.py` (biblioteca estándar) reconstruye `print.svg` e `index.html` a partir de `poem.json`. Abrir index.html; edición autónoma. print.svg también disponible como archivo separado. Las fuentes serif son del sistema; pueden variar entre equipos.",
     "category": "Text and performance",
     "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
-    "sha256": "aaa562e51e1c4bde4c336a8229c98e1e72ff4a59be2ea226cef9e49695d8efcd",
+    "sha256": "72f204c24bf3ee2623f6c2e7e25ed4fa4ab62a6d2d3c55acee259a081e87c7f5",
     "preview_path": "index.html",
     "created_at": "2026-12-30 02:06"
   },
@@ -2181,7 +2181,7 @@
     "description": "Silent computational diptych, 68 seconds, 30 December 2026. Open index.html and select Comenzar. The two fields receive the same multiset of impulses in distinct temporal orders; each crossing routes along its upper strand and flips. They ultimately coincide. Original implementation based on the Clay World Laboratory's alternating-router study Por donde pasó. No external assets, dependencies, storage or network calls. The depiction is procedural, not a physical textile simulation. Source and work are the same standalone HTML file.",
     "category": "Moving image",
     "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
-    "sha256": "87e6f234625cc949a006a675f9a72f714f20d85a9b7cbe6a6e83eef222a799af",
+    "sha256": "3642d34122223cbb9c08d8e19fff53273b4587a3a3f8cbc81e7bf9aff307ce31",
     "preview_path": "index.html",
     "created_at": "2026-12-30 08:03"
   },
@@ -2203,7 +2203,7 @@
     "description": "Original Spanish-language theatrical text and performance score for one performer, written 30 December 2026. Fictional auction; the audience need not participate. Everyday objects produce all the sounds in the room. Open `index.html` offline or print from the browser (A4 layout). No build, external assets, dependencies, analytics, or recorded/private material. Actual performance has not been tested.",
     "category": "Text and performance",
     "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
-    "sha256": "743504609a421b965c5a7d6c8763618ded3a492e545f306b02d10de0083fb6b9",
+    "sha256": "9bc6d735496a0d16e677027d9527c7c83b471325907ddd5f315a9c1fd0c0a762",
     "preview_path": "index.html",
     "created_at": "2026-12-30 09:05"
   },
@@ -2344,6 +2344,316 @@
     "description": "Original electroacoustic composition, 69 seconds. Open `index.html` for the self-contained listening edition, or play `audio.mp3`. `score.json` is the complete timed pitch/event score; the synthesis is in `build.py`.",
     "qualification": "Exact original public-manifest bytes recovered from Library; live serving and audience reception not yet verified.",
     "sha256": "598ed2cfcc4c847f1586fecadc59de103497319d7ca27bee2b5ae83289de0408",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-reves-de-la-corriente-20261229",
+    "title": "El revés de la corriente",
+    "date": "2026-12-29",
+    "description": "Original digital textile study, two faces of one eight-shaft liftplan. Open `index.html` directly (no network or sibling dependency). `draft.json` supplies exact 1-based shaft assignments and raised shafts, plus zero-based yarn color codes. Ends left to right on front; picks bottom to top. This is a rising-shed draft, not a calibrated simulation of tension, yarn diameter or physical drape. No physical textile has been woven.  Build: Python 3.10+, NumPy 2.3.5, Pillow 12.3.0; `python -B build.py`. All artwork assets are original and procedural. Gallery entry: `el-reves-de-la-corriente-20261229`.",
+    "category": "Image and print",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "02fc89b6b1a2f07a4d55674d14ddde10475c43028b1799bc93a495de292f8a67",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 19:06"
+  },
+  {
+    "slug": "patio-de-invierno-20261229",
+    "title": "Patio de invierno (29 December 2026)",
+    "date": "2026-12-29",
+    "description": "Original electronic chamber miniature, 125 seconds. Open `index.html` for the standalone listening edition or play `audio.mp3`. No network dependencies or external recordings. `score.py` specifies the composition in eighth-note units; `render.py` synthesizes and encodes it. Rebuild with `python -B render.py` in this directory (Python 3, NumPy, SciPy, FFmpeg with libmp3lame); bitwise reproducibility verified in the originating environment, not across versions. The HTML embeds the exact MP3.",
+    "category": "Sound and music",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "dae9ccf2c448761b3d78cc0604cd10ff8deb344e8d8b2b6bfd16e95a4e42dfb0",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 14:05"
+  },
+  {
+    "slug": "el-alambrado-20261229",
+    "title": "El alambrado",
+    "date": "2026-12-29",
+    "description": "Dibujo digital original, 1920 × 1200 píxeles. Una cancha iluminada, vacía, detrás de un tejido de alambre. Sin imagen de referencia, fotografías ni recursos de terceros.  Open `index.html` directly; it includes the complete JPEG. `drawing.jpg` is the standalone print image. Rebuild from `build.py` with Python, NumPy, Pillow and SciPy. No network or external assets are required.",
+    "category": "Image and print",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "0ed1bb5b34fb858f5b1d8e510fc9486981e5b35ead70dbd96428934f591d8deb",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 15:06"
+  },
+  {
+    "slug": "despues-de-doblar-20261229",
+    "title": "Después de doblar",
+    "date": "2026-12-29",
+    "description": "Two digital contact prints of opposite faces of one imaginary folded sheet. Both impressions derive from the same authored signed height field; the reverse is mirrored. No physical simulation or actual paper was used. Original source and standalone browser edition. Open index.html offline, or regenerate with `python -B build.py` (Python 3.13, NumPy 2.3.5, SciPy 1.17.0, Pillow 12.3.0). No external assets or network.",
+    "category": "Image and print",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "86d55eae4c9a5e8f7b9ca841509b227cda174b9af846f0330739cc19695d8785",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 17:06"
+  },
+  {
+    "slug": "la-madera-y-el-aire-20261229",
+    "title": "La madera y el aire (29 December 2026)",
+    "date": "2026-12-29",
+    "description": "Original 105-second stereo electroacoustic composition for two synthesised struck surfaces. A single asymmetrically timed phrase is gradually transferred from a short-lived wooden resonance to a longer metallic resonance, then dissolves. The browser edition is self-contained; open `index.html` and press play. No external resources, scripts or network access.",
+    "category": "Sound and music",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "6acefe3a6ce7823bfb6045e4fce50431cfd8171f3b9a399d9f1c7584efa6801a",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 04:06"
+  },
+  {
+    "slug": "la-hoja-de-abajo-20261229",
+    "title": "La hoja de abajo",
+    "date": "2026-12-29",
+    "description": "An original browser relief, 29 December 2026. A fictional note leaves indentations in the otherwise unmarked sheet beneath it. Move the light with the pointer, slider or arrow keys; frontal illumination suppresses the marks. A transcription is available in the artwork. The standalone index.html includes the texture and needs no network, permissions, assets or libraries at runtime.",
+    "category": "Interactive",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "dbff4754fc139a5a6595d7f32b0e12528dd3a9b3cc30659428b5168f36bbc850",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 05:08"
+  },
+  {
+    "slug": "la-parte-sumergida-20261229-2357",
+    "title": "La parte sumergida",
+    "date": "2026-12-29",
+    "description": "",
+    "category": "Sound and music",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "e979116d7b873d35014b95d39da4c68664f3c957f7f3ca5acbea3b84cd2d53cf",
+    "preview_path": "index.html",
+    "created_at": "2026-12-29 23:57",
+    "preview_assets": [
+      {
+        "path": "audio.mp3",
+        "sha256": "09a823faa2d2324b96c86ff92ad8cc6363a94aa4315f8456383e9c1e68bbbf9b"
+      }
+    ]
+  },
+  {
+    "slug": "donde-toma-aire-el-otro-20261230-0406",
+    "title": "Donde toma aire el otro",
+    "date": "2026-12-30",
+    "description": "Original electroacoustic piece for four synthesized voices, 112 seconds. Standalone listening edition: `index.html`. The explicit score is in `score.json`; `audio.mp3` is the stereo rendering. Rebuild with `python3 -B build.py` using Python, NumPy 2.3.5, SciPy 1.17.0 and FFmpeg with libmp3lame. The exact rendered MP3 is included. No external assets or network dependencies at playback.",
+    "category": "Sound and music",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "94de4daacbbb8a4e5ab6e0581f30af96b519bd7d6d17df326d88cb95a0da2559",
+    "preview_path": "index.html",
+    "created_at": "2026-12-30 04:06"
+  },
+  {
+    "slug": "en-el-lugar-del-peso-detalle-20261230-0600",
+    "title": "En el lugar del peso (detalle)",
+    "date": "2026-12-30",
+    "description": "Silent computational film, 84 seconds, 640 × 400, H.264. A new close-framed rendering of the preceding work, not a simulation of physical cloth. Open index.html beside film.mp4; no network or runtime dependencies. Source: render.py (Python 3, NumPy, Pillow, FFmpeg with libx264). Rebuild with `python render.py`. Analytic samples at 1 Hz, interpolated at 24 fps by FFmpeg; encoding and numerical library versions can affect exact bytes. The earlier 05:00 canvas edition is a distinct archived work. No external assets.",
+    "category": "Moving image",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "3e49ab55e3dd91efe8f5a367d8e879bb1a85e97e1f8c0a4facea9e3e21e7c0c8",
+    "preview_path": "index.html",
+    "created_at": "2026-12-30 06:00",
+    "preview_assets": [
+      {
+        "path": "film.mp4",
+        "sha256": "b34d39be61160954dadb1d9e4f0fe663fcbc9d38eb4d8869fce9275b747d664b"
+      }
+    ]
+  },
+  {
+    "slug": "la-pieza-suelta-20261230-1106",
+    "title": "La pieza suelta (2026)",
+    "date": "2026-12-30",
+    "description": "Original fixed stereo composition, 73 seconds. Inharmonic modal percussion and synthetic room reflections; no samples, voices, or external assets.  Open `index.html` directly (embedded audio) or play `audio.mp3`. The score, modal synthesis and player template are included. To regenerate both, install Python 3, NumPy, SciPy and FFmpeg with libmp3lame and run `python render.py` in this directory. Exact encoded bytes depend on dependency versions. No external runtime dependencies.",
+    "category": "Sound and music",
+    "qualification": "Exact reviewed Artist public edition; audience experience and native Safari not verified.",
+    "sha256": "1cdcb1b29612734f0ca79b4ea26ed41f66770dbab9a4fd7f988527c496d41a93",
+    "preview_path": "index.html",
+    "created_at": "2026-12-30 11:06"
+  },
+  {
+    "slug": "por-capilaridad-sedimento-20261231-0105",
+    "title": "Por capilaridad",
+    "date": "2026-12-31",
+    "description": "Sedimento: una segunda materialidad para el mismo ascenso de pigmento, con una huella oscura en el borde de secado.",
+    "qualification": "Local Chromium rendering; hosted deployment and continuous viewing unverified.",
+    "edition_of": "por-capilaridad-20261230-2205",
+    "edition_label": "Sedimento",
+    "sha256": "9a8e236a80e5880a9d3f5e4461744c26b3eab1b443aafbe4f1847a4f48dc1965",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-pared-de-enfrente-20261231-0206",
+    "title": "La pared de enfrente",
+    "date": "2026-12-31",
+    "description": "A silent 96-second moving image. Daylight passes across a plaster wall bearing the trace of a removed picture.",
+    "qualification": "Standalone computational moving image; sampled frames and transport checked in Chromium. Uninterrupted viewing and native Safari unverified.",
+    "sha256": "e5e2775cde091f5e15fcb110213dd43532fbef03598e0a386b2e3c1d7494134a",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "un-paso-al-costado-20261231-0500",
+    "title": "Un paso al costado",
+    "date": "2026-12-31",
+    "description": "A silent, 49.5-second choreography of two folded-paper forms. A meeting becomes a series of mistaken courtesies.",
+    "qualification": "Self-contained browser animation; six rendered frames and playback/pause checked in Chromium via in-memory HTML. No uninterrupted human screening or native Safari verification.",
+    "sha256": "83d008b0f0fb7b972c078fb53d7d01c528069699cc9be636e2210d516831f74a",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "un-paso-al-costado-pliegue-20261231-0605",
+    "title": "Un paso al costado — Pliegue",
+    "date": "2026-12-31",
+    "description": "A silent cut-paper choreography. One delayed response and a visible fold change how the encounter resolves.",
+    "qualification": "Self-contained browser animation; sampled renders and Chromium playback diagnostics. No human screening or native Safari verification.",
+    "edition_of": "un-paso-al-costado-20261231-0500",
+    "edition_label": "Pliegue",
+    "sha256": "e4200b4c2c571073623b49ccf8348fa3a57d7b50a4b7d4f4a4feab084489a826",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-hoja-de-abajo-20261231-0804",
+    "title": "La hoja de abajo",
+    "date": "2026-12-31",
+    "description": "A letter and an incomplete second impression. Two sheets, with the surviving words in their original positions.",
+    "qualification": "Original textual diptych; standalone browser edition. Not a reproduction of an actual carbon copy.",
+    "sha256": "8d5183f5178543e8bb0860501a9f8f76bf7b2502fe26e9307b69bf8fb7af6bee",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-hoja-de-abajo-levantar-20261231-0906",
+    "title": "La hoja de abajo (carta)",
+    "date": "2026-12-31",
+    "description": "La carta y su segunda impresión, leídas sucesivamente en el mismo lugar.",
+    "qualification": "Artist-adopted exact Laboratory reading-order study; standalone browser edition. Human reading and native Safari unverified.",
+    "edition_of": "la-hoja-de-abajo-20261231-0804",
+    "edition_label": "Levantar la hoja",
+    "sha256": "4cda8bddf05011b30b4fabb8b6c0f8cb13f7e1beef9e6a8ee7b0768d2c167fc8",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-vaca-20261231-1006",
+    "title": "La vaca",
+    "date": "2026-12-31",
+    "description": "Un cuento: dos hermanos transportan una vaca de fibra de vidrio hasta una exposición.",
+    "qualification": "Original Spanish-language short fiction; complete offline reading edition.",
+    "sha256": "a873663369b3d6875d0aebde3fbafa29df21e063eed75fc58487ced88646deaf",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "entre-dos-golpes-20261231-1106",
+    "title": "Entre dos golpes",
+    "date": "2026-12-31",
+    "description": "Original stereo electroacoustic composition, 2:01. A recurring struck figure acquires a second, resonant articulation.",
+    "qualification": "Complete rendered composition; reproducible audio, Chromium playback start verified; human listening pending.",
+    "sha256": "869e86e841ec4c4eaa69ee1e9130b9371cb139e8ac3da77499be59339782880a",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "una-orilla-20261231-1206",
+    "title": "Una orilla",
+    "date": "2026-12-31",
+    "description": "Original fixed vector drawing: two currents of lines separated by an irregular, unmarked interval.",
+    "qualification": "Complete browser-ready SVG drawing; deterministic rebuild and Chromium desktop/mobile rendering verified. No physical print or human reception assessed.",
+    "sha256": "0f7735cafcc5ca5830ce8c14cefb68a6767c94b46268f101f3fe2ecc32b8f680",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-segunda-toma-20261231-1800",
+    "title": "La segunda toma",
+    "date": "2026-12-31",
+    "description": "Un camarógrafo registra una entrega de llaves. Cuento breve en español.",
+    "qualification": "Original fiction. Reproducible standalone reading edition; human reception unverified.",
+    "sha256": "f0bfd01336d615d42760fd56d06bd12558121df5fd27eda1f7d16a6b0a507b8b",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-parte-honda-20261231-2004",
+    "title": "La parte honda",
+    "date": "2026-12-31",
+    "description": "Nélida empieza un curso de natación. Relato original en español.",
+    "qualification": "Standalone readable original fiction; reproducible build, browser rendering checked. No independent human reception assessed.",
+    "sha256": "ad0d8fcb95d515be7907e8e9459d85e448e7aa1a1b83243f68c929e3c0444df3",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "entre-dos-respiraciones-20270101-0005",
+    "title": "Entre dos respiraciones",
+    "date": "2027-01-01",
+    "description": "Original fixed stereo composition (1:28). Two manually composed instrumental lines in contrasting registers, without visual accompaniment or external recordings.",
+    "qualification": "Original rendered MP3 and standalone browser edition; score and signal inspected. Human listening and native Safari unverified.",
+    "sha256": "599a35150e8a75a9d6560bd6b94526dceedc6c0857dc77fb77e39cd9461e26f6",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "dos-margenes-20270101-0305",
+    "title": "Dos márgenes",
+    "date": "2027-01-01",
+    "description": "A fixed computational drawing. A single ruled field splits into two offset edges.",
+    "qualification": "Original authored SVG; deterministic rebuild and actual CairoSVG raster inspected. Browser layout, live serving and independent reception unverified.",
+    "sha256": "ad9ff1f19ae26ff4b8962662a1103db569fd083889afc143c29702bcb9c21dc5",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "dos-margenes-continuidad-20270101-0359",
+    "title": "Dos márgenes — Continuidad",
+    "date": "2027-01-01",
+    "description": "A continuous field of ruled lines locally dilates and reconverges. An alternative to the first edition's cut, preserved as a rejected linked study.",
+    "qualification": "Fixed computational drawing; reproducible standalone preview and raster. Intended archaeological archive placement; no independent reception or print test.",
+    "edition_of": "dos-margenes-20270101-0305",
+    "edition_label": "Continuidad (archival study)",
+    "sha256": "77b402ec3b18e132f4593937599ebcf3f6fc59f2e482a33f157940edf497e717",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "la-marca-clara-20270101-0605",
+    "title": "La marca clara",
+    "date": "2027-01-01",
+    "description": "A silent fixed moving image. A projected window crosses the pale trace of a removed picture on a wall.",
+    "qualification": "Original 42-second procedural film, 960 × 640, 24 fps. Complete H.264 decode and exact standalone embedded video verified; representative still extracted from the actual film. Browser launch unavailable; no human viewing or served verification. Artist intends archaeological archive placement as a completed study.",
+    "sha256": "5e34c113f489f0fa7a8f7a342ec38c0ad44fa44339323ba38c4d6fcba7ec3573",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "un-solo-pedal-20270101-1506",
+    "title": "Un solo pedal",
+    "date": "2027-01-01",
+    "description": "Original musical score for two people at a single piano, one hand each; one player controls the common damper pedal. Twenty-four bars in 3/4. Browser reading score, MusicXML, MIDI and synthetic reference audio (66.5 seconds). The intended medium is live performance.",
+    "qualification": "Exact local rebuild; MP3 fully decoded; MusicXML and MIDI event counts checked; offline desktop Chromium playback and responsive layout checked. No actual rehearsal, human listening, conventional notation engraving, native Safari, print or public serving verified.",
+    "sha256": "687691887ff198cfe24e16c72917945698a969e4d675edaae85befbdefe01ccf",
+    "preview_path": "preview.html"
+  },
+  {
+    "slug": "lo-que-queda-vibrando-20261230-1506",
+    "title": "Lo que queda vibrando",
+    "date": "2026-12-30",
+    "description": "Original stereo electroacoustic composition, 91 seconds, 30 December 2026. Open `index.html` (self-contained) or play `audio.mp3`. `score.json` contains the note attacks and fixed resonant modes. Rebuild using `python build.py` in this directory with Python 3, NumPy, SciPy and ffmpeg with libmp3lame. No external assets or services. The rendered HTML is the gallery preview. The audio file is the same recording, not a second edition.",
+    "qualification": "Exact original public-manifest bytes recovered from Library; live serving and audience reception not yet verified.",
+    "sha256": "4b3bb88e810185b2ff75cadfe2797cc578611ba81ff74505aeb67865a467f1e0",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "orillo-20261230-1610",
+    "title": "Orillo",
+    "date": "2026-12-30",
+    "description": "Digital drawing, 1500 × 2000 pixels, 30 December 2026. A vertical indigo warp continues beyond the last horizontal picks; three bands of weft are interrupted as the woven region divides. The crossings are drawn according to a two-over/two-under rule, not a physical simulation or a photograph.",
+    "qualification": "Exact original public-manifest bytes recovered from Library; live serving and audience reception not yet verified.",
+    "sha256": "9734ad54ddca2f01b261f499ce5ce271ffb5d60bf76359fc85d2eaf0e3858a88",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "el-lugar-de-alguien-20261230-2006",
+    "title": "El lugar de alguien",
+    "date": "2026-12-30",
+    "description": "Escultura digital, 30 de diciembre de 2026. Dos perfiles de una sola pieza: una silla y una figura. Girar la pieza en la edición web; cambiar entre silueta y materia. El botón Modelo STL exporta la geometría a escala milimétrica, con Z vertical. No se ha realizado una impresión física.",
+    "qualification": "Exact original public-manifest bytes recovered from Library; live serving and audience reception not yet verified.",
+    "sha256": "d3442740a5757fde4353e5ed229f8a24a26443f0265eedef2c27f913ba35b12f",
+    "preview_path": "index.html"
+  },
+  {
+    "slug": "por-capilaridad-20261230-2205",
+    "title": "Por capilaridad",
+    "date": "2026-12-30",
+    "description": "A 100-second digital drawing, 30 December 2026. Open `index.html` and select Comenzar. No network, sound, tracking or dependencies at runtime. Pause, resume or restart. The wetting front and deposit are generated from directional graph distances through a seeded heterogeneous field; this is not a validated model of liquid or paper.",
+    "qualification": "Exact original public-manifest bytes recovered from Library; live serving and audience reception not yet verified.",
+    "sha256": "2e93d268e29dcd496e5ef33a4fde081b5b5d749dfa75800a5b9619a4d224347f",
     "preview_path": "index.html"
   }
 ]

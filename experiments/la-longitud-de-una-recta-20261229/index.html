@@ -25,7 +25,7 @@ const pts=[];
 for(const a of curves){for(let i=pts.length?1:0;i<=60;i++){const t=i/60,s=1-t;pts.push([s*s*s*a[0]+3*s*s*t*a[2]+3*s*t*t*a[4]+t*t*t*a[6],s*s*s*a[1]+3*s*s*t*a[3]+3*s*t*t*a[5]+t*t*t*a[7]])}}
 const canvas=document.getElementById('plate'), ctx=canvas.getContext('2d'), angle=document.getElementById('angle'), play=document.getElementById('play');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let theta=62,playing=!reduced,phase=0,last=null,drag=null;
+let theta=62,playing=!reduced,phase=0,last=null,drag=null,manualChanged=false;
 const score=[[0,90],[20,0],[26,0],[46,-90],[49,-90],[69,0],[75,0],[95,90],[98,90]];
 const DURATION=98;
 function scored(t){t=(t%DURATION+DURATION)%DURATION;for(let i=1;i<score.length;i++){const [t1,a1]=score[i], [t0,a0]=score[i-1];if(t<=t1){const u=(t-t0)/(t1-t0), e=(1-Math.cos(Math.PI*u))/2;return a0+(a1-a0)*e}}return 90}
@@ -46,10 +46,11 @@ function render(){const W=canvas.width,H=canvas.height;if(!W||!H)return;
  for(const p of [projected[0],projected[projected.length-1]]){const r=3.6*unit;ctx.beginPath();ctx.ellipse(p[0]+1.4*unit,p[1]+2.4*unit,r*1.12,r*.97,0,0,2*Math.PI);ctx.fillStyle='rgba(61,47,30,.21)';ctx.fill();let g=ctx.createRadialGradient(p[0]-r*.36,p[1]-r*.42,.12*r,p[0],p[1],r);g.addColorStop(0,'#d4b67a');g.addColorStop(.6,'#947a4b');g.addColorStop(1,'#59452f');ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();}
 }
 function setAngle(a){theta=Math.max(-90,Math.min(90,a));angle.value=theta;render();}
+function setManualAngle(a){const before=theta;setAngle(a);if(theta!==before)manualChanged=true;}
 function sync(){play.textContent=playing?'Pausa':'Girar';play.setAttribute('aria-pressed',String(playing));}
 function pause(){playing=false;sync();}
-function resume(){playing=true;phase=closest(theta);last=null;sync();}
-play.addEventListener('click',()=>playing?pause():resume());angle.addEventListener('input',()=>{pause();setAngle(Number(angle.value))});canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;pause();drag={x:e.clientX,a:theta};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag)setAngle(drag.a+(e.clientX-drag.x)*.45)});for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>drag=null);canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();setAngle(theta+(e.key==='ArrowLeft'?-3:3))}});
+function resume(){playing=true;if(manualChanged){phase=closest(theta);manualChanged=false;}last=null;sync();}
+play.addEventListener('click',()=>playing?pause():resume());angle.addEventListener('input',()=>{pause();setManualAngle(Number(angle.value))});canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;pause();drag={x:e.clientX,a:theta};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag)setManualAngle(drag.a+(e.clientX-drag.x)*.45)});for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>drag=null);canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();setManualAngle(theta+(e.key==='ArrowLeft'?-3:3))}});
 function frame(t){if(playing){if(last!==null)phase=(phase+Math.min(.1,(t-last)/1000))%DURATION;setAngle(scored(phase));}last=t;requestAnimationFrame(frame)}
 new ResizeObserver(resize).observe(canvas);sync();resize();phase=closest(62);requestAnimationFrame(frame);
 </script></body></html>

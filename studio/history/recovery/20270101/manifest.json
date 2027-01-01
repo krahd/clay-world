@@ -1,0 +1,4071 @@
+{
+  "recovery": "2027-01-01 through 16:00 Uruguay",
+  "source": "Reviewed public manifests from existing Clay World Library archives and 30 December reviewed deployment manifest; no reconstructed private context",
+  "previous_main": "62d8adb006a1e1980e5c3da10277d09c08a271f4",
+  "source_records": [
+    {
+      "path": "experiments/a-destiempo-20261231-0000/README.md",
+      "git_blob": "a0113a448d16e4eded04716c4ccc67137289597b",
+      "sha256": "4d0a42fbe315c65b36c617ca45f0d5dbfc773f4ab5d5e30ba9f7caa178ea19f6",
+      "size": 416,
+      "source": "clay-world-a-destiempo-20261231-0000.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/a-destiempo-20261231-0000/audio.mp3",
+      "git_blob": "566af28067c68401828bd63436cbf850ab5cc948",
+      "sha256": "6c9be1b557e6f2fe6758cec5018ee1bc5c158e2b33dcc476155744cf7a2911cb",
+      "size": 1657669,
+      "source": "clay-world-a-destiempo-20261231-0000.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/a-destiempo-20261231-0000/build.py",
+      "git_blob": "2515aeedd33e4d0e5573ba7d98b33705d9a57d04",
+      "sha256": "bf8545a2f7e0134f1e5cd33838bc6be7bdb4d82038e1cbac78c746dbbc026b1e",
+      "size": 6002,
+      "source": "clay-world-a-destiempo-20261231-0000.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/a-destiempo-20261231-0000/index.html",
+      "git_blob": "317545837df327153d6b7d630b4762afa2c3a960",
+      "sha256": "598ed2cfcc4c847f1586fecadc59de103497319d7ca27bee2b5ae83289de0408",
+      "size": 2210967,
+      "source": "clay-world-a-destiempo-20261231-0000.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/a-destiempo-20261231-0000/score.json",
+      "git_blob": "206f128906caea8d1358437df05226f6fed5f608",
+      "sha256": "31f83394981323f54730c896f7c3d924eae7b8332b98dc0496010f06e5bc43d8",
+      "size": 13449,
+      "source": "clay-world-a-destiempo-20261231-0000.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/README.md",
+      "git_blob": "ed08a52ffb594fa2b710999e35ec43cb2e059295",
+      "sha256": "7584ac000fa9f474df72312e871da06fe54b233c0d454eb2e93ce57e0ee22b1c",
+      "size": 617,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/build.py",
+      "git_blob": "cad6c43d72bcccc153848353325bbecc747c3d3c",
+      "sha256": "75111629a5eadf3c218153a332a16ef6001d6b81b6617f1716fc8c26f99eec7d",
+      "size": 3577,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/index.html",
+      "git_blob": "d4d45883249feecfc088bcae03a1edff04f7bb75",
+      "sha256": "aaa562e51e1c4bde4c336a8229c98e1e72ff4a59be2ea226cef9e49695d8efcd",
+      "size": 6280,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/poem.json",
+      "git_blob": "e8ae52189ec8beccb994f5a76b9dfdf595826dca",
+      "sha256": "ebe3401e9c6eda56596a269f2b6e05f55981b9e6dd83ecd62c0b7fc38025f25f",
+      "size": 586,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/print.svg",
+      "git_blob": "3d9abc3ed608c6abce0a02b704b963c358288eee",
+      "sha256": "7116c8c2734e0d006e1cc95bcd7076a7a9b3001906a519486ecf9e0f47c88918",
+      "size": 1473,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-20261231-0300/README.md",
+      "git_blob": "a28b5ee9a96eb72dcb1cb3a99aa8385342cc8ae8",
+      "sha256": "8a4d65f1d58a918047ac876d0aff14e7db4c269f3a34d3e1fb4ddfbd489b59ec",
+      "size": 680,
+      "source": "clay-world-copia-de-uso-20261231-0300.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-20261231-0300/edition.json",
+      "git_blob": "63a9a9f065b12e06a8a97c049871699017062cfa",
+      "sha256": "66d107b630873adf16c216d58daadd46b45ac7b5eae9acfbe80d88ec72a7e285",
+      "size": 333,
+      "source": "clay-world-copia-de-uso-20261231-0300.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-20261231-0300/preview.html",
+      "git_blob": "08b1548f28e650f00a0e2d64906c4b2c95aa196d",
+      "sha256": "66623a1526b0ff37b28153b2b158a09316218467dc9132180dd3eb6cde9d7985",
+      "size": 6192,
+      "source": "clay-world-copia-de-uso-20261231-0300.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-20261231-0300/screenshot.png",
+      "git_blob": "a37985f0caa754d8e0fd2d3095a859bf3b543018",
+      "sha256": "49ca252eca3fdb6529e99e57f7f9001afcdf73aef8960bac18d571fc8d1f0d69",
+      "size": 750558,
+      "source": "clay-world-copia-de-uso-20261231-0300.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-distancia-20261231-0405/README.md",
+      "git_blob": "71aac92f17381fc224079bb713fcb8407b7d91af",
+      "sha256": "5b9dbde371c6022d005435075b1c39421b9ebf8fb70179c4fa01aeb69412fce0",
+      "size": 1012,
+      "source": "clay-world-copia-de-uso-distancia-20261231-0405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-distancia-20261231-0405/edition.json",
+      "git_blob": "aaee9738f2b3bf75117a6f83636c81729f81602e",
+      "sha256": "e9cb3f4a510dcf082370dd2f7d515847613bf153b449751191c55f5210b8fe09",
+      "size": 436,
+      "source": "clay-world-copia-de-uso-distancia-20261231-0405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-distancia-20261231-0405/preview.html",
+      "git_blob": "45208f7c4170caaf0246895af8da1109095f03db",
+      "sha256": "489c93f789d959ab4a93fe2022775a64131966317b7b9d6dca6bc8d996a564a2",
+      "size": 6380,
+      "source": "clay-world-copia-de-uso-distancia-20261231-0405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-distancia-20261231-0405/screenshot.png",
+      "git_blob": "90be845134a55a1abde9da13dbb70bdd93c96d4b",
+      "sha256": "fd61290c0eaf650e61bcf5b62b42e83bb16a2c74110f7032cbe2bc4414e0f4ef",
+      "size": 750859,
+      "source": "clay-world-copia-de-uso-distancia-20261231-0405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/README.md",
+      "git_blob": "3ba4d16af6b30a079ea479bba2d18a2d0b1898c3",
+      "sha256": "f687308b20bf18628c6f6f1f00662b9d12ce9a966271358e9cb2d0eff7979a95",
+      "size": 2191,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/eight-passes.png",
+      "git_blob": "d5b69fe4f745c4cd87a9198ae89de579b38805e6",
+      "sha256": "ce0437b7e5cd0eef7f01db45b1a2322a1f975c661ec52b063aa73beb8a4c842a",
+      "size": 1034501,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/initial.png",
+      "git_blob": "74394b2f4a9d2fedea5f5b76297bf7cb07fee23b",
+      "sha256": "db3a97b34c748078e0a67b9920a746c153079852e6de032d9a62ba48236ff157",
+      "size": 1039585,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/one-pass.png",
+      "git_blob": "bd1a534b7041dd32e53a79676d7f06ae4f493230",
+      "sha256": "f6ff060e37a520947422976d67ca51f6b17c65bbd867f263b592cd1629edda6e",
+      "size": 1030838,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/results.json",
+      "git_blob": "af667dea0a9be4415529a2c7f7175685be570b4d",
+      "sha256": "671ec142e00ad07b50301f21fc894704849f89ef7bc32424cf5bfbc93e669516",
+      "size": 1182,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/retrace-comparison.jpg",
+      "git_blob": "57545f2862a7d56943696ad0913164e6e165d8e0",
+      "sha256": "b1be29434fbab6714fdcf60f0a5f9e2ba12a1051a8db8ef521cb660dba2e1f06",
+      "size": 360707,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/evidence/return-pass.png",
+      "git_blob": "1500910ef5c8fec5fca2dbe5f2d5762b97901849",
+      "sha256": "243bf9b824be9ecb5096c2af3bd2cae7c8bfec0053a603d05bef7c9038309982",
+      "size": 1035809,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-retrace-study-20261231-0422/retrace.py",
+      "git_blob": "780b9754817c5fde4363dddbe64ba13df38e84ae",
+      "sha256": "6f81e1e6b29bc77784f5b9add3a9724653c76e44c940ed6242608ca6f6d4e443",
+      "size": 3618,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-sampling-study-20261231-0319/README.md",
+      "git_blob": "a9450287b3d694e90f8a87ca9cd325c65903199e",
+      "sha256": "f58a816ea2ad369443129ef7b4ea07ebf9241308330b2bc08e465be2cb051c9d",
+      "size": 2256,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-sampling-study-20261231-0319/candidate.html",
+      "git_blob": "45208f7c4170caaf0246895af8da1109095f03db",
+      "sha256": "489c93f789d959ab4a93fe2022775a64131966317b7b9d6dca6bc8d996a564a2",
+      "size": 6380,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-sampling-study-20261231-0319/comparison.jpg",
+      "git_blob": "88e0f4f4a2e4415fd79540c11bf02450fd2bd87f",
+      "sha256": "2d67f75d5057036152120999bb0a576ce356de340724abde449318d7ea36bd5f",
+      "size": 193002,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-sampling-study-20261231-0319/results.json",
+      "git_blob": "d4502630b6f632c7611d5981fa27316559c79832",
+      "sha256": "a9d6b63acdf14e0cd6f1ee05127de143fc6a919175a00e3fc22b98e986a9afe6",
+      "size": 518,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/copia-de-uso-sampling-study-20261231-0319/validate.py",
+      "git_blob": "22de2fdb167fb11440eb31cef17fa5c63f036d26",
+      "sha256": "3fc060cfe41680c5ffef038e63a8a3fa5ce3b431c6df9c8db1f2f9c5bc8ef3f5",
+      "size": 3910,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/desde-la-primera-fila-20261230-1905/README.md",
+      "git_blob": "3c118d1a8033b8338be258f59724cd1f2d71c8a6",
+      "sha256": "85e484bd1bf4d8cb3b9f9754973e04f9db417647b7b998e9af95c563ae4b7caa",
+      "size": 482,
+      "source": "clay-world-desde-la-primera-fila-20261230-1905.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/desde-la-primera-fila-20261230-1905/index.html",
+      "git_blob": "33ec1889cd51172623a0187fcaeec4ebe778995c",
+      "sha256": "469c5faea9da2fb3431540354cba28d920e672b10a74bedcf543c05bb83cbf74",
+      "size": 6374,
+      "source": "clay-world-desde-la-primera-fila-20261230-1905.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/deshacer-el-rojo-20261229/README.md",
+      "git_blob": "e309901d3725b0a609ca0c723a3a95b84e8c002d",
+      "sha256": "14a27487771d40a2bdda6251239484cb56c8f31f672753e8b5fb1a759a127823",
+      "size": 347,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/deshacer-el-rojo-20261229/index.html",
+      "git_blob": "e5223e42658c02ac45f64c2cd872c4be0735aa1e",
+      "sha256": "1201abd4deb10b4021c80b20977497494fcdb4fda6900d41ba050ffb17d81774",
+      "size": 8164,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/despues-de-doblar-20261229/README.md",
+      "git_blob": "abe4b5f0791ab0afe1d2511ac86b62f3ed4cf19a",
+      "sha256": "5e1b9b26c013a6dc99aafb7f828f26b5bf9d58a8c7fa83c7f84aac3b85e39155",
+      "size": 441,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/despues-de-doblar-20261229/build.py",
+      "git_blob": "34c0fa0b383888744c15e5e5231553876350a6a1",
+      "sha256": "7119ec6ce2a974c705b5e047553fd4edeb8abb5f1d93092ff90efe80e06732f0",
+      "size": 5895,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/despues-de-doblar-20261229/diptych.jpg",
+      "git_blob": "a852ca6791509cd2bec552e09947ee7945fdb6a0",
+      "sha256": "64491791b71394924970da2f41b4240940f73c154e072e99405ed3c86536f7c6",
+      "size": 608394,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/despues-de-doblar-20261229/index.html",
+      "git_blob": "59b7507e89cf82b93c56214f74940706c0cbdc91",
+      "sha256": "86d55eae4c9a5e8f7b9ca841509b227cda174b9af846f0330739cc19695d8785",
+      "size": 1623682,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/disponible-20261229/README.md",
+      "git_blob": "94e643bd77ba22cd9ff69b69487ecf16cdb153a9",
+      "sha256": "cc30438d242d782830f4d109606729c005f7646074d8c33b2d3fcff308dee54f",
+      "size": 483,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/disponible-20261229/build.py",
+      "git_blob": "9d686b1bc9e30a53d7e956b65a3577e6317fcb46",
+      "sha256": "2617ed642005bb46c8f7bf179c77d3692a9c0333e736094b6483ae592ecf0124",
+      "size": 2187,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/disponible-20261229/index.html",
+      "git_blob": "be16a697eefc0b818fc2b088f2e6d98347301807",
+      "sha256": "71a5c578be6db7a6a6c3d03a81e2678633e4a07365a91a10f9b7bfbcbac387af",
+      "size": 14750,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/disponible-20261229/obra.txt",
+      "git_blob": "6ea1ec4455d237a4293b407811c3a939d15d159c",
+      "sha256": "41e7aa63652de1e04ca7061013d0c7317ab77cb339ae02af0a25089e04f8da2c",
+      "size": 6520,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/README.md",
+      "git_blob": "70310ab80ce475ab02412c7dfd9ba33c17669327",
+      "sha256": "d1d010263c160555dca2a76df29802e7cc995852b92638e3626307a0cd1b6a22",
+      "size": 415,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/audio.mp3",
+      "git_blob": "417ae413372d41af65dbbd1a28dc71b758062c8c",
+      "sha256": "ddbe89fac1ffd472f6e8fff3d3eb0d15056bf831dbdd2158bc71ab2110c7d9d7",
+      "size": 2689610,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/build.py",
+      "git_blob": "87a8c04ec0487cd16587186dbaae79cd408c12dd",
+      "sha256": "3eb8ef54140b066a946ca3f60e758aa81ccfd61ecd3f01c34efe773e1b214736",
+      "size": 3553,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/index.html",
+      "git_blob": "d359cbb3e79baa66d44fdae4ac61ff6ec8d60853",
+      "sha256": "94de4daacbbb8a4e5ab6e0581f30af96b519bd7d6d17df326d88cb95a0da2559",
+      "size": 3587146,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/score.json",
+      "git_blob": "3cefb0c6900a16c2a184f95f8dd410c807097800",
+      "sha256": "2e33bf5605044459aa2cee99f51f671ac1df029c5501fdf93a69521887a47962",
+      "size": 1228,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/template.html",
+      "git_blob": "4ca16598a9524e3c13e2b7ea3bca2ef46d94ab75",
+      "sha256": "549580be0c19cf1935fa2006631feb50537480cd3f60be0b4394d0fbaf0b3986",
+      "size": 1007,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-maneras-de-llegar-20261230-0803/README.md",
+      "git_blob": "232338cf1f8d4b6f4b101785c87954101e675c6d",
+      "sha256": "45ab483b0a810b1648392b185baad7396c3f105e3f3e21f9c906433bb1d7e9fc",
+      "size": 563,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-maneras-de-llegar-20261230-0803/index.html",
+      "git_blob": "b2571cc69e2754a9bb075fe0b1de5edfd16bb94a",
+      "sha256": "87e6f234625cc949a006a675f9a72f714f20d85a9b7cbe6a6e83eef222a799af",
+      "size": 6248,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-maneras-raster-artist-20261230-0905/index.html",
+      "git_blob": "1b7c0814d8d213c07469c81fbb8bce4a2c471c18",
+      "sha256": "3642d34122223cbb9c08d8e19fff53273b4587a3a3f8cbc81e7bf9aff307ce31",
+      "size": 6511,
+      "source": "clay-world-dos-maneras-raster-artist-20261230-0905.zip",
+      "disposition": "guarded same-entry repair"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/README.md",
+      "git_blob": "ad5d8ffa8e51b092fefcaf2912d4d1dcc4e574a3",
+      "sha256": "05cd6ecc9f1bfc123140cf51b297b508ea9ae51e5c8dcbfa1ba4913f8382f09b",
+      "size": 722,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/build.py",
+      "git_blob": "8acacd6c9585ab51a33b89e6ee4a03dac819d936",
+      "sha256": "58db89a2e959943801dfe689eb6290d1590256a4c7a58de10e7fe5a8178a62df",
+      "size": 2641,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/drawing.png",
+      "git_blob": "0aa3ae63ca5aaafb68194c9e2c2913792b10eae9",
+      "sha256": "462d7f1ebdbe9f736bfd54d3013fe947f5a5fcb5ccf7c876509e882481c2bc14",
+      "size": 507739,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/drawing.svg",
+      "git_blob": "6ec145e4c1f220f37232a1cabc64f6850c40ced6",
+      "sha256": "c28d4dd4eb2e994d248fbb436dd2f91e6a32f4a9ae570e706dd5a10b462fca57",
+      "size": 589479,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/edition.json",
+      "git_blob": "bc281fdc4b343a049024a3ff690740607f5a0e2d",
+      "sha256": "97f4ff999401134368a575a28bb49a5a933b1bd4d7b385aaafa610bf2856e2dc",
+      "size": 329,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-20270101-0305/preview.html",
+      "git_blob": "fbd72fac285030517201faa4891eeeb5b174c93b",
+      "sha256": "ad9ff1f19ae26ff4b8962662a1103db569fd083889afc143c29702bcb9c21dc5",
+      "size": 590048,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/README.md",
+      "git_blob": "c9f7e6ccdc97017e4cbb09de2e7334284fd6fe50",
+      "sha256": "ee08449533a79a347dbe7c8d980b7872a958ebf54f64b70c8a44032004411caa",
+      "size": 724,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/browser.png",
+      "git_blob": "890e682e5d6e4129e0851fe65cc3466db135597e",
+      "sha256": "933b85e33b4985747c3140e8b3c2f2384476c9fe1f90254ca83f349f925c6fe7",
+      "size": 204144,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/build.py",
+      "git_blob": "575bf47a9b83ab9b1bedd9cd77c51b24e68bb103",
+      "sha256": "0f4f7d9f7bcbe7772d72faf8361a25f55deffa2dd26df8a018ba1217ded084f5",
+      "size": 2426,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/drawing.png",
+      "git_blob": "8cc4566829b74f1f5b2626f9fbe6abf251197473",
+      "sha256": "d6a0e2f46cad6b109f404a4f5f950dc749235930a771f89e6b7ae510cf31e3e6",
+      "size": 595956,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/drawing.svg",
+      "git_blob": "d32acb47f4d8b619705f3f89d2ff97eaa6658f4b",
+      "sha256": "ea775a9035c9258fead1f88734d347b29c3e6b308eb89b5df3b034e0d3e8bfad",
+      "size": 861957,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/edition.json",
+      "git_blob": "4927d72915d2289a7fc70b83a08634cd3fb71f6e",
+      "sha256": "9fb826a881063d150cd432ba6b2f96d4fd683195eba0f12769204036e6f242c5",
+      "size": 514,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/dos-margenes-continuidad-20270101-0359/preview.html",
+      "git_blob": "bf6b7416c438302eaef1ad5d9de6cb908394e98e",
+      "sha256": "77b402ec3b18e132f4593937599ebcf3f6fc59f2e482a33f157940edf497e717",
+      "size": 862558,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-aire-que-queda-20261229/README.md",
+      "git_blob": "5b78b0d54e81000366d357404d416fab8418926c",
+      "sha256": "f30275a81265575e7a7d92d834c4c1ce757db675283a35924d1047324fd579e3",
+      "size": 372,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-aire-que-queda-20261229/index.html",
+      "git_blob": "f5c55df2ee2fadf10004d261f92a0faf4f0df67d",
+      "sha256": "6e172307f510368366d897d68ca2dfb17bf493aa234b8f5dc202f75ba6148bda",
+      "size": 6323,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alambrado-20261229/README.md",
+      "git_blob": "81ccda7ad703e9c2a2047b165ea51dda69804657",
+      "sha256": "1a17cd0f1fa70af5341479c52db730af4d373a5ceeee61eec30ce80678fe16af",
+      "size": 402,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alambrado-20261229/build.py",
+      "git_blob": "a5fce320cb16e97d8cc9389d2be0f2e68c446313",
+      "sha256": "6baa5c71a327c49febd41f8ca2491c2f5949705dcb02f1157ada101383883f18",
+      "size": 8279,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alambrado-20261229/drawing.jpg",
+      "git_blob": "0e74a7ddde08e3a6edd6822c08ddc37170279405",
+      "sha256": "9a821669ba4cfbe64339098f23b4ccb908279086342baba8ea17125eccd50bdc",
+      "size": 844659,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alambrado-20261229/index.html",
+      "git_blob": "e348ca2f140ced2329eeb99e00518f56acf8c9f7",
+      "sha256": "0ed1bb5b34fb858f5b1d8e510fc9486981e5b35ead70dbd96428934f591d8deb",
+      "size": 1127052,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alcance-20261230-1000/README.md",
+      "git_blob": "899007bc30c495a85def30a71801ce6016eb559c",
+      "sha256": "c37b380798f7238e82520926b86eb01c408767c1f0923145af8466cfb0c77c18",
+      "size": 350,
+      "source": "development-public-delta-20261230-1050.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-alcance-20261230-1000/index.html",
+      "git_blob": "84a582b768a4fe9078ed91a67860c058d24b0ef7",
+      "sha256": "2e98c888581bff281a28daf9c56f5a723e3928a55908f8000360c7e5c4584e41",
+      "size": 6254,
+      "source": "development-public-delta-20261230-1050.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-atril-20261229/README.md",
+      "git_blob": "6d3ca4eb456fca6707b3de21a2291f3fe643cf39",
+      "sha256": "801648a06504cba53069464713590fe72c7d3cbe9357a47bcc0f85447f85ca62",
+      "size": 386,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-atril-20261229/index.html",
+      "git_blob": "dba46cdcbd37c210e138af8f93e6ee5de467c9a8",
+      "sha256": "51875b5da5c327199e11b69c4ba9007c200435e9e9ae70427ff58b82a8596337",
+      "size": 12431,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/README.md",
+      "git_blob": "7abbe9690124d0061b189ed5f5a4831cd5322fdc",
+      "sha256": "0fe85b227db570b8e2950b2a88afd4a7646cb35bcc334edeb83e83efd5e451e5",
+      "size": 585,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/build.py",
+      "git_blob": "a7fb8c0a3d4ba1a642e9e1cdc6712a5fc0f38ecd",
+      "sha256": "e9dec6f8948617a534489464ffa9ba7a746750a2fef78650cf07f0605dde0fb8",
+      "size": 1398,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/edition.json",
+      "git_blob": "bac8b26b26295fb1f7fa82f1dbf615560caaa13e",
+      "sha256": "b58a67e7654f10154c17d40ff53f66f38ef649f71568c18f684d21d3d05d9ad7",
+      "size": 245,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/obra.txt",
+      "git_blob": "d4b71b45be9f60c8bd64f053dee49c760a9630ac",
+      "sha256": "1682bf2aa81f97de0c57c6970f55fd49bdaa88d7ed27ad84117066d52ba235f8",
+      "size": 3867,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/preview.html",
+      "git_blob": "c8db8680697c3a0eb8f779cb4b80422b4da35e83",
+      "sha256": "41c57c0371edfa268ce67dab99e0fc33ddfba98d870e5641e8e7a983d5ac2935",
+      "size": 7633,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-caballo-20270101-0505/screenshot.png",
+      "git_blob": "4ac66733cc71d00153e8b173cd745dd8f65d8e03",
+      "sha256": "1510e6f26f22b13d12215123b34664c6668b8eeed1e67d2c54619d4cb5630ed2",
+      "size": 71767,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-intervalo-prestado-lab-20261231-1522/README.md",
+      "git_blob": "499d94192456403bff538ce95643de5b3fdf773e",
+      "sha256": "d82579fc5815907c61a28b864c74853a6a8a5994892535fc48a54248d65fe4f1",
+      "size": 1284,
+      "source": "clay-world-el-intervalo-prestado-lab-20261231-1522.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-intervalo-prestado-lab-20261231-1522/edition.json",
+      "git_blob": "aa929d197208553868dc9c938066750fd5f2765c",
+      "sha256": "2a4541cc536a497208eaf9c10b722b3baa942d5459e62c1802e9d3f0d5f7df34",
+      "size": 511,
+      "source": "clay-world-el-intervalo-prestado-lab-20261231-1522.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-intervalo-prestado-lab-20261231-1522/preview.html",
+      "git_blob": "3baeab0d304a8ee3608b4df1cd2eeb0e28d8e3e9",
+      "sha256": "2c581cf2c05f9433e79a75ce39f831f1dadfeda64eb4f1a6decf140bbf255418",
+      "size": 7192,
+      "source": "clay-world-el-intervalo-prestado-lab-20261231-1522.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-intervalo-prestado-lab-20261231-1522/screenshot.jpg",
+      "git_blob": "fe31b6dbc7d88e1dd95fb6e7248b4cbced58be24",
+      "sha256": "0c4c7c67aac2b50bee880839861cd83f4157f69187345e155c8ed24b2b617942",
+      "size": 56031,
+      "source": "clay-world-el-intervalo-prestado-lab-20261231-1522.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-lugar-de-alguien-20261230-2006/README.md",
+      "git_blob": "8ca4b96cc3f7bd6871374ed50010d4dc7c6f80ca",
+      "sha256": "9fb48da1474e1a072fe9e148d23a38c8ab0f0f111bc9038bd384652f01b8c6c2",
+      "size": 609,
+      "source": "clay-world-el-lugar-de-alguien-20261230-2006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-lugar-de-alguien-20261230-2006/build.py",
+      "git_blob": "ec0ee91aace696ab8fe424d15e7f57a928f3ed91",
+      "sha256": "2cc4bd6c1ed6a5bd5fc45b1c745079bae1d4d4ecd5e5a3acdcacf0b7df8a4410",
+      "size": 2978,
+      "source": "clay-world-el-lugar-de-alguien-20261230-2006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-lugar-de-alguien-20261230-2006/index.html",
+      "git_blob": "2595042d4e1222571aa31527d28ad94ce4cb0d6d",
+      "sha256": "d3442740a5757fde4353e5ed229f8a24a26443f0265eedef2c27f913ba35b12f",
+      "size": 963424,
+      "source": "clay-world-el-lugar-de-alguien-20261230-2006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-lugar-de-alguien-20261230-2006/viewer.html.in",
+      "git_blob": "88efcb781e2941a740d46f495e47f8705b09495b",
+      "sha256": "9204829f833d2bc6f93cf29dbd6cfe4661f3abea72868ce97059b974773ff173",
+      "size": 5874,
+      "source": "clay-world-el-lugar-de-alguien-20261230-2006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/README.md",
+      "git_blob": "87bc86002f797f85098b49009b49f4045b36f8ad",
+      "sha256": "e5045c668c48a712ea25bf540e6c0ac55960d3e843823b538e865f9b71203075",
+      "size": 623,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/build.py",
+      "git_blob": "b74af443a6de714d290d41b47169fed82e5c3e6a",
+      "sha256": "bdc54b781b610a6d0c1e2d2820be5e79e512f7728f0044488413c8f73ad4ebdb",
+      "size": 1952,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/edition.json",
+      "git_blob": "d15947b9865a2e8c473f5529b4a835094027197d",
+      "sha256": "21f6ef041a0a592eb370fa9c0141df51aa7825f601e0c6bda210a8d80d11a8af",
+      "size": 282,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/obra.txt",
+      "git_blob": "dfcaac483de87377a2b4ac37e1f024361bccbfe2",
+      "sha256": "f960ec5d54accb89f9dcff58d208bca077283ad8025deed4274eafaca12ebf11",
+      "size": 3716,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/preview.html",
+      "git_blob": "3f09583b11e67dd014eb21a00405e4481615b61d",
+      "sha256": "fb9e86142b8f127e83903999cb7874f0645a9a6fd6941082e234dcb3aa564272",
+      "size": 6958,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-20261231-0706/screenshot.png",
+      "git_blob": "078b798bcabc1f099ab6aedb476be77cdb48966d",
+      "sha256": "40877dbd1fd745b3ddca123eee7db9fa834428687ea054634f410808c897aadb",
+      "size": 78240,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-repetition-study-20261231-0724/README.md",
+      "git_blob": "7a14f2fcda3bd3e4a4b5cbd5fed620cce6f5de9f",
+      "sha256": "d57f96bddb6b283d83dcbf476f417ea17368121dae7c17b8ecf2ed66efa22db7",
+      "size": 3132,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-repetition-study-20261231-0724/a-score.mp3",
+      "git_blob": "cd5d9ea69b46a1c872def61f9102510dd525f9bd",
+      "sha256": "510c9b6371572dda62b4b5de2ee718169ddbe8effa11abfa4a35ed2d3defe202",
+      "size": 409121,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-repetition-study-20261231-0724/b-subtraction.mp3",
+      "git_blob": "a068dfd1d475811fd38fcfc51a1c2a51c171b615",
+      "sha256": "e5cc9be8d6187fec3e70276c92133d09a4de529010fcffd92ce64d361e8e83a8",
+      "size": 409121,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-repetition-study-20261231-0724/build.py",
+      "git_blob": "6177d17022b16e1ac5e8cb5e014b729175f79863",
+      "sha256": "e2a21e84aa0a8beae70617e73fa67f1227163411784d3f6de80f7cfd0af1415f",
+      "size": 3208,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-retorno-repetition-study-20261231-0724/evidence.json",
+      "git_blob": "e6b12dc620ebcaff0f472d1a1cf081936e51e8bc",
+      "sha256": "868ba07f45a52b6a86622b1a705e4f97f2cc8f13f992ae267361c192bc09a320",
+      "size": 515,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-reves-de-la-corriente-20261229/README.md",
+      "git_blob": "abbe6d2a08014c629090525f3e025a5595354078",
+      "sha256": "be11eb5704e4fac7ff9980e62fb18c253fe2d40c8737b7718320a5f56b7dfc9a",
+      "size": 630,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-reves-de-la-corriente-20261229/build.py",
+      "git_blob": "a8a38815fff58c24e53577e77fe24e3382f66f28",
+      "sha256": "689ee93245239f9b633b082e698dfb3c1514d4520fe5e95e793d0aa48eeba231",
+      "size": 5213,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-reves-de-la-corriente-20261229/draft.json",
+      "git_blob": "c4581c313cc4b7a84e4b985a5159aa2f280b249e",
+      "sha256": "5f137233edbeb4a32d62e4b8798995cb9b76d78ff8e3241d4ebe281e61d50478",
+      "size": 6837,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-reves-de-la-corriente-20261229/index.html",
+      "git_blob": "1c5fc612c39bd3aa0553d8486ca111708f372e57",
+      "sha256": "02fc89b6b1a2f07a4d55674d14ddde10475c43028b1799bc93a495de292f8a67",
+      "size": 4262413,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/el-ruido-de-fondo-20261229/README.md",
+      "git_blob": "4248c94735fa0f8b57679b54b24d72bf89656628",
+      "sha256": "76245bc3ba7679d42d24082d3633e6028ea85539833d25020d92b702e563582c",
+      "size": 389,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-ruido-de-fondo-20261229/build.py",
+      "git_blob": "694fe122a53daf3b2e887808a7bfacc6539c96e9",
+      "sha256": "8c9c371b841d6858a0a8d93cabe8afe478e8f5fe234af6de9404c8589359e05f",
+      "size": 1308,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-ruido-de-fondo-20261229/index.html",
+      "git_blob": "358cfdaa5d6bd2f086f69bc2f73f40a58589d412",
+      "sha256": "012fa36b73e83aa793a31bd56feb568c501d017b0cad3ee14fc9dff323a3a2a6",
+      "size": 6919,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-ruido-de-fondo-20261229/story.txt",
+      "git_blob": "db95cf0337aba149a7c91c449256e5593c525997",
+      "sha256": "faf8f9193b4e6a4fc753fc7d82589b1b01c71791e4304067bc89e6848bb3bd6c",
+      "size": 5700,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-vestido-de-hilo-20261230-1305/README.md",
+      "git_blob": "1e997ea68ffeaaaba490c54e95c291dc6b8bebe1",
+      "sha256": "08c7995fa1384f5f092d6726733490aa5f42f5256b060bc33614a64887b8c028",
+      "size": 340,
+      "source": "clay-world-el-vestido-de-hilo-20261230-1305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-vestido-de-hilo-20261230-1305/index.html",
+      "git_blob": "91daca460cea87a7a2305634b2335d63d831bdac",
+      "sha256": "e5faac8011e257617a5b2d7da930ed5fe2bc705feea908d7cc253457433bc790",
+      "size": 7574,
+      "source": "clay-world-el-vestido-de-hilo-20261230-1305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-vidrio-de-la-escalera-20261230-1402/README.md",
+      "git_blob": "aad96877163011e42906b5529eac2a996763018d",
+      "sha256": "4c43d394e059fbd4eda62d4ecc26629fd08cfe7312fb6d39625d4756af9b4d99",
+      "size": 367,
+      "source": "clay-world-el-vidrio-de-la-escalera-20261230-1402.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/el-vidrio-de-la-escalera-20261230-1402/index.html",
+      "git_blob": "9f14f69b65c173a643a349f770caf91fd5126cd2",
+      "sha256": "958f8ea501934756b1650ebb41aa1ae425f015f9c553b948ca2ac8ea101243ad",
+      "size": 7769,
+      "source": "clay-world-el-vidrio-de-la-escalera-20261230-1402.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-condiciones-normales-20261230-2106/README.md",
+      "git_blob": "e252613af50ec5a90612811cc611a5ab976e45eb",
+      "sha256": "448ebc8b851f10cd076d4245007fbd5672e94538ad9c9b00050ffd8e76188bea",
+      "size": 498,
+      "source": "clay-world-en-condiciones-normales-20261230-2106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-condiciones-normales-20261230-2106/build.py",
+      "git_blob": "7d515543fead2d04042eb3f9c9f524b49d084ffc",
+      "sha256": "b69b3b59d47049ff978f727c7eb686a938b1723b8fd1e46ac886de3083976b36",
+      "size": 1343,
+      "source": "clay-world-en-condiciones-normales-20261230-2106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-condiciones-normales-20261230-2106/index.html",
+      "git_blob": "8d1fa910dbb9af0eedb6374307a0855f385a7d06",
+      "sha256": "5da38df1224068c5ac01022cc3039f8a6c938c748526d4e6edd6e86ba176c416",
+      "size": 8213,
+      "source": "clay-world-en-condiciones-normales-20261230-2106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-condiciones-normales-20261230-2106/story.txt",
+      "git_blob": "e038ae3225fff5e459670520e1f00c646d0b7e70",
+      "sha256": "fbf0e245e9a91fe3190fde639e776fe5ba6f53a94a59cd3258e1ad56d0c5f054",
+      "size": 7001,
+      "source": "clay-world-en-condiciones-normales-20261230-2106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-20261230-0500/README.md",
+      "git_blob": "cd1722a8caafb3a2c741736f40f0a3a210adf793",
+      "sha256": "82c79459568aea007096ecf6eed1abeac372fe9d80bac36f0408093ce713cf3d",
+      "size": 509,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-20261230-0500/index.html",
+      "git_blob": "ae0d081a96208db88a73e6f97559e8242a180e35",
+      "sha256": "37c9715164a5ad180b7e4fd1e6169d02c47e752493b8439e5a170c0ce67dff29",
+      "size": 7723,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-detalle-20261230-0600/README.md",
+      "git_blob": "586706d6d8ced664345ce1a2e711d894714597cc",
+      "sha256": "4d2dff68c3cfb5b0d3fff7d395923754f81127f08a20b828e35b5efed1cc8f4f",
+      "size": 554,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-detalle-20261230-0600/film.mp4",
+      "git_blob": "78b717d5363aa673e9da176da8d09e6c1101a267",
+      "sha256": "b34d39be61160954dadb1d9e4f0fe663fcbc9d38eb4d8869fce9275b747d664b",
+      "size": 1699857,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-detalle-20261230-0600/index.html",
+      "git_blob": "77969a653233b721291b7d082f40f74d6844bd7c",
+      "sha256": "3e49ab55e3dd91efe8f5a367d8e879bb1a85e97e1f8c0a4facea9e3e21e7c0c8",
+      "size": 1011,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/en-el-lugar-del-peso-detalle-20261230-0600/render.py",
+      "git_blob": "f8d65955b2f0f7c5bb693fa1c83e945272b88d7a",
+      "sha256": "d3e9ab78ca979358097b49a1e7ada3a5ea109865528d149f1bb102d4de841655",
+      "size": 3872,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/README.md",
+      "git_blob": "37e82554a0437d0008990ba5ba4101863a505c0e",
+      "sha256": "1c958d557e199e4d84d7fd93cf06f478a97b86922e0f53c71131b9e380292094",
+      "size": 919,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/build.py",
+      "git_blob": "abf21f5a31f3103e00bb28247afe3743702b5b64",
+      "sha256": "72b72f92bbc971e02b631a8734c820a2d6c659edddd2a3583802d255de310cbe",
+      "size": 5962,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/edition.json",
+      "git_blob": "4dad89300f37537fba09901d256380973dc3b831",
+      "sha256": "96a97b9d1005c478f213168303836bc00f1f010d300886bd71803e669055ef86",
+      "size": 329,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/entre-dos-golpes.mp3",
+      "git_blob": "32fbb058df76128c9b8a227e6baa3f2edbd3e374",
+      "sha256": "7559a5ae4bb2ff7d6d5f4a0438affa976e3332c7cd56ac6138c4d93b2c29cd8a",
+      "size": 2421595,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/preview.html",
+      "git_blob": "78b3caa74fe6b9e544f0c3d30507eb06f488b675",
+      "sha256": "869e86e841ec4c4eaa69ee1e9130b9371cb139e8ac3da77499be59339782880a",
+      "size": 3229803,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/score.tsv",
+      "git_blob": "c55f743bbfb92a89206f15b14363d460a27fb515",
+      "sha256": "39a0ef9cca2464cf6c07715cbdb1faece6a03440df225d12cf0fbb7a7a880766",
+      "size": 6625,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/screenshot.png",
+      "git_blob": "290ed42b7185a58b0333a29db5bb4d29b440f6fa",
+      "sha256": "589e408659fd5e7dc50adfb99cf49c819ddaa4dbf4841402cf09338148d491b6",
+      "size": 24813,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/README.md",
+      "git_blob": "6da7737545a18186c8292516a36dca506232a470",
+      "sha256": "797d98e4d2f59a2a28d07dd62563dbba9570fa8cfd97239ec2e282f65024a4e8",
+      "size": 3904,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/analyse.py",
+      "git_blob": "bcd5b3e9f8678164d8b9f5f70e8aea0c78c1f9c8",
+      "sha256": "af4a3305a53eb76faf87e4a83397ee43475e23ef54a0c899eaf895cdddc86ce8",
+      "size": 4396,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/attack-windows.tsv",
+      "git_blob": "06753bb6b01456e342ace80d35e6e4a7be0296ae",
+      "sha256": "0eac6e8a74c22611a7ea6cc647b441c47535e3794be27f430e054ca824f0b861",
+      "size": 7761,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/metal.mp3",
+      "git_blob": "9b20c155291f731d225e7f0e635c75f1169918b0",
+      "sha256": "60db76a9004b141839a0abcdb1ecd396c81fe8ded8fee842358fc5740bceb651",
+      "size": 422705,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/mix.mp3",
+      "git_blob": "1ecc601d33a91272c528d1e8663c351d1871db56",
+      "sha256": "1102482cf4f837462c6ce30449606785957228afe763211f336586eba527d168",
+      "size": 422705,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/validation.json",
+      "git_blob": "80181efcaac50195f5258d8f5fd49e7584f2bbc2",
+      "sha256": "81ac351933ea96156d5d7c8a47dd91121d68eb88465ee193dec0fd831957a6aa",
+      "size": 1264,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-golpes-meter-study-20261231-1127/wood.mp3",
+      "git_blob": "3149a134ee3cd1282b417d4c8705b21404d56dc5",
+      "sha256": "4e07484965cb3d60f7987fdb6e3fc28f0bb5383670eb5d06e3072ef5ab610e39",
+      "size": 422705,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/README.md",
+      "git_blob": "315802562f5cf5bae0d6da85686ba263c5c8f147",
+      "sha256": "7a4d618502ba74a12ee2bf3efa8a2ed9c974f490eea872eb3e2682fa4c9a3cee",
+      "size": 692,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/build.py",
+      "git_blob": "91ee85e15aa4991553e137d7a242f97ef6f27927",
+      "sha256": "04dac2ace33e3b5505bedc41834aa724a01d9419b1ee5492457011adceec8e40",
+      "size": 3494,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/edition.json",
+      "git_blob": "8766ae634bbfa079ab3b3d3b83cfc7d9ac244d43",
+      "sha256": "529b2c4b4d3172708393c4e7d2868db60b86a332037a39e73d96db90b396bb99",
+      "size": 380,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/mix.mp3",
+      "git_blob": "5890d4e8a2521141118543d586d925f62bfadd27",
+      "sha256": "3acf7910bc0a1856440dbb982b2498e57bf983beec06a35054070d863dd009e2",
+      "size": 1057148,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/preview.html",
+      "git_blob": "6bdbabcae1affd2b406cee984e2bcbc25232502c",
+      "sha256": "599a35150e8a75a9d6560bd6b94526dceedc6c0857dc77fb77e39cd9461e26f6",
+      "size": 1410412,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/entre-dos-respiraciones-20270101-0005/score.py",
+      "git_blob": "ed0c35115120989987f336bcd78228e4828dbdb7",
+      "sha256": "e82710d5dcefac2980af261f77125a858a82f6872974255a79c45150196b02a1",
+      "size": 1818,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/hay-que-sacarlo-entero-20261229/README.md",
+      "git_blob": "2be94ccec155d82496ff3f50556e904b21a9a40a",
+      "sha256": "c3d2e3c92e33dbeffcf4004e19ecc139790ad7347b5436f63c903d7b0bbefd3d",
+      "size": 376,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/hay-que-sacarlo-entero-20261229/build.py",
+      "git_blob": "c34aaaac37a0bb85b0495860a28e22dd939585da",
+      "sha256": "51ea3868ba238fc9ba635485d40f03cf989b9d83b5e70490504f18665fb82159",
+      "size": 1387,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/hay-que-sacarlo-entero-20261229/index.html",
+      "git_blob": "67703c6f8611e555c9181b2d415571147437fa03",
+      "sha256": "3acbc33e3b7ab2a364a6b72f42d458afe0a0824de2e4b1159071c1c244d8a8a9",
+      "size": 8936,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/hay-que-sacarlo-entero-20261229/story.txt",
+      "git_blob": "efd4f07c15f854c8a229fe94009c78b5e9b9062a",
+      "sha256": "405d50977ee9fe12f04dea41033f12cd0a77183b2a7b46f7f5cc3fe7fa5256c9",
+      "size": 7587,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-abierta-20261229/README.md",
+      "git_blob": "a0cd896d43d23d15f9c327191eae2f67a92064b7",
+      "sha256": "706e82da415629705bd7e10647bd2861d3390c8a3490856c89263021bb74eba4",
+      "size": 568,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-abierta-20261229/index.html",
+      "git_blob": "f147454cced51e5e4c55bf329b3e72553bb1d342",
+      "sha256": "9462b5e95d2e8e18a4b9619b711ad046ce6aa0dd68cf8603cf9063efb8b71556",
+      "size": 6680,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261229/README.md",
+      "git_blob": "6cf40fa014aff387ac8df97806c61be7950e9807",
+      "sha256": "27a83690909a3d0090348f55860529d85df40d14cf0352465ba767f55b75ce13",
+      "size": 404,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261229/index.html",
+      "git_blob": "5ecd60a92fea39a261cc1e6af7f63b09b9f149cf",
+      "sha256": "dbff4754fc139a5a6595d7f32b0e12528dd3a9b3cc30659428b5168f36bbc850",
+      "size": 1862261,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/README.md",
+      "git_blob": "f17cf582a2680f71b8eb4fa6fe86fabd477e2a00",
+      "sha256": "96ed71297ea72da88bba8580f1417a14b45ef9b976e23f384af9855d1300c05c",
+      "size": 611,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/build.py",
+      "git_blob": "efd5579af408af0376bca83c938cb2aa957f2e80",
+      "sha256": "0e672028934352a6dc5ae1ae8563e8b8a0332b051791540d0438b297b5aeb7ab",
+      "size": 3310,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/edition.json",
+      "git_blob": "8f1870ef9922f0d2de3c6a061bc056f32c8fd19c",
+      "sha256": "b3dbd68fae5ac61cca13fceca55c79a4854fb17c206aa0da16e7508255037b07",
+      "size": 294,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/letter.json",
+      "git_blob": "47a90d9800b9d9577b8a64594354dcf9df6c28d9",
+      "sha256": "f5762e5f3aab42e098ca998ef7c3460a35994f7747a78c36f50ba95deb587db8",
+      "size": 899,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/preview.html",
+      "git_blob": "8d9aa76916a7d81335bab0a455b9f26e291139c7",
+      "sha256": "8d5183f5178543e8bb0860501a9f8f76bf7b2502fe26e9307b69bf8fb7af6bee",
+      "size": 5767,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-20261231-0804/screenshot.png",
+      "git_blob": "bd5b396ea7e2297c0fcb5e09cf2f421dd68ecbd3",
+      "sha256": "f80b9339f6ea677cd54ffb652eaa788bf9eb15db5cbf49a2fceaae400c5d3786",
+      "size": 333759,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-levantar-20261231-0906/README.md",
+      "git_blob": "2232560fc0df3cf156db54202491685fb6a2e464",
+      "sha256": "e7625145ca3cc024fa0739d5a64819e1804dc841966af7111b348c82faa9977d",
+      "size": 1222,
+      "source": "clay-world-la-hoja-de-abajo-levantar-20261231-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-levantar-20261231-0906/edition.json",
+      "git_blob": "1a9a42e732ec16eefbb45d0daebe37fec1148933",
+      "sha256": "0d602b2ba0ed2551001960203c2086f46ec212e0dacb2530efc3bc537913bb9a",
+      "size": 397,
+      "source": "clay-world-la-hoja-de-abajo-levantar-20261231-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-levantar-20261231-0906/preview.html",
+      "git_blob": "cd0ea3e962874e2d9638314d0dd33ac3b10edab4",
+      "sha256": "4cda8bddf05011b30b4fabb8b6c0f8cb13f7e1beef9e6a8ee7b0768d2c167fc8",
+      "size": 7275,
+      "source": "clay-world-la-hoja-de-abajo-levantar-20261231-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-levantar-20261231-0906/screenshot.png",
+      "git_blob": "f7985b7497e6ff4e65916f29bf773716015c207b",
+      "sha256": "2d4ff4be5020115a9730b8bef2ee77d8ae2e0f7dc97b3679ffd07867328d7bed",
+      "size": 298113,
+      "source": "clay-world-la-hoja-de-abajo-levantar-20261231-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/README.md",
+      "git_blob": "f2ec2d1619e07c93fe68d21b20f4ba5d0bb7cfb5",
+      "sha256": "05f1b10afea3278bbe58eb91819fc3e08cc4fca7101e47e84a3967970e616822",
+      "size": 1443,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/build.py",
+      "git_blob": "702ad7aacdf72140a8b9cc789815d6588925fe7d",
+      "sha256": "b2e4c5a57aba0c049c4c1ce8cbd7684031c69d3fe89ab73060361df18500209b",
+      "size": 2278,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/candidate.html",
+      "git_blob": "cd0ea3e962874e2d9638314d0dd33ac3b10edab4",
+      "sha256": "4cda8bddf05011b30b4fabb8b6c0f8cb13f7e1beef9e6a8ee7b0768d2c167fc8",
+      "size": 7275,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/check.py",
+      "git_blob": "a72965aa89afc8b17bce628761f62dc273e0d1df",
+      "sha256": "34c63ee83659d0f50d8efbc94b3d162a1438254007d543f06e9d71657872b4ff",
+      "size": 2195,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/evidence.json",
+      "git_blob": "09ec5c4078ce6d4c08497c77bcec8b082627f918",
+      "sha256": "896a690be80823d484e84ae03106f856e5e3dc1717f8fe74208bdba4b98e4ea3",
+      "size": 1047,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/first-1280.png",
+      "git_blob": "f7985b7497e6ff4e65916f29bf773716015c207b",
+      "sha256": "2d4ff4be5020115a9730b8bef2ee77d8ae2e0f7dc97b3679ffd07867328d7bed",
+      "size": 298113,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-hoja-de-abajo-reading-study-20261231-0820/second-1280.png",
+      "git_blob": "dce487638ac66ae2edf8f61acce6e8800ca5acd8",
+      "sha256": "3a3e2d5351e466a198ea06d9ec12435e8f1e80df08bec9aa5aee3acdadd79ce7",
+      "size": 233448,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-imitacion-20261230-2306/README.md",
+      "git_blob": "109f8e8d0400c321e58598093823248a01b233df",
+      "sha256": "674ee579c7869c197e55151b855f62c6ca839c087e1fafbd59385a74fd551349",
+      "size": 436,
+      "source": "clay-world-la-imitacion-20261230-2306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-imitacion-20261230-2306/build.py",
+      "git_blob": "cd54f9f218ad5dc19c97705c32bc73c4da91bf6f",
+      "sha256": "16d690eb1f80f5dc441c58db627737ddf46787249c701e32ce93e467556fd45f",
+      "size": 1369,
+      "source": "clay-world-la-imitacion-20261230-2306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-imitacion-20261230-2306/index.html",
+      "git_blob": "21c25ea667ea02cc6ddbb7c021fb0d5e352a9e3f",
+      "sha256": "033031bb479a38794df621682e490623225ff1ca59ef5d648813f0e7099cfdf2",
+      "size": 6707,
+      "source": "clay-world-la-imitacion-20261230-2306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-imitacion-20261230-2306/story.txt",
+      "git_blob": "5cc86be41594abbe221af3f685bf10ebcbc91564",
+      "sha256": "949d0f286a13426493dcae526a003ec2b12e6afa92226cac0a0abefe145a08e9",
+      "size": 5485,
+      "source": "clay-world-la-imitacion-20261230-2306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-liebre-20261229/README.md",
+      "git_blob": "b2a0fd4693450e24b925ff13bd1c21a0ddd89a4b",
+      "sha256": "dd023394bc0a3623157047637419543ab297139eaf110bfc4a844b4bd4629bfc",
+      "size": 285,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-liebre-20261229/index.html",
+      "git_blob": "e0bf2da484e14b939e5d6514963046ac86494846",
+      "sha256": "ff1e1473b20fea56a52bc8a153e7d82e751a65eb890ac96af8750d9a4f683d72",
+      "size": 7450,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-longitud-de-una-recta-20261229/README.md",
+      "git_blob": "0b1d6375bb7d5ebe59cb44f2fb96fa44422060bc",
+      "sha256": "adc68de2c990411f79ec82f6bf60d98cc47fb8f1d8b4b8e92e35dc6375265fc8",
+      "size": 431,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-longitud-de-una-recta-20261229/index.html",
+      "git_blob": "f2c1cef593b541c3f6beb3359841e2b00ba2b40c",
+      "sha256": "18417b69a43c2958cf28c8ffc2b23c545fbddb137cca72a95ac98b7f8198daa5",
+      "size": 7399,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-madera-y-el-aire-20261229/README.md",
+      "git_blob": "573118dc08d43044302ca52af31f070140069d65",
+      "sha256": "7cd2e8ba3e9d2863b8fd904745c68fedacae03de12bdae46c87a1cee9e710464",
+      "size": 403,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-madera-y-el-aire-20261229/index.html",
+      "git_blob": "28dde39a8df31a62db1cc8eaab314b182fdf449e",
+      "sha256": "6acefe3a6ce7823bfb6045e4fce50431cfd8171f3b9a399d9f1c7584efa6801a",
+      "size": 3363399,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/README.md",
+      "git_blob": "1477c7ecf05b7140860d44638656c6a68290310e",
+      "sha256": "c31f9e08717ed223bad997800a9fc3fe62d0949f63c009c1088c174a022a2352",
+      "size": 956,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/build.py",
+      "git_blob": "3f1af95c67e41fc25e450ea0eedb07026246de04",
+      "sha256": "1bc4c9625fa7345743be738d118d5a1a3b8803af0ac0830bf20f1a324772a00e",
+      "size": 4316,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/edition.json",
+      "git_blob": "f6907c4bcd27fc01135cc00b9fa50518050f369f",
+      "sha256": "fbd1d8af4bb26ee152712c62b09f9bee49bf8b03f2dbd8d4b67602312a943f1d",
+      "size": 500,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/film.mp4",
+      "git_blob": "78c19645ebdc532ca1f93dde21b0e30e8c47091f",
+      "sha256": "299171448bd866914ff1d00ed720dbf7a6a74d5153ad1f6d4386a3c243cdfbed",
+      "size": 919690,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/preview.html",
+      "git_blob": "ef7c46c4f7400fdb7c686b6025345a82fedcfcda",
+      "sha256": "5e34c113f489f0fa7a8f7a342ec38c0ad44fa44339323ba38c4d6fcba7ec3573",
+      "size": 1227094,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-marca-clara-20270101-0605/still.png",
+      "git_blob": "5896b798d89065c7ccf59ec51b731f3ea858dc14",
+      "sha256": "f7008acef93ceafcc6da4a12c26f2473e8ab526bb4e8c817ee34e6587623d01e",
+      "size": 330734,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/README.md",
+      "git_blob": "00e1bf3daebacf03d70631a5138e1ff4736eec6b",
+      "sha256": "10336e6bb0c798acfa946bca9edc63b9ceaa71507b3e5eaffee99435f2f66035",
+      "size": 694,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/build.py",
+      "git_blob": "ac0172e1cfc8475f9441181eb3347d0fa44ff636",
+      "sha256": "52a90e17f16ddbf7c25d8b2af0d363e2290666d23bb79bd6d8b065cc070b197c",
+      "size": 1878,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/edition.json",
+      "git_blob": "1870f44fe30f0cc3580d15e61ae27ab2bd6d0fea",
+      "sha256": "341733bd9a7a98f394e1b6f1e0ff63dee570c818f5562dd852b34296b919cd88",
+      "size": 339,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/preview.html",
+      "git_blob": "4810fc4d3d340cffd674ef3a98cba59b28bb1f15",
+      "sha256": "e5e2775cde091f5e15fcb110213dd43532fbef03598e0a386b2e3c1d7494134a",
+      "size": 1445759,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/screenshot.png",
+      "git_blob": "2af967a2c069b094522065174d472001ffd13ef6",
+      "sha256": "cd2b9321a8d19fa5c522dc0fb79a5b2c7d801a155ac1eec2402135f51dc29abb",
+      "size": 1208848,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-20261231-0206/template.html",
+      "git_blob": "3a45cd2a3db690b94be564389069e0a1b8ddcd20",
+      "sha256": "48062f25aecb1221bb717341ead5a0fcb45b5c1c6728a2ab9cdbc0fbae890955",
+      "size": 6290,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/README.md",
+      "git_blob": "31575e9e8f220d6986589359e66fd994b9eee2f5",
+      "sha256": "5f8bee77677d93131551715f05edbfc8b676fbab089f5b3934bedcd8f3c66c4a",
+      "size": 1932,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/build.py",
+      "git_blob": "cd67a52555e72198cb55196c638b7e73a9c4661f",
+      "sha256": "229e94685abd50bec84a0bbf5d56d11e32c1927c3aabafb03f12d2db4cddf34a",
+      "size": 964,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/comparison.jpg",
+      "git_blob": "b5599bada8ed0a16ab6a733582f75f0a569e5211",
+      "sha256": "d4d515cf98431c9f47b399005c44ab9bbc12a56dde3c0d120cabd0a1a0646211",
+      "size": 204812,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/open-aperture.html",
+      "git_blob": "ad81b4c155c3ca461acfd2b01a1a470435b110df",
+      "sha256": "1c0bb55183ca0c8000cbbb6bb235deb9cd14396ad92751c05497ef67f30e11a9",
+      "size": 1445265,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/parent-readme.md",
+      "git_blob": "00e1bf3daebacf03d70631a5138e1ff4736eec6b",
+      "sha256": "10336e6bb0c798acfa946bca9edc63b9ceaa71507b3e5eaffee99435f2f66035",
+      "size": 694,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/validate.py",
+      "git_blob": "95f38fcf41389760c788a33e85f1f2864e259b8a",
+      "sha256": "ae583f731bf11fd39daba050f899640454f88273bb4542ca12445bcd90075a05",
+      "size": 2450,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/validation.json",
+      "git_blob": "fcacdb7554f0d76888784093ff0b8ec19b97816f",
+      "sha256": "1acd9bf86e657e52b65bfd6c231cf086d9c3fe073b31e394d45a47edb4a54304",
+      "size": 1568,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pared-de-enfrente-aperture-study-20261231-0224/without-branch.html",
+      "git_blob": "92d8e1038ab7109416f7369acb35db1b5d375e41",
+      "sha256": "0368cb8b2c23876734caa6997c3b8e3b8749378e50942dc963a7adf45b1b209c",
+      "size": 1445337,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-del-cielo-20261230-1206/README.md",
+      "git_blob": "a8529eff8aeceb142c0ba28686d082cbb3e7c67a",
+      "sha256": "2697480e12d384b91956e1060005b844895e427d0fae0f858c3350235fbafb35",
+      "size": 503,
+      "source": "clay-world-la-parte-del-cielo-20261230-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-del-cielo-20261230-1206/index.html",
+      "git_blob": "85da0a7304968e4cf00583c8800e82ffa7eb11f2",
+      "sha256": "b77f16bc801e6b744704006cb6f5b60c1f33beaf3d02efe3f26f05ea5b297aef",
+      "size": 6290,
+      "source": "clay-world-la-parte-del-cielo-20261230-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/README.md",
+      "git_blob": "0ccc7ad493b60c2d0790874221adff0ba1a3a0c2",
+      "sha256": "84337297a0d2a107233af9411710532598f4d51cbf85a1bdb99b38bb786b3300",
+      "size": 439,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/build.py",
+      "git_blob": "fbf5877f9d686776122596b34553f7763d7341c2",
+      "sha256": "5c9df7cfd984b4e1a0c202897a135525b59e2d0a7ac45e5f2d23987116005e32",
+      "size": 1193,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/edition.json",
+      "git_blob": "dcc820d2d1a989210d491066f9803d733695f2bd",
+      "sha256": "c406757d3c611290ef02e2b4d3ed868e30ac1cd2e16f3dff3c01f08470795516",
+      "size": 275,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/obra.txt",
+      "git_blob": "aac6a32571358ee8b06c3d5018dcff25ce92b43a",
+      "sha256": "52086e312e1d99391bcc2ccee568283e18737184aa5a00f484638789cfa85b0a",
+      "size": 8422,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/preview.html",
+      "git_blob": "5079779703913843800cdf7333a0111f6c154796",
+      "sha256": "ad0d8fcb95d515be7907e8e9459d85e448e7aa1a1b83243f68c929e3c0444df3",
+      "size": 9576,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-honda-20261231-2004/screenshot.png",
+      "git_blob": "3a1f9c3df4a1fc68752413e0afad2d47790d239d",
+      "sha256": "aa89a2b5f417cba448d50fde76f4a2586149772e36607d61ae7288afcf1b7220",
+      "size": 119819,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/README.md",
+      "git_blob": "d877eb6e802e5fc7fb3f2f2bc3f31a8d54091d22",
+      "sha256": "c0a7243e6dad7cc28c1d90635afeee02de19660d315a7cbdebc8dd9c95e6ec8f",
+      "size": 482,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/audio.mp3",
+      "git_blob": "5721602b7a94dc5cef15fc0da0270e7cf281021a",
+      "sha256": "09a823faa2d2324b96c86ff92ad8cc6363a94aa4315f8456383e9c1e68bbbf9b",
+      "size": 3409336,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/index.html",
+      "git_blob": "ce540e7f161f33f9ddec19902158e346ae8c97c0",
+      "sha256": "e979116d7b873d35014b95d39da4c68664f3c957f7f3ca5acbea3b84cd2d53cf",
+      "size": 884,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/render.py",
+      "git_blob": "302141cdd245e6052575e28890cedf703c5d080b",
+      "sha256": "3d486dc41168b356a0ac708315ba4ed1d394f57bfed079bee38892a66dacc80a",
+      "size": 6540,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/score.json",
+      "git_blob": "43e323f97d0afa3568f0aafccfd3a1679ffa54c1",
+      "sha256": "8a45d72d9a620c07375f38a107463aeade711b12bf5bbb102988bd959da126de",
+      "size": 14187,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/README.md",
+      "git_blob": "23ef1eca39983d1c064b0a9b14fbb1ea9ce52b28",
+      "sha256": "05892b4b985b1d6baba0aec9bb54f6091867b86d29ced954d2d7f6a0dd50c289",
+      "size": 509,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/audio.mp3",
+      "git_blob": "87cb9ad095ac32f34ca7bc5ab8a7c6bd27f43c81",
+      "sha256": "76b648fe3b49d457b501c5aa6d38deab3697314f4d0eed1d05d11e608b1211fc",
+      "size": 1753590,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/index.html",
+      "git_blob": "3e8f468d7e91318d4907de632135a34099170db5",
+      "sha256": "1cdcb1b29612734f0ca79b4ea26ed41f66770dbab9a4fd7f988527c496d41a93",
+      "size": 2339302,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/player-template.html",
+      "git_blob": "d7c6afb4c62bd72dc4e7c4a29bfc23781670055c",
+      "sha256": "ba83f8e00dc8a3422515747d2de2222b9ead901b3a14e8259cda7a01cc0ce1e5",
+      "size": 1191,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/render.py",
+      "git_blob": "30c32514cba5a889b98582f38b4761cca871a151",
+      "sha256": "d75ae8fcc174bfec4a783709b7111a714e5a0bd140b8b89f2b51b80386525088",
+      "size": 3898,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-pieza-suelta-20261230-1106/score.json",
+      "git_blob": "6b64e5a0f33d560cb2ec9bd2415ae1bbbf038704",
+      "sha256": "40285341eefa2fe0aaa3c273b6f843d3d45fe0e610b1486a8586523c656d801b",
+      "size": 1807,
+      "source": "development-public-delta-20261230-1152.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/README.md",
+      "git_blob": "879dfe27f1a5f90a5e96251f31c265d719aa318f",
+      "sha256": "66173811b41822974c4dd55119a792fddbea1c1cea23341872bb15e2d8dc2a71",
+      "size": 421,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/build.py",
+      "git_blob": "a6ec8c7fcbf2c6270663c523044bc891cd7b239b",
+      "sha256": "149ae0894a8dfa1a1a8f831845e76de40a7eca2778cc1ffefa653fa109764e99",
+      "size": 1300,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/edition.json",
+      "git_blob": "57b696853533f37f2d199c9a59442cac3da8f392",
+      "sha256": "320ca42a8b8151c20e689b75b4ba52d062ec6f9e63cbb16072be3353c6418455",
+      "size": 260,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/obra.txt",
+      "git_blob": "8b65aa635418212987d188cadf2206aa8b6a7795",
+      "sha256": "dec480759682af24eab6e5ab45c42fe50b519ca770c4ec3f9ac35530a149fb6d",
+      "size": 5217,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/preview.html",
+      "git_blob": "ad9237a649eed734029de2cfb5ce4135f6b65c80",
+      "sha256": "f0bfd01336d615d42760fd56d06bd12558121df5fd27eda1f7d16a6b0a507b8b",
+      "size": 6334,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-segunda-toma-20261231-1800/screenshot.png",
+      "git_blob": "bb83c59b2388396aca539d20a11435f9e073eb67",
+      "sha256": "5f5b17e1168bf66e90081aedde575a5a6808a00e8da3c8dac8363894ffc6ea07",
+      "size": 129645,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/README.md",
+      "git_blob": "6ec836b2272316f3368daef0a2989746565c890f",
+      "sha256": "1ff434fb8947e4a21b5bcb6c0a888780e1a394b1cff11df17d4799a938c48471",
+      "size": 525,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/build.py",
+      "git_blob": "6d7d1b761c5db6c5edf6323944522a6b9cea5337",
+      "sha256": "6454c8ed8f5a628b2ac3d3e618b49d63f8d1a65a666ab28cb7a428a132a21ba4",
+      "size": 507,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/index.html",
+      "git_blob": "bb1b2767b7e8cac4537be23798f504b8b2b3c8cc",
+      "sha256": "e271ca8f43308ea26cf0ec5ee7d5c844a3ed96315b9495742ff0fa990fe65ce4",
+      "size": 15557,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/score.json",
+      "git_blob": "bacca6a92ebf35082336be8abae60b58fcceeeb0",
+      "sha256": "58b7496a05fef0629d88768870af59a1594305bf4f144d91df480d6b21a48c79",
+      "size": 8837,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/template.html",
+      "git_blob": "80aa36238843d677e4ebb3e418bbae990a27d173",
+      "sha256": "dd813d1045b63691d04012bd6871166c1c01bfa7a3e6ea98a2d08820c2de68a1",
+      "size": 6860,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/README.md",
+      "git_blob": "60053a60fe5b36cff876f455b509f9d8616d7c6c",
+      "sha256": "146345418159b0eb957d25a342afece702e36102f241aefbe8ed91e9118a0719",
+      "size": 405,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/build.py",
+      "git_blob": "3c1d47c1808a520afd1384cc014f71a99288b5d5",
+      "sha256": "47fde2f48455db237548559ce7b02c5708680ebf5c0913ddab1a3ac4aa6971b2",
+      "size": 1326,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/edition.json",
+      "git_blob": "2dc882e46c02cabafc41b8c6d02209e6f033a04f",
+      "sha256": "7ca81f554abd64a20792f5dd724fb78415795564b93da7b80c823659ccaddfd8",
+      "size": 253,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/obra.txt",
+      "git_blob": "072a48d680739ece163c38928900e9a0a67bd82e",
+      "sha256": "38c05c72af8e904521c1157f2c8542740a1648fae55a1ed816114bf3094736a2",
+      "size": 6900,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/preview.html",
+      "git_blob": "a1fc0e91e194c1a194d2d7747c36716db6154ea7",
+      "sha256": "a873663369b3d6875d0aebde3fbafa29df21e063eed75fc58487ced88646deaf",
+      "size": 8211,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-20261231-1006/screenshot.png",
+      "git_blob": "ecd9e0d762ef02034270478dec085b08e3f4a28c",
+      "sha256": "cac251259bee4328f6bb0d89f0b960cc3d8f1f3d6524c985b55db96ec9538ffd",
+      "size": 123043,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/README.md",
+      "git_blob": "ae56dc80ad7ff9aa52513296195169b24df66ca8",
+      "sha256": "f714acd45880c6b57c1659a8c33f6e4dae7524981ec16ae9d9c5e36954b3f6c2",
+      "size": 3006,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/candidate.html",
+      "git_blob": "b2bee5038a7b164ca23440aebb637a703c298c75",
+      "sha256": "43fd3800e3f67feff75a3b3c683f50ce610957eb5650ce9687ee9d0506854270",
+      "size": 8055,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/candidate.txt",
+      "git_blob": "fb72f06d3263fb98730ab3da86708a629ec201cb",
+      "sha256": "fe59e2f9c991039e35c767ac85699dd96378836f96e072f19e508ab54cb54071",
+      "size": 6762,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/compare.py",
+      "git_blob": "04d00e747c255de3cab98aeaa6352fa39e6e18df",
+      "sha256": "3e4af7b4db031d4933143128653caecdba44c87747a5d20b05d7389f62caaa61",
+      "size": 1800,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/editorial.diff",
+      "git_blob": "4d1e222ad7d2f93f6078db61275415568eccec51",
+      "sha256": "d4f5fb1169e8337c89332fc32f5b1519e6740136d933509f93202326b39202af",
+      "size": 833,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vaca-memory-study-20261231-1023/validation.txt",
+      "git_blob": "364aed8e14e6a201ce8f50eb753f1df68cf89d78",
+      "sha256": "73c4b2a1c270c54f6381e4c214d0be32c868cc61b0233e8e7d992202a7f9ff66",
+      "size": 474,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vuelta-20261229-2306/README.md",
+      "git_blob": "2a003e876502a147a9e19693cf776741e22db57f",
+      "sha256": "adef4789abce69cde4eda5b49a1af06f3533e7110ac0a561ed9c4f2d6b53db00",
+      "size": 332,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vuelta-20261229-2306/build.py",
+      "git_blob": "3250b299b787e20f7be7ee63e91a2ecb56d62c77",
+      "sha256": "f619682e3b33e1b07838f17f89786babfb7f0d39c83fcbaacf6896399cb7750f",
+      "size": 1358,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vuelta-20261229-2306/index.html",
+      "git_blob": "0f8d215180f02f5ede62d84b3b09232403418276",
+      "sha256": "c244c9d6f3961fc3e9a06c3b2e2508d17653725020e335ac90a879709406910b",
+      "size": 7741,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/la-vuelta-20261229-2306/obra.txt",
+      "git_blob": "5f87ed353fa98015abd990ac9b1e691c785233a7",
+      "sha256": "1fee05105586c82000ee14af1f3e57a03e41a00534e4575b08f0f1df117babf9",
+      "size": 6534,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/las-tablas-20261230-1709/README.md",
+      "git_blob": "644ae922d8a324008cde4f220d2cfa5c0e7ae39a",
+      "sha256": "393477042d282f932e86e517377f0f19d34d14bd8eae0bfa2f9bf51f701665b0",
+      "size": 442,
+      "source": "clay-world-las-tablas-20261230-1709.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/las-tablas-20261230-1709/index.html",
+      "git_blob": "2b0423ce7d53496fd1279d91bbc76acf015cd394",
+      "sha256": "bcebb15e82064ac03a1af7190cb6daae108bbd354b8c5bd002be72f4ca5fba64",
+      "size": 5175,
+      "source": "clay-world-las-tablas-20261230-1709.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/README.md",
+      "git_blob": "3e96aeb6626619c3e65d3ae03ced89c0040f3034",
+      "sha256": "07d3dfcdfdf6e164ee9e6730705b99a43f2620a43e0e8f748ed15215de086218",
+      "size": 461,
+      "source": "clay-world-lo-que-queda-vibrando-20261230-1506.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/audio.mp3",
+      "git_blob": "a22ef140a15b9905af228dc96f5a4451d720c2dc",
+      "sha256": "81beefc04b8b717d1f78d920fee7500566470f6a39453dfd58f9c681d2b55b9d",
+      "size": 2185551,
+      "source": "clay-world-lo-que-queda-vibrando-20261230-1506.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/build.py",
+      "git_blob": "250557ec853bbbcc2562ccfce37ce7a424fa293b",
+      "sha256": "21ae048eaff23d30e079d006aba0dd12f3fd4ec8fc4a45e882959bed84bf16d4",
+      "size": 3044,
+      "source": "clay-world-lo-que-queda-vibrando-20261230-1506.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/index.html",
+      "git_blob": "7898139516a483fbf9ac2dd10189499d71ab0c71",
+      "sha256": "4b3bb88e810185b2ff75cadfe2797cc578611ba81ff74505aeb67865a467f1e0",
+      "size": 2914926,
+      "source": "clay-world-lo-que-queda-vibrando-20261230-1506.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/score.json",
+      "git_blob": "a9475c8f9df6c76bfd2af085cc72afd58480ae7c",
+      "sha256": "b63d9d5868c8b66ee998da5cd939ab9ce631dcbd7566a75452af9e033b51c8c0",
+      "size": 965,
+      "source": "clay-world-lo-que-queda-vibrando-20261230-1506.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-tocaba-la-pared-20261229/README.md",
+      "git_blob": "6c7e7141b478ddc7faf6e0aae89dd8974b0e9ed4",
+      "sha256": "c026637d4ae028529cf4ed920c27822a1c385219ffeacf134a67f924ca6d8640",
+      "size": 451,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/lo-que-tocaba-la-pared-20261229/index.html",
+      "git_blob": "4f9154e62036a1f09fea341b1a6010c076a3c612",
+      "sha256": "d24ffa70629a60820152e2f1978cf4e82327b712782a9322b40f4c7b6c699503",
+      "size": 7272,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/los-de-la-otra-punta-20261230-0306/README.md",
+      "git_blob": "f35d3b45c2a20f2a75bf0b7c61dd48b6fbeec675",
+      "sha256": "2f656def247d72c07eff555bb0acc9f1eedd90f6a60ec56d313ea83d8d4bdf32",
+      "size": 347,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/los-de-la-otra-punta-20261230-0306/build.py",
+      "git_blob": "cd1bfc10ae8f5ca9d58b0a05b64e801d280143ff",
+      "sha256": "02c2c0e188ddac30abaae56c34ec2921a86cf7cc6e2f1eeb9ea85378e9b00b33",
+      "size": 1470,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/los-de-la-otra-punta-20261230-0306/index.html",
+      "git_blob": "c8b4602d2f19e6c632a2aeb7cba72156e3b6d232",
+      "sha256": "ed205c215520c21fa3f5befa96215fc97d803b11d9a449ed76bb6f8c01da860a",
+      "size": 7162,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/los-de-la-otra-punta-20261230-0306/obra.txt",
+      "git_blob": "d53a784e8d019c51278e201e5f98076cea7cb9aa",
+      "sha256": "db7fa524bb102d2a6cc3a4720364c82b7be5fb95dcc3a1733d83747690d78e6d",
+      "size": 5926,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/nadie-cruza-20261229/README.md",
+      "git_blob": "afdbfe1709288a7c63dba1c8034d276a96a3a0f2",
+      "sha256": "2e4ed40e94c0f7869d06851e9defa2d095a24decec3ca864dc5d729503665956",
+      "size": 336,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/nadie-cruza-20261229/index.html",
+      "git_blob": "abfd01f965e5e39dfd81787f06b11e245b7a70cb",
+      "sha256": "6b6b4826a62b176e9327d9e3bd93a8e87f4fddeb32e86634e640b4ae7385c48d",
+      "size": 6786,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/orillo-20261230-1610/README.md",
+      "git_blob": "6258b4d2cee21763cef95dfaf10d0c0eaf1cb76a",
+      "sha256": "6d484fdfa9371041895fce56984667677f63065b6eb1aba83c85216980e4a636",
+      "size": 526,
+      "source": "clay-world-orillo-20261230-1610.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/orillo-20261230-1610/build.py",
+      "git_blob": "c56228f2a32f689b0fe828d979706b5382226d29",
+      "sha256": "94b78e3ba81dcabcdcd70dbb7f5c2e5074b5433fa3886d4251053712a23ecb07",
+      "size": 4349,
+      "source": "clay-world-orillo-20261230-1610.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/orillo-20261230-1610/index.html",
+      "git_blob": "0e6e807b09c8f3a1850eacfa1451b0905bb6848e",
+      "sha256": "9734ad54ddca2f01b261f499ce5ce271ffb5d60bf76359fc85d2eaf0e3858a88",
+      "size": 286345,
+      "source": "clay-world-orillo-20261230-1610.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/orillo-20261230-1610/orillo.png",
+      "git_blob": "617fdbef82d9ac8b0bb61d59017c97816391db31",
+      "sha256": "6086b4e1ce0440fe037edff027c285297fb8d49c35baaf001603ca4daff64ccb",
+      "size": 213939,
+      "source": "clay-world-orillo-20261230-1610.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/README.md",
+      "git_blob": "d804796cf574d61e13cb4920382196eff2cdf08b",
+      "sha256": "44e0811fa1fc24078852d3577be2fed7022860331a8b9473e33ec85f817cd5ab",
+      "size": 535,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/audio.mp3",
+      "git_blob": "8475e386ee3f73d2fced6a1597ca72e605d02d50",
+      "sha256": "5e3d6e263c276e9e38e43fe075ca672914968d8b10ec8ddac924a14542feb437",
+      "size": 2501529,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/index.html",
+      "git_blob": "db7874ebcb5d3b12fe139737b0f74750f3b0f618",
+      "sha256": "dae9ccf2c448761b3d78cc0604cd10ff8deb344e8d8b2b6bfd16e95a4e42dfb0",
+      "size": 3336223,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/render.py",
+      "git_blob": "d80c592245a1fe83564dc4e4bdd1c3fe33d19394",
+      "sha256": "6e683e340a7b2b933c0b9edc50728c9b3568dfe3ffc24f01ff89ab934dd070f0",
+      "size": 4326,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/score.py",
+      "git_blob": "17b5241533738b1d3b4d92bf1ab190f3589a3615",
+      "sha256": "bad98b830cfb7b8d040806a9387d0b979a11600090ddfbaf5ab36a0da660a670",
+      "size": 4040,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-20261230-2205/README.md",
+      "git_blob": "b1f443298db606806e0392c3c5e5298077d7e9e0",
+      "sha256": "f335bc8da016b23566eb366e9dd61bae8bef7d7433f876b376617f8cfb7f982b",
+      "size": 607,
+      "source": "clay-world-por-capilaridad-20261230-2205.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-20261230-2205/build.py",
+      "git_blob": "068ee88b64751a544a9a7995e19a600bf125bd43",
+      "sha256": "8bd89c021f1fb9cc8b4815ba9e19120fa3b378faa5a884b1169abdf9c475c83a",
+      "size": 2242,
+      "source": "clay-world-por-capilaridad-20261230-2205.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-20261230-2205/index.html",
+      "git_blob": "571ba199b24a479e089d73b0723734ad4c4b328f",
+      "sha256": "2e93d268e29dcd496e5ef33a4fde081b5b5d749dfa75800a5b9619a4d224347f",
+      "size": 2333548,
+      "source": "clay-world-por-capilaridad-20261230-2205.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-20261230-2205/template.html",
+      "git_blob": "4514603175822d679893c5c68a0c39f682dd6303",
+      "sha256": "c907c2c76cb32132abb826567aa6c7e27e627dbd1b39b98fcd762875385fdc70",
+      "size": 3994,
+      "source": "clay-world-por-capilaridad-20261230-2205.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/README.md",
+      "git_blob": "13b10e07c9a4957477289822244040528bacd718",
+      "sha256": "24904307da16650271a68dc041f1ad6be87eff1dafddf5f4616114ff71222b2b",
+      "size": 663,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/build.py",
+      "git_blob": "379c000e462356fa9a26d0cb79629c70efe17bb6",
+      "sha256": "b7e858bbaeeb6c88c0348a70640acd3d0358aa887075ca98840f69f1619ba9b6",
+      "size": 2968,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/edition.json",
+      "git_blob": "8cb10042f76fe8ff081e3871b50fe01f928e33f1",
+      "sha256": "e2f05b89f4541dd25308aabc07af83db65b26ccebf21ce83710157a811db27d0",
+      "size": 375,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/preview.html",
+      "git_blob": "c06f119e8786fb694dec034b6ac1a4b8c1a11725",
+      "sha256": "9a8e236a80e5880a9d3f5e4461744c26b3eab1b443aafbe4f1847a4f48dc1965",
+      "size": 2333548,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/screenshot.png",
+      "git_blob": "78e9e2e9e244392b46af7e63019009291fd5ef3a",
+      "sha256": "363c33ed4b09acc2d683c0031ed9ef90500eacd0c7b60c9a656fdd63aeacfd19",
+      "size": 530504,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/por-capilaridad-sedimento-20261231-0105/template.html",
+      "git_blob": "f8382e060d31126281caa9de784f5240ae2897d1",
+      "sha256": "31cffe5ab4c6a13bd9e46c5581d4a0722de8f90adbb57934842ae839409f32b2",
+      "size": 3994,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/README.md",
+      "git_blob": "ea7575cfefce9ab39329be0756dce7cac3cc8a6c",
+      "sha256": "a4eb632fc26773c62d607285897ca5ca34935929ccf6cc7944b5518a78f4a334",
+      "size": 2908,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/archived-comparison.jpg",
+      "git_blob": "26fae9afb790e8fe80170d59e989aed8c5c62743",
+      "sha256": "4b1c1968ba0f2762418d34936227ee5d30bc0d556f176097baf7e707bd5be6ef",
+      "size": 280193,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/compare.py",
+      "git_blob": "ad6fb0ff8426d3eebc167bc4842b6de0d9d4d638",
+      "sha256": "ac88bfbf2603dc75ae484cd0fb54476cd15c48ac8e2e3f7e54f17a75ae7c6e8a",
+      "size": 2487,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/contrahuella-after.png",
+      "git_blob": "42c19855598ceaad6fc2310bb280671cb35c51c9",
+      "sha256": "f99b2507cd32e43121fac50617a15b7096fb026d910300788e58f3a8718ca1ed",
+      "size": 730601,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/contrahuella-before.png",
+      "git_blob": "8cd7793dbf3a524e0de57a5cf1594056030f8be4",
+      "sha256": "503bf8a45cd4095d732d8508a753c024f8bb902a91b1a66ac5a9ff4ebc1233a0",
+      "size": 730085,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/distancia-after.png",
+      "git_blob": "a4b89ddac1e4fbf0a7a7e5d615df7a36a0fb8b88",
+      "sha256": "de484cc66fdc69dab61741c7f6cf14d3163e524b46879bfa1ef01713cdfb516c",
+      "size": 805661,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/distancia-before.png",
+      "git_blob": "5a0d377d7e6ff588da055385a89bbd1cde6f1285",
+      "sha256": "a9454149ff952546f9b939b845e189fb23d318ab5d9043254d9fd9d5ba46b30f",
+      "size": 804446,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/gesture-comparison.jpg",
+      "git_blob": "cab0a5632a0469c7619fe5a0a51a4e65986f6a05",
+      "sha256": "5389eac196b1a55639dd62cb3f8b0ddf61df1939a1ea7b77bbf2237a2ebf4a92",
+      "size": 331719,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/powder-two-materials-lab-20261231-0922/evidence/results.json",
+      "git_blob": "6947ce2e58c56ee8da8c34f42c95e5915e28110e",
+      "sha256": "8d05c94d5b8663e36d5e7c7afe2c9e1a1723de88cb1645dc77ab834f122e449b",
+      "size": 636,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/pulso-ajeno-20261230-1806/README.md",
+      "git_blob": "ae02724b8ff4a26ec4fd5137fa88873767520757",
+      "sha256": "830b9219c45431ee4a72653b8519ed29fef043321856956c958baf236256a6b9",
+      "size": 520,
+      "source": "clay-world-pulso-ajeno-20261230-1806.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/pulso-ajeno-20261230-1806/index.html",
+      "git_blob": "645e238d11d13f4533687ea3001199db64df75dd",
+      "sha256": "7eeab276794a630bd648d1cbb689c81ec36cd9b8e5defe85dec24892832e5dfe",
+      "size": 7533,
+      "source": "clay-world-pulso-ajeno-20261230-1806.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/remate-de-los-ruidos-20261230-0905/README.md",
+      "git_blob": "04808bd5e1b4ed827f6f1b4323e0981599eda5d9",
+      "sha256": "10ce302d5b82e4fd6ab223c6aa484cd31594512d83f8210b7cf09a1e958df1cc",
+      "size": 427,
+      "source": "development-public-delta-20261230-0954.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/remate-de-los-ruidos-20261230-0905/index.html",
+      "git_blob": "112c4d526d4c373283a1a3730c415977c461796a",
+      "sha256": "743504609a421b965c5a7d6c8763618ded3a492e545f306b02d10de0083fb6b9",
+      "size": 6658,
+      "source": "development-public-delta-20261230-0954.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/remate-print-artist-20261230-1000/index.html",
+      "git_blob": "aa5ded1d70342c648334dcdcb0a35c0a9b0ca5ef",
+      "sha256": "9bc6d735496a0d16e677027d9527c7c83b471325907ddd5f315a9c1fd0c0a762",
+      "size": 7045,
+      "source": "clay-world-remate-print-artist-20261230-1000.zip",
+      "disposition": "guarded same-entry repair"
+    },
+    {
+      "path": "experiments/survey-underneath-20261222/edition.json",
+      "git_blob": "c90df5c9867be5ad7d5cba67bf2758316f0f8dd3",
+      "sha256": "7f6886b6867bee7940ab902b34b827159a2d8b63ae82ac65186cc6f12fc19d8c",
+      "size": 680,
+      "source": "clay-world-development-20270101-1451.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/the-third-footstep-20261230-0700/README.md",
+      "git_blob": "06dbadf6d6d45a917990e29d548bde93be8ccdab",
+      "sha256": "c82320c97c32323493ebc4d04141e4164995dcc30897ec0144e6e7def853982f",
+      "size": 234,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/the-third-footstep-20261230-0700/index.html",
+      "git_blob": "3fe88d7684fdc87e953c650645e486547e5e57e0",
+      "sha256": "06aa34bbad9929d1c34d7adafe5b280fbbebb9a4039cc6debe7639565ba0797b",
+      "size": 12759,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/tiene-tres-minutos-20261229/README.md",
+      "git_blob": "2ac2a113b6476209832ad65c92855e8d77e970df",
+      "sha256": "1dab35ada4897a0b3a457eedff566712da02e2c78c4d62370e676aa8f97a318e",
+      "size": 403,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/tiene-tres-minutos-20261229/index.html",
+      "git_blob": "c5a867de44be27a1662f9328bac8656238c33f2e",
+      "sha256": "81cc3e4dc353e2185ad44d43e031ecb4229231358c8b98ccd3e8f05cb0d6e25a",
+      "size": 12788,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/tiene-tres-minutos-segunda-puesta-20261229/README.md",
+      "git_blob": "968a05ef2903e64e82f9a9bfd835ea7a74280014",
+      "sha256": "4ad6eeb88b02a63b125895212f83c8f57cb0bfdab9ae0f635b6e1e039b48dda8",
+      "size": 407,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/tiene-tres-minutos-segunda-puesta-20261229/index.html",
+      "git_blob": "b48a1068658eb2f32a98bff7a0ac2fb6409f115b",
+      "sha256": "a8ade5609eba12699031552759ce9f3721b248078ea1e15fbd68bcf0d1913d88",
+      "size": 11095,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-20261231-0500/README.md",
+      "git_blob": "1899c0b229f4dcf26e8b873361da4ffa772bc45e",
+      "sha256": "f31133d339e61bd8e07112110d21160e610895540f357ab43fab2c5f5528b5df",
+      "size": 663,
+      "source": "clay-world-un-paso-al-costado-20261231-0500.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-20261231-0500/edition.json",
+      "git_blob": "875a2b04480d0c98e5ebebba22ca90321f002eb2",
+      "sha256": "065453ce4e2a9d506304fa2fddc1b7aff5c41a1d8270e9469c4cf4ac98212188",
+      "size": 375,
+      "source": "clay-world-un-paso-al-costado-20261231-0500.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-20261231-0500/preview.html",
+      "git_blob": "fb7478524315bdd5c263599b19ac763774bfeccc",
+      "sha256": "83d008b0f0fb7b972c078fb53d7d01c528069699cc9be636e2210d516831f74a",
+      "size": 5845,
+      "source": "clay-world-un-paso-al-costado-20261231-0500.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-20261231-0500/screenshot.png",
+      "git_blob": "df73afb2808fc4465627b5432044e9ae7826058f",
+      "sha256": "39c9c36fe42ee22d97b2265b323b58a3df0ab614d07c9aee968983cb196a5afb",
+      "size": 588217,
+      "source": "clay-world-un-paso-al-costado-20261231-0500.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-pliegue-20261231-0605/README.md",
+      "git_blob": "238d8854fdde9aba9bc317ee411f4e917e90ed58",
+      "sha256": "9376acd52373a1e1f9c21e6705e2a36e3d907e65114a01f20a35e93c2b70aa01",
+      "size": 677,
+      "source": "clay-world-un-paso-al-costado-pliegue-20261231-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-pliegue-20261231-0605/edition.json",
+      "git_blob": "41ca8b11f76738ec199710221c77d88b2fe0ad6c",
+      "sha256": "1b1001984261473ed62c10a1e90db7a1dbbf1a674c78954c0ae4d6c5e54cded7",
+      "size": 439,
+      "source": "clay-world-un-paso-al-costado-pliegue-20261231-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-pliegue-20261231-0605/preview.html",
+      "git_blob": "e9ef37646a54252a911d22cd080a59ecd0db92a1",
+      "sha256": "e4200b4c2c571073623b49ccf8348fa3a57d7b50a4b7d4f4a4feab084489a826",
+      "size": 7148,
+      "source": "clay-world-un-paso-al-costado-pliegue-20261231-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-pliegue-20261231-0605/screenshot.png",
+      "git_blob": "2b827d2237d8ffb52a3677099f8ca5bd2d12b281",
+      "sha256": "c5d8fd09869406077bebe6eca26a26a09b6e53a40b4fd78a35ecbaa94fc84baa",
+      "size": 585510,
+      "source": "clay-world-un-paso-al-costado-pliegue-20261231-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-screening-20261231-0623/README.md",
+      "git_blob": "2e3c8445e651df8328850d35f5269865007cfedd",
+      "sha256": "5a2f6db5d3bc76cf4ee69e1ddabe0a64cc8f01e41fbcbedce191c0c7f87f5e73",
+      "size": 1950,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-screening-20261231-0623/original.mp4",
+      "git_blob": "45bce26f096abd74043eb0604c52083fe6dc2e51",
+      "sha256": "a28dbb8fd8a705df729f6fd1106dcea1337841b8b0dc9d542cb6836bc9823403",
+      "size": 2008557,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-screening-20261231-0623/pliegue.mp4",
+      "git_blob": "113fef3e3f15813107211f4d5c67eeb699556bd1",
+      "sha256": "9a53512a54b201517e4b2604e2b33d9be8dfa6f7a3390b7b26fbb8c94e4c6de2",
+      "size": 1815793,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-screening-20261231-0623/render.py",
+      "git_blob": "588d9d9bb50e9e13bb372f88f527af88387aaa8e",
+      "sha256": "5ee88198f7be4829589551237f7c927fec89974fd8b5f20442685c02dc341786",
+      "size": 1729,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-screening-20261231-0623/screening-frames.jpg",
+      "git_blob": "0b7ccb00e6e2faaa4cd5a4a6467a236181c7b4dd",
+      "sha256": "2995a17168cba36e4b1db78cd488daf8fd32f760bc20f0456ccde9829c02a224",
+      "size": 89957,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-timing-study-20261231-0524/README.md",
+      "git_blob": "f380e5c23d02e1134d56bb9e3bf06f59a2082fc7",
+      "sha256": "e6a84d01cfe02a29eaa940b3947e9f11c3d27c3bc345503cd95db050b846e6b3",
+      "size": 1060,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-timing-study-20261231-0524/candidate.html",
+      "git_blob": "b573add6aa246a86d66731ac6d6c059197782354",
+      "sha256": "20b68f545f09205f5bc343378a4ce9a67bf33f83dea823cb01511dcf3b83632e",
+      "size": 5855,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-timing-study-20261231-0524/compare.py",
+      "git_blob": "6e3dcf712f1eb0e7173f469ddd77403d0ed411e6",
+      "sha256": "18d09be55d815979d7d7a72cc722dda1e98b1fd3bba5a6e26b66a21f7f00755a",
+      "size": 3196,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-timing-study-20261231-0524/comparison.jpg",
+      "git_blob": "4421abe24108e65b40444d5e54171c9428ef7546",
+      "sha256": "a357d2fd2366ba88bec77dee044e1d0897ac214ef9d907cc2edf90b4c4e7f3a4",
+      "size": 125085,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-paso-al-costado-timing-study-20261231-0524/results.json",
+      "git_blob": "a269b53e0863f7e2fa8b513ef18ca4a66f4f9bdc",
+      "sha256": "da97d73de7f85692249df05ed86f619d25cda1e978bdb30127380c30fbbcfc5d",
+      "size": 10940,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/README.md",
+      "git_blob": "bd6f3f7c3956c4d51ee0e2a9f246d3524cf84cbd",
+      "sha256": "848dc8239f1c5dcb91895de64ee33a926327348d59dcd1557edf259a52f45d86",
+      "size": 1294,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/build.py",
+      "git_blob": "a76d94598019095c6529826faa495ac344eef03c",
+      "sha256": "1338dd7bdb8b58eb58bdde3c75b38541a287b014b564a81320db568d48bd7569",
+      "size": 11955,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/edition.json",
+      "git_blob": "3609b59a7e06ea68233097b8ed9d700ec7b36d5f",
+      "sha256": "1222047a810abf148ad149b7c6a2ea0e9910294e99a3783cdfa283347912346d",
+      "size": 629,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/preview.html",
+      "git_blob": "ecc32fcf135df9e809835752d522ca325dbfd16e",
+      "sha256": "687691887ff198cfe24e16c72917945698a969e4d675edaae85befbdefe01ccf",
+      "size": 2952301,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact asset pack"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/reference.mp3",
+      "git_blob": "a8a0a2d57f0a410f7c4ebe379dee0c526f795526",
+      "sha256": "afc9f61d8183a537083db083300df119221b0e227417930c3c4eb8d04a89848d",
+      "size": 1066028,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/score.json",
+      "git_blob": "fdf4b4ee7a02e624ea14bbb32a8b0a22e7e79cd3",
+      "sha256": "80b9ef824b28106738f5ea0599c605e33779de8a01b1d31616aa5a653725f349",
+      "size": 2074,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/score.mid",
+      "git_blob": "ff8524f39521b11de8c33cdb43a6988c0ac4dd4b",
+      "sha256": "84cb3781c8c95c5133b38617c6c7b877a482556af8d6d7cafb87404f09cb4551",
+      "size": 1399,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/score.musicxml",
+      "git_blob": "bfd434cc961a5ebf4bf4d24a7258c72f56eec32c",
+      "sha256": "646ca58b202b2d31ebfa9b57a86ef715ccc54e5b302d7d686ebeff893575c204",
+      "size": 51984,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/score.txt",
+      "git_blob": "f461f396d7ff85781a05e6888d97db306672d6c3",
+      "sha256": "b8029da540c68568775394c962724f1262dc66fb01c84e6d4f9e674653fbca58",
+      "size": 527,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/README.md",
+      "git_blob": "94fa6ecd8b7ee5b28ffcc40e82ef0c584078d25f",
+      "sha256": "28a4cd506a1703d3b0f13d3b74bcacb494597041b0addb12ef2ec4a462ad3f33",
+      "size": 783,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/build.py",
+      "git_blob": "47d666aaa79925d1d6e1acfe6ed8d7ec16b23cf5",
+      "sha256": "b42e8ea69675d1d9aa523f4dd53d05a8ebd80a4dcf7910a2892211f879bc1b33",
+      "size": 3705,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/drawing.svg",
+      "git_blob": "e0b89d58f1ce5091aff9c537ccff4a1b0608a7fd",
+      "sha256": "82004110be614330f5a212573315678a7fdf58d88cecc33ffc4da92731d4acf2",
+      "size": 1206253,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/edition.json",
+      "git_blob": "de5614bc2eec924c438fd8bb9c07b61de4c061a8",
+      "sha256": "a564fa939e6d5428d71bcd1c9e598cd9caef4bd924fa92ff9e3f74559829fce4",
+      "size": 329,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/preview.html",
+      "git_blob": "e3079bb25313b6dcf3181ea6f515089365b776aa",
+      "sha256": "0f7735cafcc5ca5830ce8c14cefb68a6767c94b46268f101f3fe2ecc32b8f680",
+      "size": 1206742,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-20261231-1206/screenshot.png",
+      "git_blob": "9390c65d989373d914ddf201eb2b0a489f58c490",
+      "sha256": "5571925627f5866e353830d7b30f84642e848a2742fa85a78494688449371ee1",
+      "size": 303889,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-full-scale-lab-20261231-1320/README.md",
+      "git_blob": "0a1f85dd750b1a640f51efd0b1ec4e46a281b37e",
+      "sha256": "d7ef2ff4b10586a1c15207d73e3cd7c601420a1a0c38f08d6f01f96f38265135",
+      "size": 1329,
+      "source": "clay-world-una-orilla-full-scale-lab-20261231-1320.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-full-scale-lab-20261231-1320/print-proof-a2.pdf",
+      "git_blob": "677135327b180ac21e9477fb90fd70118c56073f",
+      "sha256": "fbc8db98ae9259e80f0c734793772b6ad0ccbc4880a7b578c4a3a9e0a431ff08",
+      "size": 537684,
+      "source": "clay-world-una-orilla-full-scale-lab-20261231-1320.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-full-scale-lab-20261231-1320/proof.py",
+      "git_blob": "19d671dceb7ac47e1557ee9069f67e7812288a41",
+      "sha256": "b1d1e4101857d48247df1b14019b2c6168c087f081e1fec43eddcd5ac86acff1",
+      "size": 1126,
+      "source": "clay-world-una-orilla-full-scale-lab-20261231-1320.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-print-study-20261231-1220/README.md",
+      "git_blob": "c00e27afb9eb75e18837ccafd762c946b42c1fc5",
+      "sha256": "f118cf16220959fddd5cc749070eb42067385c3726dfa60e7788763cf85e7b3a",
+      "size": 2363,
+      "source": "clay-world-una-orilla-print-lab-20261231-1220.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-print-study-20261231-1220/print-proof.pdf",
+      "git_blob": "d7d46bc67bf97b4d7fd6ef6a73d09aa1fc7693eb",
+      "sha256": "e6ca297c5482ef9301da903d334514c6bffdbd182241cd2c832b6d758f4c74d2",
+      "size": 542446,
+      "source": "clay-world-una-orilla-print-lab-20261231-1220.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "experiments/una-orilla-print-study-20261231-1220/proof.py",
+      "git_blob": "eee862b0806a446eb48242612d668ec2ad217d85",
+      "sha256": "dda4e611f5fd2e409d26662721ef8fd2e959ab596be8f2df45777379ae00ab08",
+      "size": 1814,
+      "source": "clay-world-una-orilla-print-lab-20261231-1220.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0105.md",
+      "git_blob": "a739aab845fa0fd0d8f599d017c9ec385ae79e5d",
+      "sha256": "0dbad514f6f8f487a48093b1c383ce37f90ab7b840dff3455bb13db5fa2f7e09",
+      "size": 1279,
+      "source": "clay-world-por-capilaridad-sedimento-20261231-0105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0206.md",
+      "git_blob": "ff5942fd1b5b17a11747708c3e54facb6e6ba32f",
+      "sha256": "6ef4c158237d0374e9f1446f5f41397adc68cd4c2cad7e83813c18479c590b45",
+      "size": 1498,
+      "source": "clay-world-la-pared-de-enfrente-20261231-0206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0300.md",
+      "git_blob": "316851b02867996e0b5a95ea4f73defc45e37fce",
+      "sha256": "a2fcf195f4896dec5237f04741bbb68fc038f7d8f084fa8896e2ebd2a67dfeb7",
+      "size": 1579,
+      "source": "clay-world-copia-de-uso-20261231-0300.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0405.md",
+      "git_blob": "2cfbac9e433ed5f61591a5802d8fbf47b170ed39",
+      "sha256": "0c85f64e7e2986e05cca80c8de67162db329f18e2f40070f7f69b7eba93b4cc7",
+      "size": 1356,
+      "source": "clay-world-copia-de-uso-distancia-20261231-0405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0500.md",
+      "git_blob": "738c9a939fa055c941c22943be6b0dc3dca930c4",
+      "sha256": "c29010b5ea8340c75190fd41b3894f0dd0da393410b2438a937d27bfa167eb5b",
+      "size": 1556,
+      "source": "clay-world-un-paso-al-costado-20261231-0500.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0605.md",
+      "git_blob": "ab407080ee68279542d7afaa1ef3cd0bbc7359e1",
+      "sha256": "1072e534f0451723e24646b5989efe405dd8fe10def1ce9addc1ed82d51265af",
+      "size": 1437,
+      "source": "clay-world-un-paso-al-costado-pliegue-20261231-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0706.md",
+      "git_blob": "3339d7732f6dd1fd9e01386698b2b19abeb4edfa",
+      "sha256": "2255707177515756aa9e00a20776607dd547c62eaf7dbfdbe237bbd91a50e769",
+      "size": 1671,
+      "source": "clay-world-el-retorno-20261231-0706.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0804.md",
+      "git_blob": "11eaff5e9b4536123e2373da713af9dc962075e3",
+      "sha256": "7bccef3011ff5f2dc8752e388b8d4c34e87cfe3c83b78721492f57a695b4992c",
+      "size": 1581,
+      "source": "clay-world-la-hoja-de-abajo-20261231-0804.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-0906.md",
+      "git_blob": "dd616f465dc51b29613a7a2bec563fe21b22f434",
+      "sha256": "d75363834b1fa931574535d4eded616eb70798fc942f50d1c1f50967dc130bf9",
+      "size": 1394,
+      "source": "clay-world-la-hoja-de-abajo-levantar-20261231-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1006.md",
+      "git_blob": "f9db95869ba06cb1330b7e308bea1c89a0e0a6f6",
+      "sha256": "f6a7074a69e0a7cd949cd7a034f4fbd5bbfe86a543239ce2d7f1651f328fe9b8",
+      "size": 1713,
+      "source": "clay-world-la-vaca-20261231-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1106.md",
+      "git_blob": "6bc87d018a2b82bacded554cabcac428afc6236d",
+      "sha256": "412dcdb1c5b7379e130cb97727976203e60c47a4d86799ce4d10ab9449f0b43f",
+      "size": 1797,
+      "source": "clay-world-entre-dos-golpes-20261231-1106.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1206.md",
+      "git_blob": "80f579a7b09e37fdde8c05a645991f7077c43bb8",
+      "sha256": "feab372b632a26beee8e79083a62e8937dd365e98959f12828664948a3844997",
+      "size": 1752,
+      "source": "clay-world-una-orilla-20261231-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1306.md",
+      "git_blob": "91c34c3434e3e3f4315f918e94650e372c439dac",
+      "sha256": "e9ae3a7f1baf2ca56e31e6989608655093a0ad097444049d95b6a44e3d4b3289",
+      "size": 2166,
+      "source": "clay-world-artist-decision-20261231-1306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1406.md",
+      "git_blob": "1481277405043e1260b60e156c3f994e72e0b84a",
+      "sha256": "5391404e55c1236c99201dbbf0d991df7b5211b49cce411e99d0b23058209df1",
+      "size": 1085,
+      "source": "clay-world-artist-decision-20261231-1406.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1505.md",
+      "git_blob": "04ea51b49ec1a6bf4af8675cb82f594ae6840fb7",
+      "sha256": "2df0e63e32ffdbfe80460c8c8e6ebc9b19d5eebd73ec7d7acfb5121f9ea41735",
+      "size": 1415,
+      "source": "clay-world-artist-decision-20261231-1505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1605.md",
+      "git_blob": "2b86e029495c854575f14e2d4bb16aae825c7166",
+      "sha256": "fad8c39a5f4463aaceb9c2c63c9dcb61c9b3e59c8ed1153f98abf9b1314a4470",
+      "size": 1893,
+      "source": "clay-world-artist-decision-20261231-1605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1705.md",
+      "git_blob": "8765aa40a6f2de3888d67994e7110477183ef966",
+      "sha256": "5da7a48f39e00371da410ee8325eb1c4bc27bab598b78f697c00c9170cfc3078",
+      "size": 1609,
+      "source": "clay-world-artist-decision-20261231-1705.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1800.md",
+      "git_blob": "9571caeb09df0f18e70db442946371db1dd6a27c",
+      "sha256": "f7c6d16a42f8b17b10b277d216dd930413e2b12e87d305a77d99d7c1b41eb71e",
+      "size": 1753,
+      "source": "clay-world-la-segunda-toma-20261231-1800.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-1905.md",
+      "git_blob": "b1221f2cf0430418ecf99f42a731bc24f8b5b9f2",
+      "sha256": "14dae00da4de5a8bca1cef0e8a75148a1d3c30882026c6de3af894dd8148f002",
+      "size": 2003,
+      "source": "clay-world-artist-decision-20261231-1905.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-2004.md",
+      "git_blob": "ff821c84e011cee4b650f1816dcb37ab04322816",
+      "sha256": "c3cca848a1b5ed3bf4ff973f1a4447612e78f5ffe3034faab2504f66316ee22b",
+      "size": 1881,
+      "source": "clay-world-la-parte-honda-20261231-2004.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-2105.md",
+      "git_blob": "d06d0e90921c9713eb2c2144b6522f529eb7cea5",
+      "sha256": "6fb948b19af4d7c3242c01c15ae0344b5bc9310022d7bfe18065957c0932e439",
+      "size": 2050,
+      "source": "clay-world-artist-decision-20261231-2105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-2200.md",
+      "git_blob": "6345b48049bf865370028c650724bcdc191ea69b",
+      "sha256": "2a0d74a608530faa99640d1c97b77e67bc86794de01c9103f46c020ad7e79bec",
+      "size": 2847,
+      "source": "clay-world-artist-curation-20261231-2200.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20261231-2306.md",
+      "git_blob": "20cca3380c0598e7c1ea2731461e20d6a1dac125",
+      "sha256": "d9bebbc066911690ffb45d31cfd69bf824cc4e7b025a74d3fb42280978e26a6a",
+      "size": 3107,
+      "source": "clay-world-artist-selection-20261231-2306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0005.md",
+      "git_blob": "7df94047988f3c25cfcb7c4931a91b6701be8d67",
+      "sha256": "4bec731844be481b91a4aa786df53fae338d424b97df249452da0fb2344a60c5",
+      "size": 2489,
+      "source": "clay-world-entre-dos-respiraciones-20270101-0005.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0059.md",
+      "git_blob": "351dd09c1b28bf35734342f5c97f7cfecba2ae00",
+      "sha256": "499708bc44ca7901c2bb68dc38d9831e335c2278910a0658ef85a05fa18b3ee8",
+      "size": 3824,
+      "source": "clay-world-artist-curation-20270101-0059.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0205.md",
+      "git_blob": "69dbaf95f002c36e4abb7b74ab9d843bcd5ef428",
+      "sha256": "6107cf1fcf34aa5c0ce31d7611dc31dc8a757592350a0edc761c4e1836f53783",
+      "size": 3595,
+      "source": "clay-world-artist-curation-20270101-0205.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0305.md",
+      "git_blob": "b58e9db7581a75c1c86dabd3c48c837b117a951e",
+      "sha256": "5d91045a417b2dfbe40ef8b3dd54afe725909f53a3a13fb01f03ef6f52dae258",
+      "size": 1919,
+      "source": "clay-world-dos-margenes-20270101-0305.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0359.md",
+      "git_blob": "6604956a95e75148bca1fc0a4e20f51a827975a7",
+      "sha256": "f55dd213e9ef1673c2c0121ae956bd9e523159769ca5d6bad87714d395adb03a",
+      "size": 1905,
+      "source": "clay-world-dos-margenes-continuidad-20270101-0359.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0505.md",
+      "git_blob": "288e68d1201e29b5b7b6015d5dd3bff1a5811f3e",
+      "sha256": "be529e19f331caac2eb6c01a0168185faafa974a3059f9936c98c661df459ba7",
+      "size": 1431,
+      "source": "clay-world-el-caballo-20270101-0505.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0605.md",
+      "git_blob": "6b22b75806ae892b053c37135290d522e512588d",
+      "sha256": "ce841c4cfdd44696ab9c0a03dfddd006a4bc59491bcebca631e04c565b7dd930",
+      "size": 2365,
+      "source": "clay-world-la-marca-clara-20270101-0605.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0700.md",
+      "git_blob": "79cda0f57a2dda1b8518a3afd58010002a10ed62",
+      "sha256": "847bef5ded2a2a18228156f64df0ddefbef950b3fbc459f7da753885f3fda2dd",
+      "size": 4252,
+      "source": "clay-world-artist-curation-20270101-0700.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0805.md",
+      "git_blob": "3e58c055b4362bb93598df72b3e682cea1105da4",
+      "sha256": "fb67bcb9f4bd04e9db970b7a524cdfdb7c30d524ea2624bae5a91b97cef9bdf9",
+      "size": 4715,
+      "source": "clay-world-artist-curation-20270101-0805.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-0906.md",
+      "git_blob": "2c00bcf3defc357590979066064d1d1919dc4171",
+      "sha256": "8322226f4735dc4c17b14669b41a434a97d4df24077976041437640fddf0d616",
+      "size": 2873,
+      "source": "clay-world-artist-curation-20270101-0906.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1006.md",
+      "git_blob": "de62a19e03d4d47d12c8b90602576a95ef60891f",
+      "sha256": "eddf69df79152042bb67bca8f01e01617ed79673a57547fbeb08927d61cd6ee3",
+      "size": 5179,
+      "source": "clay-world-artist-curation-20270101-1006.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1105.md",
+      "git_blob": "9c5c73b914018591f807ad309b3cd1108ba3122a",
+      "sha256": "18edf23f730128221e4b95e30cfb0f3309d6c8c0230455ca20ace477663c5148",
+      "size": 3419,
+      "source": "clay-world-artist-curation-20270101-1105.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1206.md",
+      "git_blob": "c2ed2adc16276c45b714c481a0ebc28d62b86926",
+      "sha256": "15e25e7d41df9f66d4cd89f15f0a016b54e26eefd540e7670b247f054f6d89f9",
+      "size": 2923,
+      "source": "clay-world-artist-curation-20270101-1206.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1306.md",
+      "git_blob": "5b941d8e4366beea0b2c837d6e7b7fad855a4011",
+      "sha256": "ca9c5ef97bb499f86aa1bc481506ada08f52d3678e520d778d696d6eaeab77cf",
+      "size": 3799,
+      "source": "clay-world-artist-curation-20270101-1306.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1405.md",
+      "git_blob": "0f7ce3a70f67516c66622b8a7752fb4564aee48d",
+      "sha256": "f6a795bc67fc08bd41fc2e9bfc2dd8b17e4585725cd1c9a07db07c39bf8e273f",
+      "size": 4417,
+      "source": "clay-world-artist-curation-20270101-1405.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1506.md",
+      "git_blob": "6872eeecd36a821c131f66d40c8be0974a3205ca",
+      "sha256": "9968158be72ed509a48033134799da1a5210e7778cb56e04ba9283a2feee51ad",
+      "size": 3606,
+      "source": "clay-world-un-solo-pedal-20270101-1506_2.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/artist/20270101-1600.md",
+      "git_blob": "c3caf4bd001502b01c25328edbd6744ed4a45b86",
+      "sha256": "8c62330c3d8421331fd5b54d01e72dec525b3131d3ee70fce6c5d74da1f0c7b3",
+      "size": 3023,
+      "source": "clay-world-artist-score-companion-20270101-1600.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20261231-2253.md",
+      "git_blob": "19031fd58790e26f3f198610d1a9c7c779974593",
+      "sha256": "36291621276d9385f6d99c6e97050cc525a2211079d16eda34f1d5e43ebf4b52",
+      "size": 1939,
+      "source": "clay-world-development-archaeology-20261231-2253.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20261231-2356.md",
+      "git_blob": "ba3f875419f1a284064b58bfee02469219571c15",
+      "sha256": "fa0889ba83206fb4732359717c5e00ac9fbb5834da22d6e38efc6af3af9cd6e4",
+      "size": 1560,
+      "source": "clay-world-development-selection-20261231-2356.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0052.md",
+      "git_blob": "ccd620edb6259ef45897699b6877cf2d87920c45",
+      "sha256": "e32bcbfc42c8fdf3d572e039dbf4531f07d6cf34c5e8f6cb22cead33f4b49b39",
+      "size": 1021,
+      "source": "clay-world-development-20270101-0052.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0153.md",
+      "git_blob": "568056dbaf38f5b50f24486792d26deaa7617308",
+      "sha256": "e3ed1e6c10da24be988980c8364b2b1b7dbd3d24d0f4010baabe2b4613da7d98",
+      "size": 1371,
+      "source": "clay-world-development-archaeology-20270101-0153.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0252.md",
+      "git_blob": "9447c9f925d1fc6f0320bcceb0466e76e7a6534c",
+      "sha256": "22684e135e14ae1ff56c72166a577235cedbe2e30cdf750f19b74ec46d96293f",
+      "size": 1306,
+      "source": "clay-world-development-archaeology-20270101-0252.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0354.md",
+      "git_blob": "0ea9e48d3db1e390990fee70e2c1c4f315b22ed5",
+      "sha256": "6dbaa777aaeb829a27af2f8a3873feae64e9dfb67f3d9445560baea80509deaa",
+      "size": 1744,
+      "source": "clay-world-development-20270101-0354.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0450.md",
+      "git_blob": "6b474e7b6a955f11c19766d3edfd1ad6b5665527",
+      "sha256": "f15f25cc5fc1e969dc3af2b84c7cf0735ab430a0022d95eb00e52bb1ec965c9e",
+      "size": 1715,
+      "source": "clay-world-development-20270101-0450.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0553.md",
+      "git_blob": "b685ecd33414d658dd7ba86419242df6d8252b8b",
+      "sha256": "5ea169fb219b20441da31c27249be227797894d43546e0f53cb3a76277543dcd",
+      "size": 1329,
+      "source": "clay-world-development-20270101-0553.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0654.md",
+      "git_blob": "7ce51e855ecdba254ec43abe2a033cb5ecd821ba",
+      "sha256": "7a1751ef0a4c6db4daf1437c26cca749f0396de308d26e957b69a250c66bd2f0",
+      "size": 1538,
+      "source": "clay-world-development-20270101-0654.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0756.md",
+      "git_blob": "efbed25d8200ea3f9a033a8e92de08070e5e773d",
+      "sha256": "239737fa8d8a45283d41515f8b613d789aecd509787ca558514f93164f7b8d5e",
+      "size": 1602,
+      "source": "clay-world-development-20270101-0756.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0850.md",
+      "git_blob": "9707baa0877ad6474ba42099ad1215f5a3d844c2",
+      "sha256": "ee73b5f71df0ff9659971c2936d5a7d2e3dd3c3916828fcb2984930080705faf",
+      "size": 2163,
+      "source": "clay-world-development-20270101-0850.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-0954.md",
+      "git_blob": "63843337d52ef4513b4c0bd239d4d36d82345bce",
+      "sha256": "69de75a851790dc9d53759b441d396fc1b691ce98a83f649248375745b05b8cd",
+      "size": 2432,
+      "source": "clay-world-development-20270101-0954.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1053.md",
+      "git_blob": "c437e040314c00005ae8979f81d26f3c4971e602",
+      "sha256": "5ace4f31c2326897ae9262291fe0b4414b46afc876bf51b69c0ceb2018bd7f89",
+      "size": 2286,
+      "source": "clay-world-development-20270101-1053.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1153.md",
+      "git_blob": "f0476f640b1d7b2af37a451dba65b13f1d872b76",
+      "sha256": "713ee8b5125eba6350d7f73e3db0ec6abce61364bd162370b066362ff9a137e1",
+      "size": 2471,
+      "source": "clay-world-development-20270101-1153.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1256.md",
+      "git_blob": "b316a34282b05528e36b60886d210f4af2ce3699",
+      "sha256": "10220a9d81e833f33fccdc207a477691bd34699bea0426b980ca1ba589f26f4f",
+      "size": 2499,
+      "source": "clay-world-development-20270101-1256.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1352.md",
+      "git_blob": "04d117f5b8b813418ace2f6b0c988a8ad21e1aa8",
+      "sha256": "5d857ba2d2369ccab90cf089b617d0ade8504cb046a9ab6e56af1ff3caf8f7b1",
+      "size": 3040,
+      "source": "clay-world-development-20270101-1352.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1451.md",
+      "git_blob": "1dae70fe03e09195829f125d10e8a30ad4604dad",
+      "sha256": "670a6728ea20ff5a5bd56527959fc8acde2d0314ab054f1107cb5063d84a4e0d",
+      "size": 2741,
+      "source": "clay-world-development-20270101-1451.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/development/20270101-1550.md",
+      "git_blob": "54138b110ecc3099e399b544d76dc0c25cbcaeb8",
+      "sha256": "a48b58411f2704bcb5a9e504a0cef85fd2f4e079670df7b154ca35059ca456e3",
+      "size": 2260,
+      "source": "clay-world-development-20270101-1550.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0121.md",
+      "git_blob": "ae7ab2277da2517c56ce73dcd8795626d7b3142a",
+      "sha256": "4ca7deb1e7c7f7b4532b883b7886254110e6e48f680b6708553699313a7ea2ef",
+      "size": 1572,
+      "source": "clay-world-por-capilaridad-screening-lab-20261231-0121.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0224.md",
+      "git_blob": "2072a777850e337c35c2cb58b45b6bdff4fc852d",
+      "sha256": "68f18fa46d1d461de338a6f064c0b05701dd298db302f64b809566fbb4e4dd9e",
+      "size": 971,
+      "source": "clay-world-la-pared-de-enfrente-aperture-lab-20261231-0224.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0319.md",
+      "git_blob": "422c02c6164a4953ed4a7b2d57f24b1493a9315a",
+      "sha256": "4a9836d4d02ef991df2fb49d3fe448661eec0ec45178c77937bb673e511a2d95",
+      "size": 1306,
+      "source": "clay-world-copia-de-uso-sampling-lab-20261231-0319.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0422.md",
+      "git_blob": "4d61e297b2c091372456f58c0367df36747f3c64",
+      "sha256": "2bab072c0b5229eb0a84d39ade97e8ee108865227772fceaabb92ca77d11c9a7",
+      "size": 1500,
+      "source": "clay-world-copia-de-uso-retrace-lab-20261231-0422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0524.md",
+      "git_blob": "0a9b3bc39d1a07a28fdb29b21b1c1e3a93873ad0",
+      "sha256": "99909ee4de220f8fdf1bb503c0662cde1f4c9906669a595517657b8d21487645",
+      "size": 1559,
+      "source": "clay-world-un-paso-al-costado-timing-lab-20261231-0524.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0623.md",
+      "git_blob": "b6f839e4d5e2e031a23dae1388c05a3189bcce42",
+      "sha256": "811773dba75f0e8f206e2811af04fa3bcfc5397fdad677bfa6b0c3d9663d60fb",
+      "size": 1430,
+      "source": "clay-world-un-paso-al-costado-screening-lab-20261231-0623.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0724.md",
+      "git_blob": "c94bd20a95f6a8ac9f8ef86025994e99b94dabbc",
+      "sha256": "9fc76881a688914180a7401369f422aa3d2c6e658649c2336e3546e680bc5d98",
+      "size": 1089,
+      "source": "clay-world-el-retorno-repetition-lab-20261231-0724.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0820.md",
+      "git_blob": "9bb0555c915abf76fc01f890aa57665277604e1b",
+      "sha256": "1b5b1e3571acbdad95aa7cd9214676787ae05aa2e2ccb24a4069354156f9a4e8",
+      "size": 1554,
+      "source": "clay-world-la-hoja-de-abajo-reading-lab-20261231-0820.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-0922.md",
+      "git_blob": "ff8ff60d13e2a39ec606144d179004313c4268df",
+      "sha256": "14d26860431994b4de638774384612d8491454a9f9b1c477c57190909d78dba2",
+      "size": 1816,
+      "source": "clay-world-two-materials-lab-20261231-0922.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1023.md",
+      "git_blob": "b5b15f6cd5b320cdbe482e03a944d6622909b83d",
+      "sha256": "3c68fd016c269375e24b8189e19aee608a329573796a0a1e380b160769722f15",
+      "size": 1225,
+      "source": "clay-world-la-vaca-memory-lab-20261231-1023.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1127.md",
+      "git_blob": "58c69c0a557cf59c2fff2a706da7c5fa5ff40f3d",
+      "sha256": "47700aa3044f66c9caa1838224d8381d08b50f0ae24e20c81b7110257d91539f",
+      "size": 1426,
+      "source": "clay-world-entre-dos-golpes-meter-lab-20261231-1127.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1220.md",
+      "git_blob": "6205daa8e66b76b701fd8bb216fc04f11762c2ce",
+      "sha256": "23e648c23cbeddf20c9f876382d5c881f06c43a000411a85e4803d2ff736a8b0",
+      "size": 1168,
+      "source": "clay-world-una-orilla-print-lab-20261231-1220.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1320.md",
+      "git_blob": "cdb7431ad1c8bf825980fab04dffa63a8d774278",
+      "sha256": "527d2a61cb78f7fee55b3981823bbb197747a14461014a9236d39834331b26d5",
+      "size": 1067,
+      "source": "clay-world-una-orilla-full-scale-lab-20261231-1320.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1420.md",
+      "git_blob": "d50f9f0c7f84de8e8c6823d9269ce8b8d05c45db",
+      "sha256": "cc9e28dd8e024b0377249fc56ef24f15be08b45ce0ec04bff9a047dabbea165b",
+      "size": 1939,
+      "source": "clay-world-laboratory-decision-20261231-1420.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1522.md",
+      "git_blob": "99484da67f831a118d7b1a5a7fa8b08e2198f2eb",
+      "sha256": "a5098e9800d5174e8a1a3dffef72fc00fe73574f93003a22869dde0d104cc2a9",
+      "size": 2322,
+      "source": "clay-world-el-intervalo-prestado-lab-20261231-1522.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1624.md",
+      "git_blob": "e6453240492a4209e80a540e659340cf8581f183",
+      "sha256": "3f6dcbb187725f98a2ed50b9855b7b356dd3286fbade847a9dbd0154180a8022",
+      "size": 1798,
+      "source": "clay-world-laboratory-decision-20261231-1624.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1722.md",
+      "git_blob": "38c40f63589ec32fa53e9b736ae43ac9f138382b",
+      "sha256": "d2732d8c329780643efc15dbd759f9648e63f738b5ba76789c5690dd5045dbd9",
+      "size": 2915,
+      "source": "clay-world-laboratory-decision-20261231-1722.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1825.md",
+      "git_blob": "9c7508032e8ae7fdde6be46e2a6791cebc8f2214",
+      "sha256": "21621b28c8acf6f3d1ebc068563c838c3b28b639360efef0096f0ceaa16a9055",
+      "size": 2841,
+      "source": "clay-world-laboratory-decision-20261231-1825.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-1920.md",
+      "git_blob": "5ef5f6c0dd7103726296727c0a8e2bc66d5533bc",
+      "sha256": "98d5736f7b87d1318941e07d76609623c1785f69539e20bb7c7432e64b117324",
+      "size": 1666,
+      "source": "clay-world-laboratory-decision-20261231-1920.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-2020.md",
+      "git_blob": "ee3f87020a2e148d9a2a3fe28cade7c782753409",
+      "sha256": "42be3eb7ec3d39de8e590dd2d27678403ed2cfcfa9e4a2386341e7c6f8ff15dd",
+      "size": 2461,
+      "source": "clay-world-laboratory-decision-20261231-2020.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-2123.md",
+      "git_blob": "89f29575959560f94e18a5d870f619669f5e9a33",
+      "sha256": "45d70b29bca32ab2a3a7db2636c102cd674c308734b4c3b75ef5b5233846ef6c",
+      "size": 3483,
+      "source": "clay-world-laboratory-decision-20261231-2123.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-2225.md",
+      "git_blob": "48375c1facf51f0e99a13fd3694ed5fa90fdf925",
+      "sha256": "dbe275fc5dd645ce95502f844fd9abd48066a173025326492e15c5abb444457c",
+      "size": 3386,
+      "source": "clay-world-laboratory-decision-20261231-2225.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20261231-2325.md",
+      "git_blob": "c70efd16e9eb27e4ab54cd69b3f7a8621c7217ff",
+      "sha256": "bf2d71777d20cbe6cd0274b7bc7e9fb182b167469d55357110c911ceee3faf4c",
+      "size": 3570,
+      "source": "clay-world-laboratory-decision-20261231-2325.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0026.md",
+      "git_blob": "009200cd7f90f4c118a87421a3eff9a9a1212e3c",
+      "sha256": "7749f54106d9033fbad3ad81d94a6061daaf509082ad28d4629d680c3d319ade",
+      "size": 3792,
+      "source": "clay-world-laboratory-decision-20270101-0026.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0123.md",
+      "git_blob": "23ed4847c351b0f104c44c31eacac54b913a7481",
+      "sha256": "dd66352e77496b3242488c40ae39e1001a4619848ff85e1eddfb909ed26c631b",
+      "size": 3485,
+      "source": "clay-world-laboratory-decision-20270101-0123.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0225.md",
+      "git_blob": "964158f03833756853adae36d5e0404301f632cb",
+      "sha256": "405bc5c408963159bc26003ec6b1fccbc4945528dee741247c2e993487b1105b",
+      "size": 3497,
+      "source": "clay-world-laboratory-decision-20270101-0225.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0321.md",
+      "git_blob": "000cd874467637ab864c4be1175a9c8232e1785c",
+      "sha256": "6933036dc353a666aceb962536f242a297f397230732a89588b81e53a568ee0a",
+      "size": 3431,
+      "source": "clay-world-laboratory-decision-20270101-0321.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0426.md",
+      "git_blob": "684d9b6090796a27102084cc49bdb50ea4dc8fbd",
+      "sha256": "75ba13f48416f7418f910c15f8330dc5181b7e1568a95499089b067fc83f0209",
+      "size": 3887,
+      "source": "clay-world-laboratory-decision-20270101-0426.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0523.md",
+      "git_blob": "195e4dcafc2c25d550a019e1df018e670a36521d",
+      "sha256": "27e47a58d3b589107b572c9f8faa1a6dcbc81414f3989b81415965b26ac479d0",
+      "size": 3804,
+      "source": "clay-world-laboratory-decision-20270101-0523.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0620.md",
+      "git_blob": "9edff917178b9afee8e1396dd4f8f6aae3c41121",
+      "sha256": "b5152cfb36435ca13ed3c5d889d716470d168540d00b0c77954b84dba051f5ac",
+      "size": 4029,
+      "source": "clay-world-laboratory-decision-20270101-0620.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0726.md",
+      "git_blob": "bcccea3af72e811247640e5f93698b1e75f6e318",
+      "sha256": "cc6a6846ee1fc93b97c86dc8a24751229cf2000cf2eef1f19467e33db7ff4eb8",
+      "size": 4766,
+      "source": "clay-world-laboratory-decision-20270101-0726.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0827.md",
+      "git_blob": "0714ccfaec4eb41802c087204307751fa7cde280",
+      "sha256": "1b8aac5531d76ab9d891857d8cc5e13598f8d619159babd87e581b6da17cc602",
+      "size": 3567,
+      "source": "clay-world-laboratory-decision-20270101-0827.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-0920.md",
+      "git_blob": "82a1d99d5b84611f5048d16744dcc369cf1f4379",
+      "sha256": "305525ec3f8f75df8fc4e4b4d57666f47788c5e5b443b62eba4d2f3ead8f3653",
+      "size": 4637,
+      "source": "clay-world-laboratory-decision-20270101-0920.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1027.md",
+      "git_blob": "fe9e8912850f0d2a0b9eecfc28332ff87c2b414f",
+      "sha256": "8ca8dc3dbccda2dd06682e35423bc6fa0664e6df6c5f8bf98b7aa7453a9cef5f",
+      "size": 4526,
+      "source": "clay-world-laboratory-decision-20270101-1027.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1124.md",
+      "git_blob": "096bb89241f964c4d19d1ac808847e121848652e",
+      "sha256": "c9d2ce4b11cec0b16220e4a1e533e36528eb398b6f2c9dac3a12443913bbeb28",
+      "size": 5467,
+      "source": "clay-world-laboratory-decision-20270101-1124.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1218.md",
+      "git_blob": "39d1d645eb3b5dfe8e2517e9011f0f6a7eee2788",
+      "sha256": "61c583d3718d7ca3e360683aa5b34b39f912fef50e97b240c1762f9b21c72e03",
+      "size": 5615,
+      "source": "clay-world-laboratory-decision-20270101-1218.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1322.md",
+      "git_blob": "d18e46840286975e3683345ce73e611ac29a5ca8",
+      "sha256": "f078d75f6dd66c5ad408baf787bfc90331de121d2642c0c1ec0f4057c48983a0",
+      "size": 5500,
+      "source": "clay-world-laboratory-decision-20270101-1322.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1422.md",
+      "git_blob": "cbea782e657d38c6f61e8bd550f2c691f02a0813",
+      "sha256": "588910180d075205c92966ca0912e8e03c116c31c47484e068f6687954aaac60",
+      "size": 5451,
+      "source": "clay-world-laboratory-decision-20270101-1422.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/laboratory/20270101-1520.md",
+      "git_blob": "c8c197c18390694b19c5d86e16d6f12423c2029e",
+      "sha256": "1bf1c09973edb52eb78f7af28d01365fbf962ef8752b0a42e5e8ba9c0539a3a8",
+      "size": 4888,
+      "source": "clay-world-laboratory-decision-20270101-1520.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-0016.md",
+      "git_blob": "1a65251c853243be23d17295fbf8e4481fd6aa31",
+      "sha256": "df2abbbc57cce32dc2a7cc8376565d19d4c46f26c8285ba0190025ba32ea95d3",
+      "size": 4245,
+      "source": "clay-world-overseer-review-20270101-0016.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-0317.md",
+      "git_blob": "4e9690ae97509a925f0aa6419c855f07f6f6581e",
+      "sha256": "18e7090531c631bafbf1703583616007c95ec2cbaa73074fb200d267bba8ed32",
+      "size": 3812,
+      "source": "clay-world-overseer-review-20270101-0317.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-0614.md",
+      "git_blob": "37c1b171a612a59f8f6795437b693c47891948e4",
+      "sha256": "9f0f7d99f85ba7962ceff778ad8b57e583255b0b4ec4be15206e825849d4fbc3",
+      "size": 4910,
+      "source": "clay-world-overseer-review-20270101-0614.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-0917.md",
+      "git_blob": "3c5727f95939f8b4d246ca336e383e99adf32b4b",
+      "sha256": "1835259f64da00836985f9ee0a637cf04a6572ca6e4485ae344c4b64f7c013cf",
+      "size": 4624,
+      "source": "clay-world-overseer-review-20270101-0917.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-1214.md",
+      "git_blob": "fc275063562f18deaef617a561450016bad16beb",
+      "sha256": "3237882a46cf8dc2a27d7a05f91da9eb5e26f80d8075627f32d33150cd792345",
+      "size": 4345,
+      "source": "clay-world-overseer-review-20270101-1214.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/overseer/20270101-1520.md",
+      "git_blob": "7407d2408d09e5ea8d3dda141f29f3835a8e6e8d",
+      "sha256": "31b42b676d6f00be6c40ebd005f8322fdd4e4e1aef0949e10616a74ba67a4b24",
+      "size": 6577,
+      "source": "clay-world-overseer-review-20270101-1520.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--aguas-separadas-20261230-0206--build.py-repair-bc0a8b2e5f82",
+      "git_blob": "08813753f5136dccfa0cc90b91cc376f03b0ca1b",
+      "sha256": "bc0a8b2e5f82c00f181d1b378112390351b34c67c081731a209009b3e9b4432d",
+      "size": 4916,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--aguas-separadas-20261230-0206--index.html-repair-72f204c24bf3",
+      "git_blob": "afbad2c29f1afc7509dc131e6004cc2569e15238",
+      "sha256": "72f204c24bf3ee2623f6c2e7e25ed4fa4ab62a6d2d3c55acee259a081e87c7f5",
+      "size": 7313,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--dos-maneras-de-llegar-20261230-0803--index.html-repair-3642d3412222",
+      "git_blob": "1b7c0814d8d213c07469c81fbb8bce4a2c471c18",
+      "sha256": "3642d34122223cbb9c08d8e19fff53273b4587a3a3f8cbc81e7bf9aff307ce31",
+      "size": 6511,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--la-longitud-de-una-recta-20261229--index.html-repair-8f3eb8c78bb6",
+      "git_blob": "2b9abe1767c150a12fef4c520bf805b5fe58cde7",
+      "sha256": "8f3eb8c78bb665bbfe3a784d36c7267da640fa1a38dbb677e247b94852cf3f6a",
+      "size": 7573,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--la-ultima-resma-20261230-0057--index.html-repair-269409bbf5d0",
+      "git_blob": "6ca774edc924e567262596a8e24139e1002cd4cf",
+      "sha256": "269409bbf5d026593c21e8d9c39dd5c3f607ee64291df07cfc35223f1d6faa4e",
+      "size": 16157,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--la-ultima-resma-20261230-0057--template.html-repair-3ed847bc5fd3",
+      "git_blob": "ef07b2b93709b1d866abdb28e59a0a7a83112e9b",
+      "sha256": "3ed847bc5fd38dd315021571180d35f5fce5e0bb736442dc03e7d4c67c5a2e84",
+      "size": 7460,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/experiments--remate-de-los-ruidos-20261230-0905--index.html-repair-9bc6d735496a",
+      "git_blob": "aa5ded1d70342c648334dcdcb0a35c0a9b0ca5ef",
+      "sha256": "9bc6d735496a0d16e677027d9527c7c83b471325907ddd5f315a9c1fd0c0a762",
+      "size": 7045,
+      "source": "clay-reviewed-deployment-20261230.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tests--test_studio_archaeology.py-69497190b4a7",
+      "git_blob": "5fcc9cec784eb9b0cfc78c115403b744486eedf9",
+      "sha256": "69497190b4a7598d38bd482d0a98af9cdc5a38dd2d499505807c29dd3f3fcb72",
+      "size": 6286,
+      "source": "clay-world-development-archaeology-20270101-0252.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tests--test_studio_archaeology.py-75844dcc2038",
+      "git_blob": "6f44b3dd57f1bf3fb0b07cb84c528131b3c02a23",
+      "sha256": "75844dcc2038612b3c398770295bf082aaa9f2f4b8878607487ba8bd60660bc8",
+      "size": 7672,
+      "source": "clay-world-development-20270101-0756.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tests--test_studio_archaeology.py-a387fff02371",
+      "git_blob": "672b666915d210ad0305b9aa80c404bd8295e881",
+      "sha256": "a387fff0237168eacb79e46f97e219e72e4a3dfbad68dbe4aea5d107fb76a81d",
+      "size": 5274,
+      "source": "clay-world-development-archaeology-20270101-0153.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tests--test_studio_archaeology.py-faad1be92aab",
+      "git_blob": "bfeedaf7a8ffe2b9c9571d9c9c485e2e33ce5ded",
+      "sha256": "faad1be92aabe5330875d1fc7bd49ba24cf01c2e7f8b72d5535c95bfa041db10",
+      "size": 3768,
+      "source": "clay-world-development-archaeology-20261231-2253.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_archaeology.py-1345337890a0",
+      "git_blob": "1486c9887bc348087e6c9190ab157a038e2eca78",
+      "sha256": "1345337890a01c4d1a9be2b43d9e2e123f6a21c56513cd128acca7b8d949a10b",
+      "size": 11332,
+      "source": "clay-world-development-archaeology-20270101-0153.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_archaeology.py-64ca6a9f36af",
+      "git_blob": "9261733aa852a9c4469b1fa46fed7d280161c724",
+      "sha256": "64ca6a9f36af9dc5b435381f84ae34c2357ebffe05d74c4d310635eff217db06",
+      "size": 12867,
+      "source": "clay-world-development-20270101-0756.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_archaeology.py-7efd61814db1",
+      "git_blob": "d30fc43a6e3be4c29389234e65380165f3761da5",
+      "sha256": "7efd61814db17a3a1fe31ffda4023956f2653a5328106446d237a62a01fdad74",
+      "size": 9785,
+      "source": "clay-world-development-archaeology-20261231-2253.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_archaeology.py-86261c0b7f4e",
+      "git_blob": "a7a0fbec8732800a1f2a950c6dc969d2554d9c17",
+      "sha256": "86261c0b7f4e988ffe47357d3133eb526067fd5bd74e9ac80df3c7e4017755a9",
+      "size": 12113,
+      "source": "clay-world-development-archaeology-20270101-0252.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_relationships.json-1dadc8dd446f",
+      "git_blob": "c87487195bb85da1469e09d6962486aef81f3ab6",
+      "sha256": "1dadc8dd446f6205c80f81378d60ff3f8dfc6b591eca43776bd25f4e375695af",
+      "size": 867,
+      "source": "clay-world-development-archaeology-20270101-0252.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_relationships.json-5ba8e56f5544",
+      "git_blob": "bbde3a93238914da4f63f3600635dfd28186f2a0",
+      "sha256": "5ba8e56f5544dea982729b5cb348875fd31a8fed9c65da663c9a8ba2f69af220",
+      "size": 1962,
+      "source": "clay-world-development-20270101-0756.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "studio/history/recovery/20270101/tools--studio_relationships.json-eb6cf6372078",
+      "git_blob": "0ab8f7dc458f2b8d4cfcde61cc03e0baf4db053c",
+      "sha256": "eb6cf637207863afd5917a86c9a90be0eb2719d6e4af8a1f2c34a9d7218b3a4b",
+      "size": 585,
+      "source": "clay-world-development-archaeology-20270101-0153.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tests/test_studio_archaeology.py",
+      "git_blob": "f296cd44173c158cf0c9527a8721fe40dc9efbaf",
+      "sha256": "bfc4cac46073737525031cf8e41275aaf92682f789adf61e4a5c66f8c489abfa",
+      "size": 10068,
+      "source": "clay-world-development-20270101-0850.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/1bdc866c0466da543985b910714089e25ba3aa2c75d6879ffccb26e4f1ff955b.jpg",
+      "git_blob": "9014c726c45ccc8c5e581e34540692030faf3692",
+      "sha256": "a41782e7cf73e5a3b5175a47418862c188889f0fb67fc9f86b5d3cda9c42b44d",
+      "size": 101446,
+      "source": "clay-world-development-20270101-1451.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/41c57c0371edfa268ce67dab99e0fc33ddfba98d870e5641e8e7a983d5ac2935.jpg",
+      "git_blob": "059acf5be334a5c18a685d2cd5bb1eacee49faa3",
+      "sha256": "657199bf781bc0c8bb3d6a7ff37867557ea5ae74fff5663be6eac922d4565abd",
+      "size": 58923,
+      "source": "clay-world-development-20270101-0553.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/469c5faea9da2fb3431540354cba28d920e672b10a74bedcf543c05bb83cbf74.jpg",
+      "git_blob": "ffcb7857b079e016eef29d00b0300637689776a7",
+      "sha256": "865b6178bdd4f8bb10e4024eef1fede75068ff077be6a3f9c04aa0ab3d8e2de6",
+      "size": 18674,
+      "source": "clay-world-development-selection-20261231-2356.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/687691887ff198cfe24e16c72917945698a969e4d675edaae85befbdefe01ccf.jpg",
+      "git_blob": "342e658478fd1517f3ccbd98f26a1fb378918fe1",
+      "sha256": "4a750da258e7830fce1a78105fbd9826ee16be0b5746f8984d62494bb5630dc1",
+      "size": 106701,
+      "source": "clay-world-development-20270101-1550.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/77b402ec3b18e132f4593937599ebcf3f6fc59f2e482a33f157940edf497e717.jpg",
+      "git_blob": "cf5be6ebace159406a4a0c86239b5ba89f04a5c2",
+      "sha256": "7d1328a491a5180006b7a661dae90ba7e3f301fe209fb7b4ca40c2f692150253",
+      "size": 47972,
+      "source": "clay-world-development-20270101-0450.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/ad0d8fcb95d515be7907e8e9459d85e448e7aa1a1b83243f68c929e3c0444df3.jpg",
+      "git_blob": "0b394dfa5906996692dc3a79d2a321951a200b42",
+      "sha256": "2abd6d1c555da6b386920271ca7da9cd1b58a0420410cd5361d00a554b1e04ee",
+      "size": 83969,
+      "source": "clay-world-development-selection-20261231-2356.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/ad9ff1f19ae26ff4b8962662a1103db569fd083889afc143c29702bcb9c21dc5.jpg",
+      "git_blob": "a358de52e1a84a4670577787cf43ed706c5dd79f",
+      "sha256": "4dd6eec387139f0592e406a3e5d8f8ae51a2ad88c348018a641c60628d6982b8",
+      "size": 39852,
+      "source": "clay-world-development-20270101-0354.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/screenshots/e27866898f7039c1e9103b76bac39a0210eea453f4b71b7c1b5f191d9d13d200-representative.png",
+      "git_blob": "a7c89da73a49a5b1c0b604ec455a9716ba042535",
+      "sha256": "d3996c88bdef16959bfe502a8cd23224947fc026dcb555555046e87d6e51d536",
+      "size": 420929,
+      "source": "clay-world-development-20270101-0954.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/studio_archaeology.py",
+      "git_blob": "a3d35ad55a39a55ebe333e3925caa620063e173b",
+      "sha256": "207cd856dff85d59f8b9814947c00a247ebb3773d435f1120394edb1f0c54f0e",
+      "size": 12925,
+      "source": "clay-world-development-20270101-0850.zip",
+      "disposition": "exact source or prior identical source"
+    },
+    {
+      "path": "tools/studio_relationships.json",
+      "git_blob": "ed324351876ba814da7217bed50997b8dcf6de37",
+      "sha256": "5fd9f4d5df18dd49b6c2724a33aade1c088af9c686e963a0dd948fd0317a6082",
+      "size": 2736,
+      "source": "clay-world-development-20270101-0850.zip",
+      "disposition": "exact source or prior identical source"
+    }
+  ],
+  "packed": [
+    {
+      "path": "experiments/donde-toma-aire-el-otro-20261230-0406/asset-pack.json",
+      "original": "experiments/donde-toma-aire-el-otro-20261230-0406/index.html",
+      "original_sha": "d359cbb3e79baa66d44fdae4ac61ff6ec8d60853",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "bd30116c0807c62d9df86a9455430e007bc807876e86eaaab588eb38195c2f0e",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "0987a5c271bc78a429b659c47ee37ef9a0198fd9b68a6ca9599e96596050067a"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 1034054,
+            "sha256": "57a93972d08908460a95e7b08bd24582efdd36a65458b0f38ea3d06710d7ed39"
+          }
+        ],
+        "files": [
+          {
+            "path": "index.html",
+            "bytes": 3587146,
+            "sha256": "94de4daacbbb8a4e5ab6e0581f30af96b519bd7d6d17df326d88cb95a0da2559",
+            "git_blob": "d359cbb3e79baa66d44fdae4ac61ff6ec8d60853"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/el-reves-de-la-corriente-20261229/asset-pack.json",
+      "original": "experiments/el-reves-de-la-corriente-20261229/index.html",
+      "original_sha": "1c5fc612c39bd3aa0553d8486ca111708f372e57",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "0db78e0a5120ed132250d837338d2c8611753ee8dedac7ddf29605227204b15d",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "4094b6ec8948b405f603c972727741ca4219f95b6a981436c4be1f0d2b2d484f"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 1322238,
+            "sha256": "68ff129fea7aa2407be4e2fc1add8e1adb891cf6bda3f83f8b0f4e3b27be6e61"
+          }
+        ],
+        "files": [
+          {
+            "path": "index.html",
+            "bytes": 4262413,
+            "sha256": "02fc89b6b1a2f07a4d55674d14ddde10475c43028b1799bc93a495de292f8a67",
+            "git_blob": "1c5fc612c39bd3aa0553d8486ca111708f372e57"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/entre-dos-golpes-20261231-1106/asset-pack.json",
+      "original": "experiments/entre-dos-golpes-20261231-1106/preview.html",
+      "original_sha": "78b3caa74fe6b9e544f0c3d30507eb06f488b675",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "1eb8bef953c22a6a2f3f6a0c5aab635e2bde8c140326bc8748afa4cb805f11c7",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "f5178e164ee37216ebb99023262d391a6747334799cb6acfce3dbefefb663c04"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 596666,
+            "sha256": "9b8dc3e88a676271b25fb80eb034d1204cce4c042e0e200c1716824cdddfb5f8"
+          }
+        ],
+        "files": [
+          {
+            "path": "preview.html",
+            "bytes": 3229803,
+            "sha256": "869e86e841ec4c4eaa69ee1e9130b9371cb139e8ac3da77499be59339782880a",
+            "git_blob": "78b3caa74fe6b9e544f0c3d30507eb06f488b675"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/la-madera-y-el-aire-20261229/asset-pack.json",
+      "original": "experiments/la-madera-y-el-aire-20261229/index.html",
+      "original_sha": "28dde39a8df31a62db1cc8eaab314b182fdf449e",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "5823ea350872d40e215f7da46c894a5a34fccd1d6fc95f14f92fe70ac8808e1a",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "2bf66fe7d3f2e40bd7c54ee52d34306e86de1ff4e93044c0cd379843617584cf"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 735927,
+            "sha256": "d0916b9618896693273fb0f15ada6d8a92fe7e75c673da1c74d9ebe227293e59"
+          }
+        ],
+        "files": [
+          {
+            "path": "index.html",
+            "bytes": 3363399,
+            "sha256": "6acefe3a6ce7823bfb6045e4fce50431cfd8171f3b9a399d9f1c7584efa6801a",
+            "git_blob": "28dde39a8df31a62db1cc8eaab314b182fdf449e"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/la-parte-sumergida-20261229-2357/asset-pack.json",
+      "original": "experiments/la-parte-sumergida-20261229-2357/audio.mp3",
+      "original_sha": "5721602b7a94dc5cef15fc0da0270e7cf281021a",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "a5617e442d501acd7247e8926f3d6b7155f4e985de93a00fce9a2980f4b16006",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "17155134552c75794bde8e8d51593d031eba4e1addec22009e56eae6ed3d30c7"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 1578686,
+            "sha256": "21fb3303890cc90ca64aa81160c29f41349f616eac1c3e84dedb3ca4d692584c"
+          }
+        ],
+        "files": [
+          {
+            "path": "audio.mp3",
+            "bytes": 3409336,
+            "sha256": "09a823faa2d2324b96c86ff92ad8cc6363a94aa4315f8456383e9c1e68bbbf9b",
+            "git_blob": "5721602b7a94dc5cef15fc0da0270e7cf281021a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/lo-que-queda-vibrando-20261230-1506/asset-pack.json",
+      "original": "experiments/lo-que-queda-vibrando-20261230-1506/index.html",
+      "original_sha": "7898139516a483fbf9ac2dd10189499d71ab0c71",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "27aef92db506c54315ea4762e2223f1d8708e663eef60678718f6b5f549fdc65",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "0122c8506de02dbb36eceb53eb9bbb8b36ae535021e4f4c069b6ea58b01adf56"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 544683,
+            "sha256": "fce0911732b878f4464efdcc529d66912b66b9fdc6aa3f8f8036f237eda36f47"
+          }
+        ],
+        "files": [
+          {
+            "path": "index.html",
+            "bytes": 2914926,
+            "sha256": "4b3bb88e810185b2ff75cadfe2797cc578611ba81ff74505aeb67865a467f1e0",
+            "git_blob": "7898139516a483fbf9ac2dd10189499d71ab0c71"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/patio-de-invierno-20261229/asset-pack.json",
+      "original": "experiments/patio-de-invierno-20261229/index.html",
+      "original_sha": "db7874ebcb5d3b12fe139737b0f74750f3b0f618",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "2354bb4444cbac46521c358f60ae8fd72eec28f01a30dfc3e9fc0a35533b9a95",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "e3451e0e4b7ef103ac627c7c13dc93ea1c64cb000af5f016b672f955ce5163bb"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 846907,
+            "sha256": "a2492fd56d86bb125b5c0c77b7347c4c45864a564da090d44367d977f478f7fa"
+          }
+        ],
+        "files": [
+          {
+            "path": "index.html",
+            "bytes": 3336223,
+            "sha256": "dae9ccf2c448761b3d78cc0604cd10ff8deb344e8d8b2b6bfd16e95a4e42dfb0",
+            "git_blob": "db7874ebcb5d3b12fe139737b0f74750f3b0f618"
+          }
+        ]
+      }
+    },
+    {
+      "path": "experiments/un-solo-pedal-20270101-1506/asset-pack.json",
+      "original": "experiments/un-solo-pedal-20270101-1506/preview.html",
+      "original_sha": "ecc32fcf135df9e809835752d522ca325dbfd16e",
+      "spec": {
+        "format": 1,
+        "archive_sha256": "78a5d9ff0ad8d5cd290c7321f77b164acf058250fc93c9d8be95e17324b93925",
+        "parts": [
+          {
+            "name": "part-00.bin",
+            "bytes": 1600000,
+            "sha256": "2c90ab52e2debe64d02e02d360698607f0ac28210e13993286ee046fd69b2dc1"
+          },
+          {
+            "name": "part-01.bin",
+            "bytes": 444352,
+            "sha256": "2e5415c9351895be17cfab3b4bc6879e6c822ec1e8154a7a15219e6ac99a281a"
+          }
+        ],
+        "files": [
+          {
+            "path": "preview.html",
+            "bytes": 2952301,
+            "sha256": "687691887ff198cfe24e16c72917945698a969e4d675edaae85befbdefe01ccf",
+            "git_blob": "ecc32fcf135df9e809835752d522ca325dbfd16e"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "path": "experiments/la-longitud-de-una-recta-20261229/index.html",
+      "original_git_blob": "f2c1cef593b541c3f6beb3359841e2b00ba2b40c",
+      "replacement_git_blob": "2b9abe1767c150a12fef4c520bf805b5fe58cde7",
+      "replacement_sha256": "8f3eb8c78bb665bbfe3a784d36c7267da640fa1a38dbb677e247b94852cf3f6a"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/index.html",
+      "original_git_blob": "bb1b2767b7e8cac4537be23798f504b8b2b3c8cc",
+      "replacement_git_blob": "6ca774edc924e567262596a8e24139e1002cd4cf",
+      "replacement_sha256": "269409bbf5d026593c21e8d9c39dd5c3f607ee64291df07cfc35223f1d6faa4e"
+    },
+    {
+      "path": "experiments/la-ultima-resma-20261230-0057/template.html",
+      "original_git_blob": "80aa36238843d677e4ebb3e418bbae990a27d173",
+      "replacement_git_blob": "ef07b2b93709b1d866abdb28e59a0a7a83112e9b",
+      "replacement_sha256": "3ed847bc5fd38dd315021571180d35f5fce5e0bb736442dc03e7d4c67c5a2e84"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/build.py",
+      "original_git_blob": "cad6c43d72bcccc153848353325bbecc747c3d3c",
+      "replacement_git_blob": "08813753f5136dccfa0cc90b91cc376f03b0ca1b",
+      "replacement_sha256": "bc0a8b2e5f82c00f181d1b378112390351b34c67c081731a209009b3e9b4432d"
+    },
+    {
+      "path": "experiments/aguas-separadas-20261230-0206/index.html",
+      "original_git_blob": "d4d45883249feecfc088bcae03a1edff04f7bb75",
+      "replacement_git_blob": "afbad2c29f1afc7509dc131e6004cc2569e15238",
+      "replacement_sha256": "72f204c24bf3ee2623f6c2e7e25ed4fa4ab62a6d2d3c55acee259a081e87c7f5"
+    },
+    {
+      "path": "experiments/dos-maneras-de-llegar-20261230-0803/index.html",
+      "original_git_blob": "b2571cc69e2754a9bb075fe0b1de5edfd16bb94a",
+      "replacement_git_blob": "1b7c0814d8d213c07469c81fbb8bce4a2c471c18",
+      "replacement_sha256": "3642d34122223cbb9c08d8e19fff53273b4587a3a3f8cbc81e7bf9aff307ce31"
+    },
+    {
+      "path": "experiments/remate-de-los-ruidos-20261230-0905/index.html",
+      "original_git_blob": "112c4d526d4c373283a1a3730c415977c461796a",
+      "replacement_git_blob": "aa5ded1d70342c648334dcdcb0a35c0a9b0ca5ef",
+      "replacement_sha256": "9bc6d735496a0d16e677027d9527c7c83b471325907ddd5f315a9c1fd0c0a762"
+    }
+  ],
+  "held": [],
+  "registered": [
+    "el-reves-de-la-corriente-20261229",
+    "patio-de-invierno-20261229",
+    "el-alambrado-20261229",
+    "despues-de-doblar-20261229",
+    "la-madera-y-el-aire-20261229",
+    "la-hoja-de-abajo-20261229",
+    "la-parte-sumergida-20261229-2357",
+    "donde-toma-aire-el-otro-20261230-0406",
+    "en-el-lugar-del-peso-detalle-20261230-0600",
+    "la-pieza-suelta-20261230-1106",
+    "por-capilaridad-sedimento-20261231-0105",
+    "la-pared-de-enfrente-20261231-0206",
+    "un-paso-al-costado-20261231-0500",
+    "un-paso-al-costado-pliegue-20261231-0605",
+    "la-hoja-de-abajo-20261231-0804",
+    "la-hoja-de-abajo-levantar-20261231-0906",
+    "la-vaca-20261231-1006",
+    "entre-dos-golpes-20261231-1106",
+    "una-orilla-20261231-1206",
+    "la-segunda-toma-20261231-1800",
+    "la-parte-honda-20261231-2004",
+    "entre-dos-respiraciones-20270101-0005",
+    "dos-margenes-20270101-0305",
+    "dos-margenes-continuidad-20270101-0359",
+    "la-marca-clara-20270101-0605",
+    "un-solo-pedal-20270101-1506",
+    "lo-que-queda-vibrando-20261230-1506",
+    "orillo-20261230-1610",
+    "el-lugar-de-alguien-20261230-2006",
+    "por-capilaridad-20261230-2205"
+  ],
+  "limitations": "Only explicitly public-reviewed materials in the recovered set. Curatorial intent records do not constitute applied membership or main-selection changes; no role impersonation. Local test and audience claims are those recorded by original agents, not independently established by recovery."
+}

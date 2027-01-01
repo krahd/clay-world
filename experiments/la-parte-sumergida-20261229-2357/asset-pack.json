@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "archive_sha256": "a5617e442d501acd7247e8926f3d6b7155f4e985de93a00fce9a2980f4b16006",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "bytes": 1600000,
+      "sha256": "17155134552c75794bde8e8d51593d031eba4e1addec22009e56eae6ed3d30c7"
+    },
+    {
+      "name": "part-01.bin",
+      "bytes": 1578686,
+      "sha256": "21fb3303890cc90ca64aa81160c29f41349f616eac1c3e84dedb3ca4d692584c"
+    }
+  ],
+  "files": [
+    {
+      "path": "audio.mp3",
+      "bytes": 3409336,
+      "sha256": "09a823faa2d2324b96c86ff92ad8cc6363a94aa4315f8456383e9c1e68bbbf9b",
+      "git_blob": "5721602b7a94dc5cef15fc0da0270e7cf281021a"
+    }
+  ]
+}
