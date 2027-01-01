@@ -1,0 +1,3 @@
+# Dos márgenes — Continuidad
+
+Rejected alternative to `dos-margenes-20270101-0305`, retained for archaeology. All 126 paths run continuously from their own top to bottom edge. The moving centre of local dilation crosses their identities. No external image, network or dependency is required for the standalone HTML. Build with `python3 build.py`; render the vector optionally using CairoSVG (`python -m cairosvg drawing.svg -o drawing.png`). The parent edition is not needed for reconstruction but must be preserved and registered before or with this edition. The Artist's choice and comparison are in `studio/history/artist/20270101-0359.md`. Intended archive placement is not a deployed state. No original overwritten.

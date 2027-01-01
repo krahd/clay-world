@@ -1,0 +1,9 @@
+Un solo pedal
+Para dos personas en un piano, una mano cada una.
+3/4, negra = 68. Sin rubato en la primera lectura.
+A se sienta a la derecha y toca con la mano derecha.
+B se sienta a la izquierda y toca con la izquierda y acciona el pedal de resonancia.
+No es necesario que se miren. A no indica los cambios de pedal.
+Las notas escritas se sueltan a su valor, aunque sigan resonando.
+El pedal se levanta exactamente donde termina cada línea de pedal.
+En el último compás, dejar morir el sonido después de levantar el pedal.

@@ -1,0 +1,3 @@
+# Copia de uso
+
+Interactive drawing, 31 December 2026. Open `preview.html` directly in a modern browser. Drag with mouse or touch; alternatively focus the canvas, move with arrows and hold space to exert pressure. Otra hoja resets the drawing. Nothing is transmitted or stored. The standalone HTML is the complete source and build; no dependencies, external assets or network requests. All graphite grains are seeded and their positions change under contact; the quantity of modeled material stays constant. This is an invented material model, not a physically validated simulation of graphite. Screenshot shows an actual browser-rendered example after a short series of strokes.

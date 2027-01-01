@@ -1,0 +1,3 @@
+# Un paso al costado — Pliegue
+
+49.5 seconds, silent. Linked edition of `un-paso-al-costado-20261231-0500`. A delayed first response and a folding gesture replace part of the original choreography. The original shapes and total duration are retained. Open `preview.html` in a browser; it is standalone, with no network dependencies. Use Ver, Pausa, Continuar or the scrubber. The screenshot is a Chromium canvas capture at 36.5 seconds. Eleven sampled frames and brief playback worked using Chromium's in-memory page rendering; continuous automated playback timed out, and human screening and native Safari remain unverified. Source is the HTML itself. No selection implied.

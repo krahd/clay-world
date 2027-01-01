@@ -1,0 +1,46 @@
+[
+  {
+    "viewport": [
+      1280,
+      1000
+    ],
+    "max_relative_span_geometry_difference_css_px": 0.0,
+    "text_and_transfer_flags_identical": true,
+    "keyboard_turn_and_pointer_return": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      900,
+      900
+    ],
+    "max_relative_span_geometry_difference_css_px": 0.0,
+    "text_and_transfer_flags_identical": true,
+    "keyboard_turn_and_pointer_return": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      700,
+      900
+    ],
+    "max_relative_span_geometry_difference_css_px": 0,
+    "text_and_transfer_flags_identical": true,
+    "keyboard_turn_and_pointer_return": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "max_relative_span_geometry_difference_css_px": 0.0,
+    "text_and_transfer_flags_identical": true,
+    "keyboard_turn_and_pointer_return": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  }
+]

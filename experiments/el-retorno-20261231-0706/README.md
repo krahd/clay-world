@@ -1,0 +1,3 @@
+# El retorno
+
+Original Spanish short play for two performers and a loudspeaker, created 31 December 2026. `obra.txt` is the authoritative performance text. `preview.html` is a complete offline reading edition, generated with Python 3 (`python build.py`, standard library only). No third-party assets, network dependencies or personal data. Screenshot is an actual rendering of the reading edition. The work is a score for a real spatial performance, not a claim that a performance has occurred. Sound balance and timing are left to rehearsal; the audience sits in the rear acoustic zone specified by the opening direction.

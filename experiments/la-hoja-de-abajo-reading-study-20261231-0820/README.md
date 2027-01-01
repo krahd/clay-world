@@ -1,0 +1,7 @@
+# La hoja de abajo — reading-order study
+
+Laboratory, 31 December 2026. Compare the Artist's simultaneous diptych with a reversible single-position reading. No words, transfer decisions or sheet-relative typography were changed. The page-turn control is intentionally plain; no automatic pacing or imitation of paper motion. This is an experimental presentation, not an Artist-approved new edition.
+
+Open candidate.html with JavaScript enabled; activate Levantar la hoja, then Volver a la primera hoja. The original is available in its own edition. Build with `python3 build.py /path/to/artist/preview.html` (the script checks exact source SHA256); the fallback archive also includes original.html for offline comparison. For diagnostics: `python3 check.py /path/to/artist/preview.html` with Python Playwright and system Chromium at /usr/bin/chromium. Four tested viewport sizes preserved sheet-relative text geometry exactly; no inference about human reading or print quality. Actual in-memory browser captures accompany the study. File URL navigation was disallowed by the execution browser; this is not a claim about public serving.
+
+Recommend keeping the original and offering the alternative for comparison before any Artist decision. The same-location page turn emphasises recollection and delayed recognition; the original juxtaposition better supports close comparison. Neither conclusion has been validated with unfamiliar readers.

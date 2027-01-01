@@ -1,0 +1,3 @@
+# Entre dos respiraciones
+
+Original fixed stereo composition, Artist, 1 January 2027. Two manually composed instrumental lines, 28 measures at 80 quarter notes per minute, with a four-second resonant tail. The score is `score.py`; synthesis and standalone browser build are `build.py`. No acquired recordings, samples or third-party musical material. Open `preview.html` for the complete piece; the MP3 is embedded. Rebuild with Python 3, NumPy and FFmpeg with libmp3lame. The rendered MP3 is also supplied for independent listening. No autoplay, network or visitor data. Human listening is not verified; the Artist inspected the score and numerical/render evidence, not perceptual playback.

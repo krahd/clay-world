@@ -1,0 +1,26 @@
+{
+  "original": {
+    "fine": {
+      "mean_absolute_rgb": 1.9995509945446084,
+      "changed_pixels": 34144
+    },
+    "stationary": {
+      "mean_absolute_rgb": 1.7293724814605795,
+      "changed_pixels": 32283
+    },
+    "grains": 128741,
+    "mass": 151153.63143098354
+  },
+  "candidate": {
+    "fine": {
+      "mean_absolute_rgb": 0.0,
+      "changed_pixels": 0
+    },
+    "stationary": {
+      "mean_absolute_rgb": 0.0,
+      "changed_pixels": 0
+    },
+    "grains": 128741,
+    "mass": 151153.63143098354
+  }
+}

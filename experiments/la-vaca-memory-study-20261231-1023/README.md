@@ -1,0 +1,15 @@
+# La vaca — memory and the piñata
+
+Laboratory editorial study, 31 December 2026. Source-only; not a new gallery edition. The Artist's original is `experiments/la-vaca-20261231-1006/`. Read its complete preview and `candidate.html` separately. The candidate removes exactly 23 whitespace-delimited words from the recollection, without adding a sentence or changing any later passage. `editorial.diff` records the two deletions. The original's builder is unchanged.
+
+## Close reading
+
+The narrator routinely interprets his brother before the brother can speak: he expects a comment about the real cow, doubts the birthday gift, and initially sees only the brother's domestic incompetence. Against this, the brother knows how to tie the cargo, improvise a repair and, in the original recollection, remembers something about the narrator that the narrator himself does not remember. The piñata dialogue transfers the power to describe the narrator to the brother. The subject of the refusal is the narrator, not the brother. That distinction is important: the anecdote is not merely a third illustration of the brother preserving vulnerable objects.
+
+The candidate retains the productive contrast of "No me acordaba" with "Me acuerdo del garaje de mi abuela." The narrator's physical recollection is still precise, even though the event is unavailable. It also removes the conspicuous analogy between a fragile party object and the cow. But the cut makes the brother's attempt to recall the birthday terminate before we know what he wanted to say. He recedes behind the narrator's description of the garage; that detail becomes more plausibly decorative. The later inscription of the girl's name on the ball remains untouched in both versions. Its imperfect letter across a seam already makes care manifest through practical difficulty, without a stated reconciliation.
+
+**Recommendation: retain the original.** The lost counter-portrait is more consequential than the possible gain in thematic restraint. The piñata is not an explanation of the ending; it gives the brother a memory of his own. The reduced version is useful as a comparison, not a proposed replacement. No human reader response or author adoption claimed. If unfamiliar readers independently find the recollection too programmatic, return to this exact comparison before further editing.
+
+## Reproduce
+
+Use the exact parent `obra.txt`, `build.py`, and `preview.html` from the original edition. Run `python3 -B compare.py /path/to/original/edition` in this study directory. In the fallback bundle, the exact three files are in `dependency/`. The script checks that the original builder reproduces the original HTML byte-for-byte, removes the two exact strings, and regenerates the variant with identical typography. `validation.txt` holds actual hashes. No network/runtime dependencies. No new browser screenshots or rendering claims; the study changes prose only. All characters are fictional. No selection or canonical artwork changed.

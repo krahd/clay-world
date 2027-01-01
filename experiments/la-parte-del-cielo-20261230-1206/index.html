@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La parte del cielo</title>
+<style>
+*{box-sizing:border-box}html{background:#1b2024;color:#c5c2b8}body{margin:0;min-height:100svh;display:grid;place-items:center;font:13px/1.45 system-ui,sans-serif}main{width:min(100%,1280px);padding:clamp(10px,3vw,34px)}h1{font:normal 16px Georgia,serif;letter-spacing:.04em;margin:0 0 15px;color:#e0ddd4}canvas{display:block;width:100%;aspect-ratio:16/9;background:#7e8486}footer{display:flex;align-items:center;gap:16px;margin-top:12px;min-height:36px}button{font:inherit;color:inherit;background:transparent;border:1px solid #727572;border-radius:0;padding:6px 14px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #e0ddd4;outline-offset:3px}input{flex:1;min-width:0;accent-color:#b7b6a8}output{font-variant-numeric:tabular-nums;white-space:nowrap} @media(max-width:420px){footer{gap:8px}button{padding:6px 9px}}
+</style></head><body><main><h1>La parte del cielo</h1><canvas id="sky" width="1600" height="900" role="img" aria-label="Una bandada cruza un cielo al anochecer, se divide y desaparece."></canvas><footer><button id="play" type="button">Ver</button><input id="seek" type="range" min="0" max="92" step="0.1" value="0" aria-label="Tiempo"><output id="clock">0:00 / 1:32</output></footer><noscript>Esta obra requiere JavaScript.</noscript></main>
+<script>
+'use strict';
+const W=1600,H=900,D=92,c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false}),bg=document.createElement('canvas');bg.width=W;bg.height=H;const b=bg.getContext('2d');
+function rand(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const r=rand(88237),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// A cold, uneven evening sky, entirely synthetic; background remains fixed.
+const im=b.createImageData(W,H),pix=im.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ let v=y/H, u=x/W, glow=Math.exp(-((v-.79)**2)/.024-((u-.74)**2)/.31), haze=Math.sin(v*35+2*Math.sin(u*4)+.65*Math.sin(u*13))*1.7+Math.sin(v*69+u*5)*.8;
+ let grain=(r()-.5)*8, vign=5*((u-.5)**2)*4+2*((v-.45)**2)*4;
+ const base=[mix(92,151,v)+19*glow,mix(111,139,v)+11*glow,mix(126,137,v)-3*glow];let j=4*(y*W+x);
+ for(let k=0;k<3;k++)pix[j+k]=base[k]+grain+haze-vign;pix[j+3]=255;
+}b.putImageData(im,0,0);
+// Three very low land silhouettes, no architectural focal point.
+for(let l=0;l<3;l++){
+ const rr=rand(611+l), step=3, p=[];let z=0;for(let x=0;x<=W+step;x+=step){z=.84*z+(rr()-.5)*2.1;p.push([x,H*(.936+l*.018)+11*Math.sin(x/245+2*l)+5*Math.sin(x/74+l)+z*(1+l)]);}b.beginPath();b.moveTo(0,H);for(const [x,y] of p)b.lineTo(x,y);b.lineTo(W,H);b.closePath();b.fillStyle=['#797c7a','#535c5d','#343e42'][l];b.fill();
+}
+// Authored trajectories. Each knot: time, centre x/y, width, height, orientation.
+const main=[[0,-.25,.43,.17,.07,-.12],[9,-.15,.42,.18,.065,-.18],[18,.15,.37,.22,.065,-.24],[31,.36,.31,.18,.13,.3],[42,.56,.38,.24,.09,.24],[51,.68,.43,.19,.075,-.1],[63,.83,.32,.22,.065,-.4],[76,1.27,.29,.17,.05,-.22],[92,1.52,.3,.17,.05,0]];
+const other=[[0,-.25,.43,.17,.07,-.12],[9,-.15,.42,.18,.065,-.18],[18,.15,.37,.22,.065,-.24],[31,.36,.31,.18,.13,.3],[42,.54,.40,.23,.08,.24],[51,.61,.53,.13,.075,.34],[63,.49,.66,.13,.05,-.1],[76,.14,.72,.19,.05,-.18],[86,-.25,.74,.12,.04,-.1],[92,-.38,.75,.1,.035,0]];
+function spline(keys,t){let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;let a=keys[Math.max(0,i-1)],p=keys[i],q=keys[i+1],z=keys[Math.min(keys.length-1,i+2)],u=clamp((t-p[0])/(q[0]-p[0]),0,1),u2=u*u,u3=u2*u,dt=q[0]-p[0];return p.slice(1).map((v,k)=>{k++;let m=(q[k]-a[k])/(q[0]-a[0])*dt,n=(z[k]-p[k])/(z[0]-p[0])*dt;return(2*u3-3*u2+1)*v+(u3-2*u2+u)*m+(-2*u3+3*u2)*q[k]+(u3-u2)*n;});}
+const rr=rand(20843),birds=[];for(let i=0;i<1150;i++){
+ const a=rr()*Math.PI*2,d=Math.sqrt(rr());let u=Math.cos(a)*d,v=Math.sin(a)*d;
+ // Uneven density and a thinner trailing fringe, not a uniform ellipse.
+ if(i%7===0){u-=rr()*.7;v*=.64}
+ birds.push({u,v,phase:rr()*6.283,phase2:rr()*6.283,s:.7+rr()*1.6,flap:3.5+rr()*2.7,group:rr()<.36,depth:rr(),lag:rr()*1.1});
+}
+function position(f,p,t){let [x,y,sx,sy,ang]=p,turn=Math.sin(t*.37+f.u*3.6+f.v*2.4),turn2=Math.sin(t*.25-f.u*4+f.phase2*.4);let u=f.u+.21*turn*(.5+Math.abs(f.v))+.032*Math.sin(t*1.3+f.phase),v=f.v+.31*turn2*(.7+Math.abs(f.u))+.055*Math.cos(t*1.12+f.phase2);let X=u*sx,Y=v*sy;return[(x+X*Math.cos(ang)-Y*Math.sin(ang))*W,(y+X*Math.sin(ang)+Y*Math.cos(ang))*H];}
+function draw(t){g.drawImage(bg,0,0);let a=spline(main,t),d=spline(other,t),an=spline(main,clamp(t+.08,0,D)),dn=spline(other,clamp(t+.08,0,D));
+ for(const f of birds){let p=f.group?d:a,q=f.group?dn:an,[x,y]=position(f,p,t);if(x< -12||x>W+12||y<0||y>H*.92)continue;let [nx,ny]=position(f,q,t+.08),dir=Math.atan2(ny-y,nx-x),wing=Math.sin(t*f.flap*6.283+f.phase),turn=Math.sin(t*.61-f.u*4.4+f.v*2.6),distance=f.group?1-.21*clamp((t-46)/23,0,1):1,s=f.s*distance*(.88+.25*Math.sin(t*.23+f.phase2)+.3*f.depth),span=s*(.48+.52*Math.abs(wing))*(.78+.22*turn);g.save();g.translate(x,y);g.rotate(dir);g.fillStyle=`rgba(29,36,39,${(.53+.42*f.depth)*(.82+.18*turn)})`;g.beginPath();g.moveTo(s*.8,0);g.quadraticCurveTo(-s*.25,-span*.6,-s*.52,-span*1.8);g.lineTo(-s*.85,-span*1.5);g.lineTo(-s*.38,0);g.lineTo(-s*.86,span*1.5);g.lineTo(-s*.52,span*1.8);g.quadraticCurveTo(-s*.25,span*.6,s*.8,0);g.fill();g.restore();}
+}
+const play=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock');let t=0,running=false,last=0,raf=0;
+function show(v){t=clamp(v,0,D);draw(t);seek.value=t;let s=Math.floor(t);clock.value=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' / 1:32';}
+function stop(){running=false;cancelAnimationFrame(raf);play.textContent=t>=D?'Volver a ver':'Continuar';}
+function tick(now){if(!running)return;show(t+(now-last)/1000);last=now;if(t>=D)stop();else raf=requestAnimationFrame(tick);}
+play.onclick=()=>{if(running){stop();return}if(t>=D)show(0);running=true;last=performance.now();play.textContent='Pausa';raf=requestAnimationFrame(tick)};
+seek.oninput=()=>{show(Number(seek.value));if(t>=D)stop();else if(!running)play.textContent=t===0?'Ver':'Continuar'};show(0);
+</script></body></html>

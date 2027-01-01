@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copia de uso</title>
+<style>
+*{box-sizing:border-box}html{background:#24231f;color:#e6e2d9}body{margin:0;min-height:100dvh;display:grid;place-items:center;font:14px system-ui,sans-serif}main{width:min(100%,1100px);padding:clamp(12px,3.5vw,36px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px}h1{font:400 clamp(19px,3vw,26px) Georgia,serif;margin:0}header span,footer{color:#bcb6aa;font-size:12px}canvas{display:block;width:100%;height:auto;max-height:calc(100dvh - 145px);object-fit:contain;touch-action:none;cursor:crosshair;outline-offset:5px}canvas:focus-visible{outline:1px solid #d5cbb9}footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;line-height:1.5}button{background:transparent;border:1px solid #777064;color:#e6e2d9;font:inherit;padding:7px 13px;cursor:pointer;white-space:nowrap}button:focus-visible{outline:2px solid #eee}#keys{font-size:11px;color:#a8a297;margin-top:5px}@media(max-width:480px){footer{align-items:flex-start}header span{display:none}}
+</style></head><body><main><header><h1>Copia de uso</h1><span>Grafito sobre una superficie imaginaria</span></header><canvas id="sheet" width="960" height="640" tabindex="0" aria-label="Hoja de papel con un rectángulo de grafito. Arrastre sobre el papel para desplazar el grafito. Con teclado, use flechas y mantenga espacio para presionar."></canvas><footer><div>Deslice un dedo sobre el grafito.<div id="keys">Teclado: flechas y espacio.</div></div><button id="reset">Otra hoja</button></footer></main>
+<script>
+'use strict';
+const W=960,H=640,N=W*H,canvas=document.querySelector('#sheet'),ctx=canvas.getContext('2d',{alpha:false});
+const rnd=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const noise=rnd(54821), paper=new Float32Array(N),dens=new Float32Array(N),img=ctx.createImageData(W,H);
+// The grain is fixed to the sheet, not to the movable graphite.
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=j*W+i;paper[n]=234+3.2*(noise()-.5)+1.4*Math.sin(j*.89+i*.025)+.9*Math.sin(i*.41+j*.04)+2*Math.sin(i*.012+j*.019)+1.7*Math.cos(j*.031-i*.017);img.data[n*4+3]=255}
+const px=[],py=[],mass=[];const rand=rnd(7119);
+// The rectangle is made from successive horizontal rubbing passes, with imperfect edges.
+for(let y=124;y<516;y+=1.28){let s=(y-124)/392;let left=139+2*Math.sin(y*.137)+4*Math.sin(y*.031)+2.5*Math.sin(y*.47),right=820+3*Math.cos(y*.071)+2*Math.sin(y*.33);for(let x=left;x<right;x+=1.43){const f=.88+.1*Math.sin(y*.17+x*.012)+.035*Math.sin(y*.51+x*.035);if(rand()>f)continue;px.push(x+(rand()-.5)*1.7);py.push(y+(rand()-.5)*1.25);mass.push(.75+rand()*.85)}}
+const X0=Float32Array.from(px),Y0=Float32Array.from(py),X=new Float32Array(X0),Y=new Float32Array(Y0),M=Float32Array.from(mass);const count=X.length;
+const mobility=new Float32Array(count);const friction=rnd(9913);for(let i=0;i<count;i++){let u=friction();mobility[i]=.025+1.45*u*u;}
+let keyX=W/2,keyY=H/2,keyboard=false,pressing=false,active=null,last=null,queued=false;
+function draw(){queued=false;dens.fill(0);for(let i=0;i<count;i++){const x=X[i],y=Y[i],a=x|0,b=y|0,fx=x-a,fy=y-b,n=b*W+a,v=M[i];dens[n]+=v*(1-fx)*(1-fy);dens[n+1]+=v*fx*(1-fy);dens[n+W]+=v*(1-fx)*fy;dens[n+W+1]+=v*fx*fy}
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=j*W+i,d=dens[n]*.68+(i>0?dens[n-1]*.08:0)+(i<W-1?dens[n+1]*.08:0)+(j>0?dens[n-W]*.08:0)+(j<H-1?dens[n+W]*.08:0);const a=1-Math.exp(-d*2.05);let c=paper[n]*(1-a)+37*a;let p=n*4;img.data[p]=c+3*(1-a);img.data[p+1]=c+1*(1-a);img.data[p+2]=c-5*(1-a)}ctx.putImageData(img,0,0);
+if(keyboard){ctx.save();ctx.beginPath();ctx.arc(keyX,keyY,23,0,Math.PI*2);ctx.strokeStyle='rgba(145,120,83,.95)';ctx.lineWidth=1.5;ctx.stroke();ctx.restore()}}
+function requestDraw(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+// Move existing grains only. A pressure front sweeps material away from contact;
+// the deposited ridges remain available for later passes. No particles are created or destroyed.
+function push(cx,cy,dx,dy,amount){const R=29,R2=R*R;for(let i=0;i<count;i++){let x=X[i]-cx,y=Y[i]-cy;if(Math.abs(x)>R||Math.abs(y)>R)continue;let q=x*x+y*y;if(q>=R2)continue;let d=Math.sqrt(q),f=1-d/R;let vx=d>.001?x/d:1,vy=d>.001?y/d:0;let u=amount*mobility[i]*(.12+2.8*f*f);X[i]=clamp(X[i]+u*(vx+.23*dx),1,W-2);Y[i]=clamp(Y[i]+u*(vy+.23*dy),1,H-2)}}
+// Carry the distance to the next pressure sample across event boundaries.
+let distanceToSample=2.4;
+function stroke(a,b){let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1e-9)return;let ux=dx/d,uy=dy/d,t=distanceToSample;while(t<=d+1e-9){push(a.x+ux*t,a.y+uy*t,ux,uy,1.9);t+=2.4}distanceToSample=t-d;requestDraw()}
+function pos(e){let r=canvas.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H);return{x:clamp((e.clientX-r.left-(r.width-W*scale)/2)/scale,1,W-2),y:clamp((e.clientY-r.top-(r.height-H*scale)/2)/scale,1,H-2)}}
+canvas.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0)return;active=e.pointerId;canvas.setPointerCapture(active);keyboard=false;distanceToSample=2.4;last=pos(e);push(last.x,last.y,0,0,2.2);requestDraw()});
+canvas.addEventListener('pointermove',e=>{if(active!==e.pointerId)return;let q=pos(e);stroke(last,q);last=q});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(active===e.pointerId){active=null;last=null}});
+canvas.addEventListener('keydown',e=>{const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(e.code==='Space'){e.preventDefault();keyboard=true;pressing=true;if(!e.repeat){distanceToSample=2.4;push(keyX,keyY,0,0,3);requestDraw()}return}if(!moves[e.key])return;e.preventDefault();keyboard=true;let a={x:keyX,y:keyY};keyX=clamp(keyX+moves[e.key][0]*8,1,W-2);keyY=clamp(keyY+moves[e.key][1]*8,1,H-2);if(pressing)stroke(a,{x:keyX,y:keyY});else requestDraw()});
+canvas.addEventListener('keyup',e=>{if(e.code==='Space')pressing=false});canvas.addEventListener('blur',()=>{pressing=false;keyboard=false;requestDraw()});
+document.querySelector('#reset').onclick=()=>{X.set(X0);Y.set(Y0);distanceToSample=2.4;keyboard=false;pressing=false;requestDraw()};draw();
+</script></body></html>

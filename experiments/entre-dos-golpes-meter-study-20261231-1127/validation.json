@@ -1,0 +1,50 @@
+{
+  "max_reconstruction_error": 2.220446049250313e-16,
+  "original_mp3_identical": true,
+  "excerpt_start_s": 43.24,
+  "excerpt_end_s": 64.30999999999999,
+  "excerpt_duration_s": 21.069999999999986,
+  "notes": "80 ms RMS (both channels), not perceived loudness. Same master gain and pan; no solo normalization. 20 ms excerpt edge fades.",
+  "0": {
+    "wood_rms_dbfs": -17.83,
+    "metal_rms_dbfs": -26.01,
+    "wood_peak_dbfs": -5.02,
+    "metal_peak_dbfs": -16.81
+  },
+  "1": {
+    "wood_rms_dbfs": -300.0,
+    "metal_rms_dbfs": -17.31,
+    "wood_peak_dbfs": -300.0,
+    "metal_peak_dbfs": -8.34
+  },
+  "2": {
+    "wood_rms_dbfs": -24.4,
+    "metal_rms_dbfs": -26.42,
+    "wood_peak_dbfs": -12.55,
+    "metal_peak_dbfs": -16.7
+  },
+  "3": {
+    "wood_rms_dbfs": -20.86,
+    "metal_rms_dbfs": -22.92,
+    "wood_peak_dbfs": -8.02,
+    "metal_peak_dbfs": -15.43
+  },
+  "4": {
+    "wood_rms_dbfs": -300.0,
+    "metal_rms_dbfs": -18.24,
+    "wood_peak_dbfs": -300.0,
+    "metal_peak_dbfs": -9.41
+  },
+  "5": {
+    "wood_rms_dbfs": -300.0,
+    "metal_rms_dbfs": -21.32,
+    "wood_peak_dbfs": -300.0,
+    "metal_peak_dbfs": -12.97
+  },
+  "6": {
+    "wood_rms_dbfs": -25.09,
+    "metal_rms_dbfs": -23.85,
+    "wood_peak_dbfs": -13.0,
+    "metal_peak_dbfs": -13.74
+  }
+}

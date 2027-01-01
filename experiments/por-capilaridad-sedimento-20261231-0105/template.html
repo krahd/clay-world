@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Por capilaridad</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#e7e4dc;color:#454039}body{font:13px/1.4 system-ui,sans-serif}main{min-height:100svh;display:grid;place-items:center;padding:18px 12px}figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:13px;width:min(100%,560px)}canvas{display:block;max-width:100%;max-height:calc(100svh - 94px);width:auto;height:auto;aspect-ratio:__WIDTH__/__HEIGHT__;background:#f4eedc;box-shadow:0 2px 18px #33291816}figcaption{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px}h1{font:normal 13px/1.4 Georgia,serif;letter-spacing:.035em;margin:0}button{font:inherit;color:inherit;border:1px solid #aca89e;background:transparent;border-radius:2px;padding:6px 12px;cursor:pointer}button:focus-visible{outline:2px solid #37516e;outline-offset:3px}button:hover{background:#ffffff45}.controls{display:flex;gap:7px}@media(max-height:340px){main{padding:6px}canvas{max-height:calc(100svh - 62px)}figure{gap:5px}}
+</style></head><body><main><figure><canvas id="paper" width="__WIDTH__" height="__HEIGHT__" role="img" aria-label="Tinta azul que asciende por un papel, deja sedimento y se seca lentamente."></canvas><figcaption><h1>Por capilaridad</h1><div class="controls"><button id="play">Comenzar</button><button id="restart" hidden>Reiniciar</button></div></figcaption></figure></main><script>
+'use strict';
+const W=__WIDTH__, H=__HEIGHT__, DURATION=100;
+const binary=atob('__MAP__'), field=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)field[i]=binary.charCodeAt(i);
+const canvas=document.querySelector('#paper'),ctx=canvas.getContext('2d',{alpha:false}),img=ctx.createImageData(W,H),pixels=img.data;
+const arrival=new Float32Array(W*H),mass=new Float32Array(W*H),paper=new Float32Array(W*H);
+for(let i=0,j=0;i<arrival.length;i++,j+=4){arrival[i]=(field[j]+256*field[j+1])/512;mass[i]=field[j+2]/255;paper[i]=(field[j+3]-128)/128;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function render(t){
+  t=clamp(t,0,DURATION);
+  // Time since first wetting. A transient wet front and permanent pigment
+  // deposit are computed separately. No frame interpolation or image input.
+  for(let i=0,j=0;i<arrival.length;i++,j+=4){
+    const age=t-2-arrival[i], m=mass[i], g=paper[i];
+    let density=0,wet=0;
+    if(age>0 && m>0){
+      const fill=1-Math.exp(-age/1.6);
+      wet=fill*Math.exp(-age/9.0);
+      const dry=fill*(1-Math.exp(-age/13));
+      density=clamp(m*(.20*fill+.99*dry+.60*wet),0,1);
+    }
+    // Beer-Lambert-like absorption; the wet front is a cooler, darker blue.
+    const baseR=244+g*12,baseG=239+g*11,baseB=224+g*10;
+    pixels[j]=baseR*Math.exp(-2.10*density-0.16*wet*m);
+    pixels[j+1]=baseG*Math.exp(-1.55*density-0.13*wet*m);
+    pixels[j+2]=baseB*Math.exp(-.66*density-0.05*wet*m);
+    pixels[j+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+}
+let running=false,elapsed=0,last=0,raf=0;
+const play=document.querySelector('#play'),restart=document.querySelector('#restart');
+function sync(){play.textContent=running?'Pausa':elapsed>=DURATION?'Repetir':elapsed>0?'Continuar':'Comenzar';restart.hidden=elapsed===0&&!running;}
+function tick(now){if(!running)return;elapsed=Math.min(DURATION,elapsed+(now-last)/1000);last=now;render(elapsed);if(elapsed>=DURATION){running=false;sync();}else raf=requestAnimationFrame(tick);}
+function stop(){running=false;cancelAnimationFrame(raf);sync();}
+play.addEventListener('click',()=>{if(running){stop();return;}if(elapsed>=DURATION)elapsed=0;running=true;last=performance.now();sync();raf=requestAnimationFrame(tick);});
+restart.addEventListener('click',()=>{stop();elapsed=0;render(0);sync();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
+render(0);sync();
+</script></body></html>

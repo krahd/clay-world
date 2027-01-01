@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El vidrio de la escalera</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#171916;color:#a9aaa0;font:13px/1.5 system-ui,sans-serif}body{min-height:100svh;display:grid;place-items:center;padding:16px}main{width:min(100%,960px,calc((100svh - 92px)*1.3333));min-width:0}canvas{display:block;width:100%;height:auto;background:#292d27}footer{display:flex;align-items:center;gap:16px;padding-top:12px}h1{font-size:13px;font-weight:400;margin:0;letter-spacing:.02em;flex:1}button{font:inherit;color:inherit;background:none;border:1px solid #55574e;padding:5px 11px;border-radius:2px;cursor:pointer}button:focus-visible{outline:2px solid #ddd}#time{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:500px){body{padding:10px}footer{gap:8px;flex-wrap:wrap}h1{font-size:12px}}
+</style></head><body><main><canvas id="film" width="960" height="720" aria-label="Imagen en movimiento silenciosa: figuras difusas detrás de un vidrio de escalera."></canvas><footer><h1>El vidrio de la escalera</h1><span id="time">0:00 / 1:18</span><button id="play">Ver</button><button id="restart">Desde el principio</button></footer></main>
+<script>
+'use strict';
+const W=960,H=720,D=78,c=document.getElementById('film'),g=c.getContext('2d');
+const layer=()=>{const a=document.createElement('canvas');a.width=W;a.height=H;return a};
+const back=layer(),glass=layer(),frame=layer(),shadow=layer(),s=shadow.getContext('2d');
+function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}const rng=random(20261230);
+function ellipse(ctx,x,y,rx,ry,rot=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.fill()}
+function gradient(ctx,x,y,r,stops){const a=ctx.createRadialGradient(x,y,0,x,y,r);for(const [p,col] of stops)a.addColorStop(p,col);return a}
+const b=back.getContext('2d');
+// Light in the stairwell, not an image of the stairwell itself.
+b.fillStyle='#a5aa94';b.fillRect(0,0,W,H);
+b.fillStyle=gradient(b,635,104,700,[[0,'#c9cbb3'],[.42,'#a8b19e'],[1,'#697e72']]);b.fillRect(0,0,W,H);
+b.save();b.filter='blur(32px)';b.fillStyle='#4c625c';b.globalAlpha=.47;
+b.beginPath();b.moveTo(-80,610);b.lineTo(960,320);b.lineTo(1020,800);b.lineTo(-80,800);b.fill();
+b.globalAlpha=.20;b.fillStyle='#394c44';b.fillRect(92,-30,70,810);b.fillRect(834,-40,63,830);b.restore();
+// Irregular light transmission in old, hammered glass. No external image.
+const q=glass.getContext('2d');const im=q.createImageData(W,H);const p=im.data;
+const noise=Array.from({length:90*70},()=>rng()*2-1);
+function smooth(z){return z*z*(3-2*z)}function field(x,y){let u=x/11,v=y/11,i=Math.floor(u),j=Math.floor(v),a=smooth(u-i),d=smooth(v-j);return (noise[j*90+i]*(1-a)+noise[j*90+i+1]*a)*(1-d)+(noise[(j+1)*90+i]*(1-a)+noise[(j+1)*90+i+1]*a)*d}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=(y*W+x)*4;let n=field(x,y)*.54+(rng()-.5)*.30+Math.sin(x*.34+Math.sin(y*.13)*2)*.09+Math.cos(y*.41+x*.06)*.05;let v=n>0?239:29;p[i]=v;p[i+1]=n>0?234:43;p[i+2]=n>0?218:37;p[i+3]=Math.min(125,Math.abs(n)*100)}q.putImageData(im,0,0);
+q.lineWidth=.7;for(let i=0;i<135;i++){let x=39+rng()*882,y=37+rng()*642,len=2+rng()*20;q.strokeStyle=rng()<.5?'rgba(244,242,218,.13)':'rgba(30,40,34,.13)';q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+len*.55,y+1+rng()*3,x+len,y+rng()*4-2);q.stroke()}
+const f=frame.getContext('2d');
+// Painted window rebate. A little unevenness, without ornamental detail.
+f.fillStyle='#30352f';f.fillRect(0,0,W,34);f.fillRect(0,H-35,W,35);f.fillRect(0,0,39,H);f.fillRect(W-39,0,39,H);
+function strip(x,y,w,h,c1,c2,vertical){let a=vertical?f.createLinearGradient(x,y,x+w,y):f.createLinearGradient(x,y,x,y+h);a.addColorStop(0,c1);a.addColorStop(1,c2);f.fillStyle=a;f.fillRect(x,y,w,h)}
+strip(39,34,882,17,'#1e241e','#677066',false);strip(39,670,882,15,'#89907c','#30362d',false);strip(39,34,14,651,'#1c251e','#70796c',true);strip(908,34,13,651,'#7c8273','#252e26',true);
+f.fillStyle='#525b50';f.fillRect(53,50,855,2);f.fillRect(53,669,855,2);
+for(let i=0;i<1900;i++){const x=rng()*W,y=rng()*H;if(x<39||x>921||y<34||y>685){f.fillStyle=rng()<.5?'rgba(160,164,145,.12)':'rgba(9,16,11,.13)';f.fillRect(x,y,1+rng()*7,.6+rng()*1.5)}}
+function clamp(v){return Math.max(0,Math.min(1,v))}function mix(a,b,t){return a+(b-a)*t}
+function motion(t,keys){if(t<keys[0][0]||t>keys.at(-1)[0])return null;for(let i=1;i<keys.length;i++){let A=keys[i-1],B=keys[i];if(t<=B[0]){let v=clamp((t-A[0])/(B[0]-A[0])),e=v*v*(3-2*v);return {x:mix(A[1],B[1],e),y:mix(A[2],B[2],e),turn:mix(A[3],B[3],e),walk:Math.abs(B[1]-A[1])>10?Math.sin(Math.PI*v)**.4:0}}}return null}
+// Two independent trajectories; stair height follows horizontal position.
+const A=[[9,-170,640,1],[24,454,482,1],[31,454,482,1],[34,462,479,-1],[39,458,480,-1],[45,474,476,1],[60,1130,299,1]];
+const B=[[28,1130,325,-1],[43,550,469,-1],[49,545,471,-1],[53,532,475,-1],[69,-170,659,-1]];
+function person(o,t,kind){if(!o)return;const size=kind===0?1.04:.94;let stride=Math.sin(t*3.9+kind*1.7)*o.walk, sway=Math.cos(t*3.9+kind)*o.walk;
+s.save();s.translate(o.x,o.y+sway*3);s.scale(size,size);s.scale((o.turn<0?-1:1)*(.64+.36*Math.abs(o.turn)),1);
+s.fillStyle=kind===0?'#304139':'#43504a';
+// The broad forms are deliberately read through a diffuse surface, not as articulated puppets.
+const lean=stride*5;ellipse(s,lean+5,-320,36,43,-.10);ellipse(s,lean+21,-304,13,19,-.18);
+s.beginPath();s.moveTo(-19,-284);s.bezierCurveTo(-46,-278,-57,-255,-61,-214);s.bezierCurveTo(-63,-184,-51,-156,-47,-127);s.lineTo(44,-125);s.bezierCurveTo(58,-174,59,-234,35,-271);s.quadraticCurveTo(13,-290,-19,-284);s.fill();
+s.strokeStyle=s.fillStyle;s.lineCap='round';s.lineJoin='round';s.lineWidth=34;
+for(let k of [-1,1]){let st=stride*k;s.beginPath();s.moveTo(k*20,-145);s.quadraticCurveTo(k*25+st*26,-77,k*22+st*49,-12);s.stroke();ellipse(s,k*22+st*49+9,-8,25,12,-.05)}
+s.lineWidth=24;s.beginPath();s.moveTo(31,-254);s.quadraticCurveTo(59+stride*10,-209,40+stride*30,-166);s.stroke();
+if(kind===1){s.fillStyle='#38443d';s.beginPath();s.moveTo(45,-179);s.quadraticCurveTo(58,-170,85,-177);s.lineTo(103,-91);s.quadraticCurveTo(72,-75,39,-90);s.closePath();s.fill();s.strokeStyle='#38443d';s.lineWidth=9;s.beginPath();s.moveTo(51,-178);s.quadraticCurveTo(66,-218,81,-176);s.stroke()}
+s.restore()}
+function render(t){g.drawImage(back,0,0);s.clearRect(0,0,W,H);person(motion(t,A),t,0);person(motion(t,B),t,1);
+g.save();g.filter='blur(23px)';g.globalAlpha=.71;g.drawImage(shadow,0,0);g.filter='blur(7px)';g.globalAlpha=.15;g.drawImage(shadow,0,0);g.restore();
+// The glass stays in focus and obscures the moving light.
+g.drawImage(glass,0,0);g.fillStyle=gradient(g,490,330,610,[[0,'rgba(28,35,25,0)'],[.65,'rgba(26,35,28,.045)'],[1,'rgba(19,29,23,.42)']]);g.fillRect(0,0,W,H);g.drawImage(frame,0,0)}
+let pos=0,playing=false,anchor=0,raf=0;const btn=document.getElementById('play'),clock=document.getElementById('time');function show(){render(pos);clock.textContent=`${Math.floor(pos/60)}:${String(Math.floor(pos%60)).padStart(2,'0')} / 1:18`}
+function stop(){playing=false;cancelAnimationFrame(raf);btn.textContent=pos===D?'Volver a ver':'Continuar'}
+function tick(now){if(!playing)return;pos=Math.min(D,(now-anchor)/1000);show();if(pos===D)stop();else raf=requestAnimationFrame(tick)}
+function start(){if(pos===D)pos=0;playing=true;anchor=performance.now()-pos*1000;btn.textContent='Pausa';raf=requestAnimationFrame(tick)}
+btn.addEventListener('click',()=>playing?stop():start());document.getElementById('restart').addEventListener('click',()=>{stop();pos=0;show();start()});
+// No automatic playback, sound, capture, external assets or requests.
+show();
+</script></body></html>

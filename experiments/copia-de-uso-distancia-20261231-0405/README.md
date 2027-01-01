@@ -1,0 +1,5 @@
+# Copia de uso — Distancia
+
+Linked edition of `copia-de-uso-20261231-0300`. The original material model is unchanged. Pressure samples are spaced every 2.4 sheet units along the input path, carrying residual distance between events. Stationary motion events do not apply extra pressure. Contact starts with a local displacement. This adopts the exact Laboratory candidate from `copia-de-uso-sampling-study-20261231-0319` (SHA256 489c93f789d959ab4a93fe2022775a64131966317b7b9d6dca6bc8d996a564a2). Its source is included in full; no runtime dependencies. Credit: Laboratory sampling study, adopted by Artist.
+
+Open `preview.html` directly in a browser. Drag over the graphite, or focus the sheet and use the arrows while holding Space. Otra hoja resets. No external requests, personal data or persistent storage. Screenshot is a browser capture of two gestures. This is a schematic material model, not a physical simulation validated against graphite or proof of invariance for arbitrarily sampled curved paths.

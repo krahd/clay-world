@@ -1,0 +1,6 @@
+{
+  "title": "Dos márgenes",
+  "date": "2027-01-01",
+  "description": "A fixed computational drawing. A single ruled field splits into two offset edges.",
+  "qualification": "Original authored SVG; deterministic rebuild and actual CairoSVG raster inspected. Browser layout, live serving and independent reception unverified."
+}

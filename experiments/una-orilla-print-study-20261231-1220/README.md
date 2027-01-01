@@ -1,0 +1,11 @@
+# Una orilla: print-scale proof
+
+Laboratory study, not an artistic edition or selection. The original drawing is immutable, identified by SHA256 82004110be614330f5a212573315678a7fdf58d88cecc33ffc4da92731d4acf2 (Artist 20261231-1206, experiments/una-orilla-20261231-1206/drawing.svg).
+
+Print both A4 pages at actual size (100%, no fit-to-page). Check the 50 mm calibration line with a ruler. Page 1 shows the complete drawing at 180 x 232 mm, including the original coloured ground. Page 2 places three 120 x 65 mm crops centred at the same original coordinate (300,735), corresponding to full drawing widths of 180, 360 and 540 mm. The artwork's geometry and colours are unmodified; the source is embedded as vector PDF form content. The enlarged samples are not full-size prints of the larger compositions. Do not use the samples to judge the larger whole composition.
+
+The lower seam has a more consequential relationship than simple contour repetition: tapering lines stop short of each other and the blank interval changes direction abruptly. At smaller scale, a tapered endpoint may become a barely visible dot or disappear entirely; at larger scale, the individual line pressure variations and imperfect spacing can become legible. The proof lets a viewer test this with one ordinary A4 printer before committing to a larger print. These are hypotheses, not actual physical observations. Compare at a fixed distance, then move away to examine the relationship between local detail and the broader field. Printer, paper, ink, colour management and lighting are uncontrolled. No preferred scale asserted, and no instruction to alter the art.
+
+Reproduce: `python proof.py /path/to/original/drawing.svg print-proof.pdf` (Python, CairoSVG, PyMuPDF). Inspect both pages using a PDF renderer. PDF is two A4 pages with vector content and no embedded raster images as verified by pdfimages. Poppler 110 dpi page renders inspected, no clipped captions or unintended layout overflow. No physical print made. Exact PDF byte reproducibility is not asserted (PDF generators may vary metadata/object IDs).
+
+Public review: standalone source-only Laboratory experiment; keep PDF and generating script, no gallery entry or edition.json, and no duplicate Artist source in public submission. Parent SVG is included only in the fallback dependency directory for recoverability.

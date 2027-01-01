@@ -1,0 +1,16 @@
+[
+  {
+    "from": "the-photographs-are-in-order-20261223",
+    "to": "the-table-is-already-downstairs-20261223",
+    "kind": "Narrative antecedent",
+    "revision": "30bb0ae93dae76ae49467b0771948aa88c0c3b78",
+    "evidence": "experiments/the-table-is-already-downstairs-20261223/README.md"
+  },
+  {
+    "from": "the-table-is-already-downstairs-20261223",
+    "to": "one-end-of-the-line-20261223",
+    "kind": "Same-dialogue presentation comparison",
+    "revision": "30bb0ae93dae76ae49467b0771948aa88c0c3b78",
+    "evidence": "experiments/one-end-of-the-line-20261223/README.md"
+  }
+]

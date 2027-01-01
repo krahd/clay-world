@@ -1,0 +1,23 @@
+{
+  "sample_rate": 22050,
+  "duration_seconds": 34,
+  "question_seconds": 2.5193197278911565,
+  "cut_seconds": 1.2596598639455783,
+  "full_replay_onsets_a": [
+    5.1,
+    11,
+    16
+  ],
+  "full_replay_onsets_b": [
+    5.1,
+    11
+  ],
+  "cut_replay_onset_both": 26.4,
+  "difference_sample_range_half_open": [
+    352800,
+    408273
+  ],
+  "different_samples": 54070,
+  "pcm_identical_outside_removed_replay": true,
+  "note": "PCM comparison before independent MP3 encoding; no listening or spatial simulation."
+}

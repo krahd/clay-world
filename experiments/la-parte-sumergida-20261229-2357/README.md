@@ -1,0 +1,2 @@
+# La parte sumergida
+Original electronic percussion composition, 142 seconds, stereo. Open index.html with audio.mp3 in the same directory. The audio is fixed, not generated at playback. No external assets or runtime dependencies. To reproduce, run `python render.py` (Python 3, NumPy, SciPy, ffmpeg/libmp3lame). score.json lists the individual scored events. MP3 encoder/library version can affect exact bytes. All sound is synthesized; no recordings, samples or personal records.

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dos maneras de llegar</title>
+<style>
+:root{color-scheme:dark;background:#191816;color:#e0d7c7;font-family:Georgia,serif}*{box-sizing:border-box}body{margin:0}main{width:min(900px,100%);margin:auto;padding:clamp(18px,4vw,48px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin-bottom:clamp(18px,5vh,48px)}h1{font-size:clamp(20px,3.7vw,31px);font-weight:normal;letter-spacing:-.035em;margin:0}header span{font:11px system-ui;letter-spacing:.12em;color:#aea397;white-space:nowrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,5vw,56px);align-items:center;width:min(710px,100%);margin:auto}canvas{display:block;width:100%;height:auto;aspect-ratio:10/12;background:#1d1b18;box-shadow:0 7px 35px #0004}.control{width:min(710px,100%);margin:clamp(22px,5vh,50px) auto 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;color:#aa9d8c;font:12px system-ui}button{background:none;color:#e0d7c7;border:1px solid #70675c;border-radius:0;min-width:90px;min-height:44px;font:14px Georgia,serif}input{width:100%;min-width:0;accent-color:#c2ab8b;height:32px}button:focus-visible,input:focus-visible{outline:2px solid #d6bd97;outline-offset:4px}time{font-variant-numeric:tabular-nums;white-space:nowrap}.note{width:min(710px,100%);margin:28px auto 0;font-size:13px;line-height:1.6;color:#a99c8d}.note p{max-width:58ch}summary{cursor:pointer}@media(max-width:420px){main{padding:22px 14px}.fields{gap:11px}.control{gap:9px}button{min-width:74px}header{margin-bottom:36px}}@media(prefers-reduced-motion:reduce){canvas{box-shadow:none}}
+/* Match raster sampling phases without changing the artwork's backing buffers. */
+@supports (width: round(down, 100%, 2px)) {
+.fields{width:round(down,min(710px,100%),2px);gap:round(nearest,clamp(12px,5vw,56px),2px)}
+@media(max-width:420px){.fields{gap:12px}}
+}
+</style></head><body><main><header><h1>Dos maneras de llegar</h1><span>2026 · 1′ 08″</span></header><div class="fields"><canvas id="left" width="500" height="600" role="img" aria-label="Primer tejido"></canvas><canvas id="right" width="500" height="600" role="img" aria-label="Segundo tejido"></canvas></div><div class="control"><button id="play">Comenzar</button><input id="seek" type="range" min="0" max="68" step="0.05" value="0" aria-label="Tiempo de la obra"><time id="clock">0:00</time></div><details class="note"><summary>Sobre la obra</summary><p>Dos tejidos reciben los mismos impulsos, en distinto orden. En cada cruce, el impulso sigue el hilo que está encima y cambia cuál queda encima. La obra dura 68 segundos. No hay sonido.</p></details></main>
+<script>
+'use strict';
+const C=10,R=12,D=50, DUR=68, W=C*D,H=R*D;
+const initial=()=>Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>(r+c)%2));
+// The two schedules are permutations of one multiset. Different rhythmic distributions.
+const inputs=[11,2,17,5,11,8,14,2,19,5,17,8];
+const order=[5,17,2,8,19,11,5,14,8,17,2,11];
+const startsA=[3,6,9.5,14.5,17,20,25,30,35,40,46,53];
+const startsB=[4,8.3,12,15,21,23.7,28.5,34,38,42,48,53];
+function compile(seq,starts){let state=initial(),events=[];for(let i=0;i<seq.length;i++){let k=seq[i],r=k<C?0:k-C,c=k<C?k:0;let step=0;while(r<R&&c<C){let v=state[r][c];let t=starts[i]+step*.087;events.push({t,r,c,v:1-v});state[r][c]=1-v;v===0?c++:r++;step++}}return {events,final:state}}
+const scores=[compile(inputs,startsA),compile(order,startsB)];
+function snapshot(score,t){let s=initial(), glow=new Map();for(const e of score.events){if(e.t>t)break;s[e.r][e.c]=e.v;let a=t-e.t;if(a<1.3)glow.set(e.r*C+e.c,Math.exp(-a*3.2))}return {s,glow}}
+// A small deterministic relief tile for each orientation and crossing. The same material is used on both sides.
+function noise(x,y){let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
+function tile(r,c,v){let cv=document.createElement('canvas');cv.width=D;cv.height=D;let ctx=cv.getContext('2d');const im=ctx.createImageData(D,D);for(let y=0;y<D;y++)for(let x=0;x<D;x++){let dx=x-24.5,dy=y-24.5;let ax=Math.abs(dx),ay=Math.abs(dy);let w=16.4+1.1*Math.sin(r*2.1+c*1.3);let hv=ay<w,vv=ax<w;let side=hv&&vv?v:hv?0:vv?1:-1;let rgb;if(side<0){rgb=[25,22,20]}else{let across=side===0?dy:dx,along=side===0?x:y;let ratio=across/w;let bulge=Math.sqrt(Math.max(0,1-ratio*ratio));let shade=0.48+0.55*bulge-0.19*ratio;let ridge=0.04*Math.sin(across*2.8+0.4*Math.sin(along*.31+r+c));let lint=(noise(x+c*D,y+r*D)-.5)*.14;let occluded=side!==v&&Math.abs(side===0?dx:dy)<w+5;let factor=(shade+ridge+lint)*(occluded?.70:1);let base=side===0?[151,104,72]:[186,166,127];rgb=base.map(q=>q*factor)}let i=4*(x+D*y);im.data[i]=rgb[0];im.data[i+1]=rgb[1];im.data[i+2]=rgb[2];im.data[i+3]=255}ctx.putImageData(im,0,0);return cv}
+const tiles=Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>[tile(r,c,0),tile(r,c,1)]));
+const cvs=[document.querySelector('#left'),document.querySelector('#right')];
+function draw(cv,score,t){const ctx=cv.getContext('2d'),{s,glow}=snapshot(score,t);for(let r=0;r<R;r++)for(let c=0;c<C;c++){let x=c*D,y=r*D;ctx.drawImage(tiles[r][c][s[r][c]],x,y);const g=glow.get(r*C+c)||0;if(g>.015){const a=ctx.createRadialGradient(x+25,y+25,1,x+25,y+25,32);a.addColorStop(0,`rgba(255,224,175,${.52*g})`);a.addColorStop(1,'rgba(255,224,175,0)');ctx.fillStyle=a;ctx.fillRect(x,y,D,D)}}}
+let t=0,playing=false,origin=0,raf=0;const button=document.querySelector('#play'),seek=document.querySelector('#seek'),clock=document.querySelector('#clock');
+function render(){cvs.forEach((cv,i)=>draw(cv,scores[i],t));seek.value=t;clock.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');button.textContent=playing?'Pausa':t===0?'Comenzar':t>=DUR?'Repetir':'Continuar'}
+function tick(now){if(!playing)return;t=Math.min(DUR,(now-origin)/1000);if(t===DUR)playing=false;render();if(playing)raf=requestAnimationFrame(tick)}
+function pause(){playing=false;cancelAnimationFrame(raf);render()}
+button.addEventListener('click',()=>{if(playing){pause();return}if(t>=DUR)t=0;playing=true;origin=performance.now()-1000*t;render();raf=requestAnimationFrame(tick)});
+seek.addEventListener('input',()=>{t=Number(seek.value);if(playing){origin=performance.now()-1000*t;if(t>=DUR)pause()}render()});
+render();window.work={snapshot:(i,t)=>snapshot(scores[i],t).s,events:scores.map(x=>x.events),duration:DUR,inputs,order};
+</script></body></html>

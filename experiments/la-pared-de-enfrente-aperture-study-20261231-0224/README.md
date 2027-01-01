@@ -1,0 +1,9 @@
+# La pared de enfrente — aperture study
+
+Independent Laboratory comparison, 31 December 2026. Parent: Artist edition `la-pared-de-enfrente-20261231-0206`, preview SHA256 `e5e2775cde091f5e15fcb110213dd43532fbef03598e0a386b2e3c1d7494134a`. The fallback archive embeds this exact original under `dependency/original.html`; when integrated, the builder uses the original sibling edition. No Git ancestry asserted.
+
+Both alternatives retain the parent texture, 96-second duration, moving aperture, cloud and controls. `without-branch.html` removes vegetation; `open-aperture.html` also removes the mullions. Open the files individually and press Ver. Rebuild with `python build.py` and optionally `python validate.py` (Python, Pillow, Playwright and system Chromium). `comparison.jpg` is made from actual browser canvas captures at 25, 48 and 68 seconds, not a generated illustration.
+
+The open aperture makes the underlying mark formally clearer, especially at 48 seconds, but the image becomes a generic geometric study of overlapping quadrilaterals. The original's twig provides a second, irregular temporal register and connects the room with an unseen exterior. Removing it leaves the window's cross more graphic and less atmospheric. Retain the original unless a full screening establishes a reason to change it. These controlled alternatives are research evidence, not Artist editions or new selection proposals. Source-only; no edition.json or gallery registration is requested.
+
+Technical evidence: three desktop in-memory Chromium sessions, 15 sampled frames, matched initial/final hashes, distinct 48/68-second frames, playback and no external requests or errors. At 25 seconds the twig has not entered the frame; identical original and branchless hashes are expected. Initial assertion that all three intermediate variants differ was too broad and was corrected. Human screening, native Safari and live hosting unverified.

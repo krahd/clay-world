@@ -1,0 +1,46 @@
+{
+  "source_sha256": "489c93f789d959ab4a93fe2022775a64131966317b7b9d6dca6bc8d996a564a2",
+  "core_definition": "distance < 10 canvas units from path",
+  "rim_definition": "20 <= distance < 36 canvas units from path",
+  "luma": "mean RGB, 0-255; delta from initial",
+  "records": [
+    {
+      "stage": "initial",
+      "core_luma_delta": 0.0,
+      "rim_luma_delta": 0.0,
+      "changed_pixels": 0,
+      "count": 128741,
+      "mass": 151153.63143098354,
+      "moved": 0
+    },
+    {
+      "stage": "one-pass",
+      "core_luma_delta": 74.842,
+      "rim_luma_delta": -18.61,
+      "changed_pixels": 35728,
+      "count": 128741,
+      "mass": 151153.63143098354,
+      "moved": 15826
+    },
+    {
+      "stage": "return-pass",
+      "core_luma_delta": 88.736,
+      "rim_luma_delta": -21.633,
+      "changed_pixels": 36109,
+      "count": 128741,
+      "mass": 151153.63143098354,
+      "moved": 16137
+    },
+    {
+      "stage": "eight-passes",
+      "core_luma_delta": 113.439,
+      "rim_luma_delta": -9.01,
+      "changed_pixels": 36567,
+      "count": 128741,
+      "mass": 151153.63143098354,
+      "moved": 16329
+    }
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

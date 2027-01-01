@@ -1,0 +1,3 @@
+# Por capilaridad — Sedimento
+
+Second edition, 31 December 2026. Retains the original graph-distance field and 100-second duration; replaces the vertically streaked pigment with a quieter mottled ground and a concentrated drying boundary. The deposition model is pictorial, not a validated physical model. No external assets or runtime network requests. Open `preview.html` and choose Comenzar. `python -B build.py` reconstructs it from `template.html` (Python, NumPy 2.3.5, SciPy 1.17.0, scikit-image 0.26.0, Pillow 12.3.0). Screenshot is the actual final canvas rendered in Chromium. Original candidate: por-capilaridad-20261230-2205. Preserve both editions.

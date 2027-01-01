@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desde la primera fila</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101010;color:#ddd9d0}body{font:16px/1.5 Georgia,serif;display:flex;justify-content:center;align-items:center;padding:20px}main{width:min(960px,100%)}header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:19px;font-weight:normal;margin:0}header span,footer{font:12px/1.5 system-ui,sans-serif;color:#aaa69d}.frame{position:relative;width:100%;aspect-ratio:16/9;min-height:260px;background:#030303;border:1px solid #252525;overflow:hidden;isolation:isolate}.voice{position:absolute;width:42%;max-width:360px;text-align:center;white-space:pre-line;font:clamp(16px,2.5vw,24px)/1.36 Georgia,serif;color:#e7e3d8;overflow-wrap:break-word}.stage{left:8%;top:24%;}.seat{right:7%;bottom:16%;color:#b6b3aa}.curtain{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#b6b3aa;font-size:16px;gap:12px}.curtain[hidden]{display:none}.curtain p{margin:0}.controls{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}button{background:transparent;border:1px solid #625e56;border-radius:0;color:#e7e3d8;padding:8px 14px;font:14px system-ui,sans-serif;cursor:pointer;min-width:90px}button:focus-visible,input:focus-visible{outline:2px solid #ddd9d0;outline-offset:3px}input{flex:1;min-width:80px;accent-color:#969087}output{font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#b0aaa0}footer{margin-top:9px}details{margin-top:24px;color:#a9a59c;font-size:14px}summary{cursor:pointer}#transcript{max-width:65ch}#transcript p{white-space:pre-line;margin:12px 0}.tag{font:11px system-ui,sans-serif;color:#a9a59c} @media(max-width:500px){body{padding:12px}.frame{aspect-ratio:4/3}.voice{width:75%;font-size:17px}.stage{left:8%;top:16%}.seat{right:7%;bottom:11%}header span{font-size:11px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main><header><h1>Desde la primera fila</h1><span>Película de subtítulos · sin sonido ni imagen · 2:52</span></header><div class="frame" aria-label="Escena de subtítulos"><div class="voice stage" id="stage"></div><div class="voice seat" id="seat"></div><div class="curtain" id="curtain"><p>En el escenario, Ana.</p><p>En la primera fila, Beatriz.</p></div></div><div class="controls"><button id="play">Comenzar</button><input id="seek" aria-label="Posición de la película" type="range" min="0" max="172" step="0.1" value="0"><output id="clock">0:00 / 2:52</output></div><footer>Dos posiciones en una sala oscura. Las palabras permanecen donde fueron dichas.</footer><details><summary>Transcripción</summary><div id="transcript"></div></details></main>
+<script>
+'use strict';
+// [start, end, position, spoken words]. Simultaneous cues are intentional.
+const cues=[
+[5,9,'seat','Desde donde dice que no la vio.'],
+[10,15,'stage','Yo no la vi. Me dijeron que había venido.'],
+[17,20,'seat','No. Que no la vio.'],
+[22,25,'stage','No la vi.'],
+[28,32,'stage','Me dijeron que había venido.'],
+[34,38,'stage','¿Y vos qué hiciste con la carta?'],
+[40,42,'seat','La pregunta es mía.'],
+[44,47,'stage','Ah.'],
+[48,52,'seat','¿Y vos qué hiciste con la carta?'],
+[54,60,'stage','La guardé en el bolsillo del saco.\nNo era para mí.'],
+[62,65,'seat','Ahora viene lo de la lluvia.'],
+[67,71,'stage','¿Querés subir? Desde ahí no te escucho bien.'],
+[72,75,'seat','Acá estoy bien.'],
+[77,81,'stage','Es que cuando me das el pie, yo miro para abajo.'],
+[83,87,'seat','No mires. Yo te digo las palabras.'],
+[89,93,'stage','Cuando salí estaba lloviendo.'],
+[94,99,'stage','En la calle había un hombre con…'],
+[98,102,'seat','Una bolsa en la cabeza.'],
+[104,109,'stage','Una bolsa en la cabeza.\nSe le veían las orejas.'],
+[110,113,'seat','Y se reía.'],
+[113,118,'stage','Y se reía.\nYo pasé al lado de él.'],
+[120,124,'stage','¿Por qué se reía?'],
+[127,131,'seat','No sé. No dice.'],
+[133,137,'stage','Pero vos siempre te reís ahí.'],
+[140,144,'seat','Es que mi padre hacía eso.'],
+[146,149,'stage','¿Con una bolsa?'],
+[151,156,'seat','No. Cuando le llovía encima.'],
+[160,164,'stage','Desde lo de la carta, entonces.'],
+[166,169,'seat','¿Y vos qué hiciste con la carta?']
+];
+const duration=172, stage=document.getElementById('stage'),seat=document.getElementById('seat'),curtain=document.getElementById('curtain'),play=document.getElementById('play'),seek=document.getElementById('seek'),clock=document.getElementById('clock');
+let position=0,playing=false,anchor=0,raf=0,everStarted=false;
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function draw(t){position=Math.max(0,Math.min(duration,t)); for(const [role,el] of [['stage',stage],['seat',seat]]){const line=cues.filter(c=>c[2]===role&&c[0]<=position&&position<c[1]).map(c=>c[3]).join('\n');if(el.textContent!==line)el.textContent=line;}curtain.hidden=everStarted||position>0;seek.value=position;clock.value=`${fmt(position)} / 2:52`;}
+function stop(){playing=false;cancelAnimationFrame(raf);play.textContent=position>=duration?'Repetir':everStarted?'Continuar':'Comenzar';}
+function tick(now){if(!playing)return;draw((now-anchor)/1000);if(position>=duration){stop();return;}raf=requestAnimationFrame(tick);}
+function toggle(){if(playing){stop();return;}if(position>=duration)position=0;everStarted=true;playing=true;anchor=performance.now()-position*1000;play.textContent='Pausa';draw(position);raf=requestAnimationFrame(tick);}
+play.addEventListener('click',toggle);seek.addEventListener('input',()=>{everStarted=true;draw(Number(seek.value));if(playing){anchor=performance.now()-position*1000;if(position>=duration)stop();}else play.textContent=position>=duration?'Repetir':'Continuar';});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
+for(const [a,b,r,s] of cues){const p=document.createElement('p'),tag=document.createElement('span');tag.className='tag';tag.textContent=`${fmt(a)} · ${r==='stage'?'Ana':'Beatriz'}`;p.append(tag,document.createElement('br'),document.createTextNode(s));document.getElementById('transcript').append(p);}draw(0);
+</script></body></html>

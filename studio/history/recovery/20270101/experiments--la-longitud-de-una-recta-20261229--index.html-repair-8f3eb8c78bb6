@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La longitud de una recta</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#e7e2d8;color:#433e34}body{font:14px/1.4 Georgia,serif;display:flex;align-items:center;justify-content:center;min-height:100svh;padding:20px}main{width:min(100%,1100px)}figure{margin:0}canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;background:#e7e2d8;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 2px 0}h1{font-weight:400;font-size:18px;letter-spacing:.015em;margin:0}small{font:11px/1.4 system-ui,sans-serif;color:#6d675c}nav{display:flex;align-items:center;gap:12px}button,input{font:12px system-ui,sans-serif;color:inherit}button{padding:5px 9px;border:1px solid #b4ad9f;border-radius:2px;background:transparent}input{width:min(24vw,150px);accent-color:#766851}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #796144;outline-offset:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:520px){body{padding:13px}canvas{aspect-ratio:4/3}figcaption{gap:8px}h1{font-size:16px}small{font-size:10px}}@media(prefers-reduced-motion:reduce){canvas{cursor:default}}
+</style></head><body><main><figure><canvas id="plate" width="1100" height="660" role="img" aria-label="Un único alambre oscuro entre dos puntos. Al cambiar el punto de vista, una forma llena de vueltas se convierte en una línea recta." tabindex="0"></canvas><figcaption><div><h1>La longitud de una recta</h1><small>Alambre, dos puntos, un punto de vista.</small></div><nav aria-label="Punto de vista"><button id="play" type="button">Pausa</button><label class="sr" for="angle">Giro de la pieza</label><input id="angle" type="range" min="-90" max="90" step="0.1" value="62"></nav></figcaption></figure></main>
+<script>
+'use strict';
+// A single continuous, planar, piecewise cubic wire. The x-axis through its
+// endpoints is also the viewing-plane intersection. Coordinates are in mm.
+const curves=[
+[-420,0,-349,-2,-289,-8,-236,-32],
+[-236,-32,-150,-72,-77,-156,11,-152],
+[11,-152,103,-147,160,-64,118,15],
+[118,15,76,95,-62,152,-150,109],
+[-150,109,-226,72,-201,-11,-129,-39],
+[-129,-39,-43,-72,64,-13,60,66],
+[60,66,56,143,-32,185,-76,144],
+[-76,144,-128,95,-43,12,51,-20],
+[51,-20,133,-47,214,-15,217,47],
+[217,47,221,105,160,112,145,67],
+[145,67,124,8,212,-84,279,-54],
+[279,-54,330,-32,337,-4,420,0]
+];
+const pts=[];
+for(const a of curves){for(let i=pts.length?1:0;i<=60;i++){const t=i/60,s=1-t;pts.push([s*s*s*a[0]+3*s*s*t*a[2]+3*s*t*t*a[4]+t*t*t*a[6],s*s*s*a[1]+3*s*s*t*a[3]+3*s*t*t*a[5]+t*t*t*a[7]])}}
+const canvas=document.getElementById('plate'), ctx=canvas.getContext('2d'), angle=document.getElementById('angle'), play=document.getElementById('play');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let theta=62,playing=!reduced,phase=0,last=null,drag=null,manualChanged=false;
+const score=[[0,90],[20,0],[26,0],[46,-90],[49,-90],[69,0],[75,0],[95,90],[98,90]];
+const DURATION=98;
+function scored(t){t=(t%DURATION+DURATION)%DURATION;for(let i=1;i<score.length;i++){const [t1,a1]=score[i], [t0,a0]=score[i-1];if(t<=t1){const u=(t-t0)/(t1-t0), e=(1-Math.cos(Math.PI*u))/2;return a0+(a1-a0)*e}}return 90}
+function closest(a){let best=0,err=Infinity;for(let t=0;t<DURATION;t+=.025){const e=Math.abs(scored(t)-a);if(e<err){best=t;err=e}}return best}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);render();}
+function project(x,y,a,W,H){const scale=Math.min(W/1050,H/530);const rad=a*Math.PI/180,depth=y*Math.cos(rad);const perspective=1600/(1600-depth);return [W/2+x*scale*perspective,H/2-y*Math.sin(rad)*scale*perspective,depth,scale*perspective];}
+function render(){const W=canvas.width,H=canvas.height;if(!W||!H)return;
+ const bg=ctx.createRadialGradient(W*.45,H*.38,0,W*.5,H*.5,Math.max(W,H)*.72);bg.addColorStop(0,'#f2eee6');bg.addColorStop(.68,'#e9e4da');bg.addColorStop(1,'#dcd5c9');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const projected=pts.map(p=>project(p[0],p[1],theta,W,H));const unit=Math.min(W/1050,H/530);
+ // Soft wall shadow: deliberately visible as a faint separate drawing even near alignment.
+ const shadow=projected.map(p=>[p[0]+(5+p[2]*.034)*unit,p[1]+(10+p[2]*.046)*unit]);
+ function path(arr){ctx.beginPath();ctx.moveTo(arr[0][0],arr[0][1]);for(let i=1;i<arr.length;i++)ctx.lineTo(arr[i][0],arr[i][1]);}
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.filter=`blur(${Math.max(.6,2.8*unit)}px)`;ctx.strokeStyle='rgba(66,54,39,.19)';ctx.lineWidth=3.5*unit;path(shadow);ctx.stroke();ctx.restore();
+ // Short depth-sorted segments allow the single wire to pass in front of itself.
+ const segments=[];for(let i=1;i<projected.length;i++)segments.push([projected[i-1],projected[i]]);segments.sort((a,b)=>(a[0][2]+a[1][2])-(b[0][2]+b[1][2]));
+ ctx.lineCap='round';for(const [p,q] of segments){const depth=(p[2]+q[2])*.5,light=Math.max(0,Math.min(1,(depth+180)/360));const w=(p[3]+q[3])*.5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineWidth=Math.max(1.1*Math.min(2,devicePixelRatio||1),2.65*w);ctx.strokeStyle=`rgb(${Math.round(39+25*light)},${Math.round(35+19*light)},${Math.round(30+12*light)})`;ctx.stroke();ctx.beginPath();ctx.moveTo(p[0],p[1]-.62*w);ctx.lineTo(q[0],q[1]-.62*w);ctx.lineWidth=.47*w;ctx.strokeStyle='rgba(203,176,129,.48)';ctx.stroke();}
+ // Two small fixed brass pins, held in the axis of rotation.
+ for(const p of [projected[0],projected[projected.length-1]]){const r=3.6*unit;ctx.beginPath();ctx.ellipse(p[0]+1.4*unit,p[1]+2.4*unit,r*1.12,r*.97,0,0,2*Math.PI);ctx.fillStyle='rgba(61,47,30,.21)';ctx.fill();let g=ctx.createRadialGradient(p[0]-r*.36,p[1]-r*.42,.12*r,p[0],p[1],r);g.addColorStop(0,'#d4b67a');g.addColorStop(.6,'#947a4b');g.addColorStop(1,'#59452f');ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();}
+}
+function setAngle(a){theta=Math.max(-90,Math.min(90,a));angle.value=theta;render();}
+function setManualAngle(a){const before=theta;setAngle(a);if(theta!==before)manualChanged=true;}
+function sync(){play.textContent=playing?'Pausa':'Girar';play.setAttribute('aria-pressed',String(playing));}
+function pause(){playing=false;sync();}
+function resume(){playing=true;if(manualChanged){phase=closest(theta);manualChanged=false;}last=null;sync();}
+play.addEventListener('click',()=>playing?pause():resume());angle.addEventListener('input',()=>{pause();setManualAngle(Number(angle.value))});canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;pause();drag={x:e.clientX,a:theta};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag)setManualAngle(drag.a+(e.clientX-drag.x)*.45)});for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>drag=null);canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();setManualAngle(theta+(e.key==='ArrowLeft'?-3:3))}});
+function frame(t){if(playing){if(last!==null)phase=(phase+Math.min(.1,(t-last)/1000))%DURATION;setAngle(scored(phase));}last=t;requestAnimationFrame(frame)}
+new ResizeObserver(resize).observe(canvas);sync();resize();phase=closest(62);requestAnimationFrame(frame);
+</script></body></html>

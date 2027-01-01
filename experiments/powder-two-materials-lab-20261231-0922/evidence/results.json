@@ -1,0 +1,26 @@
+[
+  {
+    "name": "contrahuella",
+    "archive_sha256": "a9b1d8cbad5f1b127f8b1bc854e17e2e4f0ac1b12d8bf8e86bcd2bfc8e709ed3",
+    "source_sha256": "355b9dd685e1ad169861f6f79ec6229231f7a9becc229827bc7aee7620939888",
+    "canvas": [
+      900,
+      620
+    ],
+    "errors": [],
+    "requests": [],
+    "changed": true
+  },
+  {
+    "name": "distancia",
+    "archive_sha256": "9ab4aead0b0fbb7de648581434104bb9c94bac4e043584a6d296c07e50e6ae90",
+    "source_sha256": "489c93f789d959ab4a93fe2022775a64131966317b7b9d6dca6bc8d996a564a2",
+    "canvas": [
+      960,
+      640
+    ],
+    "errors": [],
+    "requests": [],
+    "changed": true
+  }
+]
